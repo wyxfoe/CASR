@@ -58,3 +58,21 @@ for k = 1..K.
 
 `_aug_diff` generation is unconfirmed; the tokenizer reconstructs raw gel RGB and
 derives its own temporal-difference target.
+
+## Known issue (must resolve before the main run)
+
+`scripts/train_policy.py` constructs `VideoMemory(...).eval().requires_grad_(False)`,
+which freezes **the projection and the position embeddings as well as V-JEPA 2**.
+INTERFACE.md specifies "freeze JEPA, train the projection". As written the frozen
+JEPA tokens pass through a *fixed random* 1024->512 projection, so the memory the
+CASP query reads is not adapted to the task.
+
+It is internally coherent with the on-disk `mem` cache (a trained projection would
+make the cached tensors stale), so the correct fix is one of:
+
+1. cache the **raw** JEPA tokens (16x256x1024 fp16 per camera per decision, ~8 MB)
+   and apply the projection at train time; train `proj` + `cam_emb`/`time_emb`/`pos_emb`;
+2. keep the cache and accept a frozen projection, but then report it explicitly as
+   a design choice and ablate it -- not as "we train the projection".
+
+Option 1 is the intended design. Do not silently ship option 2.

@@ -17,7 +17,7 @@ from torch.utils.data import default_collate
 
 from scripts.train_tactile_vqvae import DS, TactileDecoder, TactileEncoder
 from tacloop.data import DEFAULT_CACHE, HORIZON, WINDOW, EpisodeDataset
-from tacloop.looped_dit import timestep_embedding
+from tacloop.looped_dit import LoopedFlowTransformer, timestep_embedding
 from tacloop.policy import VisuoTactileFlowPolicy
 from tacloop.tactile_tokenizer import TemporalVQVAE
 from tacloop.video_memory import VideoMemory
@@ -55,7 +55,9 @@ class FrozenTactileTokenizer(nn.Module):
         time = timestep_embedding(torch.arange(WINDOW // stride), time_dim) * 0.02
         finger = timestep_embedding(torch.arange(2), finger_dim) * 0.02
         self.register_buffer("time_pos", F.pad(time, (latent, DIM - latent - time_dim)))
-        self.register_buffer("finger_pos", F.pad(finger, (latent + time_dim, DIM - latent - time_dim - finger_dim)))
+        self.register_buffer(
+            "finger_pos", F.pad(finger, (latent + time_dim, DIM - latent - time_dim - finger_dim))
+        )
         self.eval().requires_grad_(False)
 
     @torch.no_grad()
@@ -67,11 +69,38 @@ class FrozenTactileTokenizer(nn.Module):
         # Stage I removes the mean across fingers at each frame.
         residual = (coarse - coarse.mean(dim=1, keepdim=True)) * 20.0
         features = self.enc(residual.flatten(0, 1))
-        _, codes = self.vq.encode(features)
-        codes = codes.reshape(batch, fingers, codes.size(1), codes.size(2))
-        tokens = F.pad(codes, (0, DIM - codes.size(-1)))
+        _, quantized = self.vq.encode(features)
+        quantized = quantized.unflatten(0, (batch, fingers))
+        tokens = F.pad(quantized, (0, DIM - quantized.size(-1)))
         tokens = tokens + self.finger_pos[None, :, None, :] + self.time_pos[None, None, :, :]
         return tokens.flatten(1, 2)
+
+
+class BatchedFlowTransformer(LoopedFlowTransformer):
+    """Keep timestep and proprio conditioning on the same batch axis."""
+
+    def forward(self, x_tau, tau, z_tac, mem, state, mem_mask=None, return_readouts=False):
+        h = self.in_proj(x_tau)
+        t_emb = self.time_mlp(timestep_embedding(tau, self.time_mlp[0].in_features))
+        # AdaLNBlock consumes (B, d) and broadcasts it over actions internally.
+        t_emb = t_emb + self.cond_proj(state)
+        readouts = []
+        for loop_idx in range(self.n_loops):
+            evidence = self.casr(h, z_tac, mem, mem_mask)
+            h = h + evidence
+            if return_readouts:
+                readouts.append(evidence.detach())
+            for block in self.blocks:
+                h = block(h, t_emb, loop_idx)
+        velocity = self.out_proj(self.out_norm(h))
+        return (velocity, readouts) if return_readouts else velocity
+
+
+def build_policy():
+    policy = VisuoTactileFlowPolicy(**POLICY_KWARGS)
+    action_dim, cond_dim = POLICY_KWARGS["action_dim"], POLICY_KWARGS["cond_dim"]
+    policy.model = BatchedFlowTransformer(action_dim, cond_dim, dim=DIM)
+    return policy
 
 
 @contextmanager
@@ -188,17 +217,16 @@ def batches(dataset, groups, batch_size, shuffle=False):
             ])
 
 
-def batch_loss(policy, tokenizer, cache, dataset, batch, amp_dtype, print_shapes=False):
+def batch_loss(policy, tokenizer, cache, dataset, batch, print_shapes=False):
     device = cache.device
     tactile = batch["tactile"].to(device)
     tokens = tokenizer.encode_tactile(tactile)
     memory = cache.get(batch["episode"][0], batch["t"].tolist(), dataset.camera_window)
     proprio, action = batch["proprio"].to(device), batch["action"].to(device)
-    with torch.autocast(device.type, dtype=amp_dtype, enabled=amp_dtype is not None):
+    with torch.autocast(device.type, dtype=cache.amp_dtype, enabled=cache.amp_dtype is not None):
         loss = policy.compute_loss(action, tokens, memory, proprio)
     if print_shapes:
-        batch_size = len(action)
-        print(f"  cams {(batch_size, 2, WINDOW, 3, 256, 256)} (one decision per video forward)", flush=True)
+        print(f"  cams {(1, 2, WINDOW, 3, 256, 256)} per video cache miss", flush=True)
         for name, tensor in (
             ("tactile", tactile), ("proprio", proprio), ("action", action),
             ("z_tac", tokens), ("mem", memory), ("loss", loss),
@@ -208,11 +236,11 @@ def batch_loss(policy, tokenizer, cache, dataset, batch, amp_dtype, print_shapes
 
 
 @torch.no_grad()
-def validate(policy, tokenizer, cache, dataset, groups, batch_size, amp_dtype, smoke):
+def validate(policy, tokenizer, cache, dataset, groups, batch_size, smoke):
     policy.eval()
     total, count = 0.0, 0
     for batch in batches(dataset, groups, batch_size):
-        loss = batch_loss(policy, tokenizer, cache, dataset, batch, amp_dtype, smoke and count == 0)
+        loss = batch_loss(policy, tokenizer, cache, dataset, batch, smoke and count == 0)
         size = len(batch["t"])
         total += loss.item() * size
         count += size
@@ -270,7 +298,8 @@ def main():
         if args.smoke:
             temporary = Path(stack.enter_context(TemporaryDirectory(prefix="tacloop-smoke-")))
             args.out = args.out or temporary / "policy.pt"
-            args.mem_cache = args.mem_cache / ("smoke-cpu" if smoke_video else "smoke-cuda") if args.mem_cache else temporary / "memory"
+            cache_suffix = "smoke-cpu" if smoke_video else "smoke-cuda"
+            args.mem_cache = args.mem_cache / cache_suffix if args.mem_cache else temporary / "memory"
         else:
             args.out = args.out or DEFAULT_OUT
             args.mem_cache = args.mem_cache or DEFAULT_MEMORY
@@ -299,7 +328,7 @@ def main():
         tokenizer = FrozenTactileTokenizer(args.tok).to(device)
         cache = EpisodeMemoryCache(args.mem_cache, device, amp_dtype, smoke_video)
         stack.callback(cache.flush)
-        policy = VisuoTactileFlowPolicy(**POLICY_KWARGS).to(device)
+        policy = build_policy().to(device)
         optimizer = torch.optim.AdamW(policy.parameters(), lr=args.lr)
         scaler = torch.amp.GradScaler("cuda", enabled=amp_dtype == torch.float16)
 
@@ -308,7 +337,7 @@ def main():
             for batch in batches(dataset, train, args.bs, shuffle=True):
                 step += 1
                 optimizer.zero_grad(set_to_none=True)
-                loss = batch_loss(policy, tokenizer, cache, dataset, batch, amp_dtype, args.smoke and step == 1)
+                loss = batch_loss(policy, tokenizer, cache, dataset, batch, args.smoke and step == 1)
                 loss_value = loss.item()
                 if not math.isfinite(loss_value):
                     raise FloatingPointError(f"Non-finite training loss at step {step}")
@@ -321,7 +350,7 @@ def main():
                     print(f"step {step} loss {running_loss / (step - logged_step):.6f}", flush=True)
                     running_loss, logged_step = 0.0, step
                 if step % 500 == 0 or (args.smoke and step == args.steps):
-                    val_loss = validate(policy, tokenizer, cache, dataset, val, args.bs, amp_dtype, args.smoke)
+                    val_loss = validate(policy, tokenizer, cache, dataset, val, args.bs, args.smoke)
                     print(f"step {step} val loss {val_loss:.6f}", flush=True)
                 if step % 500 == 0 or step == args.steps:
                     cache.flush()
