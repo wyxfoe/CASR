@@ -98,13 +98,33 @@ def main():
     opt = torch.optim.AdamW(list(enc.parameters()) + list(dec_net.parameters()) + list(vq.parameters()),
                             lr=args.lr, weight_decay=0.01)
 
-    it = torch.utils.data.DataLoader(
-        list(load_windows(files, args.window, args.dec)), batch_size=args.bs, shuffle=True, drop_last=True)
+    coarse_all, index = [], []
+    for fi, f in enumerate(files):
+        d = np.load(f)
+        tac = d["tactile"]
+        n = len(tac)
+        coarse_all.append(tac.reshape(n, 2, IMG_H, DS, IMG_W, DS).astype(np.float32).mean((3, 5)) / 255.0)
+        for t in range(args.window - 1, n - 8, args.dec):
+            index.append((fi, t))
+    print(f"{len(index)} windows over {len(files)} episodes", flush=True)
+
+    class WinDS(torch.utils.data.Dataset):
+        def __len__(self):
+            return len(index)
+
+        def __getitem__(self, i):
+            fi, t = index[i]
+            w = coarse_all[fi][t - args.window + 1:t + 1]          # (T,2,28,16)
+            w = np.transpose(w, (1, 0, 2, 3))[..., None, :, :]     # (2,T,1,28,16)
+            return torch.from_numpy(w.copy())
+
+    it = torch.utils.data.DataLoader(WinDS(), batch_size=args.bs, shuffle=True,
+                                     drop_last=True, num_workers=4)
     print(f"{len(it)} batches/epoch", flush=True)
 
     step, usage_hist = 0, []
     while step < args.steps:
-        for x, _ in it:
+        for x in it:
             x = x.to(dev)                                     # (B,2,T,1,28,16)
             # The gel image is dominated by the static dot pattern (spatial std 0.062
             # vs temporal std 0.011). Reconstruct only the dynamic residual, otherwise
