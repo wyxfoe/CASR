@@ -59,6 +59,10 @@ class FrozenTactileTokenizer(nn.Module):
         self.register_buffer(
             "finger_pos", F.pad(finger, (latent + time_dim, DIM - latent - time_dim - finger_dim))
         )
+        ckpt = torch.load(path, map_location="cpu", weights_only=False)
+        self.rest = ckpt.get("rest")
+        self.scale = float(ckpt.get("scale", 1.0))
+        self.ck_no_vq = bool(ckpt.get("no_vq", False))
         self.eval().requires_grad_(False)
 
     @torch.no_grad()
@@ -68,7 +72,9 @@ class FrozenTactileTokenizer(nn.Module):
         coarse = F.avg_pool2d(tactile_batch.reshape(-1, 1, height, width), DS)
         coarse = coarse.reshape(batch, fingers, frames, *coarse.shape[1:])
         # Stage I removes the mean across fingers at each frame.
-        residual = (coarse - coarse.mean(dim=2, keepdim=True)) * 20.0   # centre over TIME
+        if self.rest is None:
+            raise RuntimeError("checkpoint has no rest template: retrain the tokenizer")
+        residual = (coarse - self.rest.to(coarse.device)) / self.scale
         features = self.enc(residual.flatten(0, 1))
         if getattr(self, "no_vq", False):
             quantized = self.vq.encoder(features.transpose(1, 2)).transpose(1, 2)
@@ -338,6 +344,9 @@ def main():
               f" | val {len(val)} episodes / {sum(map(len, val.values()))} decisions", flush=True)
         print(f"tokenizer {args.tok} | video {'pooled RGB (CPU smoke)' if smoke_video else 'frozen V-JEPA 2'}", flush=True)
         tokenizer = FrozenTactileTokenizer(args.tok).to(device)
+        if tokenizer.ck_no_vq != args.no_vq:
+            raise SystemExit(f"--no_vq={args.no_vq} but the checkpoint was trained with "
+                             f"no_vq={tokenizer.ck_no_vq}")
         tokenizer.no_vq = args.no_vq
         cache = EpisodeMemoryCache(args.mem_cache, device, amp_dtype, smoke_video)
         stack.callback(cache.flush)

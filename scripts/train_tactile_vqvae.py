@@ -119,6 +119,17 @@ def main():
             bucket.append((fi, t))
     print(f"{len(idx_tr)} train windows / {len(idx_va)} val windows", flush=True)
 
+    # Subtract a GLOBAL rest template, not each window's own temporal mean.
+    # A window mean makes any deformation sustained across the whole window
+    # contribute exactly zero, so a steady grasp is indistinguishable from an
+    # unloaded gel. The template removes only the static dot pattern.
+    train_fis = sorted({fi for fi, _ in idx_tr})
+    _st = np.concatenate([coarse_all[fi] for fi in train_fis], 0)
+    _m = _st.mean(0, keepdims=True)                              # (1,2,28,16)
+    REST = torch.from_numpy(_m).view(1, 2, 1, 1, *_m.shape[-2:])  # finger axis explicit
+    SCALE = float(np.std(_st - _m)) + 1e-6
+    print(f"rest template built from {len(train_fis)} train episodes, scale {SCALE:.5f}", flush=True)
+
     class WinDS(torch.utils.data.Dataset):
         def __init__(self, index):
             self.index = index
@@ -149,7 +160,7 @@ def main():
             if bi >= max_batches:
                 break
             x = x.to(dev)
-            x = (x - x.mean(dim=2, keepdim=True)) * 20.0
+            x = (x - REST.to(dev)) / SCALE
             x = x.reshape(-1, *x.shape[2:])
             feat = enc(x)
             if args.no_vq:
@@ -180,7 +191,7 @@ def main():
             # The gel image is dominated by the static dot pattern (spatial std 0.062
             # vs temporal std 0.011). Reconstruct only the dynamic residual, otherwise
             # the static part is fitted for free and the codebook collapses.
-            x = (x - x.mean(dim=2, keepdim=True)) * 20.0   # centre over TIME, not over fingers
+            x = (x - REST.to(dev)) / SCALE
             x = x.reshape(-1, *x.shape[2:])                   # (B*2,T,1,28,16)
             feat = enc(x)                                     # (B*2,T,64)
             if args.no_vq:
@@ -223,7 +234,8 @@ def main():
 
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     torch.save({"enc": enc.state_dict(), "dec": dec_net.state_dict(), "vq": vq.state_dict(),
-                "args": vars(args)}, args.out)
+                "rest": REST, "scale": SCALE, "no_vq": bool(args.no_vq),
+                "window": args.window, "args": vars(args)}, args.out)
     print("saved", args.out, "mean codes used", float(np.mean(usage_hist[-10:])), flush=True)
 
 
