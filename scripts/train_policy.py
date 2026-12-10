@@ -68,7 +68,7 @@ class FrozenTactileTokenizer(nn.Module):
         coarse = F.avg_pool2d(tactile_batch.reshape(-1, 1, height, width), DS)
         coarse = coarse.reshape(batch, fingers, frames, *coarse.shape[1:])
         # Stage I removes the mean across fingers at each frame.
-        residual = (coarse - coarse.mean(dim=1, keepdim=True)) * 20.0
+        residual = (coarse - coarse.mean(dim=2, keepdim=True)) * 20.0   # centre over TIME
         features = self.enc(residual.flatten(0, 1))
         _, quantized = self.vq.encode(features)
         quantized = quantized.unflatten(0, (batch, fingers))
@@ -251,7 +251,7 @@ def validate(policy, tokenizer, cache, dataset, groups, batch_size, smoke):
     return total / count
 
 
-def save_checkpoint(path, policy, optimizer, scaler, step, args):
+def save_checkpoint(path, policy, optimizer, scaler, step, args, memory=None):
     path.parent.mkdir(parents=True, exist_ok=True)
     with atomic_output(path) as output:
         torch.save({
@@ -261,6 +261,7 @@ def save_checkpoint(path, policy, optimizer, scaler, step, args):
             "scaler": scaler.state_dict(),
             "step": step,
             "args": {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()},
+            "video_head": None if memory is None else {k: v for k, v in memory.state_dict().items() if not k.startswith("jepa.")},
         }, output)
     print(f"saved {path}", flush=True)
 
@@ -358,7 +359,7 @@ def main():
                     print(f"step {step} val loss {val_loss:.6f}", flush=True)
                 if step % 500 == 0 or step == args.steps:
                     cache.flush()
-                    save_checkpoint(args.out, policy, optimizer, scaler, step, args)
+                    save_checkpoint(args.out, policy, optimizer, scaler, step, args, memory=cache.model)
                 if step == args.steps:
                     break
 

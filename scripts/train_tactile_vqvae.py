@@ -86,6 +86,7 @@ def main():
     ap.add_argument("--steps", type=int, default=3000)
     ap.add_argument("--lr", type=float, default=3e-4)
     ap.add_argument("--codes", type=int, default=64)
+    ap.add_argument("--lambda_diff", type=float, default=1.0)
     args = ap.parse_args()
 
     dev = "cuda" if torch.cuda.is_available() else "cpu"
@@ -129,19 +130,19 @@ def main():
             # The gel image is dominated by the static dot pattern (spatial std 0.062
             # vs temporal std 0.011). Reconstruct only the dynamic residual, otherwise
             # the static part is fitted for free and the codebook collapses.
-            x = (x - x.mean(dim=1, keepdim=True)) * 20.0
+            x = (x - x.mean(dim=2, keepdim=True)) * 20.0   # centre over TIME, not over fingers
             x = x.reshape(-1, *x.shape[2:])                   # (B*2,T,1,28,16)
             feat = enc(x)                                     # (B*2,T,64)
-            _, codes, vqloss = vq(feat)
-            _, zq = vq.encode(feat)
-            rec = dec_net(vq.decode(zq))                                  # (B*2,T,1,28,16)
+            feat_rec, codes, vqloss = vq(feat)   # one quantisation per batch
+            rec = dec_net(feat_rec)              # (B*2,T,1,28,16)
             tgt = x.squeeze(2)                                # (B*2,T,28,16)
 
             l_rec = F.mse_loss(rec.squeeze(2), tgt)
             d_rec = (rec[:, 1:] - rec[:, :-1]).squeeze(2)
             d_tgt = (tgt[:, 1:] - tgt[:, :-1])
             l_diff = F.mse_loss(d_rec, d_tgt)
-            loss = l_rec + l_diff + sum(vqloss.values())
+            # codebook term is already detached; log it, do not optimise it
+            loss = l_rec + args.lambda_diff * l_diff + vqloss["recon"] + vqloss["commit"]
 
             opt.zero_grad(); loss.backward()
             nn.utils.clip_grad_norm_(list(enc.parameters()) + list(dec_net.parameters()) + list(vq.parameters()), 1.0)
@@ -151,7 +152,9 @@ def main():
                 uniq = len(torch.unique(codes))
                 usage_hist.append(uniq)
                 print(f"step {step} loss {loss.item():.4f} rec {l_rec.item():.4f} "
-                      f"diff {l_diff.item():.4f} codes_used {uniq}/{args.codes}", flush=True)
+                      f"diff {l_diff.item():.4f} zero_diff {d_tgt.square().mean().item():.4f} "
+                      f"rec_base {tgt.square().mean().item():.4f} "
+                      f"codes_used {uniq}/{args.codes}", flush=True)
             if step >= args.steps:
                 break
 
