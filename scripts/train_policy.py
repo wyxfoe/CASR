@@ -242,10 +242,12 @@ def batch_loss(policy, tokenizer, cache, dataset, batch, print_shapes=False):
 
 
 @torch.no_grad()
-def validate(policy, tokenizer, cache, dataset, groups, batch_size, smoke):
+def validate(policy, tokenizer, cache, dataset, groups, batch_size, smoke, max_batches=50):
     policy.eval()
     total, count = 0.0, 0
-    for batch in batches(dataset, groups, batch_size):
+    for bi, batch in enumerate(batches(dataset, groups, batch_size)):
+        if bi >= max_batches:
+            break   # cap: online JEPA over the full held-out set costs 20-40 min
         loss = batch_loss(policy, tokenizer, cache, dataset, batch, smoke and count == 0)
         size = len(batch["t"])
         total += loss.item() * size
