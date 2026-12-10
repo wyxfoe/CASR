@@ -91,7 +91,9 @@ class LoopedFlowTransformer(nn.Module):
         state : (B,Ds)    proprioception
         """
         h = self.in_proj(x_tau)
-        cond = self.cond_proj(state).unsqueeze(1)
+        # state conditioning must broadcast per sample, not cross samples:
+        # (B,dim) + (B,1,dim) silently becomes (B,B,dim) and mixes the batch.
+        cond = self.cond_proj(state)
         t_emb = self.time_mlp(timestep_embedding(tau, self.time_mlp[0].in_features))
         t_emb = t_emb + cond
 
