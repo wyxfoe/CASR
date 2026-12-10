@@ -87,6 +87,7 @@ def main():
     ap.add_argument("--lr", type=float, default=3e-4)
     ap.add_argument("--codes", type=int, default=64)
     ap.add_argument("--lambda_diff", type=float, default=1.0)
+    ap.add_argument("--val_every", type=int, default=500)
     args = ap.parse_args()
 
     dev = "cuda" if torch.cuda.is_available() else "cpu"
@@ -99,29 +100,73 @@ def main():
     opt = torch.optim.AdamW(list(enc.parameters()) + list(dec_net.parameters()) + list(vq.parameters()),
                             lr=args.lr, weight_decay=0.01)
 
-    coarse_all, index = [], []
+    from tacloop.splits import split_files
+    train_files, val_files, _ = split_files(args.cache)
+    train_set, val_set = set(train_files), set(val_files)
+    print(f"split: {len(train_files)} train / {len(val_files)} val episodes", flush=True)
+
+    coarse_all, idx_tr, idx_va = [], [], []
     for fi, f in enumerate(files):
         d = np.load(f)
         tac = d["tactile"]
         n = len(tac)
         coarse_all.append(tac.reshape(n, 2, IMG_H, DS, IMG_W, DS).astype(np.float32).mean((3, 5)) / 255.0)
+        bucket = idx_tr if f in train_set else (idx_va if f in val_set else None)
+        if bucket is None:
+            continue
         for t in range(args.window - 1, n - 8, args.dec):
-            index.append((fi, t))
-    print(f"{len(index)} windows over {len(files)} episodes", flush=True)
+            bucket.append((fi, t))
+    print(f"{len(idx_tr)} train windows / {len(idx_va)} val windows", flush=True)
 
     class WinDS(torch.utils.data.Dataset):
+        def __init__(self, index):
+            self.index = index
+
         def __len__(self):
-            return len(index)
+            return len(self.index)
 
         def __getitem__(self, i):
-            fi, t = index[i]
+            fi, t = self.index[i]
             w = coarse_all[fi][t - args.window + 1:t + 1]          # (T,2,28,16)
             w = np.transpose(w, (1, 0, 2, 3))[..., None, :, :]     # (2,T,1,28,16)
             return torch.from_numpy(w.copy())
 
-    it = torch.utils.data.DataLoader(WinDS(), batch_size=args.bs, shuffle=True,
+    it = torch.utils.data.DataLoader(WinDS(idx_tr), batch_size=args.bs, shuffle=True,
                                      drop_last=True, num_workers=4)
+    val_loader = torch.utils.data.DataLoader(WinDS(idx_va), batch_size=args.bs,
+                                             shuffle=False, drop_last=False, num_workers=2)
     print(f"{len(it)} batches/epoch", flush=True)
+
+    @torch.no_grad()
+    def validate(max_batches=40):
+        was = vq.training
+        vq.eval(); enc.eval(); dec_net.eval()
+        acc = dict(rec=0., rec_base=0., diff=0., zero_diff=0., pred_diff=0.)
+        n_rec = n_diff = 0
+        codes = []
+        for bi, x in enumerate(val_loader):
+            if bi >= max_batches:
+                break
+            x = x.to(dev)
+            x = (x - x.mean(dim=2, keepdim=True)) * 20.0
+            x = x.reshape(-1, *x.shape[2:])
+            feat = enc(x)
+            feat_rec, c, _ = vq(feat)
+            rec = dec_net(feat_rec)
+            tgt = x.squeeze(2)
+            d_rec = (rec[:, 1:] - rec[:, :-1]).squeeze(2)
+            d_tgt = tgt[:, 1:] - tgt[:, :-1]
+            acc["rec"] += (rec.squeeze(2) - tgt).square().sum().item()
+            acc["rec_base"] += tgt.square().sum().item()
+            acc["diff"] += (d_rec - d_tgt).square().sum().item()
+            acc["zero_diff"] += d_tgt.square().sum().item()
+            acc["pred_diff"] += d_rec.square().sum().item()
+            n_rec += tgt.numel(); n_diff += d_tgt.numel()
+            codes.append(c.reshape(-1))
+        vq.train(was); enc.train(); dec_net.train()
+        used = int(torch.unique(torch.cat(codes)).numel())
+        return {k: (acc[k] / n_rec if k in ("rec", "rec_base") else acc[k] / max(n_diff, 1))
+                for k in acc} | {"codes": used}
 
     step, usage_hist = 0, []
     while step < args.steps:
@@ -155,6 +200,12 @@ def main():
                       f"diff {l_diff.item():.4f} zero_diff {d_tgt.square().mean().item():.4f} "
                       f"rec_base {tgt.square().mean().item():.4f} "
                       f"codes_used {uniq}/{args.codes}", flush=True)
+            if step % args.val_every == 0:
+                m = validate()
+                print(f"  VAL step {step} rec {m['rec']:.5f} (base {m['rec_base']:.5f}) "
+                      f"diff {m['diff']:.5f} (zero {m['zero_diff']:.5f}, "
+                      f"R2 {1 - m['diff'] / max(m['zero_diff'], 1e-9):+.3f}) "
+                      f"pred_diff {m['pred_diff']:.5f} codes {m['codes']}/{args.codes}", flush=True)
             if step >= args.steps:
                 break
 
