@@ -105,8 +105,10 @@ class EpisodeDataset(Dataset):
     def split_indices(self):
         """Return ordered train, validation and test sample indices by episode."""
         episodes = list(self.files)
-        train_end, val_end = len(episodes) * 8 // 10, len(episodes) * 9 // 10
-        groups = (episodes[:train_end], episodes[train_end:val_end], episodes[val_end:])
+        from tacloop.splits import split_names
+        # must match the tactile tokenizer exactly, otherwise held-out episodes
+        # were seen during Stage I
+        groups = split_names(episodes)
         split_by_episode = {ep: i for i, group in enumerate(groups) for ep in group}
         splits = ([], [], [])
         for index, (episode, _) in enumerate(self.samples):

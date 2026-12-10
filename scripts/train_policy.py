@@ -103,7 +103,8 @@ class BatchedFlowTransformer(LoopedFlowTransformer):
 def build_policy():
     policy = VisuoTactileFlowPolicy(**POLICY_KWARGS)
     action_dim, cond_dim = POLICY_KWARGS["action_dim"], POLICY_KWARGS["cond_dim"]
-    policy.model = BatchedFlowTransformer(action_dim, cond_dim, dim=DIM)
+    policy.model = BatchedFlowTransformer(action_dim, cond_dim, dim=DIM,
+                                             n_loops=POLICY_KWARGS.get('n_loops', 4))
     return policy
 
 

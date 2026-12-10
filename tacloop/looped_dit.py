@@ -57,7 +57,7 @@ class LoopedFlowTransformer(nn.Module):
     """x_tau (B,H,Da) -> velocity (B,H,Da), reading video memory K times."""
 
     def __init__(self, action_dim, cond_dim, dim=512, heads=8, num_blocks=3,
-                 n_loops=4, mlp_ratio=4.0, dropout=0.0, time_embed_dim=256):
+                 n_loops=4, mlp_ratio=4.0, dropout=0.0, time_embed_dim=256, n_slots=16):
         super().__init__()
         # Keep every loop setting at the same effective depth (12), so K=1 (12
         # distinct blocks) and K=4 (3 shared blocks replayed) differ only in
@@ -67,6 +67,9 @@ class LoopedFlowTransformer(nn.Module):
         self.n_loops = n_loops
 
         self.in_proj = nn.Linear(action_dim, dim)
+        # Without a per-slot embedding the action stack is exchangeable: self-attention
+        # is permutation-equivariant, so slot 1 and slot 16 are indistinguishable.
+        self.slot_emb = nn.Parameter(torch.randn(n_slots, dim) * 0.02)
         self.cond_proj = nn.Linear(cond_dim, dim)
         self.time_mlp = nn.Sequential(
             nn.Linear(time_embed_dim, dim), nn.SiLU(), nn.Linear(dim, dim),
@@ -94,7 +97,7 @@ class LoopedFlowTransformer(nn.Module):
         mem   : (B,Nv,d)  video memory (frozen JEPA)
         state : (B,Ds)    proprioception
         """
-        h = self.in_proj(x_tau)
+        h = self.in_proj(x_tau) + self.slot_emb[: x_tau.shape[1]].unsqueeze(0)
         # state conditioning must broadcast per sample, not cross samples:
         # (B,dim) + (B,1,dim) silently becomes (B,B,dim) and mixes the batch.
         cond = self.cond_proj(state)
