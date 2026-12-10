@@ -88,6 +88,7 @@ def main():
     ap.add_argument("--codes", type=int, default=64)
     ap.add_argument("--lambda_diff", type=float, default=1.0)
     ap.add_argument("--val_every", type=int, default=500)
+    ap.add_argument("--no_vq", action="store_true", help="continuous AE, no quantisation")
     args = ap.parse_args()
 
     dev = "cuda" if torch.cuda.is_available() else "cpu"
@@ -151,7 +152,11 @@ def main():
             x = (x - x.mean(dim=2, keepdim=True)) * 20.0
             x = x.reshape(-1, *x.shape[2:])
             feat = enc(x)
-            feat_rec, c, _ = vq(feat)
+            if args.no_vq:
+                z = vq.encoder(feat.transpose(1, 2)).transpose(1, 2)
+                feat_rec = vq.decode(z); c = torch.zeros(feat.shape[0], z.shape[1], dtype=torch.long)
+            else:
+                feat_rec, c, _ = vq(feat)
             rec = dec_net(feat_rec)
             tgt = x.squeeze(2)
             d_rec = (rec[:, 1:] - rec[:, :-1]).squeeze(2)
@@ -178,7 +183,14 @@ def main():
             x = (x - x.mean(dim=2, keepdim=True)) * 20.0   # centre over TIME, not over fingers
             x = x.reshape(-1, *x.shape[2:])                   # (B*2,T,1,28,16)
             feat = enc(x)                                     # (B*2,T,64)
-            feat_rec, codes, vqloss = vq(feat)   # one quantisation per batch
+            if args.no_vq:
+                z = vq.encoder(feat.transpose(1, 2)).transpose(1, 2)
+                feat_rec = vq.decode(z)
+                codes = torch.zeros(feat.shape[0], z.shape[1], dtype=torch.long, device=feat.device)
+                vqloss = {"recon": torch.zeros((), device=feat.device),
+                          "commit": torch.zeros((), device=feat.device)}
+            else:
+                feat_rec, codes, vqloss = vq(feat)   # one quantisation per batch
             rec = dec_net(feat_rec)              # (B*2,T,1,28,16)
             tgt = x.squeeze(2)                                # (B*2,T,28,16)
 
