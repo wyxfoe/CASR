@@ -24,7 +24,8 @@ from tacloop.video_memory import VideoMemory
 
 
 DIM = 512
-MEM_SHAPE = (512, DIM)
+RAW_DIM = 1024
+MEM_SHAPE = (512, RAW_DIM)
 DEFAULT_TOKENIZER = Path("runs/vqvae_218ep.pt")
 DEFAULT_MEMORY = Path("runs/policy_mem")
 DEFAULT_OUT = Path("runs/policy_218ep.pt")
@@ -134,7 +135,8 @@ class EpisodeMemoryCache:
         self.device = device
         self.amp_dtype = amp_dtype
         self.smoke_video = smoke_video
-        self.model = None
+        self.model = VideoMemory(dim=DIM, raw_dim=RAW_DIM).eval()
+        self.model.to(device)
         self.path = None
         self.rows = {}
         self.pending = {}
@@ -146,16 +148,10 @@ class EpisodeMemoryCache:
             # Exercise the same token axes on CPU using 2-frame, 64x64 RGB pools.
             pooled = F.avg_pool3d(cams[0].transpose(1, 2), (2, 64, 64))
             rgb = pooled.permute(0, 2, 3, 4, 1).reshape(1, MEM_SHAPE[0], 3)
-            return rgb.repeat(1, 1, math.ceil(DIM / 3))[..., :DIM]
+            return rgb.repeat(1, 1, math.ceil(RAW_DIM / 3))[..., :RAW_DIM]
 
-        if self.model is None:
-            # The frozen projection and position parameters must agree across cache fills.
-            with torch.random.fork_rng(devices=[]):
-                torch.random.default_generator.manual_seed(0)
-                self.model = VideoMemory(dim=DIM).eval().requires_grad_(False)
-            self.model.to(self.device)
         with torch.autocast(self.device.type, dtype=self.amp_dtype, enabled=self.amp_dtype is not None):
-            memory, _ = self.model(cams)
+            memory = self.model.encode_pooled(cams)
         return memory
 
     def get(self, episode, times, camera_window):
@@ -179,7 +175,7 @@ class EpisodeMemoryCache:
         batch = np.stack([self.pending[t] if t in self.pending else self.rows[t] for t in times])
         if len(self.pending) >= 32:
             self.flush()
-        return torch.from_numpy(batch).to(self.device, dtype=torch.float32)
+        return self.model.project(torch.from_numpy(batch).to(self.device, dtype=torch.float32))
 
     def flush(self):
         if not self.pending:
@@ -329,7 +325,8 @@ def main():
         cache = EpisodeMemoryCache(args.mem_cache, device, amp_dtype, smoke_video)
         stack.callback(cache.flush)
         policy = build_policy().to(device)
-        optimizer = torch.optim.AdamW(policy.parameters(), lr=args.lr)
+        optimizer = torch.optim.AdamW(
+            list(policy.parameters()) + list(cache.model.trainable_parameters()), lr=args.lr)
         scaler = torch.amp.GradScaler("cuda", enabled=amp_dtype == torch.float16)
 
         step, running_loss, logged_step = 0, 0.0, 0
