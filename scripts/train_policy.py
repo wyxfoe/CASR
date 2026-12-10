@@ -217,7 +217,14 @@ def batch_loss(policy, tokenizer, cache, dataset, batch, print_shapes=False):
     device = cache.device
     tactile = batch["tactile"].to(device)
     tokens = tokenizer.encode_tactile(tactile)
-    memory = cache.get(batch["episode"][0], batch["t"].tolist(), dataset.camera_window)
+    if cache.smoke_video:
+        memory = cache.model.project(
+            torch.randn(len(batch["t"]), cache.model.n_tok, cache.model.raw_dim, device=cache.device))
+    else:
+        # Online: frozen JEPA -> trainable projection, every step. No disk cache.
+        cams = torch.stack([dataset.camera_window(e, int(t))
+                            for e, t in zip(batch["episode"], batch["t"])]).to(cache.device)
+        memory = cache.model.project(cache.model.encode_pooled(cams))
     proprio, action = batch["proprio"].to(device), batch["action"].to(device)
     with torch.autocast(device.type, dtype=cache.amp_dtype, enabled=cache.amp_dtype is not None):
         loss = policy.compute_loss(action, tokens, memory, proprio)
