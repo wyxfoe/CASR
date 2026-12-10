@@ -70,7 +70,10 @@ class FrozenTactileTokenizer(nn.Module):
         # Stage I removes the mean across fingers at each frame.
         residual = (coarse - coarse.mean(dim=2, keepdim=True)) * 20.0   # centre over TIME
         features = self.enc(residual.flatten(0, 1))
-        _, quantized = self.vq.encode(features)
+        if getattr(self, "no_vq", False):
+            quantized = self.vq.encoder(features.transpose(1, 2)).transpose(1, 2)
+        else:
+            _, quantized = self.vq.encode(features)
         quantized = quantized.unflatten(0, (batch, fingers))
         tokens = F.pad(quantized, (0, DIM - quantized.size(-1)))
         tokens = tokens + self.finger_pos[None, :, None, :] + self.time_pos[None, None, :, :]
@@ -276,6 +279,8 @@ def main():
     parser.add_argument("--mem-cache", type=Path, help=f"video feature directory (default {DEFAULT_MEMORY})")
     parser.add_argument("--out", type=Path, help=f"checkpoint path (default {DEFAULT_OUT})")
     parser.add_argument("--episodes-train", type=int, help="limit to the first N training episodes")
+    parser.add_argument("--n_loops", type=int, default=4, help="transformer loop count")
+    parser.add_argument("--no_vq", action="store_true", help="use the continuous tactile encoder")
     parser.add_argument("--smoke", action="store_true", help="run 20 steps on two episodes with shape logging")
     args = parser.parse_args()
     if args.smoke:
@@ -330,8 +335,10 @@ def main():
               f" | val {len(val)} episodes / {sum(map(len, val.values()))} decisions", flush=True)
         print(f"tokenizer {args.tok} | video {'pooled RGB (CPU smoke)' if smoke_video else 'frozen V-JEPA 2'}", flush=True)
         tokenizer = FrozenTactileTokenizer(args.tok).to(device)
+        tokenizer.no_vq = args.no_vq
         cache = EpisodeMemoryCache(args.mem_cache, device, amp_dtype, smoke_video)
         stack.callback(cache.flush)
+        POLICY_KWARGS["n_loops"] = args.n_loops
         policy = build_policy().to(device)
         optimizer = torch.optim.AdamW(
             list(policy.parameters()) + list(cache.model.trainable_parameters()), lr=args.lr)

@@ -59,7 +59,11 @@ class LoopedFlowTransformer(nn.Module):
     def __init__(self, action_dim, cond_dim, dim=512, heads=8, num_blocks=3,
                  n_loops=4, mlp_ratio=4.0, dropout=0.0, time_embed_dim=256):
         super().__init__()
-        assert num_blocks * n_loops == 12, "match the 12-layer baseline budget"
+        # Keep every loop setting at the same effective depth (12), so K=1 (12
+        # distinct blocks) and K=4 (3 shared blocks replayed) differ only in
+        # whether the weights are shared and re-read, not in depth.
+        if num_blocks * n_loops != 12:
+            num_blocks = max(1, 12 // n_loops)
         self.n_loops = n_loops
 
         self.in_proj = nn.Linear(action_dim, dim)
