@@ -9,12 +9,18 @@ Only `encode_pooled` is cached on disk. The projection and the positional
 embeddings stay trainable, so a cached tensor never goes stale when they update.
 """
 import glob
+import os
 
 import torch
 import torch.nn as nn
 from transformers import AutoModel
 
-JEPA_DIR = "/home/sia/Workspace/model/models--facebook--vjepa2-vitl-fpc32-256-diving48"
+# Overridable so the same code runs locally and on a remote box with a
+# different checkout layout.
+JEPA_DIR = os.environ.get(
+    "TACLOOP_JEPA_DIR",
+    "/home/sia/Workspace/model/models--facebook--vjepa2-vitl-fpc32-256-diving48",
+)
 MEAN = (0.485, 0.456, 0.406)
 STD = (0.229, 0.224, 0.225)
 

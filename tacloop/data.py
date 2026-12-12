@@ -53,7 +53,7 @@ class _FrameReader:
 
 class _EpisodeReader:
     def __init__(self, path):
-        with np.load(path, allow_pickle=False) as data:
+        with np.load(path, allow_pickle=False, mmap_mode="r") as data:
             self.state, self.pose, self.grip, self.action = (
                 data[key] for key in ("state", "pose", "grip", "action")
             )
@@ -93,7 +93,7 @@ class EpisodeDataset(Dataset):
 
         self.samples = []
         for episode, path in self.files.items():
-            with np.load(path, allow_pickle=False) as data:
+            with np.load(path, allow_pickle=False, mmap_mode="r") as data:
                 n_frames = len(data["timestamp"])
             self.samples.extend(
                 (episode, t) for t in range(WINDOW - 1, n_frames - HORIZON, DEC)
