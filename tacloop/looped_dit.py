@@ -14,6 +14,12 @@ from torch.nn import functional as F
 
 from .casr import CASR
 
+# How the query that reads the video memory is chosen on each loop.
+#   refresh : use the action hidden updated by the previous loop   (CASR line)
+#   fixed   : use the initial hidden H0 every round, never detached (no re-query)
+#   reuse   : read once on the first round, then reuse that evidence (efficiency)
+READ_MODES = ("refresh", "fixed", "reuse")
+
 
 def timestep_embedding(t, dim):
     half = dim // 2
@@ -57,14 +63,18 @@ class LoopedFlowTransformer(nn.Module):
     """x_tau (B,H,Da) -> velocity (B,H,Da), reading video memory K times."""
 
     def __init__(self, action_dim, cond_dim, dim=512, heads=8, num_blocks=3,
-                 n_loops=4, mlp_ratio=4.0, dropout=0.0, time_embed_dim=256, n_slots=16):
+                 n_loops=4, mlp_ratio=4.0, dropout=0.0, time_embed_dim=256, n_slots=16,
+                 fusion="hybrid", read_mode="refresh"):
         super().__init__()
         # Keep every loop setting at the same effective depth (12), so K=1 (12
         # distinct blocks) and K=4 (3 shared blocks replayed) differ only in
         # whether the weights are shared and re-read, not in depth.
         if num_blocks * n_loops != 12:
             num_blocks = max(1, 12 // n_loops)
+        if read_mode not in READ_MODES:
+            raise ValueError(f"read_mode must be one of {READ_MODES}, got {read_mode!r}")
         self.n_loops = n_loops
+        self.read_mode = read_mode
 
         self.in_proj = nn.Linear(action_dim, dim)
         # Without a per-slot embedding the action stack is exchangeable: self-attention
@@ -74,7 +84,7 @@ class LoopedFlowTransformer(nn.Module):
         self.time_mlp = nn.Sequential(
             nn.Linear(time_embed_dim, dim), nn.SiLU(), nn.Linear(dim, dim),
         )
-        self.casr = CASR(dim, heads, dropout=dropout)
+        self.casr = CASR(dim, heads, dropout=dropout, fusion=fusion)
         self.blocks = nn.ModuleList([
             AdaLNBlock(dim, heads, mlp_ratio, dropout, n_loops) for _ in range(num_blocks)
         ])
@@ -89,24 +99,47 @@ class LoopedFlowTransformer(nn.Module):
         for b in self.blocks:
             b.finalize()
 
-    def forward(self, x_tau, tau, z_tac, mem, state, mem_mask=None, return_readouts=False):
+    def forward(self, x_tau, tau, z_tac, mem, state, mem_mask=None,
+                return_readouts=False, return_attn=False, *, return_diagnostics=False):
         """
         x_tau : (B,H,Da)  noisy action
         tau   : (B,)
         z_tac : (B,Nt,d)  tactile code embeddings (frozen tokenizer)
         mem   : (B,Nv,d)  video memory (frozen JEPA)
         state : (B,Ds)    proprioception
+
+        With return_diagnostics, return (velocity, diagnostics), with a detached
+        video map (B, heads, H, Nv) and query_norm (B, H) for each loop. Reuse
+        reports the first loop's read at every loop that consumes it.
         """
         h = self.in_proj(x_tau) + self.slot_emb[: x_tau.shape[1]].unsqueeze(0)
+        h0 = h   # "fixed" read_mode keeps querying from here, never detached
         # state conditioning must broadcast per sample, not cross samples:
         # (B,dim) + (B,1,dim) silently becomes (B,B,dim) and mixes the batch.
         cond = self.cond_proj(state)
         t_emb = self.time_mlp(timestep_embedding(tau, self.time_mlp[0].in_features))
         t_emb = t_emb + cond
 
-        readouts = []
+        readouts, attns, diagnostics = [], [], []
+        need_attn = return_attn or return_diagnostics
+        reused = None
         for k in range(self.n_loops):
-            evidence = self.casr(h, z_tac, mem, mem_mask)   # re-query with updated h
+            if self.read_mode == "reuse" and reused is not None:
+                evidence = reused
+            else:
+                query_source = h0 if self.read_mode == "fixed" else h
+                out = self.casr(query_source, z_tac, mem, mem_mask, return_attn=need_attn,
+                                return_query_norm=return_diagnostics)
+                if need_attn:
+                    evidence, attn = out
+                    if return_attn:
+                        attns.append(attn)
+                else:
+                    evidence = out
+                if self.read_mode == "reuse":
+                    reused = evidence
+            if return_diagnostics:
+                diagnostics.append({"video": attn["video"], "query_norm": attn["query_norm"]})
             h = h + evidence
             if return_readouts:
                 readouts.append(evidence.detach())
@@ -114,4 +147,8 @@ class LoopedFlowTransformer(nn.Module):
                 h = blk(h, t_emb, k)
 
         v = self.out_proj(self.out_norm(h))
+        if return_diagnostics:
+            return v, diagnostics
+        if return_attn:
+            return v, attns
         return (v, readouts) if return_readouts else v

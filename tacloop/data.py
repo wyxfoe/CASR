@@ -102,13 +102,16 @@ class EpisodeDataset(Dataset):
         self._reader = None
         self._pid = None
 
-    def split_indices(self):
-        """Return ordered train, validation and test sample indices by episode."""
-        episodes = list(self.files)
+    def episode_splits(self):
+        """Return train, validation and test episode names, including short episodes."""
         from tacloop.splits import split_names
         # must match the tactile tokenizer exactly, otherwise held-out episodes
         # were seen during Stage I
-        groups = split_names(episodes)
+        return split_names(self.files)
+
+    def split_indices(self):
+        """Return ordered train, validation and test sample indices by episode."""
+        groups = self.episode_splits()
         split_by_episode = {ep: i for i, group in enumerate(groups) for ep in group}
         splits = ([], [], [])
         for index, (episode, _) in enumerate(self.samples):
@@ -148,6 +151,7 @@ class EpisodeDataset(Dataset):
             "tactile": torch.from_numpy(np.ascontiguousarray(tactile, dtype=np.float32)).div_(255),
             "proprio": torch.from_numpy(proprio.astype(np.float32, copy=False)),
             "action": torch.from_numpy(reader.action[t + 1:t + 1 + HORIZON].astype(np.float32)),
+            "action_now": torch.from_numpy(reader.action[t].astype(np.float32)),
             "episode": episode,
             "t": t,
         }

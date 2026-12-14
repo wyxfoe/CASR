@@ -2,10 +2,17 @@
 
 import argparse
 import fcntl
+import hashlib
+import json
 import math
 import os
+import platform
+import random
+import subprocess
+import sys
 from contextlib import ExitStack, contextmanager
-from itertools import groupby
+from datetime import datetime, timezone
+from itertools import groupby, islice
 from pathlib import Path
 from tempfile import NamedTemporaryFile, TemporaryDirectory
 
@@ -15,12 +22,17 @@ from torch import nn
 from torch.nn import functional as F
 from torch.utils.data import default_collate
 
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from scripts.train_tactile_vqvae import DS, TactileDecoder, TactileEncoder
 from tacloop.data import DEFAULT_CACHE, HORIZON, WINDOW, EpisodeDataset
-from tacloop.looped_dit import LoopedFlowTransformer, timestep_embedding
+from tacloop.casr import FUSION_MODES
+from tacloop.looped_dit import READ_MODES, timestep_embedding
+from tacloop.normalization import ACTION_DIM, PROPRIO_DIM, fit_normalization
 from tacloop.policy import VisuoTactileFlowPolicy
 from tacloop.tactile_tokenizer import TemporalVQVAE
-from tacloop.video_memory import VideoMemory
+from tacloop.video_memory import JEPA_DIR, VideoMemory
 
 
 DIM = 512
@@ -28,14 +40,13 @@ RAW_DIM = 1024
 MEM_SHAPE = (512, RAW_DIM)
 DEFAULT_TOKENIZER = Path("runs/vqvae_218ep.pt")
 DEFAULT_MEMORY = Path("runs/policy_mem")
-DEFAULT_OUT = Path("runs/policy_218ep.pt")
-POLICY_KWARGS = {"action_dim": 8, "cond_dim": 15, "horizon": HORIZON, "dim": DIM}
+DEFAULT_OUT = Path("policy.pt")
+POLICY_KWARGS = {"action_dim": ACTION_DIM, "cond_dim": PROPRIO_DIM, "horizon": HORIZON, "dim": DIM}
 
 
 class FrozenTactileTokenizer(nn.Module):
-    def __init__(self, path):
+    def __init__(self, checkpoint):
         super().__init__()
-        checkpoint = torch.load(path, map_location="cpu", weights_only=True)
         vq_state = checkpoint["vq"]
         n_codes, latent = vq_state["codebook"].shape
         hidden, feature_dim, _ = vq_state["encoder.0.weight"].shape
@@ -59,10 +70,9 @@ class FrozenTactileTokenizer(nn.Module):
         self.register_buffer(
             "finger_pos", F.pad(finger, (latent + time_dim, DIM - latent - time_dim - finger_dim))
         )
-        ckpt = torch.load(path, map_location="cpu", weights_only=False)
-        self.rest = ckpt.get("rest")
-        self.scale = float(ckpt.get("scale", 1.0))
-        self.ck_no_vq = bool(ckpt.get("no_vq", False))
+        self.register_buffer("rest", checkpoint.get("rest"))
+        self.scale = float(checkpoint.get("scale", 1.0))
+        self.no_vq = bool(checkpoint.get("no_vq", False))
         self.eval().requires_grad_(False)
 
     @torch.no_grad()
@@ -74,9 +84,9 @@ class FrozenTactileTokenizer(nn.Module):
         # Stage I removes the mean across fingers at each frame.
         if self.rest is None:
             raise RuntimeError("checkpoint has no rest template: retrain the tokenizer")
-        residual = (coarse - self.rest.to(coarse.device)) / self.scale
+        residual = (coarse - self.rest) / self.scale
         features = self.enc(residual.flatten(0, 1))
-        if getattr(self, "no_vq", False):
+        if self.no_vq:
             quantized = self.vq.encoder(features.transpose(1, 2)).transpose(1, 2)
         else:
             _, quantized = self.vq.encode(features)
@@ -86,32 +96,28 @@ class FrozenTactileTokenizer(nn.Module):
         return tokens.flatten(1, 2)
 
 
-class BatchedFlowTransformer(LoopedFlowTransformer):
-    """Keep timestep and proprio conditioning on the same batch axis."""
-
-    def forward(self, x_tau, tau, z_tac, mem, state, mem_mask=None, return_readouts=False):
-        h = self.in_proj(x_tau)
-        t_emb = self.time_mlp(timestep_embedding(tau, self.time_mlp[0].in_features))
-        # AdaLNBlock consumes (B, d) and broadcasts it over actions internally.
-        t_emb = t_emb + self.cond_proj(state)
-        readouts = []
-        for loop_idx in range(self.n_loops):
-            evidence = self.casr(h, z_tac, mem, mem_mask)
-            h = h + evidence
-            if return_readouts:
-                readouts.append(evidence.detach())
-            for block in self.blocks:
-                h = block(h, t_emb, loop_idx)
-        velocity = self.out_proj(self.out_norm(h))
-        return (velocity, readouts) if return_readouts else velocity
+def build_policy(norm, policy_kwargs):
+    # VisuoTactileFlowPolicy owns the backbone; the old code built a policy and then
+    # overwrote policy.model with a second, subtly different class. That is how
+    # slot_emb went missing. There is now exactly one construction path.
+    return VisuoTactileFlowPolicy(**policy_kwargs, norm=norm)
 
 
-def build_policy():
-    policy = VisuoTactileFlowPolicy(**POLICY_KWARGS)
-    action_dim, cond_dim = POLICY_KWARGS["action_dim"], POLICY_KWARGS["cond_dim"]
-    policy.model = BatchedFlowTransformer(action_dim, cond_dim, dim=DIM,
-                                             n_loops=POLICY_KWARGS.get('n_loops', 4))
+def load_policy(checkpoint):
+    norm = checkpoint.get("norm")
+    if norm is None:
+        raise ValueError("Policy checkpoint is missing normalization stats ('norm'). "
+                         "Retrain with the normalization-enabled trainer.")
+    policy = build_policy(norm, checkpoint["policy_kwargs"])
+    policy.load_state_dict(checkpoint["policy"], strict=True)
     return policy
+
+
+def load_video_head(memory, checkpoint):
+    missing, unexpected = memory.load_state_dict(checkpoint["video_head"], strict=False)
+    head_missing = [key for key in missing if not key.startswith("jepa.")]
+    if head_missing or unexpected:
+        raise ValueError(f"Invalid checkpoint video head (missing={head_missing}, unexpected={unexpected})")
 
 
 @contextmanager
@@ -210,11 +216,11 @@ def episode_groups(dataset, indices):
     }
 
 
-def batches(dataset, groups, batch_size, shuffle=False):
+def batches(dataset, groups, batch_size, shuffle=False, generator=None):
     # Shuffle episodes while reading compressed image streams in frame order.
     episodes = list(groups)
     if shuffle:
-        episodes = [episodes[i] for i in torch.randperm(len(episodes)).tolist()]
+        episodes = [episodes[i] for i in torch.randperm(len(episodes), generator=generator).tolist()]
     for episode in episodes:
         indices = groups[episode]
         for start in range(0, len(indices), batch_size):
@@ -223,25 +229,29 @@ def batches(dataset, groups, batch_size, shuffle=False):
             ])
 
 
-def batch_loss(policy, tokenizer, cache, dataset, batch, print_shapes=False):
-    device = cache.device
+def encode_conditioning(tokenizer, video, dataset, batch, device, smoke_video=False):
     tactile = batch["tactile"].to(device)
     tokens = tokenizer.encode_tactile(tactile)
-    if cache.smoke_video:
-        memory = cache.model.project(
-            torch.randn(len(batch["t"]), cache.model.n_tok, cache.model.raw_dim, device=cache.device))
+    if smoke_video:
+        pooled = torch.randn(len(batch["t"]), video.n_tok, video.raw_dim, device=device)
     else:
         # Online: frozen JEPA -> trainable projection, every step. No disk cache.
         cams = torch.stack([dataset.camera_window(e, int(t))
-                            for e, t in zip(batch["episode"], batch["t"])]).to(cache.device)
-        memory = cache.model.project(cache.model.encode_pooled(cams))
+                            for e, t in zip(batch["episode"], batch["t"])]).to(device)
+        pooled = video.encode_pooled(cams)
+    return tokens, video.project(pooled)
+
+
+def batch_loss(policy, tokenizer, cache, dataset, batch, print_shapes=False):
+    device = cache.device
+    tokens, memory = encode_conditioning(tokenizer, cache.model, dataset, batch, device, cache.smoke_video)
     proprio, action = batch["proprio"].to(device), batch["action"].to(device)
     with torch.autocast(device.type, dtype=cache.amp_dtype, enabled=cache.amp_dtype is not None):
         loss = policy.compute_loss(action, tokens, memory, proprio)
     if print_shapes:
         print(f"  cams {(1, 2, WINDOW, 3, 256, 256)} per video cache miss", flush=True)
         for name, tensor in (
-            ("tactile", tactile), ("proprio", proprio), ("action", action),
+            ("tactile", batch["tactile"]), ("proprio", proprio), ("action", action),
             ("z_tac", tokens), ("mem", memory), ("loss", loss),
         ):
             print(f"  {name} {tuple(tensor.shape)} {tensor.dtype}", flush=True)
@@ -263,22 +273,136 @@ def validate(policy, tokenizer, cache, dataset, groups, batch_size, smoke, max_b
     return total / count
 
 
-def save_checkpoint(path, policy, optimizer, scaler, step, args, memory=None):
-    path.parent.mkdir(parents=True, exist_ok=True)
+def argument_dict(args):
+    return {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()}
+
+
+def json_hash(value):
+    serialized = json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return hashlib.sha256(serialized.encode("utf-8")).hexdigest()
+
+
+def git_revision():
+    """Never fatal: the training box may hold a file copy rather than a checkout.
+
+    Falls back to the COMMIT marker written next to the code, so a run still records
+    which revision produced it.
+    """
+    repo = Path(__file__).resolve().parents[1]
+    try:
+        commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo,
+                                         stderr=subprocess.DEVNULL).decode().strip()
+        diff = subprocess.check_output(["git", "diff", "--no-ext-diff", "--binary", "HEAD", "--"],
+                                       cwd=repo, stderr=subprocess.DEVNULL)
+        revision = {"commit": commit, "dirty": bool(diff)}
+        if diff:
+            revision["tracked_diff_sha256"] = hashlib.sha256(diff).hexdigest()
+        return revision
+    except (subprocess.CalledProcessError, FileNotFoundError, OSError):
+        marker = repo / "COMMIT"
+        note = marker.read_text().strip().splitlines()[0] if marker.is_file() else "unknown"
+        return {"commit": None, "dirty": None, "note": f"not a git checkout; {note}"}
+
+
+def run_configuration(args, policy_kwargs, dataset, train, val):
+    splits = {key: {"episodes": sorted(names)} for key, names
+              in zip(("train", "val", "test"), dataset.episode_splits())}
+    for split in splits.values():
+        split["sha256"] = json_hash(split["episodes"])
+    tokenizer_hash = hashlib.sha256()
+    with args.tok.open("rb") as source:
+        for chunk in iter(lambda: source.read(1024 * 1024), b""):
+            tokenizer_hash.update(chunk)
+    sampling = {
+        "shuffle": "episode-level only: torch.randperm over episode ids, then "
+                   "sequential in-temporal-order chunks within each episode",
+        "generator_seed": "(args.seed + epoch) mod 2**64, independent of the model RNG",
+        "batch_size": args.bs,
+        "batches_per_epoch": sum(math.ceil(len(v) / args.bs) for v in train.values()),
+        "windows_per_episode": {k: len(v) for k, v in sorted(train.items())},
+        "first_epoch_order": [
+            list(train)[i] for i in torch.randperm(
+                len(train), generator=torch.Generator().manual_seed(args.seed)).tolist()
+        ],
+    }
+    return {
+        "args": {key: value for key, value in argument_dict(args).items() if key != "name"},
+        "policy_kwargs": policy_kwargs,
+        "git": git_revision(),
+        "splits": splits,
+        "used_episodes": {"train": sorted(train), "val": sorted(val)},
+        "tokenizer_sha256": tokenizer_hash.hexdigest(),
+        "sampling": sampling,
+    }
+
+
+@contextmanager
+def lock_run(path):
+    path.mkdir(parents=True, exist_ok=True)
+    directory_fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        try:
+            fcntl.flock(directory_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as exc:
+            raise ValueError(f"Another trainer is using {path}") from exc
+        yield
+    finally:
+        os.close(directory_fd)
+
+
+def existing_run(manifest_path, checkpoint_path, config_hash):
+    if not manifest_path.is_file():
+        if any(manifest_path.parent.iterdir()):
+            raise ValueError(f"{manifest_path.parent} is nonempty and has no manifest; choose a new --name")
+        return None, None
+    manifest = json.loads(manifest_path.read_text())
+    if manifest.get("config_hash") != config_hash:
+        raise ValueError(f"Config hash mismatch in {manifest_path}; choose a new --name")
+    checkpoint = None
+    if checkpoint_path.exists():
+        checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
+        if checkpoint.get("config_hash") != config_hash:
+            raise ValueError(f"Config hash mismatch in {checkpoint_path}; choose a new --name")
+    return manifest, checkpoint
+
+
+def rng_state(device):
+    numpy_state = list(np.random.get_state())
+    numpy_state[1] = numpy_state[1].tolist()
+    return {"torch": torch.get_rng_state(), "numpy": numpy_state, "python": random.getstate(),
+            "cuda": torch.cuda.get_rng_state(device) if device.type == "cuda" else None}
+
+
+def restore_rng(state, device):
+    torch.set_rng_state(state["torch"])
+    np.random.set_state(tuple(state["numpy"]))
+    random.setstate(state["python"])
+    if device.type == "cuda" and state["cuda"] is not None:
+        torch.cuda.set_rng_state(state["cuda"], device)
+
+
+def save_checkpoint(path, policy, optimizer, scaler, step, args, *, policy_kwargs,
+                    norm, tokenizer, episodes, memory, config_hash, device):
     with atomic_output(path) as output:
         torch.save({
             "policy": policy.state_dict(),
-            "policy_kwargs": POLICY_KWARGS,
+            "policy_kwargs": policy_kwargs,
+            "norm": norm,
+            "tokenizer": tokenizer,
+            "episodes": sorted(episodes),
             "optimizer": optimizer.state_dict(),
             "scaler": scaler.state_dict(),
             "step": step,
-            "args": {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()},
-            "video_head": None if memory is None else {k: v for k, v in memory.state_dict().items() if not k.startswith("jepa.")},
+            "args": argument_dict(args),
+            "config_hash": config_hash,
+            "rng": rng_state(device),
+            "video_head": {k: v for k, v in memory.state_dict().items() if not k.startswith("jepa.")},
         }, output)
     print(f"saved {path}", flush=True)
 
 
 def main():
+    start_time = datetime.now(timezone.utc).isoformat()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", default=DEFAULT_CACHE, help="episode directory or quoted NPZ glob")
     parser.add_argument("--tok", type=Path, default=DEFAULT_TOKENIZER)
@@ -286,18 +410,38 @@ def main():
     parser.add_argument("--bs", type=int, default=4)
     parser.add_argument("--lr", type=float, default=3e-4)
     parser.add_argument("--mem-cache", type=Path, help=f"video feature directory (default {DEFAULT_MEMORY})")
-    parser.add_argument("--out", type=Path, help=f"checkpoint path (default {DEFAULT_OUT})")
+    parser.add_argument("--name", help="run directory name under runs/ (default: fusion-read_mode-kN-hash)")
+    parser.add_argument("--seed", type=int, default=0, help="torch, NumPy and Python seed (default 0)")
+    parser.add_argument("--out", type=Path, default=DEFAULT_OUT,
+                        help=f"checkpoint filename or path inside the run directory (default {DEFAULT_OUT})")
     parser.add_argument("--episodes-train", type=int, help="limit to the first N training episodes")
     parser.add_argument("--n_loops", type=int, default=4, help="transformer loop count")
-    parser.add_argument("--no_vq", action="store_true", help="use the continuous tactile encoder")
+    parser.add_argument("--fusion", default="hybrid", choices=list(FUSION_MODES),
+                        help="which tactile relations are active (default hybrid)")
+    parser.add_argument("--read_mode", default="refresh", choices=list(READ_MODES),
+                        help="how the video-reading query is chosen each loop (default refresh)")
+    parser.add_argument("--vq", action="store_true", default=None,
+                        help="force the discrete VQ tokenizer (default: take the mode "
+                             "recorded in the tokenizer checkpoint; continuous AE unless "
+                             "that checkpoint is a VQ one)")
     parser.add_argument("--smoke", action="store_true", help="run 20 steps on two episodes with shape logging")
     args = parser.parse_args()
+    requested_args = argument_dict(args)
     if args.smoke:
         args.steps = 20
         if args.tok == DEFAULT_TOKENIZER and not args.tok.exists():
             args.tok = Path("runs/tactile_vqvae.pt")
-    if min(args.steps, args.bs, args.lr) <= 0 or (args.episodes_train is not None and args.episodes_train < 1):
-        parser.error("steps, bs, lr and episodes-train must be positive")
+    if (min(args.steps, args.bs, args.n_loops) < 1 or not math.isfinite(args.lr) or args.lr <= 0
+            or (args.episodes_train is not None and args.episodes_train < 1)):
+        parser.error("steps, bs, n_loops, lr and episodes-train must be positive")
+    if not 0 <= args.seed < 2 ** 64:
+        parser.error("--seed must be a nonnegative 64-bit integer")
+    if args.name is not None and (not args.name or Path(args.name).name != args.name or args.name == ".."):
+        parser.error("--name must be a single directory name")
+    if args.out.name in ("", "..", "manifest.json"):
+        parser.error("--out must name a checkpoint inside the run directory")
+    requested_out = args.out
+    args.out = Path(requested_out.name)
     if not args.tok.is_file():
         parser.error(f"tokenizer checkpoint not found: {args.tok}")
 
@@ -308,57 +452,119 @@ def main():
         torch.cuda.reset_peak_memory_stats()
     elif args.smoke:
         torch.set_num_threads(min(4, torch.get_num_threads()))
+    runtime = {
+        "torch_version": str(torch.__version__), "numpy_version": np.__version__,
+        "device": str(device), "device_name": (torch.cuda.get_device_name(device)
+                                                if device.type == "cuda"
+                                                else platform.processor() or platform.machine()),
+        "amp_dtype": str(amp_dtype) if amp_dtype is not None else None,
+        "jepa_dir": JEPA_DIR,
+    }
     smoke_video = args.smoke and device.type == "cpu"
-    if args.smoke:
-        torch.manual_seed(0)
+    torch.manual_seed(args.seed)
+    np.random.seed([args.seed & 0xffffffff, args.seed >> 32])
+    random.seed(args.seed)
 
     with ExitStack() as stack:
-        if args.smoke:
-            temporary = Path(stack.enter_context(TemporaryDirectory(prefix="tacloop-smoke-")))
-            args.out = args.out or temporary / "policy.pt"
-            cache_suffix = "smoke-cpu" if smoke_video else "smoke-cuda"
-            args.mem_cache = args.mem_cache / cache_suffix if args.mem_cache else temporary / "memory"
-        else:
-            args.out = args.out or DEFAULT_OUT
-            args.mem_cache = args.mem_cache or DEFAULT_MEMORY
-
         dataset = EpisodeDataset(args.cache)
         stack.callback(dataset.close)
-        if args.smoke:
-            groups = episode_groups(dataset, range(len(dataset)))
-            if len(groups) < 2:
-                parser.error("--smoke requires two episodes with complete windows")
-            (train_ep, train_indices), (val_ep, val_indices) = list(groups.items())[:2]
-            train = {train_ep: train_indices[:2 * args.bs]}
-            val = {val_ep: val_indices[:args.bs]}
-        else:
-            train_indices, val_indices, _ = dataset.split_indices()
-            train = episode_groups(dataset, train_indices)
-            val = episode_groups(dataset, val_indices)
-            if args.episodes_train is not None:
-                train = dict(list(train.items())[:args.episodes_train])
+        train_indices, val_indices, _ = dataset.split_indices()
+        train = episode_groups(dataset, train_indices)
+        val = episode_groups(dataset, val_indices)
         if not train or not val:
             parser.error("training and validation both require complete windows in their episode split")
+        if args.smoke:
+            train_ep, train_windows = next(iter(train.items()))
+            val_ep, val_windows = next(iter(val.items()))
+            train = {train_ep: train_windows[:2 * args.bs]}
+            val = {val_ep: val_windows[:args.bs]}
+        elif args.episodes_train is not None:
+            train = dict(list(train.items())[:args.episodes_train])
+
+        policy_kwargs = {**POLICY_KWARGS, "n_loops": args.n_loops,
+                         "fusion": args.fusion, "read_mode": args.read_mode}
+        config = run_configuration(args, policy_kwargs, dataset, train, val)
+        config["runtime"] = runtime
+        config_hash = json_hash(config)
+        args.name = args.name or f"{args.fusion}-{args.read_mode}-k{args.n_loops}-{config_hash[:12]}"
+        run_dir = Path("runs") / args.name
+        manifest_path, checkpoint_path = run_dir / "manifest.json", run_dir / args.out
+        if requested_out.parent != Path(".") and requested_out.resolve() != checkpoint_path.resolve():
+            parser.error(f"--out must point inside {run_dir}")
+        print(f"run {args.name} | config_hash={config_hash}", flush=True)
+        try:
+            stack.enter_context(lock_run(run_dir))
+            manifest, resume = existing_run(manifest_path, checkpoint_path, config_hash)
+        except (OSError, ValueError) as exc:
+            parser.error(str(exc))
+        if resume is not None and resume["step"] >= args.steps:
+            print(f"{checkpoint_path} already reached step {resume['step']}", flush=True)
+            return
+
+        if args.smoke:
+            if args.mem_cache is None:
+                temporary = Path(stack.enter_context(TemporaryDirectory(prefix="tacloop-smoke-")))
+                args.mem_cache = temporary / "memory"
+            else:
+                args.mem_cache /= "smoke-cpu" if smoke_video else "smoke-cuda"
+        else:
+            args.mem_cache = args.mem_cache or DEFAULT_MEMORY
 
         print(f"{device} | train {len(train)} episodes / {sum(map(len, train.values()))} decisions"
               f" | val {len(val)} episodes / {sum(map(len, val.values()))} decisions", flush=True)
         print(f"tokenizer {args.tok} | video {'pooled RGB (CPU smoke)' if smoke_video else 'frozen V-JEPA 2'}", flush=True)
-        tokenizer = FrozenTactileTokenizer(args.tok).to(device)
-        if tokenizer.ck_no_vq != args.no_vq:
-            raise SystemExit(f"--no_vq={args.no_vq} but the checkpoint was trained with "
-                             f"no_vq={tokenizer.ck_no_vq}")
-        tokenizer.no_vq = args.no_vq
+        norm = fit_normalization(dataset) if resume is None else resume["norm"]
+        tokenizer_checkpoint = torch.load(args.tok, map_location="cpu", weights_only=True)
+        tokenizer = FrozenTactileTokenizer(tokenizer_checkpoint).to(device)
+        # The tokenizer checkpoint is the source of truth. --vq only asserts, it does
+        # not override: a discrete/continuous mismatch changes the token semantics and
+        # must never be resolved silently.
+        ckpt_vq = not tokenizer.no_vq
+        if args.vq is not None and args.vq != ckpt_vq:
+            raise SystemExit(f"--vq={args.vq} but {args.tok} was trained with vq={ckpt_vq}; "
+                             f"train a tokenizer in the mode you want instead of relabelling this one")
+        print(f"tactile mode {'vq' if ckpt_vq else 'continuous AE'} (from checkpoint)", flush=True)
         cache = EpisodeMemoryCache(args.mem_cache, device, amp_dtype, smoke_video)
         stack.callback(cache.flush)
-        POLICY_KWARGS["n_loops"] = args.n_loops
-        policy = build_policy().to(device)
+        policy = build_policy(norm, policy_kwargs).to(device)
         optimizer = torch.optim.AdamW(
             list(policy.parameters()) + list(cache.model.trainable_parameters()), lr=args.lr)
         scaler = torch.amp.GradScaler("cuda", enabled=amp_dtype == torch.float16)
 
-        step, running_loss, logged_step = 0, 0.0, 0
+        if manifest is None:
+            counts = {"trainable": 0, "frozen": 0}
+            for module in (policy, tokenizer, cache.model):
+                for parameter in module.parameters():
+                    counts["trainable" if parameter.requires_grad else "frozen"] += parameter.numel()
+            manifest = {
+                "name": args.name, "config_hash": config_hash, "args": requested_args,
+                "effective_args": config["args"], "git": config["git"], "splits": config["splits"],
+                "used_episodes": config["used_episodes"], "tokenizer_sha256": config["tokenizer_sha256"],
+                "policy_kwargs": policy_kwargs, "fusion": args.fusion, "read_mode": args.read_mode,
+                "n_loops": args.n_loops, "parameters": counts, "seed": args.seed, "start_time": start_time,
+                **runtime,
+            }
+            with atomic_output(manifest_path) as output:
+                output.write((json.dumps(manifest, indent=2, allow_nan=False) + "\n").encode("utf-8"))
+
+        step = 0
+        if resume is not None:
+            policy.load_state_dict(resume["policy"])
+            load_video_head(cache.model, resume)
+            optimizer.load_state_dict(resume["optimizer"])
+            scaler.load_state_dict(resume["scaler"])
+            restore_rng(resume["rng"], device)
+            step = resume["step"]
+            print(f"resuming {checkpoint_path} at step {step}", flush=True)
+            del resume
+
+        running_loss, logged_step = 0.0, step
+        epoch_batches = sum(math.ceil(len(indices) / args.bs) for indices in train.values())
         while step < args.steps:
-            for batch in batches(dataset, train, args.bs, shuffle=True):
+            epoch, offset = divmod(step, epoch_batches)
+            shuffle = torch.Generator().manual_seed((args.seed + epoch) % 2 ** 64)
+            train_batches = batches(dataset, train, args.bs, shuffle=True, generator=shuffle)
+            for batch in islice(train_batches, offset, None):
                 step += 1
                 optimizer.zero_grad(set_to_none=True)
                 loss = batch_loss(policy, tokenizer, cache, dataset, batch, args.smoke and step == 1)
@@ -378,7 +584,10 @@ def main():
                     print(f"step {step} val loss {val_loss:.6f}", flush=True)
                 if step % 500 == 0 or step == args.steps:
                     cache.flush()
-                    save_checkpoint(args.out, policy, optimizer, scaler, step, args, memory=cache.model)
+                    save_checkpoint(checkpoint_path, policy, optimizer, scaler, step, args,
+                                    policy_kwargs=policy_kwargs, norm=norm, tokenizer=tokenizer_checkpoint,
+                                    episodes=dataset.files, memory=cache.model,
+                                    config_hash=config_hash, device=device)
                 if step == args.steps:
                     break
 
