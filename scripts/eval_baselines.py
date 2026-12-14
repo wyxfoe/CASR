@@ -54,14 +54,20 @@ def apply_ridge(X, params):
 
 
 def bootstrap_ci(episodes, values, n=2000, seed=0):
-    """Episode-level paired bootstrap of a per-window statistic."""
+    """Episode-level bootstrap that keeps how many times each episode was drawn.
+
+    The previous version used np.isin to build the mask, which collapses repeated
+    draws to one appearance and therefore under-states the variance. Here the
+    multiplicity is kept explicitly as a count per episode.
+    """
+    uniq, inv = np.unique(np.asarray(episodes), return_inverse=True)
+    counts = np.bincount(inv, minlength=len(uniq))
+    per_episode = np.bincount(inv, weights=np.asarray(values), minlength=len(uniq)) / counts
     rng = np.random.default_rng(seed)
-    uniq = np.array(sorted(set(episodes)))
-    stats = []
-    for _ in range(n):
-        pick = rng.choice(uniq, size=len(uniq), replace=True)
-        mask = np.isin(episodes, pick)
-        stats.append(values[mask].mean())
+    stats = np.empty(n)
+    for i in range(n):
+        draw = np.bincount(rng.integers(0, len(uniq), size=len(uniq)), minlength=len(uniq))
+        stats[i] = (per_episode * draw).sum() / draw.sum()
     lo, hi = np.percentile(stats, [2.5, 97.5])
     return float(lo), float(hi)
 
