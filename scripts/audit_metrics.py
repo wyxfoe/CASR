@@ -25,7 +25,7 @@ NAMES = [f"joint{i}" for i in range(7)] + ["gripper"]
 def decompose(pred, true, anchor, horizon):
     p, t, a = pred[:, horizon - 1], true[:, horizon - 1], anchor
     err, hold, motion = p - t, a - t, t - a
-    mean_err = true.mean(axis=0, keepdims=True) - t
+    mean_err = t.mean(axis=0, keepdims=True) - t   # channel-mean predictor at this horizon
     return {"sse": np.square(err).sum(0), "sae": np.abs(err).sum(0), "n": len(t),
             "hold_sse": np.square(hold).sum(0), "mean_sse": np.square(mean_err).sum(0),
             "motion_energy": np.square(motion).sum(0), "motion_mean": motion.mean(axis=0)}
