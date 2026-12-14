@@ -165,3 +165,27 @@ Consequences for our adapter, all of which differ from the current pipeline:
    gripper. These are not interchangeable, so `cond_dim` differs by dataset.
 4. `arm_scale` / `arm_offset` are recorded per collection and must be read from the
    contract, never hardcoded.
+
+## Verified HDF5 schema, two TacMind tasks
+
+Both `precision/04` and `dynamic/00` ship ten `episodes-NNN-MMM.tar` per subtask,
+each holding ten per-episode HDF5 files. One episode inspected from each:
+
+| dataset key | precision/04 | dynamic/00 |
+|---|---|---|
+| `data/demo_0/actions` | (191, 8) float32 | (174, 8) float32 |
+| `data/demo_0/obs/joint_pos` | (191, 9) float32 | (174, 9) float32 |
+| `data/demo_0/obs/agentview/encoded` + `/index` | JPEG stream | JPEG stream |
+| `data/demo_0/obs/wristview/encoded` + `/index` | JPEG stream | JPEG stream |
+| `data/demo_0/obs/gsmini_left/encoded` | yes | yes |
+| `data/demo_0/obs/gsmini_right/encoded` | yes | yes |
+| `gsmini_{left,right}_marker_motion` | (T, 2, 99, 2) | (T, 2, 99, 2) |
+| `gsmini_case_net_normal_force_w` | (T, 2, 3) | (T, 2, 3) |
+| `gsmini_gel_*_force_w`, `gsmini_contact_time` | yes | yes |
+
+The two tasks are schema-identical, so one adapter covers both. Video frames are
+stored as a byte stream plus an `(2, 4)` index; the index must be read to slice
+frames out of `encoded`, it is not a plain concatenation.
+
+`recog/03` has no tars on disk yet (the download hit a 429 rate limit and stopped).
+Do not claim anything about it until it is downloaded and inspected.

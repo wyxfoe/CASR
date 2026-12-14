@@ -50,6 +50,7 @@ def main():
     ap.add_argument("--bs", type=int, default=2)
     ap.add_argument("--read-mode", choices=("refresh", "fixed", "reuse"))
     ap.add_argument("--json", type=Path)
+    ap.add_argument("--dump", type=Path, help="save per-window pred/target/anchor as npz")
     args = ap.parse_args()
 
     ckpt = torch.load(args.ckpt, map_location="cpu", weights_only=True)
@@ -84,6 +85,11 @@ def main():
     pred = np.stack([r["prediction"].double().numpy() for r in results.values()])
     true = np.stack([r["target"].double().numpy() for r in results.values()])
     anchor = np.stack([r["anchor"].double().numpy() for r in results.values()])
+    if args.dump:
+        keys = sorted(results)
+        np.savez(args.dump, pred=pred, true=true, anchor=anchor,
+                 episode=np.array([k[0] for k in keys]),
+                 t=np.array([k[1] for k in keys]))
 
     report = {"ckpt": str(args.ckpt), "split": args.split, "windows": len(results),
               "read_mode": policy.model.read_mode, "fusion": policy.model.casr.fusion,
