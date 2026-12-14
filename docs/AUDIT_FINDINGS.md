@@ -165,3 +165,36 @@ All four manifests record the same split hashes and the same `used_episodes`:
 
 so the comparison is not confounded by a different split, a different seed, or a
 different visible subset.
+
+## 6. The policy is worse than "hold still" at every horizon
+
+Per-dimension export, 32 held-out windows, raw action units. `hold` predicts that
+the action at `t+k` equals the current action; its error is exactly the displacement
+the policy has to produce, so `hold_rmse == motion_rms` by construction.
+
+| arm | horizon | joints RMSE | hold RMSE | ratio |
+|---|---|---:|---:|---:|
+| A vision/fixed | t+1 | 0.1206 | 0.0047 | 25.7x |
+| A | t+8 | 0.1254 | 0.0330 | 3.8x |
+| A | t+16 | 0.1334 | 0.0582 | 2.3x |
+| C query/fixed | t+1 | 0.1057 | 0.0047 | 22.5x |
+| C | t+8 | 0.1084 | 0.0330 | 3.3x |
+| C | t+16 | 0.1198 | 0.0582 | 2.1x |
+
+Gripper behaves the same way (12.8x / 1.6x / 1.4x for A). The channel-mean
+predictor is worse still (RMSE 0.24), so the ordering is
+
+    hold  <<  policy  <  channel-mean predictor
+
+Why this coexists with an action R2 of 0.73-0.78: R2 uses the variance of the
+absolute pose across windows as its denominator, which is dominated by the spread
+between windows (~0.3), while the within-window motion is ~0.005-0.06. A model that
+reproduces the average pose of each window scores well on R2 while never predicting
+motion. **The absolute-action R2 must not be reported as evidence of a working
+policy.**
+
+Implication for H1/H2: at 1,500 steps both arms are in the regime where they lose
+to a zero-effort baseline, so the 0.043 R2 gap between C and A compares two
+undertrained models. C is uniformly better (12% lower joint RMSE at every horizon),
+which is a real but small difference against a much larger gap to the baseline.
+No claim about tactile-conditioned retrieval can be supported from these runs.
