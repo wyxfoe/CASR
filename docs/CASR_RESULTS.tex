@@ -102,3 +102,97 @@ arm motion. We assign it to the nearer of the two expert sequences for
 the same geometry and mass. A paired decision counts as correct only
 when both layouts are assigned correctly for a shared draw. Whole
 geometry groups are kept together in the split and during resampling.
+
+\paragraph{Results on held-out geometries.}
+We generated 96 training and 12 validation demonstrations, spanning
+24 and three geometries, respectively. The three remaining geometries
+were reserved for testing. With a shared Gaussian draw for each
+four-way comparison, each training seed yields 48 individual predictions
+and 24 matched layout pairs on validation. The independent units are
+the three geometries. Repeating the sampler increases the resolution
+of the conditional estimates without increasing the number of scenes.
+
+\begin{table}[t]
+\centering
+\caption{Paired training with memory read immediately after the action
+projection. Direction and both-layout accuracy are percentages. RMSE
+covers the first 16 commanded arm targets in mrad. The last column
+gives the MSE increase (mrad$^2$) when only query touch is replaced.}
+\label{tab:casr-crossed}
+\small
+\begin{tabular}{lrrrr}
+\hline
+Readout & Direction & Both & RMSE & Query swap \\
+\hline
+Vision   & 50.00 & 1.39 & 20.776 & 0 \\
+Parallel & 100 & 100 & 0.973 & 0 \\
+Hybrid   & 100 & 100 & 0.932 & 0.008 \\
+Query    & 81.25 & 62.50 & 12.779 & 550.42 \\
+\hline
+\end{tabular}
+\end{table}
+
+The query-only policy selected the correct direction on 117 of 144
+predictions. It correctly reversed direction for 45 of 72 matched
+layout pairs. Its individual accuracies across training seeds were
+95.8\%, 50.0\% and 97.9\%. The corresponding query substitution
+effects were $805.85$, $0.01$ and $845.40$ mrad$^2$. Thus a query
+pathway can carry the tactile information needed for this decision,
+but learning that pathway varied across runs.
+
+Both policies with a direct tactile residual answered all 72 matched
+pairs correctly. Hybrid reduced joint RMSE by 4.2\% relative to
+parallel. The paired MSE difference was $0.077$ mrad$^2$, with
+a descriptive crossed bootstrap interval of $[-0.012,0.147]$.
+In the hybrid model, substituting direct touch increased MSE by
+$869.92$ mrad$^2$ and reversing the visual layout increased it by
+$870.26$ mrad$^2$. Substituting query touch alone changed MSE by
+$0.008$ mrad$^2$. The results support joint use of touch and remembered
+layout. The pathway interventions provide little support for attributing
+the small hybrid advantage to tactile selection of visual evidence.
+These results concern an offline handoff with expert histories and do
+not estimate closed-loop manipulation success.
+
+\begin{table}[t]
+\centering
+\caption{Effect of paired training on the first 16 commands. Each
+cell gives RMSE in mrad and the number of correctly reversed pairs
+out of 72. Each run uses 2,500 updates.}
+\label{tab:casr-flow}
+\small
+\begin{tabular}{llrr}
+\hline
+Read at & Model & Standard FM & Paired FM \\
+\hline
+Projection & Parallel & 20.809 / 0 & 0.973 / 72 \\
+Projection & Hybrid   & 20.929 / 0 & 0.932 / 72 \\
+Block 1    & Parallel & 20.796 / 0 & 0.893 / 72 \\
+Block 1    & Hybrid   & 20.773 / 0 & 0.990 / 72 \\
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph{Training and readout position.}
+With standard flow matching, direction accuracy ranged from 49.3\%
+to 50.0\%. None of the four variants answered both layouts correctly
+for a single matched pair. Paired training increased this score from
+0/72 to 72/72 for each variant (Table~\ref{tab:casr-flow}).
+The hybrid advantage at the projection reversed when the readout
+followed the first conditioned block. At the later position the
+parallel-minus-hybrid MSE difference was $-0.183$ mrad$^2$ with
+a descriptive interval of $[-0.777,0.136]$. Across the two readout
+positions, paired training was the consistent factor associated with
+successful direction reversal.
+
+\paragraph{What information is retrieved?}
+For the query-only model, replacing video keys with those of the
+opposite layout increased RMSE from 12.779 to 25.835 mrad. Replacing
+values alone produced 14.359 mrad. Replacing both reproduced the
+opposite-video intervention. However, masking target-plate tokens
+did not consistently cause a larger error than masking the other
+plate. In the hybrid model the target-minus-other masking effects
+were $77.747$, $-0.008$ and $-0.009$ mrad$^2$ across seeds. Swapping
+keys and values separately breaks their usual correspondence, and
+contextual video tokens can carry information from other regions.
+The experiments establish dependence on remembered layout without
+establishing reliable localization of the goal plate.

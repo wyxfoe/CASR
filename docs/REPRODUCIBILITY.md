@@ -403,3 +403,14 @@ C="$S/crossed/weight_v1"
 模型名下的 `summary.json` 使用全部种子、四次采样和三组验证几何。
 `localization/summary.json` 报告保持初始动作不变的注意力、视频键值替换与目标盘遮蔽。
 每个机位和时间槽遮蔽一个格。独立的几何数很少，区间只作描述。
+
+出版材料从终步权重、原始验证预测和键值干预结果生成。以下导出命令校验完整性及
+两种训练方法的特征一致性。若只需要导出，可省略上述两个独立报告命令，
+保留干预命令。换用不存在的输出路径以保护已发布的结果。
+
+```bash
+"$PY" scripts/export_casr_results.py --base "$C/models" --out "$S/paper_crossed"
+```
+
+发布文件位于 [results/casr_crossed](results/casr_crossed)。图中百分比取整数显示，
+CSV 保留每种训练法、位置、通路与干预的全精度数值。权重和原始示范保留在本地。
