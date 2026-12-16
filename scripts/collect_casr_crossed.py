@@ -167,8 +167,28 @@ def main():
                 openvitac=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip())
     manifest = out/"manifest.json"
     if manifest.exists():
-        if json.loads(manifest.read_text()) != plan:
+        previous = json.loads(manifest.read_text())
+        # The original launcher pinned the parent repository HEAD. Committing
+        # the working tree need not invalidate the unchanged collection code.
+        # Permit only the recorded v1 launcher and this resume-only revision.
+        legacy = "201133e2b425a0dde8aa2719ac2713885e6936d8ea3ad99f2afbb630e427b2aa"
+        comparable = dict(plan, git=previous["git"], source=dict(plan["source"]))
+        name = Path(__file__).name
+        if previous["source"][name] == legacy:
+            original = subprocess.check_output(
+                ["git","show","b7b3510:scripts/collect_casr_crossed.py"], cwd=ROOT)
+            if hashlib.sha256(original).hexdigest() != legacy:
+                raise ValueError("legacy source unavailable")
+            def protocol(code):
+                return code.split(b"def main():")[0]
+            if protocol(original) != protocol(Path(__file__).read_bytes()):
+                raise ValueError("collection protocol changed")
+            comparable["source"][name] = legacy
+        if comparable != previous:
             raise ValueError("new plan requires a new directory")
+        immutable = out/f"resume_{plan['git'][:12]}_{plan['source'][name][:12]}.json"
+        if previous != plan and not immutable.exists():
+            save_json(immutable, plan)
     else:
         save_json(manifest, plan)
     import openvitac_sim as sim

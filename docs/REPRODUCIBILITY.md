@@ -379,3 +379,27 @@ bash scripts/run_casr_transfer.sh "$S" wc_transfer_01
 "$PY" scripts/verify_casr_transfer.py "$S/closed_loop/wc_transfer_01"
 bash scripts/run_casr_crossed.sh "$S" weight_v1 27
 ```
+
+连续重置会增加显存占用。本次前 29 条遇到一次触觉等待超时，恢复后保留 56 条时
+渲染器报告无效几何，停止该进程，改为累计 18、22、27 组分批续采。新环境建议从
+4、8、12、16、20、24、27 逐次调用，传入相同目录名与递增组数，保持每次新采集不超过
+四组。每段进程写独立日志。更换 HEAD 后，程序仍核对原脚本、模拟器版本和记录协议。
+
+在同一个 `S` 下的正式离线运行命令如下。模型名区分普通流匹配 `fm` 和起点配对
+`factorial`。每个模型目录均独立保存清单、权重、干预数组与校验值。重复执行会校验
+已完成的同配置实验。训练内小试使用单独目录名加 `--pilot`，长试跑另加 `--fit-long`。
+
+```bash
+C="$S/crossed/weight_v1"
+"$PY" scripts/train_casr_crossed.py --root "$C" --name factorial --objective factorial \
+    --sites input --modes query vision parallel hybrid
+"$PY" scripts/train_casr_crossed.py --root "$C" --name factorial --objective factorial --sites block1
+"$PY" scripts/train_casr_crossed.py --root "$C" --name fm --objective fm
+"$PY" scripts/report_casr_crossed.py --base "$C/models/factorial" --objective factorial --controls
+"$PY" scripts/report_casr_crossed.py --base "$C/models/fm" --objective fm
+"$PY" scripts/probe_casr_crossed.py --base "$C/models/factorial"
+```
+
+模型名下的 `summary.json` 使用全部种子、四次采样和三组验证几何。
+`localization/summary.json` 报告保持初始动作不变的注意力、视频键值替换与目标盘遮蔽。
+每个机位和时间槽遮蔽一个格。独立的几何数很少，区间只作描述。

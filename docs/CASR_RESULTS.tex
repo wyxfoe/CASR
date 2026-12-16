@@ -1,0 +1,104 @@
+% Include in the experimental section. No additional packages are required.
+\subsection{Does contact improve the selection of video evidence?}
+\label{sec:casr-paths}
+
+We isolate the contribution of tactile conditioning to video retrieval by
+holding the direct tactile pathway fixed. Let $H$ denote the action tokens
+at flow time $\tau$, $Z$ the tactile history, and $M$ the video memory.
+We form $U=\mathrm{LN}(H)$ and $T=\mathrm{Attn}(U,Z,Z)$. The parallel
+model queries the video with $Q_p=\mathrm{LN}(U)$. The hybrid model uses
+$Q_h=\mathrm{LN}(U+T)$. Both pass
+$\mathrm{Attn}(Q,M,M)+gT$ through the same feed-forward and projection
+layers, with a learned scalar $g$. We use the same four-block flow
+transformer, initialization, training batches and sampler noise within
+each pair.
+
+We train on 80 demonstrations and evaluate on 10 held-out validation
+trajectories per OpenViTac task. We use three paired training seeds and
+four initial Gaussian draws per window. The released simulations contain
+observations without actuator commands. The target is therefore a
+sequence of 16 future measured joint states at 60 Hz. We aggregate squared
+errors over the seven arm joints, time steps, windows, draws and seeds
+before taking the square root.
+
+\begin{table}[t]
+\centering
+\caption{Prediction and path-specific interventions on released
+demonstrations. The first two columns give joint RMSE in mrad.
+The last two give the change in hybrid MSE in mrad$^2$ after substituting
+touch in the indicated path. Positive values indicate worse predictions.}
+\label{tab:casr-paths}
+\small
+\begin{tabular}{lrrrr}
+\hline
+Task & Parallel & Hybrid & Query & Direct \\
+\hline
+Weight   & 6.861 & 6.905 & $-0.027$  & $+61.33$ \\
+Hardness & 6.682 & 6.655 & $-0.014$  & $+99.09$ \\
+Drawer   & 3.276 & 3.268 & $-0.0006$ & $+1.43$ \\
+\hline
+\end{tabular}
+\end{table}
+
+Query modulation changed the pooled RMSE by less than 0.7\% on each
+task. The direction of the difference varied across training seeds on
+all three tasks. To determine which path affected the generated actions,
+we replaced touch in one path at a time, keeping the other path, video,
+proprioception and initial noise fixed. For sorting, the donor was a
+training trajectory from the opposite class, matched by proprioceptive
+history at the same frame. For the drawer task we used a frame-matched
+training donor without a class constraint.
+
+On Weight and Hardness, the 95\% percentile intervals for the change
+in MSE after query substitution were $[-0.343,0.261]$ and
+$[-0.207,0.178]$ mrad$^2$, respectively. Direct substitution increased
+MSE, with intervals of $[53.40,69.45]$ and $[89.36,108.18]$ mrad$^2$.
+We resampled paired trajectories and training seeds in 2,000 crossed
+bootstrap replicates. The parallel predictions were invariant to query
+substitution, as required by the architecture.
+
+These results show sensitivity to the direct tactile pathway. They
+provide limited evidence for an additional benefit of query modulation.
+Opposite-class donors were less closely matched in proprioception than
+same-class donors, so the direct effect may partly reflect sensor
+inconsistency. Moreover, fixed plate locations allow the policy to
+associate each contact class with a constant direction. This motivates
+a separate experiment in which the same object must move in opposite
+directions under different visual layouts.
+
+\subsection{Crossing object mass and remembered layout}
+\label{sec:casr-crossed}
+
+We construct four physical episodes per geometry by crossing two object
+masses with two plate layouts. The unused block occupies a fixed location.
+A four-frame, two-camera clip ends 2.25 s before the handoff. Both masses
+share the same pre-contact clip for a given layout. At handoff both layouts
+share the same measured proprioception and tactile history for a given
+mass. The target is the next 16 expert actuator commands. This experiment
+therefore measures command prediction separately from the measured-state
+benchmark in Table~\ref{tab:casr-paths}.
+
+Each policy starts from $\epsilon\sim\mathcal{N}(0,I)$ with 16 action
+tokens of dimension eight. At flow time $\tau$ the model receives
+$x_\tau=(1-\tau)\epsilon+\tau x_1$ and learns $x_1-\epsilon$.
+We compare reading the memory immediately after the input projection
+with reading it after the first existing time- and state-conditioned
+transformer block. Neither variant adds parameters. Inference uses
+ten midpoint integration steps.
+
+In a paired training condition, 32 of the 128 examples in each batch
+come from eight matched sets at $\tau=0$. Each set shares a Gaussian
+draw. In addition to the velocity loss we penalize the mean square of
+\[
+  (e_{00}-e_{01}-e_{10}+e_{11})/4,
+\]
+where $e_{ij}$ is the seven-joint velocity error for layout $i$ and
+mass $j$. This contrast cancels errors that are additive in the two
+factors. The training condition changes both the distribution of flow
+times and the objective. Its effect is evaluated jointly.
+
+We score the first chunk before the destination becomes apparent from
+arm motion. We assign it to the nearer of the two expert sequences for
+the same geometry and mass. A paired decision counts as correct only
+when both layouts are assigned correctly for a shared draw. Whole
+geometry groups are kept together in the split and during resampling.
