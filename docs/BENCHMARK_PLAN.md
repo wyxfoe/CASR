@@ -1,6 +1,14 @@
 # CASR benchmark execution plan
 
-Start with **TacMind GSmini Precision 04** to test whether touch changes which view, region, or time in visual history contributes to a correction. Use **TacMind Dynamic 00** to test whether the effect transfers when the socket moves. Use **OpenViTac real Xense USB** for the first real-data replication at 30 Hz, once command alignment and synchronized videos are verified. Use **tactile-bench HDMI** to develop independent phase and contact-direction annotations. The release and simulator evidence is in [BENCHMARK_AUDIT.md](BENCHMARK_AUDIT.md).
+**Update after SIM-06.** The [current experimental design](RESEARCH_ROADMAP.md#casr-design)
+keeps a direct tactile residual in both arms and compares `parallel` with `hybrid`
+on the ordinary FM-DiT. The original A/B/C/D plan below documents the earlier
+shared-loop design and the dataset-specific checks. It does not establish an
+incremental benefit of tactile query modulation.
+
+## Earlier shared-loop plan
+
+Start with **TacMind GSmini Precision 04** to test whether touch changes which view, region, or time in visual history contributes to a correction. Use **TacMind Dynamic 00** to test whether the effect transfers when the socket moves. For real data, first verify **OpenViTac GelSight mini USB and gear** against their own stream names, image geometry, command conventions and timing. The available real Xense USB copy lacks video, so Xense-specific steps below remain conditional on obtaining synchronized recordings. Use **tactile-bench HDMI** for annotation research if the data become available. See the [local inventory](DATASETS.md) and the earlier [release audit](BENCHMARK_AUDIT.md).
 
 ## Experiment matrix
 

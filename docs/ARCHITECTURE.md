@@ -1,11 +1,41 @@
 # 架构（以真实代码为准）
 
+**OpenViTac 独立路径**　见 `scripts/train_openvitac.py`、`openvitac_fm.py`、
+`openvitac_features.py`、`openvitac_readout.py`。普通骨干直接调用相邻
+`tac-loop/latent-A2A` 的四层 FlowTransformer。第一组使用 32 维标准化本体历史。
+第二组在本体后拼接双视角、双指的共 16 个训练集主成分，视觉对照将触觉位置置零。
+第三组回到 32 维本体，读出直接使用双相机各 2 个时间槽、每槽 4×4 空间的 64 个视频
+token 和两指共 16 个触觉 token。普通骨干的 CASR 残差挂在输入投影后，每次前向后移除
+钩子。循环组经现有 `build_policy` 获取原生速度网络，直接接收标准化的仿真条件，
+不调用 FR3 的偏航角转换。[SIM-06](EXPERIMENTS.md#sim-06) 复用现有 `CASR` 的并联分支。
+在固定同一次前向的动作隐状态、视频时，`parallel` 的触觉只经门控残差进入读出。
+`hybrid` 保留该残差并允许触觉进入视频查询。两者已在三个任务上各完成三个训练种子。
+后续积分步的动作输入可能受前一步影响，单次前向的独立性不能外推到整条采样轨迹。
+
+### 普通 FM-DiT 的初始动作与查询位置
+
+`scripts/openvitac_fm.py` 使用直线流匹配。ε 是 16×8 个独立标准高斯数，τ 在 [0,1]
+均匀抽取。训练用 xτ = (1−τ)ε + τx₁，速度目标为 x₁−ε。SIM-01 至 SIM-09 的 x₁
+为标准化未来 16 帧实测状态。使用 10 步中点积分，每次规划调用速度网络 20 次。
+离线四次抽样分别使用种子 0–3，同一窗口跨臂配对。物理回合从种子 0 建立随机流，
+每次重规划连续抽取新噪声。没有前一动作热启动。
+
+SIM-07 的初始动作隐状态 H = input_proj(xτ)，形状为 16×512，每次调用都重新计算。
+第一次读取时 H 只由噪声和投影决定。用归一化 H 对触觉 token 做交叉注意力得到 T。
+Parallel 查询为 LN(LN(H))，Hybrid 为 LN(LN(H) + T)。两者均将视频读出与门控 T
+相加，经过同一前馈层和输出投影后加回 H。随后四层 AdaLN 块使用时间与 32 维本体条件。
+本体含当前 8 维状态与相对 1、4、8 帧前的差。普通骨干没有独立初始动作提议或可学习
+槽位向量。Looped 对照使用 `in_proj(xτ) + slot_emb`，其 fixed 只在一次速度调用内复用。
+该差别决定了在第一个条件块后读取时，可在首次查询前引入状态与时间而不增加参数。
+
+## FR3 真实数据路径
+
 追踪路径：`scripts/train_policy.py` → `tacloop/policy.py` → `tacloop/looped_dit.py`
 → `tacloop/casr.py` → `tacloop/video_memory.py` / `tactile_tokenizer.py`。
 
 ## 1. 数据样本
 
-`EpisodeDataset.sample`（`tacloop/data.py:142`）返回：
+`tacloop/data.py` 的 `EpisodeDataset.sample` 返回下列字段。
 
 | 字段 | shape | 说明 |
 |---|---|---|
@@ -21,14 +51,17 @@
 `tacloop/normalization.py`：`proprio_features` 把 pose[3]（偏航角，±π 跳变）换成
 sin/cos，15 → 16 维；随后按训练集均值/方差做 z-score（std 下限 1e-3）。
 动作同样做 z-score，采样结束后一次性逆归一化回原始单位。
-统计量存在 checkpoint 的 `norm` 字段；旧格式 checkpoint 会显式报错而不是静默加载。
+统计量存在 checkpoint 的 `norm` 字段，缺失时报错。`fit_normalization` 按 174 条训练轨迹的
+原始帧计算，`--episodes-train 8` 只限制策略训练批次，不会缩小统计集。
+策略不接收 `action_now`，也没有直接输入历史关节状态。
 
 ## 3. 触觉编码器（冻结）
 
 `FrozenTactileTokenizer`（`scripts/train_policy.py`）：
 触觉先做 8× 空间均值池化到 28×16，减去训练集参考模板 `rest` 并除以 `scale`，
-经 Conv1d encoder 压到每指 8 个 token，零填充 + 手指/时间位置编码 → (16, 512)。
-连续 AE 模式（`no_vq=True`）只用 `vq.encoder` 做一次线性投影，不做量化。
+每帧经 2D 卷积网络编码，再由 `vq.encoder` 的两层 Conv1d 和 ReLU 压到每指 8 个 token。
+连续 AE 模式（`no_vq=True`）跳过码本量化。零填充并加手指、时间位置编码后得到 (16, 512)。
+`rest` 是训练帧均值，含接触帧。
 
 ## 4. 视频记忆
 
@@ -36,6 +69,11 @@ sin/cos，15 → 16 维；随后按训练集均值/方差做 z-score（std 下�
 `encode_pooled(cams)` 冻结、`no_grad`，V-JEPA 2 ViT-L 输出 16 时间槽 × 256 空间 token，
 空间池化到 4×4 → 每相机 256 token，两相机 512 token，维度 1024。
 `project(tok)` 可训练：Linear(1024→512) + 相机/时间/空间三组嵌入，输出 (B, 512, 512)。
+
+默认由 `encode_conditioning` 在线编码。FIT-01 使用可选 `--frozen-batch-cache 600`。
+同一进程按有序的整批 `(episode, t)` 键复用冻结触觉 token 和投影前的 V-JEPA 池化特征。
+不改编码精度、样本顺序和批次形状。命中后每次仍调用 `video.project`，投影与三组嵌入
+继续接收梯度。该选项默认关闭，缓存占设备显存，不写入 checkpoint。推理诊断独立逐窗编码。
 
 ## 5. CASR（`tacloop/casr.py`）
 
@@ -45,22 +83,25 @@ C_h = Attn(q_act(hn), k_tac(LN(Z)), v_tac(LN(Z)))
 Q   = LN(hn + C_h)          # fusion ∈ {query, hybrid}
 C_v = Attn(q_vid(Q), k_vid(LN(M)), v_vid(LN(M)))
 y   = C_v + gate * C_h      # fusion ∈ {parallel, hybrid}
-y   = y + FFN(y); out = Linear(y)   # out 零初始化
+y   = y + FFN(LN(y))
+out = Linear(y)                     # out 零初始化
 ```
 
 `fusion`：
-- `vision`：不算 C_h 进入输出，Q = LN(hn) → 触觉对动作的影响严格为 0（已验证）。
-- `parallel`：Q = LN(hn)，只在输出端加残差 → 不改变视频注意力图（已验证）。
+- `vision` 计算 C_h 后丢弃，Q = LN(hn)，触觉对动作的影响严格为 0（已验证）。
+- `parallel` 在本次读取时取 Q = LN(hn)，仅在输出端加残差。后续 refresh 仍可间接受到影响。
 - `query`：触觉进查询，无残差。
 - `hybrid`：两者都有。
 
-四条臂参数量完全相同（17,499,657）；`vision` 臂中触觉投影 788,993 个参数拿不到梯度，
+四臂策略本体各 17,499,657 个可训练参数，视频头另有 542,208 个，
+manifest 记录的可训练总数各为 18,041,865。`vision` 臂中触觉投影 788,993 个参数拿不到梯度，
 这是为了让参数量对齐而刻意保留的。
 
 ## 6. Looped DiT（`tacloop/looped_dit.py`）
 
 ```text
-h  = in_proj(x_tau) + slot_emb[:16]
+h0 = in_proj(x_tau) + slot_emb[:16]
+h  = h0
 t_emb = time_mlp(τ) + cond_proj(state)
 for k in range(K):
     qh = h0 if read_mode == "fixed" else h
@@ -77,7 +118,8 @@ v  = out_proj(LN(h))        # out_proj 零初始化
 
 三层时间概念必须区分：观测历史（32 帧）、Transformer 循环 K（权重共享的重复次数）、
 flow ODE 步数（`nfe`，中点法每步 2 次网络调用，nfe=10 → 20 次）。
-K=4 时一次动作块生成共 4×20=80 次读取同一份观测。
+K=4 时 fixed 和 refresh 生成一次动作块共做 4×20=80 次读取。fixed 的 H0 只在单次速度场
+计算内固定，每次 ODE 调用都会重新计算。reuse 每次速度场计算只读一次，共 20 次。
 
 ## 7. 推理
 
@@ -91,11 +133,12 @@ K=4 时一次动作块生成共 4×20=80 次读取同一份观测。
 ## 8. 训练
 
 损失是标准化动作空间上的 flow matching MSE：`x_τ=(1-τ)x0+τx1`，目标 `x1-x0`。
-K 与 nfe 独立；`num_blocks*n_loops` 不等于 12 时会自动调整 block 数，保证等效深度 12。
+K 与 nfe 独立。本轮 K=4，3 个块共享使用 4 轮。代码在乘积不等于 12 时使用
+`max(1, 12 // n_loops)`，对不能整除 12 的循环数不保证等效深度为 12。
 
 ## 9. 尚未实现（Proposed，不属于当前架构）
 
-- relative action prediction（`ΔA[t+h] = A[t+h] - A[t]`，统一参考状态）。
+- relative action prediction（若以 `A[t]` 作锚点，须先核实推理时能否得到当前指令）。
 - 触觉 tokenizer 的力/滑移监督。
 - 自适应循环深度。
 - 多任务 / 跨传感器训练。

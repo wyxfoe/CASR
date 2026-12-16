@@ -1,190 +1,161 @@
-# CASR 研究交接（给下一位 Agent）
+# CASR 研究交接
 
-## 1. 我们在做什么
+更新至 2026-12-16。按 README → 本文 → AGENTS → ARCHITECTURE → AUDIT_FINDINGS →
+EXPERIMENTS 阅读。实验定义和负结果见[台账](EXPERIMENTS.md)，命令见[复现指南](REPRODUCIBILITY.md)。
 
-CASR：让机器人在**接触之后**，用触觉反馈去**重新选择**历史视频中的时空证据，
-并把这些证据用于精细动作生成。目标期刊 Machine Intelligence Research (MIR)，
-特刊 *Multimodal Learning, Temporal Modeling, and Foundation Models for Video
-Understanding*。
+## 当前主线 · 触觉如何参与视频检索
 
-两个待验证的假设：
+**假设**　直接触觉已可用时，额外调制视频查询能否改善动作生成？
+**对照**　[SIM-07](EXPERIMENTS.md#sim-07) 在原四层 FM-DiT 上比较 Parallel 与 Hybrid。
+三任务各三对种子，共 18 份模型，均完成训练、验证和通路干预。
+**实测**　Weight、Hardness、Pull Drawer 全窗关节 RMSE 降幅 −0.63%、+0.41%、+0.24%。
+三项均随训练种子变号。保持直接输入、交换查询触觉，两个分拣任务关节 MSE 变化
+−.027、−.014 mrad²。只换直接残差则增加 61.33、99.09 mrad²。
+[SIM-09](EXPERIMENTS.md#sim-09) 两种模型各四次中段闭环全部滑落。
+**解释**　保留 Parallel 作为主基线。已有结果支持使用直接触觉，对查询调制的控制增益证据不足。
+**局限**　发布集固定盘位，动作标签为未来实测值。前者允许方向捷径，后者有执行偏差。
+**下一步**　SIM-10 正在独立采集交叉重量与摆盘的短示范。使用提起前 2.25 秒的历史视频、
+最近双指触觉和实测本体，在提起后预测真实专家指令。按几何分组，保留测试场景。
+运行前约定见[研究记录](RESEARCH_ROADMAP.md)，详见[机制对照图](figures/casr_retrieval.png)。
 
-- **H1 接触条件动作查询**：触觉调制动作侧查询，使策略从视频记忆里取到更有用的证据。
-- **H2 逐轮重查询**：用更新后的动作隐状态重新读视频，能进一步提升。
+当前实验根为 `runs/openvitac_20261215`。`retrieval_report/sim07.json` 和 `sim08.json`
+为正式验证汇总。`closed_loop/wc_transfer_01` 的 8 条记录经过逐条校验，原启动器未能写入
+最后的汇总。H20 两任务种子 2 的四份权重和验证数组已取回。以下为阶段性准备与历史记录。
 
-## 2. 当前真实架构
+## 已完成的短任务准备
 
-视频（2 相机 × 32 帧）→ 冻结 V-JEPA 2 ViT-L → 可训练 Linear + cam/time/space 嵌入
-→ 视频记忆 M（512 token × 512 维）。
-触觉（2 指 × 32 帧，灰度）→ 连续 Temporal AE → 触觉 token Z（16 × 512）。
-带噪动作 → in_proj + slot_emb → H。
-CASR 内部：`C_h = Attn(H, Z, Z)`；`Q = LN(H + C_h)`；`C_v = Attn(Q, M, M)`；
-`H ← H + C_v` → 3 个共享 DiT block → 重复 4 轮 → 速度场 → flow matching 采样 16 步动作。
+**假设**　先验证动作生成。**对照**　原有四层 FM-DiT 与状态保持、四帧匀速外推。
+**实测**　[SIM-01](EXPERIMENTS.md) 完成。80 条示范训练后，Pull Drawer、Hardness、
+Weight 的离线整段关节 RMSE 分别为 .006649、.009938、.010043。
+**解释**　三个短任务均能生成优于两种基线的动作段。
+**局限**　未来状态监督，单训练种子。这个对比没有独立检验 Loop。
 
-`fusion ∈ {vision, parallel, query, hybrid}` 控制触觉走哪条路；
-`read_mode ∈ {fixed, refresh, reuse}` 控制每轮查询是否更新。
-细节见 `docs/ARCHITECTURE.md`。
+SIM-02 完成，加入触觉后 16 步关节误差降 2.22%、6.55%、10.68%，但首步均变差。
+SIM-03 的连续回放仅给一次真实历史，可在 48 步内检查漂移。SIM-04 首次 Isaac
+拉抽屉计时为 375.97 秒含 reset，另有首次启动开销。仅本体版一次尝试未夹住把手，
+超时 0/1，不作总体成功率。
+SIM-05 完成，普通骨干触觉调制查询在 Pull Drawer 的整段误差为 3.368 mrad，
+小开度稳定段为 .936 mrad。循环固定读取为 3.339 和 .758 mrad，整段改善区间跨零。
 
-## 3. 已经完成、可信的结果
+464 个小开度稳定段以外的窗口占循环版平方误差的 95.88%，也占保持误差的 93.07%。
+接近与抓取衔接仅留作部署排查，不据此调整架构或样本权重。
+16 份权重和对应验证数组均已核查，前向 7/7，pytest 47/47。
+本轮没有继续运行的训练任务。文档和新脚本尚未提交。实验在本地
+`runs/openvitac_20261215`。原汇总 `paired_validation.json`，新对照 `sim06_routing.json`，回放 `rollout48/`，
+单次仿真 `closed_loop/pd_abs_01/`。H20 的 `code2/runs` 同名目录保留两个分拣任务。
+不混合原 FR3 数据。下文是此前 FR3 任务的交付记录。
 
-四个 checkpoint（`mech_A..D`），1500 步，bs=8，seed=0，同一划分 174/22/22，
-参数量完全相同（17,499,657 可训练）。
+## 本次指定的五项接手工作已完成
 
-| 臂 | fusion/read | Flow MSE | R²@1 | R²@8 | R²@16 |
-|---|---|---|---:|---:|---:|
-| A | vision/fixed | 0.521 | 0.735 | 0.740 | 0.711 |
-| B | vision/refresh | 0.855 | 0.361 | 0.421 | 0.377 |
-| C | query/fixed | 0.510 | 0.778 | 0.779 | 0.746 |
-| D | query/refresh | 0.994 | 0.106 | 0.175 | 0.166 |
+| 顺序 | 工作 | 交付与结果 | 台账 |
+|---|---|---|---|
+| 1 | 本地环境与自检 | `scripts/check_forward.py` 7/7，补入本机现有 PyAV 后完整 pytest 32/32，无跳过 | AUD-14 |
+| 2 | H20 后台盘点 | 旧探针最终退出 0。旧队列因脚本路径错误漏跑交换，随后独立补齐。四个原始 checkpoint 的 SHA-256 前后一致 | AUD-14 |
+| 3 | 同窗基线 | 128 窗口，22 条验证轨迹，2,000 次 episode 配对 bootstrap。t+1 关节 RMSE 依次为指令 hold .00340、实测保持 .03057、单帧 Ridge 匹配 .02737、全量 .02725 | AUD-08 |
+| 4 | 推理期读模式交换 | 已运行 `scripts/run_read_mode_swap.sh`。A/C 改为 refresh，起点 0 的 t+1 八通道 MSE 升 139.5%/227.3%。B/D 改为 fixed 仅降 7.4%/3.4% | AUD-09 |
+| 5 | 误差分解与采样方差 | 四臂、两种读法、每窗 8 个配对起点，共 8,192 个动作块。A/C 整段关节 MSE 的偏移占 62.95%/66.55%，采样占 42.87%/41.00%，两项重叠 | AUD-12/13 |
 
-模态敏感度（128 窗口，t+1/t+8/t+16 平均）：A 触觉 0.000、C 触觉 ~0.099；
-视频敏感度 A 0.050、D 0.027。A/B 的 0 是结构决定的（`vision` 移除全部触觉通路）。
+**产物**　基线与汇总在 `runs/diag_20261215/{baseline,sampling_summary}.json`，
+逐窗预测在同目录的 `baseline.npz` 和 `{A,B,C,D}/{fixed,refresh}.npz`。
+交换输出为 `runs/mech_{A,C}/eval_refresh.json` 与 `runs/mech_{B,D}/eval_fixed.json`。
+[诊断图](figures/casr_diagnostics.png) · [完整数字、区间和协议](EXPERIMENTS.md)
 
-**这三个数字必须一起看，单独看任何一个都会误判**：
-1. R² 排序 C > A ≫ B > D；
-2. 但两者都**远不如 hold**（见下）；
-3. 训练只覆盖了 27 条轨迹。
+**范围**　以下单帧对照和四臂结果是五项交付的主体。两帧状态、条件干预及 8 条轨迹
+拟合是独立补充项。额外积分对照 FIT-02 已停止，未产生可用结果。当前没有本轮在跑的任务。
 
-## 4. 最关键的发现：模型还不如"保持不动"
+## 当前决策
 
-32 窗口逐维导出，原始动作单位：
+**假设**　先验证原结构的动作生成能力，再判断触觉调制查询（H1）与逐轮重查询（H2）是否有益。
 
-| 臂 | horizon | 关节 RMSE | hold RMSE | 倍数 |
-|---|---|---:|---:|---:|
-| A | t+1 | 0.121 | 0.0047 | **25.7×** |
-| A | t+8 | 0.125 | 0.033 | 3.8× |
-| A | t+16 | 0.133 | 0.058 | 2.3× |
-| C | t+1 | 0.106 | 0.0047 | **22.5×** |
-| C | t+8 | 0.108 | 0.033 | 3.3× |
-| C | t+16 | 0.120 | 0.058 | 2.1× |
+**对照**　A 为 vision/fixed，B 为 vision/refresh，C 为 query/fixed，D 为 query/refresh。
+同一 174/22/22 划分、seed=0、bs=8、K=4、nfe=10。每臂训练 1,500 步，只覆盖
+27 条、11,907 个决策点，曝光顺序摘要 `38d7788f26eae7be`。每臂策略本体 17,499,657
+个可训练参数，加视频投影和位置嵌入为 18,041,865。四臂参数总数一致，梯度参与度不同。
 
-hold 的误差恰好等于需要产生的位移（`hold_rmse == motion_rms`）。R² 的分母是
-**绝对姿态的跨窗口方差**（~0.3），窗口内位移只有 0.005–0.06，所以复现平均姿态
-就能拿 0.73，完全不需要预测运动。**绝对动作 R² 不能当"策略有效"的证据。**
+**实测**　同一 22 条验证轨迹的 128 个窗口，窗口选择 seed=0，采样起点 0…7。
+关节 RMSE 先平均各起点的平方误差再开根号，动作按原始单位计分。
 
-## 5. 训练覆盖（已精确重放）
+| 方法 | t+1 | t+8 | t+16 | 整段 |
+|---|---:|---:|---:|---:|
+| 保持指令 `action[t]` | .00340 | .02417 | .04718 | .02912 |
+| 保持实测 `state[t]` | .03057 | .04823 | .06853 | .05113 |
+| 单帧状态 Ridge，匹配曝光 | .02737 | .04543 | .06557 | .04826 |
+| 两帧状态 Ridge，匹配曝光 | .01088 | .02185 | .03698 | .02475 |
+| A | .11990 | .12350 | .12738 | .12462 |
+| B | .18142 | .18313 | .18663 | .18529 |
+| C | .10604 | .11257 | .11606 | .11241 |
+| D | .20929 | .21078 | .21269 | .21461 |
 
-174 条训练轨迹、83,311 窗口、10,493 batch/epoch。1500 步 = 14.3% 个 epoch，
-实际访问 **27 条轨迹、11,907 个窗口**（≤ 1500×8=12,000），顺序哈希
-`38d7788f26eae7be`。四个 arm 用同一 seed，顺序完全一致。
+**解释**　原始动作 R² 比较跨窗口的姿态差异。t+1 关节位移极小，A、C 的 RMSE 仍为指令
+hold 的 35.24、31.17 倍，在 128 个窗口上按 8 次平均平方误差计分的 t+1 胜数均为 0。
+原策略直接看到当前实测本体、触觉与视频历史。指令 hold 另有当前目标，历史探针另有前一
+决策的实测状态。即使与单帧实测方法比较，A/C 也落后。保留 Looped DiT，暂缓机制主张。
 
-## 6. 哪些结果不能用
+**局限**　一个训练种子。2,000 次 episode 配对 bootstrap 仅反映验证轨迹重采样，
+保留重复抽中的全部窗口。八个高斯起点不能代替训练重复。策略评估只覆盖这 128 个验证窗口。
+旧 32 窗口逐维导出仅作冒烟检查。全量验证仅用于数值基线。未用 test，未做闭环。
+不得用 attention、敏感度、绝对 R² 或单个 loss 支持控制收益。
 
-- **不要用 action R² 作为性能证据**（见上）。
-- `delta_r2`（−1638…）与 `adjacent_diff_nmse`（360…）分母趋零，保留原值但不可解释。
-- 32 窗口的逐维结果只是 smoke；128 窗口才是诊断协议；完整验证集未跑。
-- 单训练种子，不能宣称统计显著性。
-- 注意力变化 ≠ 控制收益。
+**下一步**　五项任务到此收口。若继续研究，优先解决训练内动作拟合，再讨论 H1/H2 的机制贡献。
+本轮未实现 relative action。禁止改分母、改划分、加网络模块、恢复 VQ、扫描 K、复写旧权重。
 
-## 7. 工程现状
+## 已完成的诊断
 
-- 本地 `~/Workspace/IROS2027/tacloop`，HEAD `17d186b`（已推送）。
-- H20 `ubuntu@172.18.0.46`，代码在 `/Workspace_mount/tacloop/code2`（文件拷贝，非 git
-  检出），数据缓存 `/Workspace_mount/tacloop/cache_all`（218 个 npz），
-  checkpoint 在 `code2/runs/mech_{A,B,C,D}/policy.pt`，每个带 `manifest.json`。
-- V-JEPA 权重 `/Workspace_mount/tacloop/jepa`，用 `TACLOOP_JEPA_DIR` 指定。
-- 已知坑：`pkill -f` 会杀掉自己的 shell，用 `ps -eo pid,comm,args | awk` 定位再 kill；
-  H20 直连 huggingface.co 不通，需 `HF_ENDPOINT=https://hf-mirror.com`；
-  `nohup ... &` 会让 paramiko 的 `exec_command` 读超时，用 `setsid ... & disown`。
-
-## 8. 可以直接复用的东西
-
-| 物件 | 位置 | 用途 |
+| 台账 | 实测与解释 | 仍不能推出 |
 |---|---|---|
-| 四个 checkpoint | `code2/runs/mech_{A..D}/policy.pt` | 不要再训练即可做诊断 |
-| 配置与划分 | 同目录 `manifest.json` | 含 config hash、划分 sha256、参数量、seed、采样计划 |
-| 128 窗口评估 | `runs/mech_*/eval_val.json` | 已有 flow MSE / R² / 敏感度 |
-| 逐维导出 | `runs/mech_*/metrics_dim.json`、`/tmp/dim_A.json`、`/tmp/dim_C.json` | 关节/夹爪分解 |
-| 数据缓存 | `/Workspace_mount/tacloop/cache_all/*.npz` | 218 条，勿删 |
-| TacMind | `/Workspace_mount/tacloop/bench/TacMind-Bench` | precision/04、dynamic/00 已下载并验证 schema |
+| AUD-14 自检 | 旧版 20k 探针实际结束，旧队列的交换路径错误。已独立重跑并检查每项输出 | ROUND_DONE 本身不能证明执行成功 |
+| AUD-08 基线 | 单帧 8 维 state 或 16 维 proprio，匹配及全量训练 Ridge 都输给指令 hold | 单帧结果不能排除利用历史信息的捷径 |
+| AUD-15 状态历史 | 在 174 条训练轨迹中，164 条的关节实测最接近 7 或 8 帧前的指令。两帧 Ridge 在全验证 10,471 个窗口整段关节 RMSE 低于 hold 23.22%，夹爪高 26.71% | 实测滞后不能直接认定时间戳错误。保留 t+1 |
+| AUD-09 交换 | 八起点 t+1 八通道 MSE 中，A/C 换 refresh 增 156.5%/222.1%，B/D 换 fixed 降 9.9%/2.9% | 同权重切换有影响，仍有权重差异，不能分摊因果比例 |
+| AUD-10/11 干预 | C 比 A 的 t+1 关节 RMSE 低 11.56%，但 C 触觉 donor 的误差差值区间跨零，训练均值模板使整段八通道 MSE 降 4.50%。打乱视频使 A/C 误差上升 | H1 尚未证实。干预只有起点 0，均值模板含接触帧 |
+| AUD-12/13 分解 | A/C 整段关节 MSE 的偏移占 62.95%/66.55%，采样占 42.87%/41.00%。B/D 主要损失来自随初值变化的段内形状 | 偏移与采样项重叠。用未来真值消除偏移后 A/C 仍是 hold 整段 RMSE 的 2.60/2.23 倍 |
 
-## 9. 当前后台任务
+[策略误差图](figures/casr_diagnostics.png) · [历史状态对照图](figures/state_history.png) ·
+[六段式实验记录与区间](EXPERIMENTS.md) · [决策与待解问题](RESEARCH_ROADMAP.md)
 
-交接时请先确认：
+## 补充记录　FIT-01 已完成，主判据未通过
 
-```bash
-ssh ubuntu@172.18.0.46
-pgrep -af 'eval_baselines|run_read_mode_swap|audit_metrics'
-tail -5 /tmp/round.log
-```
+2026-12-15 12:20 UTC 本地 RTX 5090 启动。H20 另有任务，远端未启动 FIT。
+C 的 query/fixed 结构从头训练，绝对目标，限定 ep001、002、003、004、005、007、008、009，
+每轮 541 批，12 个完整 epoch，末步 6,492。只缓存冻结编码，重新计算可训练视频头。
+归一化和连续 AE 沿用 174 条训练轨迹。8 条都来自 LT 批次，不能代表全训练集。
+13:02 UTC 完成训练，权重摘要 `06abdbada747389b…`，峰值分配 14.53 GiB。
+参与更新的 79 个参数张量均完成 6,492 步，独立核算的归一化统计与权重文件一致。
+8 条轨迹的全部 4,291 个训练窗口的 t+1 关节 RMSE 为 .07649，是指令 hold 的 **23.18 倍**。
+8 条轨迹全部落后，同训练数据的单帧 Ridge 也优于策略。整段 RMSE .07814 对 .02789。
+逐窗偏移占整段关节 MSE 的 86.24%，事后去掉偏移仍有 .02899。仅跨窗全局偏差占 13.88%。
+这说明存在训练内误差，不能全归于泛化。单次固定预算失败不能排除架构在其他设置下拟合的可能。
 
-已排队的一轮（`/Workspace_mount/tacloop/run_round.sh`）：先 `eval_baselines.py`
-（hold + Ridge 基线），再 `run_read_mode_swap.sh`（A↔refresh、B↔fixed、C↔refresh、
-D↔fixed 的推理期交换）。输出 `/tmp/baselines_val.json` 与
-`runs/mech_*/eval_{fixed,refresh}.json`。**若未产出文件，说明未完成，不要当成已完成。**
+判据使用起点 0。训练内两个对照的 t+1 关节 RMSE 为实测保持 .0278338、同 8 条拟合的
+单帧 Ridge .0231716。训练内和验证各 128 窗口、各 8 个起点的 t+1 关节 RMSE 为
+.07875 和 .08380。三组预测的统一校验已通过，详见 `runs/diag_20261215/fit_local/fit_summary.json`。
 
-## 10. 下一步（按优先级）
+## 文件与复核
 
-1. **P0 基础动作生成能力**：先让模型超过 hold，再谈机制。当前证据指向"整段绝对
-   位置偏移 + 训练不足"，需要用 11.1 的误差分解与采样方差诊断确认。
-2. **P0 覆盖公平性**：1500 步只看 27 条轨迹。下一轮至少一个完整 epoch
-   （10,493 步），四个 arm 相同曝光量。
-3. **P1 H2**：读模式交换结果出来后，若 refresh 在"训练期即 refresh"的 checkpoint
-   上换成 fixed 也不变好，说明 H2 的失败是训练期造成的，不是推理期造成的。
-4. **P1 Relative Action**：只有当误差分解显示"整段偏移"占主导时才做；先做固定小样本
-   过拟合测试（能否把 8 条轨迹拟合到 hold 以下），再决定是否改学习目标。
-5. **P2 TacMind 接入**：schema 已核实（见 `docs/DATASETS.md`），适配器尚未完成。
+- 本地仓库为 `~/Workspace/IROS2027/tacloop`，有连字符的 `../tac-loop/work/d1/cache_all`
+  放本地 NPZ。接手时 `main` 和 `origin/main` 同为 `ab3a810`，本轮新增代码和文档在工作区。
+- H20 地址 `ubuntu@172.18.0.46`，代码 `/Workspace_mount/tacloop/code2` 为文件拷贝。
+  原始权重只在 H20 的 `code2/runs/mech_{A,B,C,D}/policy.pt`。本轮执行前后核对 SHA-256，
+  权重不变。原始 manifest、`eval_val.json` 和四份交换报告在本地 `runs/mech_*/` 也有副本。
+- H20 的 `code2/scripts` 保留原版本。第一次交换使用原 `scripts/run_read_mode_swap.sh`。
+  更新过的远端诊断脚本放在 `code2/runs/diag_20261215/scripts/`，通过摘要校验。
+  同步时需逐文件核对。旧 `train_policy.py` 与本地接手版本差异位于配置记录函数。
+- 诊断根目录 `runs/diag_20261215/` 在本地和 H20 都有。关键文件为 `baseline.{json,npz}`、
+  `{A,B,C,D}/{fixed,refresh}.{json,npz}`、`sampling_summary.json`、`int_{A,C}.{json,npz}`。
+  四臂原生起点 0 的预测摘要与旧评估逐位一致，交换关节和夹爪 RMSE 最大差 1.67×10⁻¹⁶。
+- 仅本地有 `state_history.{json,npz}`、`val_all_numeric/`、`fit_local/`。
+  FIT 权重路径为 `runs/overfit8_query_fixed_20261215/policy.pt`，配置 `2cd809d44f68c90e…`。
+  启动时的源码清单、工作区补丁、诊断源码快照、训练日志在 `fit_local/`。
+  所有 `runs/` 文件均由 Git 忽略。禁止提交数据、权重或凭据。
 
-## 11. 绝对不要再犯的历史错误
+## 此前的 FR3 交接注意事项
 
-1. 子类重写 `forward` 而丢掉 `slot_emb`（`BatchedFlowTransformer`）——现在只有一条构造路径。
-2. 零初始化门（`out_proj`、`casr.out`、AdaLN `ada`）会让梯度测试得出"参数没被用"的
-   假结论；测梯度前必须先把这些门打开。
-3. 用 `episode_splits()` 的名字和 `split_indices()` 的下标混用。
-4. 用 `np.isin` 做 episode bootstrap，会丢掉重复抽样次数。
-5. 用 action R² 判断模型好坏。
-6. 把 smoke（32 窗口）当作正式结果。
-7. 修改指标分母或裁剪负值来"改善"结果。
-
-## 12. 第一条命令
-
-```bash
-cd ~/Workspace/IROS2027/tacloop && git log --oneline -3 && \
-python scripts/check_forward.py && python -m pytest -q tests/
-```
-
-预期：`7/7 checks passed`，测试全绿。任何一项失败，先修再继续。
-
----
-
-## 13. 给下一位 Agent 的启动指令
-
-把下面整段复制到新会话即可开始：
-
-```
-你是 CASR 项目的接续 Agent。仓库 ~/Workspace/IROS2027/tacloop，
-远端 H20：ubuntu@172.18.0.46（代码 /Workspace_mount/tacloop/code2）。
-
-先按顺序读：README.md → docs/HANDOFF.md → AGENTS.md → docs/ARCHITECTURE.md
-→ docs/AUDIT_FINDINGS.md → docs/EXPERIMENTS.md。读完再动手，不要凭维度或名字猜语义。
-
-当前状态一句话：四个机制对照 checkpoint（A/C 是主要对照）已训完 1500 步，
-R² 看似 0.73–0.78，但两者都比"保持不动"差 20 倍以上，所以这批数字不能当性能证据；
-H1（触觉调制查询）只有很小的正向信号，H2（逐轮重查询）在当前预算下明确为负。
-
-接手后按此顺序：
-1. 跑 `git log --oneline -3`、`python scripts/check_forward.py`、`python -m pytest -q tests/`，
-   确认本地干净、7/7 通过、测试全绿；与 origin/main 的 HEAD 对齐。
-2. 登录 H20，确认后台任务：`pgrep -af 'eval_baselines|run_read_mode_swap|audit_metrics'`，
-   读 `/tmp/round.log`、`/tmp/baselines_val.json`、`runs/mech_*/eval_{fixed,refresh}.json`。
-   文件不存在就是没跑完，不要当成已完成。
-3. 补齐 P0：hold / hold-state / state-only Ridge（完整训练集与匹配曝光量两种）
-   在同一 128 窗口上的误差分解与 episode 级 paired bootstrap。
-
-硬性约束：不新增网络模块、不恢复 VQ、不做 K 扫描、不改指标分母、不改数据划分、
-不覆盖已有 checkpoint；单种子结果不得称显著；注意力变化不等于控制收益。
-任何结论必须写成"假设 → 对照 → 实测 → 解释 → 局限 → 下一步"。
-
-每完成一项就更新 docs/EXPERIMENTS.md 和 HANDOFF.md 的对应条目。
-```
-
-## 14. 本轮结束时的实际状态（留给下一位核对）
-
-- 本地 HEAD `17d186b`，`main` 与 `origin/main` 同步。
-- H20 的 `code2/` 是文件拷贝，**不是 git 检出**，没有 COMMIT 标记文件；
-  判断版本请用 `md5sum` 对照本地文件，或重新同步整目录。
-- 已下载：TacMind precision/04（10 tar）、dynamic/00（10 tar），
-  OpenViTac `Real_world/Xense/*`（只有 parquet，无视频）、`Simulation/Xense/insert_USB`、
-  `Real_world/GelSight_mini/{insert_USB,gear_assembly}`、`tactile-bench/tb_bottle_stand_up`（96 GB，已停）。
-- 未完成：TacMind `recog/03`（HF 429 限流中断）、OpenViTac GelSight 视频校验、
-  干预实验（脚本已就绪，未运行）、action 误差分解与采样方差诊断、relative action 分支。
+1. 先按本文开头的顺序阅读，再核对工作区与 `git log -3 --oneline`。
+   运行 `python scripts/check_forward.py` 和 `python -m pytest -q tests/`。
+   本地使用 lfpilot，缺 PyAV 可按[复现指南](REPRODUCIBILITY.md)补入已有安装。
+2. 查阅以上五项结果及台账，保留旧权重，不复写已有实验，不重排错误的旧队列。
+3. H1 尚未证实，H2 在当前预算下为负。相对动作继续暂缓。后续训练或改目标需另定任务。
+4. 外部数据状态见[数据文档](DATASETS.md)。仓库已有通用读取层，TacMind 真数据与训练管线
+   的端到端接入仍待验证。recog/03 曾遇 HF 429。OpenViTac 优先核验真实 GelSight mini
+   的视频和指令对齐，当前真实 Xense 副本缺视频。外部数据不混入本轮训练。
+5. 每完成一项同步更新本文和台账，按假设、对照、实测、解释、局限、下一步记录。

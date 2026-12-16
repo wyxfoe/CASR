@@ -1,134 +1,127 @@
 # CASR — Contact-conditioned Action-guided Spatiotemporal Retrieval
 
-用物理接触反馈，在**动作生成过程中**重新选择历史视频里的时空证据，用于接触密集的精细操作。
+研究接触反馈能否改变动作生成时对历史视频证据的选择，并改善机器人精细操作。
+投稿方向为 Machine Intelligence Research (MIR) 的视频理解特刊。
+此前 FR3 指定的五项工作均已完成。见[交付清单](docs/HANDOFF.md)和[实验台账](docs/EXPERIMENTS.md)。
 
-研究问题：*How can physical contact feedback guide the selection of task-relevant
-spatiotemporal visual evidence for fine-grained action generation?*
+## 当前进展 · 触觉是否需要进入视频查询
 
-投稿方向：Machine Intelligence Research (MIR)，特刊 *Multimodal Learning, Temporal
-Modeling, and Foundation Models for Video Understanding*。
+OpenViTac 三个任务各用 80 条示范训练、10 条独立轨迹验证。普通 FM-DiT 只用本体历史
+就能在三项任务上超过保持和匀速外推的 16 步关节预测。该结果使用未来实测状态做目标。
+拉抽屉的本体版单次闭环没有夹住把手，在 25 秒仿真时间后超时。
 
-## 1. 一句话现状
+[三任务、三个训练种子的对照](docs/EXPERIMENTS.md#sim-07)已完成。四层 FM-DiT
+保留直接触觉输入，再用触觉调制视频查询，Weight、Hardness、Pull Drawer 的关节
+RMSE 降幅分别为 −0.63%、+0.41%、+0.24%。三个任务的方向均随训练种子改变。
+[独立交换两条触觉通路](docs/EXPERIMENTS.md#sim-08)发现，预测主要依赖直接触觉。
+目前保留 Parallel 作为基线，循环仅作骨干消融。
 
-四个机制对照（A/C 为主）各训 1500 步。R² 看着有 0.73–0.78，但**两者都比"保持不动"
-差 20 倍以上**，所以这批数字只能用来比较臂之间的相对关系，不能当作"策略有效"的证据。
-详见 [docs/HANDOFF.md](docs/HANDOFF.md) 与 [docs/AUDIT_FINDINGS.md](docs/AUDIT_FINDINGS.md)。
+[局部闭环](docs/EXPERIMENTS.md#sim-09)中，两组从专家手里接过已提起物块后都出现滑落。
+接下来在独立的双布局分拣任务中交叉重量与目标盘位置，训练目标使用专家真实指令。
+详见[架构](docs/ARCHITECTURE.md)、[运行前设计](docs/RESEARCH_ROADMAP.md)、
+[检索对照图](docs/figures/casr_retrieval.png)和[复现指南](docs/REPRODUCIBILITY.md)。
 
-## 2. 两个假设
+[三任务的逐步关节与夹爪误差](docs/figures/openvitac_inputs.png) ·
+[48 步连续生成](docs/figures/openvitac_rollout.png) ·
+[拉抽屉各阶段](docs/figures/openvitac_drawer.png)
 
-- **H1 接触条件动作查询**：触觉调制动作侧查询，改善从视频记忆取到的证据 → 改善动作。
-  现状：有小而一致的正向信号（C 比 A 关节 RMSE 低约 12%），**未证实**。
-- **H2 逐轮重查询**：用更新后的隐状态重读视频，进一步提升。
-  现状：当前预算下**明确为负**（B/D 显著差于 A/C），待推理期交换实验区分是训练期还是推理期造成。
+## 此前的 FR3 研究判断
 
-## 3. 架构
+**假设**　H1 是触觉调制动作侧查询能改善预测。H2 是在一次速度场计算的共享循环中，
+使用更新后的动作隐状态逐轮重查视频，能带来额外收益。
+
+**对照**　四个原始 checkpoint 各训练 1,500 步，seed=0，K=4。以同一 22 条验证轨迹、
+128 个窗口、每窗 8 个配对高斯起点计算原始关节 RMSE。先对每次生成的平方误差取平均，
+再开根号。单帧和两帧 Ridge 都只接触原四臂见过的 27 条轨迹、11,907 个决策点。
+
+**实测**
+
+| 方法 | t+1 | t+8 | t+16 | 16 步整段 |
+|---|---:|---:|---:|---:|
+| 保持当前指令 | .00340 | .02417 | .04718 | .02912 |
+| 保持当前实测状态 | .03057 | .04823 | .06853 | .05113 |
+| 单帧状态 Ridge | .02737 | .04543 | .06557 | .04826 |
+| 两帧状态 Ridge | .01088 | .02185 | .03698 | .02475 |
+| A · vision/fixed | .11990 | .12350 | .12738 | .12462 |
+| B · vision/refresh | .18142 | .18313 | .18663 | .18529 |
+| C · query/fixed | .10604 | .11257 | .11606 | .11241 |
+| D · query/refresh | .20929 | .21078 | .21269 | .21461 |
+
+**解释**　C 在 t+1 的关节误差比 A 低 11.56%，仍是保持指令的 **31.17 倍**。
+C 的整段关节 MSE 中，偏移占 66.55%，随采样起点变化的部分占 41.00%，两项重叠。
+用未来真值事后消除偏移，剩余整段 RMSE 仍是保持指令的 2.23 倍。
+绝对动作 R² 主要衡量跨窗口姿态差异，不能据此认定学到了运动。
+
+- **H1 未获证实。** A 的触觉替换逐位无效。C 的输出随触觉变化，但替换成其他窗口的
+  触觉后，误差差值区间跨零。训练均值触觉模板反而使 C 的整段八通道 MSE 降低 4.50%。
+- **H2 在当前预算下为负。** A/C 改用 refresh 推理明显变差，B/D 改回 fixed 仅小幅恢复。
+  推理方式影响误差，权重间的差距也依然存在。交换实验不足以认定优化困难或查询漂移。
+
+**局限**　八个采样起点共享一个训练种子。策略只直接获得当前实测本体和视频、触觉历史。
+保持指令额外获得 `action[t]`，两帧 Ridge 额外获得 `state[t−8]`。单帧线性探针仍优于策略。
+仅数值基线扩展到了完整验证集，未使用测试集。离线误差与注意力变化都不能证明闭环收益。
+
+**下一步**　先解决训练内拟合问题。FIT-01 用原始绝对动作目标在固定 8 条轨迹上训练 12 个 epoch，
+终步全 4,291 个训练窗口、起点 0 的 t+1 关节 RMSE 为 .07649，对应指令 hold 为 .00330。
+8 条轨迹都未通过。暂缓相对目标与逐轮重查询的创新主张。见[研究路线](docs/RESEARCH_ROADMAP.md)。
+
+![策略与基线、交叉读模式及误差构成](docs/figures/casr_diagnostics.png)
+
+[查看实测状态时间关系与完整验证集两帧探针](docs/figures/state_history.png)
+
+## 真实前向路径
 
 ```mermaid
 flowchart TB
     V["双视角视频 32 帧"] --> J["冻结 V-JEPA 2 ViT-L"]
-    J --> P["可训练 Linear + cam/time/space 嵌入"]
-    P --> M["视频记忆 512×512"]
-    T["双指触觉 32 帧"] --> E["连续 Temporal AE（冻结）"]
-    E --> Z["触觉 token 16×512"]
-    A["带噪动作"] --> H["in_proj + slot_emb → H"]
-    H --> C1["C_h = Attn(H, Z, Z)"]
-    Z --> C1
-    C1 --> Q["Q = LN(H + C_h)"]
-    Q --> C2["C_v = Attn(Q, M, M)"]
-    M --> C2
-    C2 --> U["H ← H + C_v"]
-    U --> B["3 个共享 DiT block（循环 4 轮）"]
-    B --> H
-    U --> O["速度场 → flow matching"]
-    O --> ACT["16 步动作块"]
+    J --> P["投影与相机、时间、空间嵌入"]
+    P --> M["视频记忆 M · 512 × 512"]
+    T["双指触觉 32 帧"] --> E["冻结连续 Temporal AE"]
+    E --> Z["触觉 Z · 16 × 512"]
+    A["带噪动作与槽位嵌入"] --> H["初始隐状态 H0"]
+    H --> Q["查询来源 · fixed 取 H0，refresh 取当前 H"]
+    Q --> R["CASR · query 融合用触觉调制查询"]
+    Z --> R
+    M --> R
+    H --> U["当前 H 加入读取结果"]
+    R --> U
+    S["当前本体与流时间"] --> B["3 个共享 DiT 块"]
+    U --> B
+    B --> F["更新后的 H"]
+    F -->|下一轮| Q
+    F -->|下一轮| U
+    F -->|第 4 轮结束| O["归一化与输出投影得到速度场"]
+    O --> I["中点积分与逆归一化"]
+    I --> ACT["16 步绝对动作"]
 ```
 
-`fusion` 决定触觉走哪条路：`vision`（完全不进）、`parallel`（只作残差）、
-`query`（进查询）、`hybrid`（两者）。`read_mode` 决定查询是否每轮更新：
-`fixed`（始终用 H0）、`refresh`（用更新后的 H）、`reuse`（只读一次）。
-在 eval 且无 dropout 时 `fixed` 与 `reuse` 数值等价（已验证差 0.0）。
+`vision` 关闭触觉到输出的所有通路。`query` 只让触觉参与视频查询。
+`parallel` 和 `hybrid` 为其他可选融合方式。`fixed` 和 `reuse` 在本配置的评估模式数值等价。
+每次采样做 10 个中点积分步，共调用速度网络 20 次。每次调用有 4 轮共享循环。
+真实构造、冻结缓存和参数口径见[架构说明](docs/ARCHITECTURE.md)。
 
-模块与文件：`tacloop/video_memory.py`、`tactile_tokenizer.py`、`casr.py`、
-`looped_dit.py`、`policy.py`、`normalization.py`、`data.py`、`splits.py`。
-详见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
+## 数据与复现
 
-## 4. 推荐配置
-
-K=4（3 个共享 block，等效 12 层），nfe=10（每次采样 20 次网络调用），
-dim=512，heads=8，16 动作槽，连续触觉 AE，冻结 V-JEPA 2，训练期 z-score 归一化
-（统计量只来自训练集，随 checkpoint 保存）。
-
-## 5. 数据
-
-真实数据：218 条单任务轨迹（滴管抓取插入），30 Hz，LeRobot v2.1 → npz 缓存，
-按 episode 划分 174/22/22。字段与语义见 [docs/DATASETS.md](docs/DATASETS.md)。
-
-外部 Benchmark：TacMind（precision/04、dynamic/00 已下载并核实 schema）、
-OpenViTac（`Real_world/Xense/*` 只有 parquet 无视频；`Real_world/GelSight_mini/*`
-有视频+动作）。状态见 [docs/DATASETS.md](docs/DATASETS.md)。
-
-## 6. 关键结果（务必连起来读）
-
-| 臂 | fusion/read | Flow MSE | R²@1 | R²@16 | 关节 RMSE@1 | hold RMSE@1 |
-|---|---|---|---:|---:|---:|---:|
-| A | vision/fixed | 0.521 | 0.735 | 0.711 | 0.121 | 0.0047 |
-| B | vision/refresh | 0.855 | 0.361 | 0.377 | — | — |
-| C | query/fixed | 0.510 | 0.778 | 0.746 | 0.106 | 0.0047 |
-| D | query/refresh | 0.994 | 0.106 | 0.166 | — | — |
-
-128 窗口评估（A/B/C/D），32 窗口逐维导出（A/C）。hold 的误差恰等于要产生的位移。
-
-## 7. 已验证 / 未验证
-
-已验证：单条 forward 路径与 slot_emb 梯度；样本独立性；checkpoint roundtrip；
-fixed≡reuse；四臂同划分同 seed 同参数；训练实际覆盖 27 条轨迹 / 11,907 窗口。
-未验证：策略能否超过 hold（当前不能）；触觉是否改善预测；H1/H2 的最终判定；
-TacMind 上的任何训练结果。
-
-## 8. 最小可执行命令
+主数据为 218 条 FR3 多阶段长任务轨迹，标称 30 Hz。按 episode 固定划分 174/22/22。
+目标为 `action[t+1:t+17]`，含 7 个关节目标和 1 个夹爪开度指令。外部数据独立管理。
+[字段与外部数据](docs/DATASETS.md) · [复现指南](docs/REPRODUCIBILITY.md)
 
 ```bash
-conda activate tacloop            # torch 2.7.0+cu128
-python scripts/check_forward.py   # 7/7
-python -m pytest -q tests/        # 指标与适配层测试
-
-# 训练一个臂
-python scripts/train_policy.py --cache '<glob>' --tok runs/tactile_ae_v3.pt \
-  --n_loops 4 --fusion query --read_mode fixed --steps 1500 --bs 8 --seed 0 --name mech_C
-
-# 确定性评估
-python scripts/eval_policy.py --ckpt runs/mech_C/policy.pt --cache '<glob>' --split val --windows 128
-
-# 逐维导出
-python scripts/audit_metrics.py --ckpt runs/mech_C/policy.pt --cache '<glob>' --windows 32 --json dim.json
+cd ~/Workspace/IROS2027/tacloop
+python scripts/check_forward.py
+python -m pytest -q tests/
 ```
 
-完整环境见 [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md)。
+已有诊断产物时，可在本地从逐窗预测重算全套采样统计，无需载入 GPU 权重。
+下列输出路径必须未被占用。
 
-## 9. 当前最重要的三个问题
+```bash
+python scripts/summarize_sampling.py --root runs/diag_20261215 --runs runs \
+  --json runs/diag_20261215/recomputed_summary.json
+```
 
-1. 为什么 R² 0.73 却打不过 hold？是整段位置偏移、轨迹抖动、时间趋势没学到，
-   还是采样噪声过大？
-2. H2 的负结果来自训练（refresh 难优化）还是推理（查询漂移）？
-3. 现有数据能否体现触觉的作用，还是必须换到 TacMind 这类触觉有判别信息的任务？
+接手时 Git 基线为 `ab3a810`。H20 的 `code2/` 是独立文件拷贝。
+权重、逐窗数组和运行报告留在 Git 忽略的 `runs/` 下。仅克隆仓库无法重算这些实验。
 
-## 10. 下一步
-
-- **P0** 误差分解 + 采样方差 + hold/hold-state/Ridge 基线（同一 128 窗口）。
-- **P0** 覆盖公平性：至少 1 个完整 epoch（10,493 步）。
-- **P1** 读模式交换与触觉/视频干预实验（脚本已就绪）。
-- **P1** 若"整段偏移"占主导，做 relative action 分支并先过拟合小样本。
-- **P2** TacMind 适配器与 smoke training。
-
-## 11. 文档索引
-
-[AGENTS.md](AGENTS.md)（工作规范）· [docs/HANDOFF.md](docs/HANDOFF.md)（交接）·
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) ·
-[docs/RESEARCH_ROADMAP.md](docs/RESEARCH_ROADMAP.md) · [docs/DATASETS.md](docs/DATASETS.md) ·
-[docs/AUDIT_FINDINGS.md](docs/AUDIT_FINDINGS.md) · [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) ·
-[docs/BENCHMARK_AUDIT.md](docs/BENCHMARK_AUDIT.md) · [docs/BENCHMARK_PLAN.md](docs/BENCHMARK_PLAN.md)
-
-## 12. 版本
-
-代码 `17d186b`（`main` == `origin/main`）。本 README 与之一致；若代码前进，
-请同步更新本节与 [docs/HANDOFF.md](docs/HANDOFF.md)。
+[Agent 规范](AGENTS.md) · [审计与历史问题](docs/AUDIT_FINDINGS.md) ·
+[外部数据审计](docs/BENCHMARK_AUDIT.md) · [外部实验计划](docs/BENCHMARK_PLAN.md)

@@ -157,6 +157,8 @@ class EpisodeMemoryCache:
         self.rows = {}
         self.pending = {}
         self.hits = self.misses = 0
+        self.frozen_batches = {}
+        self.frozen_limit = 0
 
     @torch.no_grad()
     def _encode(self, cams):
@@ -229,22 +231,35 @@ def batches(dataset, groups, batch_size, shuffle=False, generator=None):
             ])
 
 
-def encode_conditioning(tokenizer, video, dataset, batch, device, smoke_video=False):
+def encode_conditioning(tokenizer, video, dataset, batch, device, smoke_video=False, *,
+                        frozen_batches=None, frozen_limit=0):
+    """Optionally retain frozen, full-precision tensors for repeated batches in this run only."""
+    key = None
+    if frozen_batches is not None and frozen_limit > 0 and not smoke_video:
+        key = tuple(zip(batch["episode"], batch["t"].tolist()))
+        if key in frozen_batches:
+            tokens, pooled = frozen_batches[key]
+            # Re-project every time so gradients and optimizer updates stay live.
+            return tokens, video.project(pooled)
     tactile = batch["tactile"].to(device)
     tokens = tokenizer.encode_tactile(tactile)
     if smoke_video:
         pooled = torch.randn(len(batch["t"]), video.n_tok, video.raw_dim, device=device)
     else:
-        # Online: frozen JEPA -> trainable projection, every step. No disk cache.
+        # Online by default. Cache misses use exactly the same batch and encoder precision.
         cams = torch.stack([dataset.camera_window(e, int(t))
                             for e, t in zip(batch["episode"], batch["t"])]).to(device)
         pooled = video.encode_pooled(cams)
+    if key is not None and len(frozen_batches) < frozen_limit:
+        frozen_batches[key] = (tokens.detach(), pooled.detach())
     return tokens, video.project(pooled)
 
 
 def batch_loss(policy, tokenizer, cache, dataset, batch, print_shapes=False):
     device = cache.device
-    tokens, memory = encode_conditioning(tokenizer, cache.model, dataset, batch, device, cache.smoke_video)
+    tokens, memory = encode_conditioning(
+        tokenizer, cache.model, dataset, batch, device, cache.smoke_video,
+        frozen_batches=cache.frozen_batches, frozen_limit=cache.frozen_limit)
     proprio, action = batch["proprio"].to(device), batch["action"].to(device)
     with torch.autocast(device.type, dtype=cache.amp_dtype, enabled=cache.amp_dtype is not None):
         loss = policy.compute_loss(action, tokens, memory, proprio)
@@ -415,6 +430,8 @@ def main():
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT,
                         help=f"checkpoint filename or path inside the run directory (default {DEFAULT_OUT})")
     parser.add_argument("--episodes-train", type=int, help="limit to the first N training episodes")
+    parser.add_argument("--frozen-batch-cache", type=int, default=argparse.SUPPRESS,
+                        help="keep up to N frozen batches on device for repeated epochs (default off)")
     parser.add_argument("--n_loops", type=int, default=4, help="transformer loop count")
     parser.add_argument("--fusion", default="hybrid", choices=list(FUSION_MODES),
                         help="which tactile relations are active (default hybrid)")
@@ -426,6 +443,8 @@ def main():
                              "that checkpoint is a VQ one)")
     parser.add_argument("--smoke", action="store_true", help="run 20 steps on two episodes with shape logging")
     args = parser.parse_args()
+    if getattr(args, "frozen_batch_cache", 0) < 0:
+        parser.error("--frozen-batch-cache must be nonnegative")
     requested_args = argument_dict(args)
     if args.smoke:
         args.steps = 20
@@ -525,6 +544,7 @@ def main():
                              f"train a tokenizer in the mode you want instead of relabelling this one")
         print(f"tactile mode {'vq' if ckpt_vq else 'continuous AE'} (from checkpoint)", flush=True)
         cache = EpisodeMemoryCache(args.mem_cache, device, amp_dtype, smoke_video)
+        cache.frozen_limit = getattr(args, "frozen_batch_cache", 0)
         stack.callback(cache.flush)
         policy = build_policy(norm, policy_kwargs).to(device)
         optimizer = torch.optim.AdamW(
@@ -539,6 +559,7 @@ def main():
             manifest = {
                 "name": args.name, "config_hash": config_hash, "args": requested_args,
                 "effective_args": config["args"], "git": config["git"], "splits": config["splits"],
+                "sampling": config["sampling"],
                 "used_episodes": config["used_episodes"], "tokenizer_sha256": config["tokenizer_sha256"],
                 "policy_kwargs": policy_kwargs, "fusion": args.fusion, "read_mode": args.read_mode,
                 "n_loops": args.n_loops, "parameters": counts, "seed": args.seed, "start_time": start_time,
@@ -593,6 +614,8 @@ def main():
 
         if args.smoke:
             print(f"smoke complete | video cache hits {cache.hits}, misses {cache.misses}", flush=True)
+        if cache.frozen_limit:
+            print(f"Frozen batches retained {len(cache.frozen_batches)}/{cache.frozen_limit}", flush=True)
         if device.type == "cuda":
             print(f"peak GPU memory allocated {torch.cuda.max_memory_allocated() / 2**30:.2f} GiB", flush=True)
 

@@ -1,12 +1,28 @@
 # 数据集
 
-## 1. 真实数据（主数据）
+## OpenViTac 短时仿真独立实验
+
+数据来自 [FVL-Lab/OpenViTac 的仿真 GelSight mini](https://huggingface.co/datasets/FVL-Lab/OpenViTac/tree/bf745956dbbf249dc37cf422063d40e13fb57421/Simulation/GelSight_mini)。
+Pull Drawer、Hardness Classify 和 Weight Classify 各 100 条，依次为
+24,454、14,062、14,146 帧，60 Hz，平均 4.08、2.34、2.36 秒。下载校验通过 300 个
+Parquet、15 个元数据文件和 1,200 段视频。下载脚本校验 Git 文件对象或 LFS SHA-256。
+原始记录没有动作列，见[官方数据说明](https://huggingface.co/datasets/FVL-Lab/OpenViTac/blob/main/Simulation/GelSight_mini/pull_drawer/README.md)。
+参考[官方转换代码](https://github.com/FVL-Repo/OpenViTac/blob/1bf4d29a91eb52406919f4f6cd1e54e4e379e441/examples/training/openpi_runtime/examples/UniVTAC/convert_sim_to_lerobot.py#L770-L789)，
+取下一实测状态作为绝对目标。保留发布版的归一化开度，采用完整未来窗口，不复制末帧目标。
+数据按任务独立，沿用 `split_names`。测试分区仅做文件和字段完整性检查，不提取特征或打分。
+原项目的连续 AE 权重用于特征提取，训练集参考图和尺度按仿真任务重新计算，未混入真实轨迹。
+
+## 1. 真实数据（FR3）
 
 来源：`/home/sia/Workspace/IROS2027/lt_lerobot_v21`（20 条）+ `long_lerobot_v21`（198 条），
-原始 HDF5 在 `lt/` 与 `long/`。全部是**同一条任务**（抓取滴管并插入），30 Hz。
+原始 HDF5 在 `lt/` 与 `long/`。两批 `meta/tasks.jsonl` 是同一条多阶段任务，
+包含开瓶、滴管取液并滴到纱布、归还滴管和转移纱布。LeRobot `timestamp` 使用标称 30 Hz，
+精确采集时间需回到 Parquet 的 `source_timestamp`。
 
 转换脚本：`/home/sia/Workspace/IROS2027/tac-loop/work/d1/cache_lerobot.py`
-（LeRobot parquet → `np.savez`，非压缩，便于 memmap）。
+（LeRobot parquet → 每轨迹 NPZ）。本机成员为 ZIP_DEFLATED，H20 为 ZIP_STORED。
+218 个文件的成员长度及 CRC 在两端一致。两种 NPZ 均不能依赖 `np.load` 直接映射成员。
+数值基线仅读取小型数组，图像使用重叠窗口顺序读取。
 
 缓存：`/Workspace_mount/tacloop/cache_all/ep*.npz`，218 条。
 
@@ -14,17 +30,23 @@
 |---|---|---|---|
 | `cams` | (n, 2, 256, 256, 3) | uint8 | 双视角 |
 | `tactile` | (n, 2, 224, 128) | uint8 | 双指灰度 |
-| `state` | (n, 8) | float32 | 关节相关状态，范围约 [-2.7, 2.7] |
+| `state` | (n, 8) | float32 | 7 个跟随臂实测关节量 + 实测夹爪开度 |
 | `pose` | (n, 6) | float32 | pose[3] 为偏航角，弧度，±π 跳变 |
 | `grip` | (n,) | float32 | **0–9000**，标度远大于其它通道 |
 | `action` | (n, 8) | float32 | 绝对关节目标，a[7]∈[0,1] 为夹爪 |
 | `wrench` | (n, ·) | float32 | 诊断用，不作为输入 |
 | `timestamp`, `valid` | (n,) | | 时间戳与有效性 |
 
-**动作语义**：绝对目标关节位置（不是增量、不是测量值），`action[t]` 是执行后进入
-下一帧的指令。当前管线取 `action[t+1 : t+17]` 为 16 步块，`action_now = action[t]`。
-`state` 与 `action` 同坐标系、同单位，但**是否完全同义尚未逐通道核实**——
-这是本轮遗留项，核实前不要构建 "Hold-state" 基线。
+**动作语义**　当前管线取 `action[t+1 : t+17]` 为 16 步块，`action_now = action[t]`。
+`state[t]` 是跟随臂 7 个实测关节量和实测夹爪开度，`action[t]` 是同帧主手关节目标和夹爪开度指令。
+两批 LeRobot 的 `meta/info.json` 都依次标注 joint_1…joint_7、gripper_open_fraction。
+开度 0 闭合、1 张开。2026-12-15 在训练集 9,262 + 74,049 个决策点核实，
+`state[:,7]` 与 `clip(1-grip/10000,0,1)` 最大绝对差 2.98e-8，同帧 8 通道实测与指令
+相关系数在两批数据均大于 0.98，且逐通道 RMSE 均非零。源字段见两批数据的 README 与缓存脚本。
+hold-state 直接重复 `state[t,:8]`，hold 重复 `action[t]`，两者有不同的信息条件。
+原策略只接收本体、触觉和视频观测，没有直接接收当前目标指令。
+训练集 174 条中有 164 条的实测关节与 7 或 8 帧前的指令 RMSE 最低，见台账 AUD-15。
+这项对齐诊断包含跟随动态和采集时序，尚不足以推断时间戳错误。标签仍使用 t+1。
 
 **触觉语义**：marker 式光学传感器，静态花纹的空间标准差约为时间标准差的 6 倍。
 训练集参考模板 `rest` 是**全部训练帧的均值**（包含接触状态），不是无接触标定。
@@ -43,7 +65,7 @@ std 下限 1e-3，随 checkpoint 保存。旧 checkpoint 缺该字段会显式�
 
 ## 4. TacMind（外部）
 
-HF：`JiaxinShi/TacMind-Bench`。已下载 `releases/gsmini/hdf5/precision/04` 与
+数据源为 `JiaxinShi/TacMind-Bench`。已下载 `releases/gsmini/hdf5/precision/04` 与
 `dynamic/00`，各 10 个 `episodes-NNN-MMM.tar`，每个 tar 含 10 条 HDF5。
 
 单条 HDF5 结构（两任务一致）：
@@ -65,7 +87,9 @@ data/demo_i/obs/gsmini_*_force_w, gsmini_contact_time
 
 差异：采样 20 Hz（我们 30 Hz）、夹爪标度 [0,1] vs [-1,1]、proprio 9 维 vs 我们的 15 维。
 
-`recog/03` 因 HF 429 限流未下载完成。
+`recog/03` 因 HF 429 限流未下载完成。仓库内已有 `tacloop/datasets/tacmind.py` 读取层，
+接受 `tacmind.recording.v2` 的分块 H.264 流。`encoded` 字段名本身不能确定编码格式，
+接入前应检查本地文件的 `format`、索引和真实解码帧。读取层单测不代表策略训练已打通。
 
 ## 5. OpenViTac（外部）
 
@@ -75,7 +99,7 @@ data/demo_i/obs/gsmini_*_force_w, gsmini_contact_time
 |---|---:|---:|---|
 | `Real_world/Xense/insert_USB` | 300 | 0 | 有 `action[7]`，**无任何图像列**，不可用于视频检索 |
 | `Simulation/Xense/insert_USB` | 100 | 600 | 有视频，但 `dataset_metadata.json` 中 `"action": null` |
-| `Real_world/GelSight_mini/insert_USB` | 299 | 1196 | 视频 + 动作都有，可用 |
+| `Real_world/GelSight_mini/insert_USB` | 299 | 1196 | 视频和动作存在，仍需解码与对齐核验 |
 | `Real_world/GelSight_mini/gear_assembly` | 200 | 800 | 同上 |
 
 `tactile-bench/tb_bottle_stand_up` 下载到 96 GB 后停止（单条 HDF5 约 1 GB）。
@@ -85,16 +109,22 @@ data/demo_i/obs/gsmini_*_force_w, gsmini_contact_time
 - 触觉参考模板含接触状态，不是无接触标定，涉及"无接触"条件的实验必须标注这一点。
 - TacMind 的 task/phase 标注、力信息是**诊断字段**，不得作为策略输入。
 - 不同数据集不得混合训练；语义不同的通道不得靠"维度相同"合并。
-- 现有 218 条是同任务相似轨迹，存在本体捷径：state 线性预测动作 R² 曾测得 0.988@t+1。
+- 旧 20k 本体探针 R²@1 为 0.988，使用 16 维输入，仍落后于指令 hold。单帧与两帧实测状态
+  的结论不同，后者在 t+8、t+16 关节上超过了 hold。见台账 AUD-08 和 AUD-15。
 
 ## 7. 检查命令
 
 ```bash
-python scripts/inspect_dataset.py --cache '<glob>'      # 基本字段与统计
+# 外部数据传单个已解出的 HDF5 或 Parquet 文件路径
+python scripts/inspect_dataset.py schema "$EPISODE_FILE"
+
+# 主数据的本地 NPZ
 python - <<'PY'
 import numpy as np, glob
-f = sorted(glob.glob('<cache>/*.npz'))[0]
-with np.load(f) as z:
-    print({k: (z[k].shape, z[k].dtype) for k in z.files})
+f = sorted(glob.glob('../tac-loop/work/d1/cache_all/ep*.npz'))[0]
+with np.load(f, allow_pickle=False) as z:
+    for k in ('action', 'state', 'pose', 'grip', 'timestamp'):
+        a = z[k]
+        print(k, a.shape, a.dtype)
 PY
 ```

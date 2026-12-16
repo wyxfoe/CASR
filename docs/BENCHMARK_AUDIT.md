@@ -1,5 +1,11 @@
 # CASR benchmark audit
 
+> **Local snapshot update, 2026-12-15.** The review below records release metadata and
+> earlier priorities. The downloaded real Xense USB copy has 300 Parquet files and zero
+> MP4s. Its video paths cannot currently support the proposed retrieval experiment.
+> Real GelSight mini USB and gear have both commands and video files. Verify decoding
+> and control alignment before use. See the [local inventory](DATASETS.md).
+
 The best first closed-loop candidate is **TacMind GSmini Precision 04**. Its release documents pre-action observations and joint targets, and its official evaluator consumes physical joint targets. **OpenViTac real Xense USB** is the first real-data candidate. It records seven controller commands and needs a separate action head. **OpenViTac simulation Xense USB** declares no action column in the released schema. **tactile-bench** documents measured joint state and expert phases and does not list command labels. Keep both in observation analysis until physical file headers have been checked.
 
 ## Evidence and scope

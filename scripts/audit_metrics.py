@@ -13,7 +13,8 @@ import numpy as np, torch
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scripts.eval_policy import evaluate_windows, held_out_windows
+from scripts.action_diagnostics import save_arrays, save_json, window_metadata
+from scripts.eval_policy import evaluate_windows, held_out_windows, prediction_hash
 from scripts.train_policy import (DIM, RAW_DIM, FrozenTactileTokenizer, encode_conditioning,
                                   load_policy, load_video_head)
 from tacloop.data import DEFAULT_CACHE, EpisodeDataset
@@ -52,6 +53,8 @@ def main():
     ap.add_argument("--json", type=Path)
     ap.add_argument("--dump", type=Path, help="save per-window pred/target/anchor as npz")
     args = ap.parse_args()
+    if any(p and p.exists() for p in (args.json, args.dump)):
+        ap.error("Output exists, choose fresh paths")
 
     ckpt = torch.load(args.ckpt, map_location="cpu", weights_only=True)
     policy = load_policy(ckpt)
@@ -82,16 +85,14 @@ def main():
         results = evaluate_windows(policy, dataset, groups, args.bs, device, amp,
                                    args.seed, conditioning, intervene=False)
 
-    pred = np.stack([r["prediction"].double().numpy() for r in results.values()])
-    true = np.stack([r["target"].double().numpy() for r in results.values()])
-    anchor = np.stack([r["anchor"].double().numpy() for r in results.values()])
-    if args.dump:
-        keys = sorted(results)
-        np.savez(args.dump, pred=pred, true=true, anchor=anchor,
-                 episode=np.array([k[0] for k in keys]),
-                 t=np.array([k[1] for k in keys]))
+    keys = sorted(results)
+    pred, true, anchor = (np.stack([results[key][field].double().numpy() for key in keys])
+                          for field in ("prediction", "target", "anchor"))
+    save_arrays(args.dump, pred=pred, true=true, anchor=anchor,
+                episode=np.array([k[0] for k in keys]), t=np.array([k[1] for k in keys]))
 
-    report = {"ckpt": str(args.ckpt), "split": args.split, "windows": len(results),
+    report = {"ckpt": str(args.ckpt), "split": args.split, **window_metadata(keys, true, anchor),
+              "seed": args.seed, "prediction_sha256": prediction_hash(results),
               "read_mode": policy.model.read_mode, "fusion": policy.model.casr.fusion,
               "channels": NAMES, "horizons": {}}
     for horizon in (1, 8, 16):
@@ -106,10 +107,9 @@ def main():
         report["horizons"][horizon] = {"joints": grouped(s, 0, 7),
                                        "gripper": grouped(s, 7, 8),
                                        "per_dim": per_dim}
-    text = json.dumps(report, indent=2)
-    print(text)
+    save_json(args.json, report)
     if args.json:
-        args.json.write_text(text + "\n")
+        print(json.dumps(report, indent=2))
 
 
 if __name__ == "__main__":
