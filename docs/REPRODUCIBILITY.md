@@ -1,5 +1,32 @@
 # 复现指南
 
+## SIM-12 和 FR3-01
+
+先完成 SIM-10/11，保留原始缓存及所有原始模型。以下命令中的输出名用于空目录。
+首次干预重放与原预测偏离，`report_01` 不作证据。第二次循环组的遮蔽钩子与模型位置参数
+重复，`report_02` 也不纳入。修正后使用原训练评估路径，保持 1e-6 重放容差。
+新训练的 `git` 是基准提交，运行时工作区源码以各自哈希为准。
+
+```bash
+PY=/home/sia/miniforge3/envs/lfpilot/bin/python
+X=runs/openvitac_20261215/crossed/weight_v1
+G="$X/models/components_1217"
+"$PY" scripts/train_casr_crossed.py --root "$X" --name components_1217 --study
+"$PY" scripts/report_casr_components.py --root "$G" --out "$G/report_03" --probe
+F=runs/fr3_subtasks_20261217
+"$PY" scripts/fr3_subtasks.py index --out "$F"
+"$PY" scripts/fr3_subtasks.py extract --out "$F"
+"$PY" scripts/train_fr3_subtasks.py --root "$F" --name dit02 --rev 931c75582c521d01ce11aa6d609219f6622f540b --modes parallel hybrid query state vision touch
+"$PY" scripts/report_fr3_subtasks.py --root "$F" --name dit02 --out "$F/dit_report"
+```
+
+首次 `dit01` 在开盖训练期间退出 143，目录保留，全部排除。另开 `dit02` 从头训练。
+H20 单独复制同一份 `segments.csv`、`index.json` 及 `features` 数组和完整校验清单，
+保留同一策略源码、AE 和原始 RoboVerse 依赖。设置对应的 `TACLOOP_JEPA_DIR`。
+用 `--name loops01 --modes query loop_fixed loop_refresh` 同机重训三组并在汇总时传入
+相同的模式列表。训练前核验冻结特征的完整性，验证噪声由轨迹、决策点和 draw 确定。
+训练种子为 0、1、2，采样种子为 0、1、2、3，评估不读取 test。
+
 ## 1. 位置
 
 | 内容 | 本地 | 远端 H20 |

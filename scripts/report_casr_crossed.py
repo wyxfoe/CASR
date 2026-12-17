@@ -10,7 +10,7 @@ import numpy as np
 from action_diagnostics import save_json
 from casr_crossed_data import STEPS, read_features
 from openvitac_fm import scores, sha
-from train_casr_crossed import CASES, SITES, MODES, CONTROLS, SEEDS, first_score, direction, trial_plan
+from train_casr_crossed import CASES, SITES, MODES, CONTROLS, SEEDS, first_score, direction, trial_plan, verify_plan
 
 
 def crossed_interval(m, seed=142):
@@ -23,12 +23,11 @@ def crossed_interval(m, seed=142):
                 crossed_ci95=np.quantile(boot,[.025,.975]).tolist())
 
 
-def verified_run(base, spec, bank, site, mode, seed, objective):
+def verified_run(base, spec, bank, site, mode, seed, objective, cache=None):
     path = base/f"{site}_{mode}_s{seed}"
     manifest = json.loads((path/"manifest.json").read_text())
-    expected = trial_plan(spec,base/"cache",site,mode,seed,False,objective)
-    if any(manifest[key] != val for key,val in expected.items()):
-        raise ValueError(f"unmatched protocol at {path}")
+    expected = trial_plan(spec,cache or base/"cache",site,mode,seed,False,objective)
+    verify_plan(manifest,expected)
     done = json.loads((path/"completed.json").read_text())
     for k in ("manifest.json","policy.pt","eval_val.json","metrics_dim.json","val.npz"):
         if sha(path/k) != done["sha256"][k]:

@@ -32,6 +32,12 @@ DRAWS = 4
 BATCH = 128
 MIDPOINT = 10
 CASES = ("native", "query", "residual", "touch", "video", "proprio")
+LOOP_SITES = ("loop_fixed", "loop_refresh")
+# Within a quartet independently vary zero time, shared noise and interaction MSE.
+# Also cross time with iid draws to separate the effect of just grouping scenes.
+COMPONENTS = ("iid_zero", "group100", "group110", "group000", "group001",
+              "group010", "group011", "group101")
+ORIGINAL_TRAINER = "7b441b0efcdaca0f4f5b9335399b1efa1dd8e01abb04b2a36fcad6b8aa17a93c"
 
 
 def bind(parts, site, z, mem, *, query=None):
@@ -68,6 +74,12 @@ def conditioning(model, site, features, idx, case):
     query = None
     if case in ("residual","query"):
         query = toc[other_mass if case == "query" else idx].float()
+    if site in LOOP_SITES:
+        # The existing K=4 model is query-only. There is no direct tactile branch.
+        z = res if query is None else query
+        def velocity(x, tau, global_cond):
+            return model["net"](x,tau,z,mem,global_cond)
+        return c,velocity
     return c,bind(model,site,res,mem,query=query)
 
 
@@ -108,17 +120,50 @@ def sources():
     return out
 
 
+def switches(objective):
+    """Return quartet sampling, zero-time, shared Gaussian, interaction penalty."""
+    if objective == "fm":
+        return False,False,False,False
+    if objective == "iid_zero":
+        return False,True,False,False
+    if objective == "factorial":
+        return True,True,True,True
+    if objective not in COMPONENTS:
+        raise ValueError("invalid training objective")
+    return (True, *(v=="1" for v in objective[-3:]))
+
+
 def trial_plan(spec, cache, site, mode, seed, pilot, objective="fm", fit_long=False):
     cfg = dict(site=site, mode=mode, seed=seed, batch=BATCH, steps=600 if pilot and not fit_long else 2500,
                objective=objective,
                lr=2e-4, midpoint=MIDPOINT, draws=DRAWS, pilot=pilot, horizon=HORIZON)
+    if site in LOOP_SITES:
+        if mode != "query":
+            raise ValueError("loop control uses the original K=4 query-only backbone")
+        cfg.update(loops=4, read_mode=site.split("_")[1])
+    sampling = "half handoffs, half uniform later windows, streams seed+1000/2000/3000"
+    if objective == "factorial":
+        sampling += ", 32 handoffs paired at tau=0"
+    elif objective != "fm":
+        sampling += ", first 32 handoffs: quartet,zero,share,interaction=" + str(switches(objective))
     return dict(config=cfg, config_sha256=digest(cfg), split=spec["split"],
                 split_sha256=spec["split_sha256"], data_sha256=spec["data_sha256"],
                 feature_sha256=sha(cache/"complete.json"), train=spec["train"], seed=seed,
                 source_sha256=sources(), target="actual 60 Hz expert commands at +1 through +16",
-                sampling=("half handoffs, half uniform later windows, streams seed+1000/2000/3000"
-                          + (", 32 handoffs paired at tau=0" if objective=="factorial" else "")),
+                sampling=sampling,
                 evaluation="noise 0-3 shared within geometry at matching decision, paired across arms")
+
+
+def verify_plan(manifest, plan):
+    """Accept only the pinned pre-ablation trainer for legacy SIM-10/11 reports."""
+    expected = dict(plan)
+    key = "scripts/train_casr_crossed.py"
+    if (plan["config"]["objective"] in ("fm","factorial") and
+            plan["config"]["site"] in SITES and
+            manifest["source_sha256"].get(key) == ORIGINAL_TRAINER):
+        expected["source_sha256"] = {**plan["source_sha256"],key:ORIGINAL_TRAINER}
+    if any(manifest[k] != v for k,v in expected.items()):
+        raise ValueError("training manifest differs from the expected protocol")
 
 
 def first_and_later(ntrain, generator, dev):
@@ -136,14 +181,18 @@ def cross_component(error):
     return (e[:,0,0] - e[:,0,1] - e[:,1,0] + e[:,1,1]) * .25
 
 
-def pair_origins(idx, eps, tau):
-    """Pair the first quarter of the batch. Other handoffs and later windows stay uniform."""
+def pair_origins(idx, eps, tau, objective="factorial"):
+    """Change only the requested factors. Draw counts and RNG streams never change."""
+    group,zero,share,penalty = switches(objective)
     n = BATCH // 4
-    scene = idx[:n:4] // PER_GROUP
-    idx[:n] = (scene[:,None]*PER_GROUP + torch.arange(4,device=idx.device)*STEPS).flatten()
-    eps[:n] = eps[:n:4].repeat_interleave(4,dim=0)
-    tau[:n] = 0
-    return n
+    if group:
+        scene = idx[:n:4] // PER_GROUP
+        idx[:n] = (scene[:,None]*PER_GROUP + torch.arange(4,device=idx.device)*STEPS).flatten()
+    if share:
+        eps[:n] = eps[:n:4].repeat_interleave(4,dim=0)
+    if zero:
+        tau[:n] = 0
+    return n if penalty else 0
 
 
 def factorial_loss(velocity, c, target, eps, tau, n):
@@ -188,9 +237,10 @@ def evaluate(model, site, inputs, y, norm, start, end, out, pilot):
         complete[follow.cpu().numpy()] = np.concatenate(future)
         allsteps.append(complete)
     preds = {k:np.stack(v) for k,v in preds.items()}
-    if not model["casr"].uses_tactile_query:
+    casr = model["net"].casr if site in LOOP_SITES else model["casr"]
+    if not casr.uses_tactile_query:
         np.testing.assert_array_equal(preds["native"],preds["query"])
-    if not model["casr"].uses_tactile_residual:
+    if not casr.uses_tactile_residual:
         np.testing.assert_array_equal(preds["native"],preds["residual"])
         np.testing.assert_array_equal(preds["query"],preds["touch"])
     target = ref[::STEPS]
@@ -215,8 +265,7 @@ def train(out, plan, spec, bank, dev):
     label = "train8" if pilot else "val"
     if out.exists():
         old = json.loads((out/"manifest.json").read_text())
-        if any(v != old[k] for k,v in plan.items()):
-            raise ValueError(f"conflicting run {out}")
+        verify_plan(old,plan)
         complete = json.loads((out/"completed.json").read_text())
         for k,v in complete["sha256"].items():
             if sha(out/k) != v:
@@ -229,7 +278,9 @@ def train(out, plan, spec, bank, dev):
     np.random.seed(seed)
     torch.manual_seed(seed)
     stats = statistics(bank["condition"][:ntrain],bank["target"][:ntrain])
-    model = build_readout(mode,32,dev)
+    model = build_readout("loop" if site in LOOP_SITES else mode,32,dev)
+    if site in LOOP_SITES:
+        model["net"].read_mode = cfg["read_mode"]
     nparams = sum(p.numel() for p in model.parameters())
     revision = subprocess.check_output(["git","rev-parse","HEAD"], cwd=ROOT,text=True).strip()
     out.mkdir(exist_ok=False,parents=True)
@@ -256,13 +307,11 @@ def train(out, plan, spec, bank, dev):
             idx = first_and_later(ntrain,rng,dev)
             eps = torch.randn((BATCH,HORIZON,8),generator=rz,device=dev)
             tau = torch.rand(BATCH,device=dev,generator=rt)
-            paired = cfg["objective"] == "factorial"
-            if paired:
-                n = pair_origins(idx,eps,tau)
+            n = pair_origins(idx,eps,tau,cfg["objective"])
             opt.zero_grad(set_to_none=True)
             with torch.autocast("cuda",dtype=torch.bfloat16):
                 c,vel = conditioning(model,site,inputs,idx,"native")
-                value = (factorial_loss(vel,c,y[idx],eps,tau,n) if paired
+                value = (factorial_loss(vel,c,y[idx],eps,tau,n) if n
                          else loss(vel,c,y[idx],eps,tau))
             value.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(),1.)
@@ -298,8 +347,10 @@ def main():
     parser.add_argument("--name",required=True)
     parser.add_argument("--pilot",action="store_true",help="training-only feasibility, first 8 groups")
     parser.add_argument("--fit-long",action="store_true",help="use the full 2500 steps in the train-only pilot")
-    parser.add_argument("--objective",choices=("fm","factorial"),default="fm")
-    parser.add_argument("--sites",choices=SITES,nargs="+",default=SITES)
+    parser.add_argument("--objective",choices=("fm","factorial")+COMPONENTS,default="fm")
+    parser.add_argument("--sites",choices=SITES+LOOP_SITES,nargs="+",default=SITES)
+    parser.add_argument("--study",action="store_true",
+                        help="3-seed SIM-12 grid, including missing baseline and K=4 controls")
     parser.add_argument("--modes",choices=MODES+CONTROLS,nargs="+",default=MODES)
     parser.add_argument("--seeds",choices=SEEDS,nargs="+",type=int)
     parser.add_argument("--device",default="cuda:0")
@@ -315,6 +366,27 @@ def main():
     torch.set_float32_matmul_precision("high")
     torch.set_num_threads(3)
     base = a.root/"models"/a.name
+    if a.study:
+        if a.pilot or a.seeds or a.objective != "fm" or a.sites != SITES or a.modes != MODES:
+            parser.error("the study has a fixed protocol")
+        cache = a.root/"models"/"factorial"/"cache"
+        spec,bank = read_features(cache,False)
+        # Existing SIM-10/11 runs are read and verified, never copied or replaced.
+        for objective in ("factorial","fm")+COMPONENTS:
+            for seed in SEEDS:
+                sites = SITES + (LOOP_SITES if objective=="factorial" else ())
+                for site in sites:
+                    modes = ("query",) if site in LOOP_SITES else MODES+("query",)
+                    for mode in modes:
+                        plan = trial_plan(spec,cache,site,mode,seed,False,objective)
+                        legacy = a.root/"models"/objective/f"{site}_{mode}_s{seed}"
+                        path = (legacy if objective in ("fm","factorial") and legacy.is_dir()
+                                else base/objective/legacy.name)
+                        print("Condition",objective,path,flush=True)
+                        train(path,plan,spec,bank,dev)
+                        gc.collect()
+                        torch.cuda.empty_cache()
+        return
     cache = base/"cache"
     if not cache.exists():
         prepare(a.root,cache,a.pilot,dev)

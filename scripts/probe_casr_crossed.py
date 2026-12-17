@@ -20,7 +20,7 @@ from casr_crossed_data import STEPS, read_features
 from openvitac_fm import sample, sha
 from openvitac_readout import build_readout
 from train_casr_crossed import (DRAWS, MIDPOINT, SEEDS, bind, eval_noise, first_score,
-                                trial_plan)
+                                trial_plan, verify_plan)
 
 CASES = ("native","key","value","both","mask_goal","mask_foil","mask_both")
 
@@ -54,6 +54,10 @@ def intervene(casr, other_memory, side, case):
             if case == "mask_both":
                 mask = mask & plate_mask(1-side)
             def apply_mask(module,args,kwargs):
+                if len(args) >= 4:  # LoopedFlowTransformer passes mem_mask positionally.
+                    if args[3] is not None:
+                        raise ValueError("unexpected pre-existing mask in crossed control")
+                    return (*args[:3],mask,*args[4:]),kwargs
                 return args,dict(kwargs,mem_mask=mask)
             handles.append(casr.register_forward_pre_hook(apply_mask,with_kwargs=True))
         yield
@@ -114,10 +118,9 @@ def one(base, spec, bank, mode, seed, pilot, dev):
             raise ValueError(f"changed run {run} {k}")
     manifest = json.loads((run/"manifest.json").read_text())
     plan = trial_plan(spec,base/"cache","input",mode,seed,pilot,"factorial",pilot)
-    if any(manifest[k] != v for k,v in plan.items()):
-        raise ValueError(f"protocol conflict at {run}")
+    verify_plan(manifest,plan)
     ck = torch.load(run/"policy.pt",map_location="cpu",weights_only=True)
-    if (ck["config"] != manifest["config"] or ck["code"] != plan["source_sha256"] or
+    if (ck["config"] != manifest["config"] or ck["code"] != manifest["source_sha256"] or
             ck["feature_sha256"] != plan["feature_sha256"]):
         raise ValueError("unexpected model")
     net = build_readout(mode,32,dev)

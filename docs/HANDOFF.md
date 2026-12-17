@@ -1,5 +1,14 @@
 # CASR 研究交接
 
+2026-12-17 新进展见[训练条件及真机四段计划](CASR_SUBTASK_PLAN.md)和实验台账 SIM-12。
+仿真 159 次新增训练已结束，原 27 个对照按哈希复用。真机帧索引和特征在
+`runs/fr3_subtasks_20261217`，仿真补充在
+`runs/openvitac_20261215/crossed/weight_v1/models/components_1217`。
+真机的当前主干为四层普通 FM-DiT，第一层后读出，另做 K=4 Query 的两种循环对照。
+均用绝对目标和 8,000 步，每种子独立训练。只报告通过输出及协议校验的结果。
+仅使用 `dit02` 和 H20 的 `loops01`，排除中断的 dit01。SIM-12 干预使用 report_03。
+仿真触觉比较另存 `runs/openvitac_20261215/vq_multitask_v1`，不更换 FR3 冻结触觉模型。
+
 更新至 2026-12-16。按 README → 本文 → AGENTS → ARCHITECTURE → AUDIT_FINDINGS →
 EXPERIMENTS 阅读。实验定义和负结果见[台账](EXPERIMENTS.md)，命令见[复现指南](REPRODUCIBILITY.md)。
 
