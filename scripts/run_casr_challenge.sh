@@ -13,6 +13,7 @@ mkdir -p "$base"
 cd "$root/OpenViTac"
 case "$action" in
   collect) file=collect_casr_challenge; out="$base/expert" ;;
+  recover) file=recover_casr_challenge; out="$base/expert" ;;
   takeover)
     file=takeover_casr
     out="$base/takeover"
@@ -28,5 +29,5 @@ OMNI_KIT_ACCEPT_EULA=YES HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS
     .venv/bin/python -u "$project/scripts/$file.py" --out "$out" "$@" > "$log" 2>&1 || {
         tail -n 30 "$log"; exit 1
     }
-if [[ "$action" == collect ]]; then test -s "$out/complete.json"; fi
+if [[ "$action" != takeover ]]; then test -s "$out/complete.json"; fi
 grep '^FINISHED' "$log"
