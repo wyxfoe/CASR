@@ -18,6 +18,18 @@ from train_casr_crossed import CASES, DRAWS, first_score, verify_plan
 from train_codes_crossed import (READOUTS, crossed_data, new_views, transfer_plan)
 
 
+def check_structural_nulls(data, mode):
+    """Assert only equalities implied by disabled paths at inference."""
+    if mode not in ('hybrid','parallel','query','vision'):
+        raise ValueError(mode)
+    if mode in ('parallel','vision'):
+        np.testing.assert_array_equal(data['native'],data['query'])
+        np.testing.assert_array_equal(data['touch'],data['residual'])
+    if mode in ('query','vision'):
+        np.testing.assert_array_equal(data['native'],data['residual'])
+        np.testing.assert_array_equal(data['touch'],data['query'])
+
+
 def load_custom(folder,expected,target):
     m = json.loads((folder/'manifest.json').read_text())
     verify_plan(m,expected)
@@ -39,9 +51,7 @@ def load_custom(folder,expected,target):
             raise ValueError('unexpected shape')
         for key,val in first_score(data[case],data['target']).items():
             np.testing.assert_allclose(record['first'][case][key],val,atol=1e-8,rtol=1e-8)
-    bypass = 'query' if m['config']['mode']=='parallel' else 'residual'
-    np.testing.assert_array_equal(data['native'],data[bypass])
-    np.testing.assert_array_equal(data['touch'],data['residual' if bypass=='query' else 'query'])
+    check_structural_nulls(data,m['config']['mode'])
     np.testing.assert_allclose(data['video'],data['native'][:,np.arange(len(data['target']))^2],
                                rtol=1e-5,atol=1e-5)
     return data,m,complete['sha256']['policy.pt']

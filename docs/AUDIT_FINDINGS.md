@@ -16,6 +16,12 @@ masses at handoff. We count a geometry only once across the copied layouts.
 The public simulations provide future states. The controlled layout benchmark
 and FR3 provide expert commands. Keep these endpoints separate.
 
+**SIM-14.** The first Hybrid report hit a structural-null assertion that
+belonged to Query. Both paths are live in Hybrid. We restricted these
+equalities to the disabled paths in Vision, Query and Parallel, added a
+regression test and reran the report on the unchanged weights. The native
+replay tolerance remains 1e-6. No failed report enters the release.
+
 **SIM-07 through SIM-10.** In the released sorting videos, plate locations
 are fixed. A class-to-side rule can solve the direction choice without reading
 the location. In the live Weight task, the unused block also rests on a

@@ -196,3 +196,135 @@ keys and values separately breaks their usual correspondence, and
 contextual video tokens can carry information from other regions.
 The experiments establish dependence on remembered layout without
 establishing reliable localization of the goal plate.
+
+\subsection{Training conditions and tactile representations}
+\label{sec:casr-codes}
+
+\paragraph{Training components.}
+We isolated three interventions in matched geometry quartets. These were
+sampling at flow time zero, sharing Gaussian noise, and penalizing the
+interaction component of the joint velocity errors. The query-only
+model reading after the first conditioned block solved 72 of 72 layout
+pairs with all three components. Removing noise sharing reduced this
+to 34 pairs. Removing the time intervention or the penalty reduced it
+to zero. Parallel and Hybrid each retained 72 pairs without noise
+sharing and 48 without the penalty. With the original tactile encoder,
+using four shared rounds with a fixed query source gave 0.903 mrad.
+Refreshing the source at each round gave 0.803 mrad. Both solved all
+pairs, which share just three validation geometries.
+
+\paragraph{Task sharing.}
+We paired a continuous tactile autoencoder (AE) with a VQ-VAE using
+64 code vectors. Both models shared an 800-update warm start, including
+the optimizer state, followed by 2,200 updates on identical windows.
+Each finger provides eight 64-dimensional vectors from 32 frames.
+Nearest-neighbor assignment changes only the tactile input to the
+policy. The Gaussian action initialization and continuous flow
+objective stay fixed.
+
+We trained the same policy on every nonempty subset of the three
+released simulation tasks. Each task contributed 48 examples per
+update for 8,000 updates. The policy received a three-dimensional task
+indicator, without weight, hardness, or layout labels. The same
+three-task tactile encoder was frozen across policy subsets within a
+seed and representation. We computed joint RMSE for each policy and
+task, averaged the two eligible task pairs for the two-task condition,
+and averaged equally across tasks.
+
+\begin{table}[t]
+\centering
+\caption{Mean joint RMSE in mrad on future measured states.
+Intervals for VQ minus AE use 2,000 paired seed and episode resamples.}
+\label{tab:casr-count}
+\small
+\begin{tabular}{crrrc}
+\hline
+Tasks & AE & VQ & Difference & 95\% interval \\
+\hline
+1 & 5.857 & 6.220 & 0.363 & $[0.162,0.574]$ \\
+2 & 5.756 & 6.182 & 0.426 & $[0.166,0.696]$ \\
+3 & 5.607 & 6.086 & 0.479 & $[0.287,0.670]$ \\
+\hline
+\end{tabular}
+\end{table}
+
+The gap changed by 0.116 mrad $[-0.059,0.276]$ from one to three
+tasks (Table~\ref{tab:casr-count}). The task set was fixed and the
+total batch grew with the number of tasks. Weight sorting accounted
+for most of the three-task difference. Replacing VQ outputs by the
+same encoder's vectors before assignment and retraining the policy
+yielded 5.551 mrad. Post-hoc quantization of AE vectors yielded
+6.173 mrad. These results favor continuous vectors in this setting.
+
+\begin{table}[t]
+\centering
+\caption{Transfer to crossed expert commands. Each count is the number
+of correctly matched layout pairs out of 72. Fixed and Refresh use four
+shared rounds. The last column is Query RMSE in mrad.}
+\label{tab:casr-transfer}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\hline
+Representation & Query & Parallel & Fixed & Refresh & RMSE \\
+\hline
+Continuous AE & 72 & 72 & 72 & 72 & 0.828 \\
+AE, post-hoc codes & 59 & 65 & 55 & 68 & 9.061 \\
+VQ before assignment & 71 & 72 & 72 & 72 & 2.591 \\
+VQ after assignment & 19 & 17 & 46 & 49 & 18.076 \\
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph{Path isolation.}
+The first conditioned block provides the action queries in the
+non-looped models in Table~\ref{tab:casr-transfer}. With the simulation
+AE, substituting opposite-mass touch or opposite-layout video in Query
+reduced paired accuracy from 72/72 to 0/72. Swapping proprioception
+retained 72/72. With Hybrid, substituting query touch alone retained
+72/72, while substituting direct touch gave 0/72. The corresponding
+changes in joint MSE were 0.0007 and 874.55 mrad$^2$. A visual
+control with proprioception solved 0/72 pairs.
+
+On the released tasks, three-task Hybrid minus Parallel RMSE was
+$0.045$ mrad $[-0.043,0.128]$. Substituting only query touch changed
+Hybrid RMSE by $-0.003$ mrad $[-0.010,0.006]$. Substituting only
+direct touch changed it by $1.325$ mrad $[1.143,1.507]$. Here donors
+were matched by proprioceptive history within the same task. Together
+these interventions support retrieval through the tactile query,
+while its incremental value alongside a direct residual remains
+uncertain.
+
+\subsection{Four offline FR3 subtasks}
+We segmented episodes after splitting, using tool position and gripper
+events. All 32 observation frames and 16 future commands lie inside
+one segment. We fitted a separate model for each subtask, yielding
+79,082 training and 10,003 validation windows across the four tasks.
+Offline event boundaries were excluded from the model inputs.
+
+\begin{table}[t]
+\centering
+\caption{FR3 command RMSE in mrad. Vision and Query use the RTX 5090
+cohort. Fixed and Refresh use the H20 cohort. Differences are
+evaluated only within a device.}
+\label{tab:casr-fr3}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\hline
+Subtask & Ridge & Vision & Query & Fixed & Refresh \\
+\hline
+Cap removal & 25.030 & 25.988 & 26.116 & 26.387 & 26.272 \\
+Dropper insertion & 14.103 & 15.977 & 15.917 & 16.019 & 16.077 \\
+Dispense and return & 12.403 & 14.253 & 14.742 & 14.620 & 14.383 \\
+Gauze placement & 19.351 & 19.269 & 19.487 & 19.484 & 19.466 \\
+\hline
+\end{tabular}
+\end{table}
+
+Query improved on Vision only at dropper insertion, by $0.38\%$
+$[-1.22\%,1.80\%]$. Its joint error exceeded that of a matched
+proprioceptive history Ridge probe on all four subtasks. Intervals
+for the effect of refreshing the query crossed zero on all four
+subtasks. These validation results cannot establish physical success,
+the amount of transferred liquid, or autonomous phase switching.

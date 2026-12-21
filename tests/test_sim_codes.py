@@ -11,12 +11,27 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from casr_crossed_data import STEPS
 from openvitac_fm import TASKS
 from recode_crossed import local_codes
+from report_codes_crossed import check_structural_nulls
 from report_sim_codes import Paired, aggregate, describe, errors, grid, usage
 from sim_touch_codes import (BS, SEEDS, code_stats, draws, encode, expand_tokens,
                              history_index, make_model, tactile_batch, token_positions)
 from train_codes_crossed import collision
 from train_sim_codes import SERIES, augment, cases, minibatch, streams, tag
 from scripts.train_policy import FrozenTactileTokenizer
+
+
+def test_ablation_checks_apply_only_to_disabled_paths():
+    a,b = np.array([1.]),np.array([2.])
+    paths = dict(native=a,query=b,residual=b,touch=a+b)
+    check_structural_nulls(paths,'hybrid')
+    for mode in ('vision','parallel','query'):
+        with pytest.raises(AssertionError):
+            check_structural_nulls(paths,mode)
+    check_structural_nulls({**paths,'touch':b,'query':a},'parallel')
+    check_structural_nulls({**paths,'touch':b,'residual':a},'query')
+    check_structural_nulls(dict.fromkeys(paths,a),'vision')
+    with pytest.raises(ValueError):
+        check_structural_nulls(paths,'unknown')
 
 
 def test_causal_and_episode_local_history():

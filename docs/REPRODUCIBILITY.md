@@ -1,5 +1,44 @@
 # 复现指南
 
+## SIM-13 和 SIM-14 · 触觉表示与多任务
+
+先复现下方 SIM-12，保留双布局原始记录、factorial 特征、已有对照和
+`report_03`。公开仿真三项任务的 `data` 与 `cache_v1` 沿用原划分。
+每项训练均固定最终步，目录名对应一份实验，不覆盖已有权重。
+
+```bash
+PY=/home/sia/miniforge3/envs/lfpilot/bin/python
+S=runs/openvitac_20261215
+F=runs/fr3_subtasks_20261217
+N=vq_multitask_v1
+O="$S/$N"
+"$PY" scripts/sim_touch_codes.py --root "$S" --name "$N"
+"$PY" scripts/train_sim_codes.py --root "$S" --name "$N"
+"$PY" scripts/train_sim_specialists.py --root "$S" --name "$N"
+"$PY" scripts/report_sim_codes.py --root "$S" --name "$N" --specialists --out "$O/policy_report"
+"$PY" scripts/train_codes_crossed.py --root "$S" --name "$N"
+"$PY" scripts/recode_crossed.py --root "$S" --name "$N"
+"$PY" scripts/report_codes_crossed.py --root "$S" --name "$N" --with-recode --out "$O/crossed_report"
+"$PY" scripts/train_sim_paths.py --root "$S" --name "$N"
+"$PY" scripts/report_sim_paths.py --root "$S" --name "$N" --out "$O/path_report"
+"$PY" scripts/export_casr_studies.py --sim "$S" --fr3 "$F" --out "$O/paper"
+```
+
+只有已发布的汇总数据时，可用以下命令重新渲染本批图表和中文报告。
+图形使用 Matplotlib 和 NumPy，中文字体使用 Droid Sans Fallback。
+简报正文针对本批实验撰写，换数据需同时更新正文。
+
+```bash
+python scripts/export_casr_studies.py --data docs/results/casr_studies/data --out runs/casr_replot
+```
+
+原始三任务编码器共 12 对。训练后记录 `plan.json` 和 `completed.json` 的输入、源码、
+种子、预算与产物摘要。策略用相同的每任务随机流，初始动作是 16×8 标准高斯。
+主比较包括 87 个独立拟合，专用编码器共享策略另加 6 个。双布局编码迁移 48 个，
+目标域重拟合码心 18 个，另复用 12 个已有模型。SIM-14 加入 6 个公开任务 Hybrid、
+6 个双布局 Hybrid 和 3 个双布局 Vision，复用已有 Parallel。切勿将重复核验或不同
+推理干预计为额外的训练种子。运行时每个源文件的 SHA-256 比工作区基准提交更精确。
+
 ## SIM-12 和 FR3-01
 
 先完成 SIM-10/11，保留原始缓存及所有原始模型。以下命令中的输出名用于空目录。
@@ -26,6 +65,11 @@ H20 单独复制同一份 `segments.csv`、`index.json` 及 `features` 数组和
 用 `--name loops01 --modes query loop_fixed loop_refresh` 同机重训三组并在汇总时传入
 相同的模式列表。训练前核验冻结特征的完整性，验证噪声由轨迹、决策点和 draw 确定。
 训练种子为 0、1、2，采样种子为 0、1、2、3，评估不读取 test。
+
+```bash
+"$PY" scripts/train_fr3_subtasks.py --root "$F" --name loops01 --rev 931c75582c521d01ce11aa6d609219f6622f540b --modes query loop_fixed loop_refresh
+"$PY" scripts/report_fr3_subtasks.py --root "$F" --name loops01 --modes query loop_fixed loop_refresh --out "$F/loop_report"
+```
 
 ## 1. 位置
 
