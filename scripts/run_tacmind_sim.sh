@@ -23,6 +23,11 @@ source "$sim/setup_conda_env.sh"
 set -u
 cd "$base/TacMind"
 export PYTHONPATH="$PWD:$PYTHONPATH"
+# The Conda base interpreter's ICU needs the matching libstdc++ before Kit loads the system one.
+cpp="$(dirname "$(dirname "$(realpath "$py")")")/lib/libstdc++.so.6"
+if [[ -f "$cpp" ]]; then export LD_PRELOAD="$cpp${LD_PRELOAD:+:$LD_PRELOAD}"; fi
+# Keep scene geometry resident, as in the local OpenViTac headless configuration.
+kit=(--kit_args "--/rtx/hydra/geometrystreaming/enabled=false --/crashreporter/enabled=false")
 [[ "$(git rev-parse HEAD)" == c32136505ccd13ff919e7bb9623d27617e1466b2 ]]
 case "$action" in
     replay)
@@ -34,7 +39,7 @@ case "$action" in
                 dynamic/00) file="$path/dynamic0_seed1200000.hdf5" ;;
             esac
             "$py" -u -m benchmark.expert.replay "$file" --headless --device cuda:0 \
-                --report "$out/$key.json" "$@" > "$out/$key.log" 2>&1 || {
+                --report "$out/$key.json" "${kit[@]}" "$@" > "$out/$key.log" 2>&1 || {
                 tail -n 24 "$out/$key.log"
                 exit 1
             }
@@ -47,7 +52,7 @@ case "$action" in
         if [[ "$action" == preview ]]; then flags+=(--preview); fi
         "$py" -u "$project/scripts/eval_tacmind.py" --root "$base" --out "$out" \
             --worker "${CASR_WORKER_PYTHON:-/home/sia/miniforge3/envs/lfpilot/bin/python}" \
-            --headless --device cuda:0 "${flags[@]}" "$@" > "$out.log" 2>&1 || {
+            --headless --device cuda:0 "${kit[@]}" "${flags[@]}" "$@" > "$out.log" 2>&1 || {
             tail -n 32 "$out.log"
             exit 1
         }

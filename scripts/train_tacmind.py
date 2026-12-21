@@ -14,7 +14,7 @@ import torch
 
 from action_diagnostics import save_arrays, save_json
 from openvitac_fm import ROOT, digest, loss, sample, scores, sha, statistics
-from openvitac_readout import build_readout
+from openvitac_readout import bind_velocity, build_readout
 from tacmind_features import H, MODES, TASKS, VIEWS, check_catalog, load_spec, require
 from train_casr_crossed import bind, sources
 from scripts.eval_policy import window_seed
@@ -104,6 +104,14 @@ def cases(mode):
     return common
 
 
+def readout(model, touch, video, query=None):
+    mem = project(model['memory'],video)
+    if 'casr' not in model:
+        require(query is None, "loop control only supports full tactile input")
+        return bind_velocity(model,touch,mem)
+    return bind(model,'block1',touch,mem,query=query)
+
+
 def velocity(model, bank, ix, case):
     local = ix-bank['nt']
     matched = bank['donor'][local]
@@ -114,17 +122,17 @@ def velocity(model, bank, ix, case):
     query = None
     if case in ('query_only','direct_only'):
         query = z[matched if case=='query_only' else ix].float()
-    return bind(model,'block1',residual,project(model['memory'],v),query=query)
+    return readout(model,residual,v,query=query)
 
 
 @torch.inference_mode()
-def evaluate(model, mode, bank, out):
+def evaluate(model, mode, bank, out, view):
     model.eval()
     c,nt,norm = bank['c'],bank['nt'],bank['norm']
     target = bank['ref']['target']
     metrics = {k:scores(bank['ref'][k],target) for k in ('hold_state','ridge')}
     predictions = {}
-    for case in cases(mode):
+    for case in cases(mode) if view == 'full' else [view]:
         chunks = []
         for ix in torch.arange(nt,len(c),device=c.device).split(192):
             flow = velocity(model,bank,ix,case)
@@ -143,9 +151,11 @@ def main():
     p.add_argument('--root',type=Path,required=True)
     p.add_argument('--cache',type=Path,required=True)
     p.add_argument('--task',choices=TASKS,required=True)
-    p.add_argument('--mode',choices=MODES,required=True)
+    p.add_argument('--mode',choices=(*MODES,"loop"),required=True)
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--seed',type=int,default=0)
+    p.add_argument('--seeds',type=int,nargs='+')
+    p.add_argument('--views',choices=VIEWS,nargs='+',default=['full'])
     p.add_argument('--steps',type=int,default=8000)
     a = p.parse_args()
     if a.steps < 500 or a.steps % 500:
@@ -153,9 +163,24 @@ def main():
     dev = torch.device('cuda:0')
     torch.set_num_threads(3)
     torch.set_float32_matmul_precision('high')
-    out = a.out/a.task/f"{a.mode}_s{a.seed}"
-    require(not out.exists(),f"output exists {out}")
     b = load_bank(a.cache,a.root,a.task,dev)
+    for view in a.views:
+        if view != 'full':
+            from tacmind_history import training_view
+            b['train_video'] = training_view(a.root,a.task,view,b,a.cache,dev)
+        else:
+            b['train_video'] = b['full']
+        for seed in a.seeds or [a.seed]:
+            a.seed = seed
+            train_one(a,b,dev,view)
+        del b['train_video']
+
+
+def train_one(a,b,dev,view):
+    out = a.out/a.task/f"{a.mode}_s{a.seed}"
+    if view != 'full':
+        out = a.out/view/a.task/f"{a.mode}_s{a.seed}"
+    require(not out.exists(),f"output exists {out}")
     random.seed(a.seed)
     np.random.seed(a.seed)
     torch.manual_seed(a.seed)
@@ -166,7 +191,11 @@ def main():
                objective="flow matching", target="physical commands at t through t+15",
                condition_dim=36,site="block1",axis="7 arm joints and continuous gripper",
                horizon=H,action_offset=0,draws=DRAWS,midpoint=MIDPOINT,history=32,
-               execution=4,clipping="official simulator only")
+               execution=4,clipping="official simulator only",train_view=view)
+    if a.mode == 'loop':
+        cfg['site'] = 'loop_fixed'
+    if view != 'full':
+        cfg['history_sha256'] = [sha(a.root/'temporal_v1'/a.task/f'shard{i}'/'complete.json') for i in (0,1)]
     plan = dict(config=cfg,config_sha256=digest(cfg),git=rev,source_sha256=versions(),seed=a.seed,
                 split_sha256=check_catalog(a.root,a.task)['split_sha256'],
                 cache_sha256=sha(a.cache/a.task/'complete.json'),params=sum(p.numel() for p in model.parameters()),
@@ -193,7 +222,7 @@ def main():
             order.update(i.cpu().numpy().astype('<i8').tobytes())
             opt.zero_grad(set_to_none=True)
             with torch.autocast('cuda',dtype=torch.bfloat16):
-                v = bind(model,'block1',b['touch'][i].float(),project(model['memory'],b['full'][i]))
+                v = readout(model,b['touch'][i].float(),b['train_video'][i])
                 value = loss(v,b['c'][i],b['target'][i],eps,tau)
             value.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(),1.)
@@ -207,7 +236,7 @@ def main():
     with (out/'policy.pt').open('xb') as f:
         torch.save(dict(state_dict=model.state_dict(),plan=plan,
                         normalization={k:v.cpu() for k,v in b['norm'].items()}),f)
-    result = evaluate(model,a.mode,b,out)
+    result = evaluate(model,a.mode,b,out,view)
     sums = {f.name:sha(f) for f in out.iterdir() if f.is_file()}
     save_json(out/'completed.json',dict(sha256=sums,order_sha256=order.hexdigest(),
                                        seconds=time.monotonic()-start))

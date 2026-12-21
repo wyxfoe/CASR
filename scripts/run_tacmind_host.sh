@@ -45,6 +45,26 @@ prepare() {
     python -u "$src/scripts/tacmind_features.py" --root "$base" --cache "$base/cache_v1" --task "$task"
 }
 case "$mode" in
+  history)
+    for task in precision/04 dynamic/00 recog/03 recog/07; do
+        for part in 0 1; do
+            launch "${task/\//}_$part" python -u "$src/scripts/tacmind_history.py" \
+                --root "$base" --task "$task" --shard "$part"
+        done
+    done
+    ;;
+  matched|looped)
+    models=(vision query parallel hybrid)
+    views=(repeat single shuffle)
+    if [[ "$mode" == looped ]]; then models=(loop); views=(full); fi
+    for model in "${models[@]}"; do
+        for task in precision/04 dynamic/00 recog/03 recog/07; do
+            launch "${task/\//}_$model" python -u "$src/scripts/train_tacmind.py" \
+                --root "$base" --cache "$base/cache_v1" --task "$task" --mode "$model" \
+                --out "$base/policy/$run" --seeds 0 1 2 --views "${views[@]}"
+        done
+    done
+    ;;
   prepare|recog)
     tasks=(precision/04 dynamic/00)
     if [[ "$mode" == recog ]]; then tasks=(recog/03 recog/07); fi

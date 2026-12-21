@@ -20,7 +20,7 @@ case "$mode" in
         "${copy[@]}" --include='*/' --include=sensor.npz --include=complete.json --exclude='*' \
             "$host:$dest/cache_v1/" "$root/cache_v1/"
         exit ;;
-    prepare|train|recog|recognize|insertion_seeds|recognition_seeds)
+    prepare|train|recog|recognize|insertion_seeds|recognition_seeds|history|matched|looped)
         git diff --quiet HEAD -- scripts tacloop
         mkdir -p "$root/sources"
         git archive --format=tar --output="$root/sources/$rev.tar" HEAD scripts tacloop
