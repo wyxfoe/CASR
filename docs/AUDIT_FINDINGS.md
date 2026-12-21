@@ -1,5 +1,12 @@
 # Audit of the A/B/C/D mechanism screen
 
+**D01–D04.** The downloaded GSmini v2 release contains lossless H.264 RGB blocks.
+The physical arm targets require the recorded affine transform. A table of measured
+positions alone cannot certify action supervision. The two OpenViTac classification
+tasks failed when expert measurements were replayed in place of commands on the
+development seeds. Keep command replay separate from feedback-policy success.
+
+
 **SIM-12 and FR3-01.** The first replay built the model under inference mode
 and failed the native-prediction tolerance. The second hit a duplicate mask
 argument on the loop path. We excluded both reports, kept the original

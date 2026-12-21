@@ -1,5 +1,22 @@
 # 数据集
 
+## TacMind 开发集
+
+采用[官方 GSmini 发布版](https://huggingface.co/datasets/JiaxinShi/TacMind-Bench/tree/2178cf87f8992b7b659631078dbc22e6c4b95e54/releases/gsmini/hdf5)，
+按任务使用 `split_names(seed=0)`，每项 80/10/10 条。校验清单保留各分区的名称和哈希。
+总帧数只读取元数据，测试分区没有参与标定、特征或调参。
+
+| 任务 | 训练帧 | 验证帧 | 测试帧 | 官方步数上限 |
+|---|---:|---:|---:|---:|
+| Precision 04 静态插座 | 14,408 | 1,769 | 1,812 | 293 |
+| Dynamic 00 移动插座 | 14,430 | 1,694 | 1,708 | 422 |
+| Recog 03 触觉选盖 | 25,866 | 3,246 | 3,444 | 696 |
+| Recog 07 开放选盖 | 22,133 | 2,468 | 2,514 | 552 |
+
+上述分片为无损 H.264。控制目标必须先按每条记录的 `arm_scale` 和 `arm_offset` 还原到弧度。
+`joint_pos` 为七个关节加双指位置，输出八维，末维是连续夹爪命令。两指读数不可当作命令。
+
+
 ## OpenViTac 短时仿真独立实验
 
 数据来自 [FVL-Lab/OpenViTac 的仿真 GelSight mini](https://huggingface.co/datasets/FVL-Lab/OpenViTac/tree/bf745956dbbf249dc37cf422063d40e13fb57421/Simulation/GelSight_mini)。
