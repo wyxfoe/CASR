@@ -6,7 +6,7 @@ root="$(realpath "${1:?local development root}")"
 host="${2:?worker host}"
 socket="${3:?OpenSSH control path}"
 dest="${4:?remote project root}"
-mode="${5:?prepare/train/status/results/recog/recognize}"
+mode="${5:?prepare/train/status/results/recog/recognize/insertion_seeds/recognition_seeds}"
 run="${6:?unique run id}"
 [[ "$host" =~ ^[a-zA-Z0-9][a-zA-Z0-9@_.-]*$ && "$dest" =~ ^/data/wyx/[a-zA-Z0-9_]+$ ]]
 [[ "$run" =~ ^[a-z0-9_]+$ && "$socket" =~ ^/[a-zA-Z0-9/_%.~-]+$ ]]
@@ -20,7 +20,7 @@ case "$mode" in
         "${copy[@]}" --include='*/' --include=sensor.npz --include=complete.json --exclude='*' \
             "$host:$dest/cache_v1/" "$root/cache_v1/"
         exit ;;
-    prepare|train|recog|recognize)
+    prepare|train|recog|recognize|insertion_seeds|recognition_seeds)
         git diff --quiet HEAD -- scripts tacloop
         mkdir -p "$root/sources"
         git archive --format=tar --output="$root/sources/$rev.tar" HEAD scripts tacloop
@@ -30,7 +30,9 @@ case "$mode" in
                 "$root/hdf5/recog" "$host:$dest/hdf5/"
         fi
         ;;
-    status) ;;
+    status)
+        "${transport[@]}" "$host" "cd $dest && nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv && find logs -name '${run}_*.log' -print -exec tail -n 2 {} \\;"
+        exit ;;
     *) echo "unknown command"; exit 2 ;;
 esac
 # Execute the version from the immutable source archive, including the selected job recipe.

@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Run the pinned TacMind simulator only. Each invocation has a new results directory.
+set -euo pipefail
+base="$(realpath "${1:?root}")"
+name="${2:?new run name}"
+action="${3:?replay or pilot}"
+[[ "$name" =~ ^[a-z0-9_-]+$ && "${4:-}" == "--accept-nvidia-eula" ]] || exit 2
+shift 4
+project="$(cd "$(dirname "$0")/.." && pwd)"
+out="$base/$name"
+[[ ! -e "$out" && ! -e "$out.log" ]]
+mkdir "$out"
+set -o noclobber
+export OMNI_KIT_ACCEPT_EULA=YES HEADLESS=1 LIVESTREAM=0 CUDA_VISIBLE_DEVICES=0
+export OMP_NUM_THREADS=4 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
+export CUDA_HOME="${CUDA_HOME:-/home/sia/miniforge3/envs/RoboTwin}"
+export PATH="$base/sim51/bin:$CUDA_HOME/bin:$PATH"
+export PYTHONPATH="${PYTHONPATH:-}" LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}"
+sim="$base/isaac-sim-5.1.0"
+py="$base/sim51/bin/python"
+set +u
+source "$sim/setup_conda_env.sh"
+set -u
+cd "$base/TacMind"
+export PYTHONPATH="$PWD:$PYTHONPATH"
+[[ "$(git rev-parse HEAD)" == c32136505ccd13ff919e7bb9623d27617e1466b2 ]]
+case "$action" in
+    replay)
+        for task in precision/04 dynamic/00; do
+            key="${task/\//}"
+            path="$base/hdf5/$task/episodes"
+            case "$task" in
+                precision/04) file="$path/precision4_seed20000.hdf5" ;;
+                dynamic/00) file="$path/dynamic0_seed1200000.hdf5" ;;
+            esac
+            "$py" -u -m benchmark.expert.replay "$file" --headless --device cuda:0 \
+                --report "$out/$key.json" "$@" > "$out/$key.log" 2>&1 || {
+                tail -n 24 "$out/$key.log"
+                exit 1
+            }
+            test -s "$out/$key.json"
+            cat "$out/$key.json"
+        done
+        ;;
+    pilot|preview)
+        flags=()
+        if [[ "$action" == preview ]]; then flags+=(--preview); fi
+        "$py" -u "$project/scripts/eval_tacmind.py" --root "$base" --out "$out" \
+            --worker "${CASR_WORKER_PYTHON:-/home/sia/miniforge3/envs/lfpilot/bin/python}" \
+            --headless --device cuda:0 "${flags[@]}" "$@" > "$out.log" 2>&1 || {
+            tail -n 32 "$out.log"
+            exit 1
+        }
+        test -s "$out/complete.json"
+        tail -n 4 "$out/complete.json"
+        ;;
+    *) exit 2 ;;
+esac

@@ -10,11 +10,6 @@ run="${3:?run name}"
 source casr_offline_env.sh
 src="$base/src/$version"
 export CASR_GIT_REVISION="$version" PYTHONPATH="$src"
-if [[ "$mode" == status ]]; then
-    nvidia-smi --query-gpu=index,name,utilization.gpu,memory.used,memory.free --format=csv
-    find logs -name "${run}_*.log" -type f -print -exec tail -n 4 {} \;
-    exit
-fi
 if [[ ! -e "$src/ready" ]]; then
     mkdir -p "$base/src"
     mkdir "$src"
@@ -55,14 +50,18 @@ case "$mode" in
     if [[ "$mode" == recog ]]; then tasks=(recog/03 recog/07); fi
     for task in "${tasks[@]}"; do launch "${task/\//}" prepare "$task"; done
     ;;
-  train|recognize)
+  train|recognize|insertion_seeds|recognition_seeds)
     tasks=(precision/04 dynamic/00)
-    if [[ "$mode" == recognize ]]; then tasks=(recog/03 recog/07); fi
-    for model in vision parallel query hybrid; do
-        for task in "${tasks[@]}"; do
-            launch "${task/\//}_$model" python -u "$src/scripts/train_tacmind.py" \
-                --root "$base" --cache "$base/cache_v1" --task "$task" --mode "$model" \
-                --out "$base/policy/$run" --seed 0
+    seeds=(0)
+    if [[ "$mode" == recogn* ]]; then tasks=(recog/03 recog/07); fi
+    if [[ "$mode" == *_seeds ]]; then seeds=(1 2); fi
+    for seed in "${seeds[@]}"; do
+        for model in vision parallel query hybrid; do
+            for task in "${tasks[@]}"; do
+                launch "${task/\//}_${model}_s$seed" python -u "$src/scripts/train_tacmind.py" \
+                    --root "$base" --cache "$base/cache_v1" --task "$task" --mode "$model" \
+                    --out "$base/policy/$run" --seed "$seed"
+            done
         done
     done
     ;;
