@@ -1,5 +1,12 @@
 # Audit of the A/B/C/D mechanism screen
 
+**M02.** The first g107 quartet had invisible targets in both recordings of layout 0.
+The input check ran before the geometry comparison. All four recordings were reacquired
+with identical parameters and retained separately. No geometry was dropped.
+The ACT Tactile worker also needs the benchmark camera definitions through the dataset contract.
+The first smoke job failed before training. Upstream archive v2 includes these sources.
+
+
 **D01–D04.** The downloaded GSmini v2 release contains lossless H.264 RGB blocks.
 The physical arm targets require the recorded affine transform. A table of measured
 positions alone cannot certify action supervision. The two OpenViTac classification

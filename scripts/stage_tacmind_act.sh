@@ -18,13 +18,13 @@ rev="$(git rev-parse HEAD)"
 release=c32136505ccd13ff919e7bb9623d27617e1466b2
 weights=resnet18-f37072fd.pth
 echo "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec  $root/downloads/$weights" | sha256sum -c -
-git -C "$root/TacMind" archive --format=tar --output="$root/sources/act_$release.tar" "$release" \
+git -C "$root/TacMind" archive --format=tar --output="$root/sources/act_v2_$release.tar" "$release" \
     policy/__init__.py policy/data.py policy/adapters policy/config.py policy/configs/act_tactile.json \
-    policy/checkpoint.py policy/act_tactile benchmark/__init__.py benchmark/io benchmark/contracts.py
+    policy/checkpoint.py policy/act_tactile benchmark
 git archive --format=tar --output="$root/sources/$rev.tar" "$rev" scripts tacloop
-"${copy[@]}" "$root/sources/$rev.tar" "$root/sources/act_$release.tar" "$host:$base/sources/"
+"${copy[@]}" "$root/sources/$rev.tar" "$root/sources/act_v2_$release.tar" "$host:$base/sources/"
 "${copy[@]}" "$root/downloads/$weights" "$host:$base/cache/torch/hub/checkpoints/"
-source_hash="$(sha256sum "$root/sources/act_$release.tar" | cut -d' ' -f1)"
+source_hash="$(sha256sum "$root/sources/act_v2_$release.tar" | cut -d' ' -f1)"
 exec "${conn[@]}" "$host" "cd $base && umask 077 && bash -s -- $mode $run $rev $release $source_hash" <<'REMOTE'
 set -euo pipefail
 mode="$1"; run="$2"; rev="$3"; release="$4"
@@ -33,9 +33,9 @@ export CASR_GIT_REVISION="$rev"
 path="$base/act_source/$run"
 mkdir -p "$base/act_source"
 mkdir "$path"
-echo "$5  sources/act_$release.tar" | sha256sum -c -
+echo "$5  sources/act_v2_$release.tar" | sha256sum -c -
 mkdir "$path/upstream"
-tar -xf "sources/act_$release.tar" -C "$path/upstream"
+tar -xf "sources/act_v2_$release.tar" -C "$path/upstream"
 echo "$release" > "$path/upstream/UPSTREAM"
 tar -xf "sources/$rev.tar" -C "$path"
 export PYTHONPATH="$path"
