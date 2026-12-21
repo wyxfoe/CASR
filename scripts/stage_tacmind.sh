@@ -21,9 +21,10 @@ case "$mode" in
             "$host:$dest/cache_v1/" "$root/cache_v1/"
         exit ;;
     prepare|train|recog|recognize|insertion_seeds|recognition_seeds|history|matched|looped)
-        git diff --quiet HEAD -- scripts tacloop
+        # Unrelated edits (e.g. the simulator runner) must not block queued training.
+        # Only the committed tree selected above is uploaded, including the job recipe.
         mkdir -p "$root/sources"
-        git archive --format=tar --output="$root/sources/$rev.tar" HEAD scripts tacloop
+        git archive --format=tar --output="$root/sources/$rev.tar" "$rev" scripts tacloop
         "${copy[@]}" "$root/sources/$rev.tar" "$host:$dest/sources/"
         if [[ "$mode" == recog ]]; then
             "${copy[@]}" --exclude=episodes/ --exclude=verified.json --exclude='*.part' \

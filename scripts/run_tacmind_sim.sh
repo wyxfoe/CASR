@@ -22,13 +22,15 @@ set +u
 source "$sim/setup_conda_env.sh"
 set -u
 cd "$base/TacMind"
+ulimit -c 0
 export PYTHONPATH="$PWD:$PYTHONPATH"
 # The Conda base interpreter's ICU needs the matching libstdc++ before Kit loads the system one.
 cpp="$(dirname "$(dirname "$(realpath "$py")")")/lib/libstdc++.so.6"
 if [[ -f "$cpp" ]]; then export LD_PRELOAD="$cpp${LD_PRELOAD:+:$LD_PRELOAD}"; fi
 # Keep scene geometry resident, as in the local OpenViTac headless configuration.
 kit=(--kit_args "--/rtx/hydra/geometrystreaming/enabled=false --/crashreporter/enabled=false")
-[[ "$(git rev-parse HEAD)" == c32136505ccd13ff919e7bb9623d27617e1466b2 ]]
+if [[ -f UPSTREAM ]]; then revision="$(cat UPSTREAM)"; else revision="$(git rev-parse HEAD)"; fi
+[[ "$revision" == c32136505ccd13ff919e7bb9623d27617e1466b2 ]]
 case "$action" in
     replay)
         for task in precision/04 dynamic/00; do

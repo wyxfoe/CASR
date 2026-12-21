@@ -1,0 +1,109 @@
+"""Numerical observation/packet contract shared between Kit and the separate policy process."""
+from __future__ import annotations
+
+from collections import deque
+import hashlib
+import json
+from pathlib import Path
+import re
+
+import numpy as np
+
+from openvitac_transfer import pack_history, receive, send
+
+
+TASKS = ("precision/04","dynamic/00")
+MODES = ("vision","parallel","query","hybrid")
+SEEDS = tuple(range(9000,9005))
+CAMERAS = ("agentview","wristview")
+PADS = ("gsmini_left","gsmini_right")
+PREFIX = 4
+
+
+def require(value, message):
+    if not value:
+        raise ValueError(message)
+
+
+def checksum(path):
+    h = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for block in iter(lambda:stream.read(2**20),b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def read(path):
+    return json.loads(Path(path).read_text())
+
+
+def selected(folder,task):
+    v = read(folder/"verified.json")
+    col = read(folder/"collection.json")
+    require(v["task"]==task and checksum(folder/"collection.json")==v["catalog_sha256"],
+            "invalid task manifest")
+    rows = {f'{task}/{r["seed"]}':r for r in col["episodes"]}
+    split = v["split"]
+    require(len(rows)==len(col["episodes"])==100 and set(rows)==set(sum(split.values(),[]))
+            and [len(split[k]) for k in ("train","val","test")]==[80,10,10]
+            and not set(SEEDS).intersection(r["seed"] for r in rows.values()),"episode overlap")
+    names = split["train"]+split["val"][:1]
+    result = [rows[n] for n in names]
+    require(all(re.fullmatch(r"episodes/[a-z0-9_]+\.hdf5",r["file"]) for r in result)
+            and len({r["file"] for r in result})==len(result),"bad path")
+    return result
+
+
+def preprocess(observation):
+    import cv2
+    def image(k):
+        x = observation["observation.images."+k].detach().cpu().numpy()
+        require(x.dtype==np.uint8 and x.ndim==3 and x.shape[-1]==3,"expected HWC RGB uint8")
+        return x
+    state = observation["observation.state"].detach().cpu().numpy().astype("f",copy=True)
+    require(state.shape==(9,) and np.isfinite(state).all(),"bad proprioception")
+    rgb = np.stack([cv2.resize(image(k),(256,256),interpolation=cv2.INTER_AREA) for k in CAMERAS])
+    touch = np.stack([cv2.resize(cv2.cvtColor(image(k),cv2.COLOR_RGB2GRAY),
+                                 (16,28),interpolation=cv2.INTER_AREA) for k in PADS])
+    return state,rgb,touch
+
+
+class Runner:
+    """Receive raw RGB, retain *every* observation, replan at 0, 4, ..."""
+    views = ()
+    # Upstream uses this attribute for unnormalized raw HWC observations of any sensor.
+    tactile_views = CAMERAS+PADS
+    needs_observation = True
+
+    def __init__(self, sock, task, mode, seeds):
+        self.sock = sock
+        self.indices = TASKS.index(task),MODES.index(mode)
+        self.seeds = iter(seeds)
+        self.latencies = []
+
+    def reset(self):
+        self.seed = next(self.seeds)
+        self.step = 0
+        self.history = deque(maxlen=32)
+        self.pending = deque()
+
+    def select_action(self,observation):
+        import time
+        import torch
+        row = preprocess(observation)
+        self.history.extend([row]*(32 if self.step==0 else 1))
+        if not self.pending:
+            start = time.perf_counter()
+            send(self.sock,**pack_history(self.history),key=np.asarray((*self.indices,self.seed,self.step)))
+            target = receive(self.sock)["target"]
+            require(target.shape==(16,8) and np.isfinite(target).all(),"bad policy reply")
+            self.latencies.append((time.perf_counter()-start)*1000)
+            self.pending.extend(target[:PREFIX])
+        self.step += 1
+        return torch.from_numpy(self.pending.popleft().copy()[None])
+
+
+if __name__=="__main__":
+    import sys
+    for item in selected(Path(sys.argv[1]),sys.argv[2]):
+        print(item["file"])
