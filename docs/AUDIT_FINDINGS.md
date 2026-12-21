@@ -1,5 +1,21 @@
 # Audit of the A/B/C/D mechanism screen
 
+**SIM-12 and FR3-01.** The first replay built the model under inference mode
+and failed the native-prediction tolerance. The second hit a duplicate mask
+argument on the loop path. We excluded both reports, kept the original
+tolerance, restored the training-time construction and precision, and applied
+the mask at the actual positional argument. Only report_03 enters the tables.
+The first FR3 run (dit01) stopped with exit 143. All six modes were fitted
+again in dit02. Checkpoint, validation and code hashes were verified separately
+for the 5090 and H20 groups. The two Query controls are device-matched anchors.
+
+**SIM-13.** The earlier FR3 encoder is a deterministic continuous autoencoder.
+No evidence here compares a Gaussian latent VAE against VQ. A shared codebook
+may use nearly every code and still assign identical sequences to distinct
+masses at handoff. We count a geometry only once across the copied layouts.
+The public simulations provide future states. The controlled layout benchmark
+and FR3 provide expert commands. Keep these endpoints separate.
+
 **SIM-07 through SIM-10.** In the released sorting videos, plate locations
 are fixed. A class-to-side rule can solve the direction choice without reading
 the location. In the live Weight task, the unused block also rests on a
