@@ -20,7 +20,7 @@ case "$mode" in
         "${copy[@]}" --include='*/' --include=sensor.npz --include=complete.json --exclude='*' \
             "$host:$dest/cache_v1/" "$root/cache_v1/"
         exit ;;
-    prepare|train|recog|recognize|insertion_seeds|recognition_seeds|history|matched|looped)
+    prepare|train|recog|recognize|insertion_seeds|recognition_seeds|history|matched|looped|sensor)
         # Unrelated edits (e.g. the simulator runner) must not block queued training.
         # Only the committed tree selected above is uploaded, including the job recipe.
         mkdir -p "$root/sources"

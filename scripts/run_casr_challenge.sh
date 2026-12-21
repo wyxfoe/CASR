@@ -13,7 +13,11 @@ mkdir -p "$base"
 cd "$root/OpenViTac"
 case "$action" in
   collect) file=collect_casr_challenge; out="$base/expert" ;;
-  takeover) file=takeover_casr; out="$base/takeover" ;;
+  takeover)
+    file=takeover_casr
+    out="$base/takeover"
+    set -- --root "$root" --worker "${CASR_TRAIN_PYTHON:-$HOME/miniforge3/envs/lfpilot/bin/python}" "$@"
+    ;;
   *) exit 2 ;;
 esac
 [[ ! -f "$out/complete.json" ]]
@@ -24,5 +28,5 @@ OMNI_KIT_ACCEPT_EULA=YES HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS
     .venv/bin/python -u "$project/scripts/$file.py" --out "$out" "$@" > "$log" 2>&1 || {
         tail -n 30 "$log"; exit 1
     }
-test -s "$out/complete.json"
+if [[ "$action" == collect ]]; then test -s "$out/complete.json"; fi
 grep '^FINISHED' "$log"

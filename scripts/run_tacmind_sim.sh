@@ -33,12 +33,21 @@ if [[ -f UPSTREAM ]]; then revision="$(cat UPSTREAM)"; else revision="$(git rev-
 [[ "$revision" == c32136505ccd13ff919e7bb9623d27617e1466b2 ]]
 case "$action" in
     replay)
-        for task in precision/04 dynamic/00; do
+        tasks=(precision/04 dynamic/00)
+        if [[ "${1:-}" == --tasks ]]; then
+            [[ $# == 2 && ( "$2" == precision/04 || "$2" == dynamic/00 ) ]] || exit 2
+            tasks=("$2")
+            shift 2
+        fi
+        for task in "${tasks[@]}"; do
             key="${task/\//}"
             path="$base/hdf5/$task/episodes"
             case "$task" in
                 precision/04) file="$path/precision4_seed20000.hdf5" ;;
-                dynamic/00) file="$path/dynamic0_seed1200000.hdf5" ;;
+                dynamic/00)
+                    file="$path/dynamic0_seed1200000.hdf5"
+                    "$py" -c 'import torch, cuda.core; from curobo._src.curobolib.backends import get_backend_name; print(get_backend_name())'
+                    ;;
             esac
             "$py" -u -m benchmark.expert.replay "$file" --headless --device cuda:0 \
                 --report "$out/$key.json" "${kit[@]}" "$@" > "$out/$key.log" 2>&1 || {

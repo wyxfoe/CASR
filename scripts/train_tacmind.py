@@ -176,7 +176,7 @@ def main():
         del b['train_video']
 
 
-def train_one(a,b,dev,view):
+def train_one(a,b,dev,view,*,tactile_ae=None):
     out = a.out/a.task/f"{a.mode}_s{a.seed}"
     if view != 'full':
         out = a.out/view/a.task/f"{a.mode}_s{a.seed}"
@@ -194,6 +194,10 @@ def train_one(a,b,dev,view):
                execution=4,clipping="official simulator only",train_view=view)
     if a.mode == 'loop':
         cfg['site'] = 'loop_fixed'
+    if tactile_ae is not None:
+        require(view=="full" and tactile_ae["fitted_on"]==a.task and tactile_ae["seed"]==a.seed,
+                "unpaired M04 fit")
+        cfg["tactile_ae"] = tactile_ae
     if view != 'full':
         cfg['history_sha256'] = [sha(a.root/'temporal_v1'/a.task/f'shard{i}'/'complete.json') for i in (0,1)]
     plan = dict(config=cfg,config_sha256=digest(cfg),git=rev,source_sha256=versions(),seed=a.seed,

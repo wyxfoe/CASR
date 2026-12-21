@@ -45,6 +45,14 @@ prepare() {
     python -u "$src/scripts/tacmind_features.py" --root "$base" --cache "$base/cache_v1" --task "$task"
 }
 case "$mode" in
+  sensor)
+    for task in recog/03 recog/07 precision/04 dynamic/00; do
+        for ref in template window; do
+            launch "${task/\//}_$ref" python -u "$src/scripts/tacmind_tactile.py" \
+                --root "$base" --task "$task" --ref "$ref" --out "$base/policy/$run"
+        done
+    done
+    ;;
   history)
     for task in precision/04 dynamic/00 recog/03 recog/07; do
         for part in 0 1; do

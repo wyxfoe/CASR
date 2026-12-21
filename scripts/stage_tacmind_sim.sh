@@ -16,6 +16,7 @@ conn=(ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 -o 
 transfer=(rsync -rt --mkpath --ignore-existing --partial-dir=.rsync-partial --timeout=500 -e "${conn[*]}")
 remote() { "${conn[@]}" "$host" "umask 077; cd $target || exit 1; $1"; }
 if [[ "$op" == "status" ]]; then
+    remote "if [ -f $name.log ]; then grep -E '^TRIAL|^\\[RESULT\\]' $name.log | tail -n 26; fi"
     remote 'for path in sim51/.ready worker/.ready TacMind/UPSTREAM isaac-sim-5.1.0/.ready; do if test -f "$path"; then echo "OK $path"; fi; done; ps -u "$(id -u)" -o comm,etime,%cpu | grep -E "unzip|zstd|tar|rsync|python|sha256sum" | tail -10'
     remote "nvidia-smi --query-gpu=index,name,memory.used,utilization.gpu --format=csv; df -h .; du -sh stage/ 2>/dev/null || true; for p in $name/*.log $name.log; do if [ -f \"\$p\" ]; then echo \"\$p\"; tail -n 8 \"\$p\" | cut -c -220; fi; done"
     exit
@@ -31,7 +32,7 @@ if [[ "$op" == install || "$op" == replay || "$op" == pilot || "$op" == preview 
     shift
 fi
 selection=""
-if [[ "$op" == pilot || "$op" == preview ]]; then
+if [[ "$op" == pilot || "$op" == preview || "$op" == replay ]]; then
     for arg in "$@"; do
         case "$arg" in
             --tasks|--modes|precision/04|dynamic/00|vision|query|hybrid|parallel) selection+=" $arg" ;;
@@ -44,6 +45,9 @@ fi
 "${conn[@]}" "$host" "umask 077; mkdir -p $target/stage $target/tmp $target/runtime; cd $target; nvidia-smi --query-gpu=name,driver_version,memory.used --format=csv"
 dst="$root/l20_bundle"
 mkdir -p "$dst"
+if [[ -d "$root/cuda_core12/cuda/core" ]]; then
+    "${transfer[@]}" --exclude=__pycache__ "$root/cuda_core12/" "$host:$target/cuda_core12/"
+fi
 if [[ "$op" == install || "$op" == prepare ]]; then
     remote 'vulkaninfo --summary 2>/dev/null | grep -E "deviceName|driverName|driverInfo"; command -v unzip; df -h .'
     zip="isaac-sim-standalone-5.1.0-linux-x86_64.zip"
@@ -143,6 +147,7 @@ if test -x sim51/bin/nvcc; then export CUDA_HOME=\"\$PWD/sim51\"; fi
 export TACLOOP_JEPA_DIR=\"\$PWD/jepa\" CASR_WORKER_PYTHON=\"\$PWD/worker/bin/python\"
 lab=\"\$PWD/TacMind/third_party/IsaacLab/source\"
 export PYTHONPATH=\"\$lab/isaaclab:\$lab/isaaclab_assets:\$lab/isaaclab_tasks\"
+if test -d cuda_core12/cuda/core; then export PYTHONPATH=\"\$PWD/cuda_core12:\$PYTHONPATH\"; fi
 if test '$op' = preflight || test '$op' = efficiency; then
     unset PYTHONPATH
     export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=3 OPENBLAS_NUM_THREADS=2
