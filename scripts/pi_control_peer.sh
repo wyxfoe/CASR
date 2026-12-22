@@ -29,4 +29,4 @@ if test -x sim51/bin/nvcc; then export CUDA_HOME="$PWD/sim51"; fi
 lab="$PWD/TacMind/third_party/IsaacLab/source"
 export PYTHONPATH="$lab/isaaclab:$lab/isaaclab_assets:$lab/isaaclab_tasks"
 if test -d cuda_core12/cuda/core; then export PYTHONPATH="$PWD/cuda_core12:$PYTHONPATH"; fi
-exec bash "$src/scripts/run_tacmind_sim.sh" "$PWD" "$name" pi --accept-nvidia-eula "${args[@]}"
+exec bash "$src/scripts/run_tacmind_sim.sh" "$PWD" "$name" pi --accept-nvidia-eula "${args[@]}" --trace

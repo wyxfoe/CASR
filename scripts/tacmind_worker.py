@@ -14,13 +14,13 @@ from openvitac_fm import ROOT, condition, digest, sample
 from openvitac_readout import build_readout
 from tacmind_features import (calibrate, check_catalog, encoders, jepa_sha, tactile_tokens,
                               visual_tokens)
-from tacmind_rollout import (MODES, SEEDS, TASKS, checksum, preprocess, read, receive, require,
+from tacmind_rollout import (MODES, TASKS, checksum, preprocess, read, receive, require, internal_run, valid_request,
                              selected, send, CAMERAS, PADS)
 from train_tacmind import MIDPOINT, noise, readout, versions
 
 
 def checkpoint(root,task,mode):
-    return root/"policy"/"pilot01"/task/(mode+"_s0")
+    return root/"policy"/internal_run(task)/task/(mode+"_s0")
 
 
 def validate_plan(root,task,mode,hashes,video,tokenizer):
@@ -36,7 +36,8 @@ def validate_plan(root,task,mode,hashes,video,tokenizer):
             and cfg["horizon"]==16 and cfg["action_offset"]==0 and cfg.get("train_view","full")=="full",
             "development policy mismatch")
     origin = dict(hashes)
-    if plan["git"]=="a9aad8eadb69a3a147654847773ef18c7cdd3f01":
+    if plan["git"] in ("a9aad8eadb69a3a147654847773ef18c7cdd3f01",
+                       "1bb3ada49fe38804187880f46af6df67bd9fa9da"):
         # Pre-M01 trainer. Its full-history, block-one path is checked against archived outputs.
         origin["scripts/train_tacmind.py"]="1a2e316117801e68c7f9907039ba5298e951360a809406b669755c10d6118a07"
     require(plan["source_sha256"]==origin,"policy source mismatch")
@@ -106,7 +107,7 @@ def serve(s,worker):
         if not msg:
             return
         task,mode,seed,t = map(int,msg.pop("key"))
-        require(0<=task<len(TASKS) and 0<=mode<len(MODES) and seed in SEEDS and 0<=t<422 and t%4==0,
+        require(0<=task<len(TASKS) and 0<=mode<len(MODES) and valid_request(worker.root,TASKS[task],seed,t),
                 "outside development schedule")
         worker.load(TASKS[task],MODES[mode])
         send(s,target=worker.predict(seed,t,**msg))

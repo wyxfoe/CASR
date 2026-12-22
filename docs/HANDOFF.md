@@ -1,5 +1,23 @@
 # CASR 研究交接
 
+Precision 04 的 Expert、Vision、Query 已在本机 `runs/isaac_visual_diagnosis/precision_04/seed_9000/`。
+原始仿真结果在 `runs/bench_dev_20261221/l20/`，按运行名独立保存。
+Weight 用 `scripts/run_openvitac_native.py` 连接传感器与原生模型，按完整回合续跑。
+`stage_native_train.sh seed0` 只用于缺失的训练，已有 Weight 内部权重直接复用。
+
+
+
+M03 的 `runs/openvitac_20261215/crossed/challenge_1222b/takeover` 已经 288/288，
+原始复算为同级 `m03_full_1222.json`。单独的视频复现不计入这 288 次。
+Recog 回放保存在 `runs/bench_dev_20261221/l20/replayrecog{03,07}a`。
+
+
+当前只推进 M03 的 12 组、Weight 的 4 个场景、Recog 03/07 与两个插入任务的开发闭环。
+使用 `research/casr-tacmind-pilot`，以 6cdc997 后续版本继续。禁止实际真机运动。
+`stage_tacmind_sim.sh` 与 `stage_pi_control.sh` 支持 Recog。原 50 个插入回合没有录像。
+重新录制的诊断场景不重复计入分母。
+
+
 T01、T02 的 `stage_pi_control.sh check` 已在两项上重现第一帧。在线运行指定
 `run` 和开发任务，完成后用 `report_tacmind_trials.py --pi05` 复算。
 O01–O03 的四个内部模型由 `stage_native_train.sh` 调度，π0.5 由

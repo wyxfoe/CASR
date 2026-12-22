@@ -35,7 +35,7 @@ case "$action" in
     replay)
         tasks=(precision/04 dynamic/00)
         if [[ "${1:-}" == --tasks ]]; then
-            [[ $# == 2 && ( "$2" == precision/04 || "$2" == dynamic/00 ) ]] || exit 2
+            [[ $# == 2 && ( "$2" == precision/04 || "$2" == dynamic/00 || "$2" == recog/03 || "$2" == recog/07 ) ]] || exit 2
             tasks=("$2")
             shift 2
         fi
@@ -44,6 +44,10 @@ case "$action" in
             path="$base/hdf5/$task/episodes"
             case "$task" in
                 precision/04) file="$path/precision4_seed20000.hdf5" ;;
+                recog/03|recog/07)
+                    file="$base/hdf5/$task/$("$py" -c 'import sys,json,pathlib
+d=pathlib.Path(sys.argv[1]); seed=int(json.loads((d/"verified.json").read_text())["split"]["train"][0].split("/")[-1])
+print(next(row["file"] for row in json.loads((d/"collection.json").read_text())["episodes"] if row["seed"]==seed))' "$base/hdf5/$task")" ;;
                 dynamic/00)
                     file="$path/dynamic0_seed1200000.hdf5"
                     "$py" -c 'import torch, cuda.core; from curobo._src.curobolib.backends import get_backend_name; print(get_backend_name())'

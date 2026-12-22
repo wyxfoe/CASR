@@ -14,6 +14,20 @@ from eval_tacmind import validate
 from tacmind_features import camera_image,frames,history,tactile_image
 
 
+@pytest.mark.parametrize("task,limit", list(zip(bridge.TASKS, (293,422,696,552))))
+def test_policy_guard_uses_task_schedule(tmp_path,task,limit):
+    import json
+    d = tmp_path/"hdf5"/task
+    d.mkdir(parents=True)
+    (d/"verified.json").write_text(json.dumps({"task":task,"max_steps":limit}))
+    last = (limit-1)//4*4
+    assert bridge.valid_request(tmp_path,task,9000,last)
+    assert not bridge.valid_request(tmp_path,task,9000,last+4)
+    assert not bridge.valid_request(tmp_path,task,9000,last-1)
+    assert not bridge.valid_request(tmp_path,task,9005,0)
+    assert bridge.internal_run(task)==("caps01" if task.startswith("recog") else "pilot01")
+
+
 def test_online_prefix_and_observation_alignment(monkeypatch):
     sent = []
     monkeypatch.setattr(bridge,"send",lambda sock,**p:sent.append(p))

@@ -10,7 +10,7 @@ import numpy as np
 import torch
 from safetensors.torch import load_model
 
-from tacmind_rollout import (CAMERAS,PADS,PREFIX,SEEDS,TASKS,checksum,read,receive,require,
+from tacmind_rollout import (CAMERAS,PADS,PREFIX,TASKS,checksum,read,receive,require,valid_request,
                              selected,send)
 
 RELEASE = "c32136505ccd13ff919e7bb9623d27617e1466b2"
@@ -95,7 +95,7 @@ def main():
             if not msg:
                 break
             task,seed,t = map(int,msg.pop("key"))
-            require(0<=task<len(TASKS) and seed in SEEDS and t%PREFIX==0 and 0<=t<422,
+            require(0<=task<len(TASKS) and valid_request(opts.root,TASKS[task],seed,t),
                     "outside authorized development protocol")
             worker.load(TASKS[task])
             send(s,target=worker.predict(**msg))

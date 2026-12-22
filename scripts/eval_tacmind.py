@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import argparse
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 import json
 import os
 from pathlib import Path
@@ -12,7 +12,7 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from tacmind_rollout import (MODES, PREFIX, SEEDS, TASKS, CurrentFrameRunner, Runner, checksum, read, receive, require,
+from tacmind_rollout import (MODES, PREFIX, SEEDS, TASKS, INSERTION, internal_run, CurrentFrameRunner, Runner, checksum, read, receive, require,
                              selected, send)
 
 
@@ -80,10 +80,10 @@ def _pair():
         yield a,b
 
 
-def validate(report):
+def validate(report, expected=SEEDS):
     rows = report["episodes"]
     require(report["score_complete"] and report["status"]=="completed"
-            and report["episodes_completed"]==len(SEEDS) and [e["seed"] for e in rows]==list(SEEDS)
+            and report["episodes_completed"]==len(expected) and [e["seed"] for e in rows]==list(expected)
             and report["successes"]==sum(e["success"] for e in rows)
             and report["control_hz"]==20 and report["replan_hz"]==5,"incomplete development evaluation")
     for e in rows:
@@ -98,7 +98,7 @@ def trial(app,sock,args,task,mode,metadata,schedule):
     target = args.out/task/mode
     target.mkdir(parents=True,exist_ok=False)
     external = mode=="act_tactile"
-    policy = args.root/"policy"/("act01" if external else "pilot01")/task/(mode+"_s0")
+    policy = args.root/"policy"/("act01" if external else internal_run(task))/task/(mode+"_s0")
     checkpoint = policy/("model.safetensors" if external else "policy.pt")
     sha = checksum(checkpoint)
     require(sha==read(policy/"completed.json")["sha256"][checkpoint.name]
@@ -111,10 +111,13 @@ def trial(app,sock,args,task,mode,metadata,schedule):
                           saved_config={},policy=lambda args,spec:(runner,dict(replan_every_steps=PREFIX,
                           model=mode,train_seed=0,checkpoint_sha256=sha,development_only=True)))
     print("TRIAL",task,mode,opts.seeds,flush=True)
-    evaluate(app,opts,{},run=run)
+    from tacmind_observer import watch
+    tap = watch(args.out,metadata,mode,args.video_seeds,runner) if args.trace else nullcontext()
+    with tap:
+        evaluate(app,opts,{},run=run)
     result = target/"results.json"
     report = read(result)
-    validate(report)
+    validate(report,opts.seeds)
     require(len(runner.latencies)==sum((e["steps"]+PREFIX-1)//PREFIX for e in report["episodes"]),
             "wrong number of policy calls")
     write(target/"worker_ms.json",runner.latencies)
@@ -134,15 +137,24 @@ def main():
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--worker",type=Path,required=True)
     p.add_argument("--preview",action="store_true")
-    p.add_argument("--tasks",choices=TASKS,nargs="+",default=TASKS)
-    p.add_argument("--modes",choices=(*MODES,"act_tactile"),nargs="+",default=MODES)
+    p.add_argument("--tasks",choices=TASKS,nargs="+",default=INSERTION)
+    p.add_argument("--modes",choices=(*MODES,"act_tactile","expert"),nargs="+",default=MODES)
+    p.add_argument("--trace",action="store_true")
+    p.add_argument("--scene",type=int,choices=SEEDS)
     launcher = load_app_launcher()
     launcher.add_app_launcher_args(p)
     args = p.parse_args()
+    require(args.scene is None or args.trace,"single-scene runs are diagnostic only")
+    require("expert" not in args.modes or (args.modes==["expert"] and args.scene is not None),
+            "expert needs its own diagnostic scene")
+    args.video_seeds = [args.scene if args.scene is not None else SEEDS[0]]
     external = "act_tactile" in args.modes
     require(not external or args.modes==["act_tactile"],"use an isolated external worker")
     args.enable_cameras = True
     resolved = {task:resolve(args.root,task) for task in args.tasks}
+    if args.scene is not None:
+        for _,schedule in resolved.values():
+            schedule.update(seeds=[args.scene],seed_start=args.scene)
     plan = {task:dict(**schedule,alignment=m["recording_alignment"],models=args.modes)
             for task,(m,schedule) in resolved.items()}
     write(args.out/"plan.json",plan)
@@ -152,12 +164,21 @@ def main():
         return
     results = []
     with simulation_app(launcher(args)) as app:
+        if args.modes==["expert"]:
+            from tacmind_observer import expert
+            require(len(resolved)==1,"one expert recording per process")
+            key = next(iter(resolved))
+            row = expert(app,args.root,args.out,key,resolved[key][0],args.scene)
+            write(args.out/"complete.json",dict(preview=False,reports=[row],episodes=1,
+                                               successes=row["successes"],diagnostic=True))
+            return
         with service(args.worker,args.root,"tacmind_act_worker.py" if external else "tacmind_worker.py") as sock:
             for task,(metadata,schedule) in resolved.items():
                 for mode in args.modes:
                     results.append(trial(app,sock,args,task,mode,metadata,schedule))
         write(args.out/"complete.json",dict(preview=False,reports=results,
-              episodes=len(results)*len(SEEDS),successes=sum(r["successes"] for r in results)))
+              episodes=len(results)*(1 if args.scene is not None else len(SEEDS)),
+              successes=sum(r["successes"] for r in results),diagnostic=args.scene is not None))
 
 
 if __name__=="__main__":

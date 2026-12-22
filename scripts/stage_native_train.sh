@@ -18,7 +18,7 @@ case "$op" in
         "${copy[@]}" "$host:$dest/policy/$run/$task/" "$root/$run/$task/"
         exec "${copy[@]}" --include=complete.json --include=sensor.npz --exclude='*' \
             "$host:$dest/native/$run/cache/$task/" "$root/cache/$task/" ;;
-    fit) ;;
+    fit|seed0) ;;
     *) exit 2 ;;
 esac
 test -s "$root/$task/complete.json"
@@ -28,7 +28,7 @@ if [[ ! -e "$archive" ]]; then git archive --format=tar --output="$archive" "$re
 hash="$(sha256sum "$archive" | cut -d' ' -f1)"
 "${copy[@]}" "$archive" "$host:$dest/sources/"
 "${copy[@]}" "$root/$task/" "$host:$dest/native/$run/record/$task/"
-exec "${conn[@]}" "$host" "cd $dest && umask 077 && bash -s -- $rev $run $task $hash" <<'REMOTE'
+exec "${conn[@]}" "$host" "cd $dest && umask 077 && bash -s -- $rev $run $task $hash $op" <<'REMOTE'
 set -euo pipefail
 rev="$1"; run="$2"; task="$3"
 source casr_offline_env.sh
@@ -47,6 +47,9 @@ mapfile -t free < <(nvidia-smi --query-gpu=index,memory.used,utilization.gpu --f
 echo "training $task, available cards ${free[*]}"
 cmd=(python -u "$src/scripts/train_openvitac_native.py" --root "$top/record" --cache "$top/cache"
      --task "$task" --out "$base/policy/$run")
+if [[ "$5" == seed0 ]]; then
+    cmd[2]="$src/scripts/openvitac_seed0.py"
+fi
 log="logs/${run}_${task}_prepare.log"
 [[ ! -e "$log" ]]
 CUDA_VISIBLE_DEVICES="${free[0]}" "${cmd[@]}" > "$log" 2>&1 || { tail -n 18 "$log"; exit 1; }

@@ -7,7 +7,7 @@ import torch
 
 from casr_stdio import Channel
 from openvitac_fm import digest,ROOT
-from tacmind_rollout import (CAMERAS,PREFIX,SEEDS,TASKS,checksum,read,receive,require,send)
+from tacmind_rollout import (CAMERAS,PREFIX,SEEDS,TASKS,checksum,read,receive,require,send,valid_request)
 from train_tacmind_pi import BASE,TOKENIZER,UPSTREAM,epsilon
 
 CKPT = "checkpoints/tacmind/run/8000"
@@ -73,7 +73,7 @@ def serve(root,task):
         if not packet:
             break
         seed,t = map(int,packet.pop("key"))
-        require(seed in SEEDS and 0<=t<422 and t%PREFIX==0,"not a development request")
+        require(valid_request(root,task,seed,t),"not a development request")
         require((t==0 and seed==(SEEDS[0] if last is None else last[0]+1))
                 or (last is not None and (seed,t)==(last[0],last[1]+PREFIX)),"nonsequential policy call")
         last = seed,t

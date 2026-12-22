@@ -35,7 +35,7 @@ selection=""
 if [[ "$op" == pilot || "$op" == preview || "$op" == replay ]]; then
     for arg in "$@"; do
         case "$arg" in
-            --tasks|--modes|precision/04|dynamic/00|vision|query|hybrid|parallel|act_tactile) selection+=" $arg" ;;
+            --tasks|--modes|--trace|--scene|900[0-4]|precision/04|dynamic/00|recog/03|recog/07|expert|vision|query|hybrid|parallel|act_tactile) selection+=" $arg" ;;
             *) exit 2 ;;
         esac
     done
@@ -107,7 +107,19 @@ if [[ "$op" == install || "$op" == prepare ]]; then
     if [[ "$op" == prepare ]]; then exit; fi
     op=replay
 fi
-if [[ "$op" != replay ]]; then
+if [[ "$op" == upload || "$op" == preflight || "$op" == efficiency || "$selection" == *recog* ]]; then
+    for task in recog/03 recog/07; do
+        sub="$root/hdf5/$task"
+        list="$root/l20_bundle/${task/\//}_selected.txt"
+        "${transfer[@]}" "$sub/verified.json" "$sub/collection.json" "$host:$target/hdf5/$task/"
+        "${CASR_TRAIN_PYTHON:-$HOME/miniforge3/envs/lfpilot/bin/python}" -B scripts/tacmind_rollout.py "$sub" "$task" > "$list"
+        "${transfer[@]}" --files-from="$list" "$sub/" "$host:$target/hdf5/$task/"
+        "${transfer[@]}" "$root/policy/caps01/$task/" "$host:$target/policy/caps01/$task/"
+        "${transfer[@]}" "$root/policy/act01/$task/act_tactile_s0" "$host:$target/policy/act01/$task/"
+        "${transfer[@]}" "$root/cache_v1/$task/" "$host:$target/cache_v1/$task/"
+    done
+fi
+if [[ "$op" != replay && "$selection" != *" --trace"* ]]; then
     for task in precision/04 dynamic/00; do
         sub="$root/hdf5/$task"
         list="$root/l20_bundle/${task/\//}_selected.txt"
@@ -139,6 +151,7 @@ src="$root/sources"
 mkdir -p "$src"
 tar --sort=name --mtime=@0 --exclude='__pycache__' --exclude='*.pyc' -cf "$src/$name.tar" scripts tacloop
 hash="$(sha256sum "$src/$name.tar" | cut -d' ' -f1)"
+echo "CASR source archive $hash revision $(git rev-parse HEAD)"
 "${transfer[@]}" "$src/$name.tar" "$host:$target/sources/$hash.tar"
 remote "set -eu; echo '$hash  sources/$hash.tar' | sha256sum -c -
 if [ ! -f runtime/$hash/.ready ]; then
@@ -159,4 +172,5 @@ if test '$op' = preflight || test '$op' = efficiency; then
     worker/bin/python -u runtime/$hash/scripts/tacmind_worker.py --root \"\$PWD\" --$op --out \"\$PWD/$name\"
 else
     bash runtime/$hash/scripts/run_tacmind_sim.sh \"\$PWD\" $name $op --accept-nvidia-eula$selection
+    echo '$hash' > $name/source.sha256
 fi"

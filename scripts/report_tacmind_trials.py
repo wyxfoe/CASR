@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 
 from eval_tacmind import validate
-from tacmind_rollout import MODES, PREFIX, SEEDS, TASKS, checksum, read, require
+from tacmind_rollout import INSERTION, RECOG, MODES, PREFIX, SEEDS, checksum, read, require, internal_run
 
 
 def clipping(path,entry):
@@ -48,7 +48,7 @@ def summarize_scenes(rows):
                    for k in ("arm_steps","gripper_steps","clipped_steps")})
 
 
-def read_trial(base,stamp,weights,task,mode,max_steps):
+def read_trial(base,stamp,weights,task,mode,max_steps,aligned):
     folder = base/task/mode
     result = folder/"results.json"
     require(checksum(result)==stamp["result_sha256"],"modified result")
@@ -63,7 +63,7 @@ def read_trial(base,stamp,weights,task,mode,max_steps):
     for e in data["episodes"]:
         require(0<e["steps"]<=max_steps and not e["perturbation"]["enabled"]
                 and e["recording_alignment"]["matching_task_definition_episodes"]==
-                    (80 if task=="precision/04" else 0),"incompatible preset")
+                    aligned,"incompatible preset")
         keys = ("seed","steps","success","reason","initialization_steps","simulation_seconds",
                 "terminated","truncated","elapsed_seconds")
         episodes.append(dict(**{k:e[k] for k in keys},clipping=clipping(folder,e),
@@ -80,10 +80,17 @@ def read_trial(base,stamp,weights,task,mode,max_steps):
                     p95_warm=float(p95),above_200ms_warm=int((warm>200).sum()))),data["success_contract"]
 
 
-def task_report(root,run,task,*,modes=MODES,reference="pilot01"):
+def task_report(root,run,task,*,modes=MODES,reference=None):
+    reference = reference or internal_run(task)
     base = root/"l20"/run
     done = read(base/"complete.json")
     plan = read(base/"plan.json")[task]
+    verified = read(root/"hdf5"/task/"verified.json")
+    aligned = plan["alignment"]["matching_task_definition_episodes"]
+    require(plan["max_steps"]==verified["max_steps"] and verified["task"]==task and
+            plan["alignment"]["matching_control_and_camera_episodes"]==80 and
+            (task not in INSERTION or aligned==(80 if task=="precision/04" else 0)),
+            "inconsistent official task schedule")
     require(not done["preview"] and plan["models"]==list(modes)
             and plan["seeds"]==list(SEEDS) and done["episodes"]==len(SEEDS)*len(modes)
             and len(done["reports"])==len(modes),"partial or preview run")
@@ -93,7 +100,7 @@ def task_report(root,run,task,*,modes=MODES,reference="pilot01"):
         mode = row["mode"]
         require(mode in modes and mode not in trials and row["task"]==task,"wrong or repeated arm")
         source = root/"policy"/reference/task/(mode+"_s0")
-        model = {"pilot01":"policy.pt","act01":"model.safetensors",
+        model = {"pilot01":"policy.pt","caps01":"policy.pt","act01":"model.safetensors",
                  "pi01dev":"checkpoints/tacmind/run/8000/model.safetensors"}[reference]
         weights = read(source/"completed.json")["sha256"][model]
         if reference=="pi01dev":
@@ -109,7 +116,7 @@ def task_report(root,run,task,*,modes=MODES,reference="pilot01"):
                         and np.isfinite(z["state"]).all() and np.isfinite(z["requested"]).all(),"bad trace")
         else:
             require(checksum(source/model)==weights,"unmatched model artifact")
-        trials[mode],here = read_trial(base,row,weights,task,mode,plan["max_steps"])
+        trials[mode],here = read_trial(base,row,weights,task,mode,plan["max_steps"],aligned)
         require(contract is None or contract==here,"different scoring rules")
         contract = here
     episodes = [r for t in trials.values() for r in t["episodes"]]
@@ -127,6 +134,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root",type=Path,required=True)
     parser.add_argument("--runs",nargs=2,default=["d05precision01","d05dynamic01"])
+    parser.add_argument("--recog",action="store_true",help="use the Recog 03 and 07 contracts")
     parser.add_argument("--out",type=Path,required=True)
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--act",action="store_true")
@@ -137,7 +145,7 @@ def main():
         extra = dict(reference="pi01dev",modes=("pi05",))
     result = dict(scope="TacMind nominal development episodes only, common five scenes per task",
                   fixed_training_seed=0,score_source="benchmark.learning.evaluation.evaluate",
-                  tasks={t:task_report(a.root,n,t,**extra) for t,n in zip(TASKS,a.runs)})
+                  tasks={t:task_report(a.root,n,t,**extra) for t,n in zip(RECOG if a.recog else INSERTION,a.runs)})
     for task,report in result["tasks"].items():
         print(task,report["totals"])
     with a.out.open("x") as f:

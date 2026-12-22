@@ -108,7 +108,10 @@ def run(args,ch,weights,launcher):
                           saved_config={},policy=lambda args,spec:(runner,config))
     with simulation_app(launcher(args)) as app:
         print("TRIAL",task,"pi05",opts.seeds,flush=True)
-        evaluate(app,opts,{},run=job)
+        from tacmind_observer import watch
+        from contextlib import nullcontext
+        with watch(args.out,metadata,"pi05",[SEEDS[0]],runner) if args.trace else nullcontext():
+            evaluate(app,opts,{},run=job)
         send(ch)
         calls = int(receive(ch)["replans"])
         result = path/"results.json"
@@ -135,6 +138,7 @@ def main():
     p.add_argument("--out",type=Path)
     p.add_argument("--prepare",action="store_true")
     p.add_argument("--check",action="store_true")
+    p.add_argument("--trace",action="store_true")
     if "--prepare" not in sys.argv and "--check" not in sys.argv:
         from benchmark.backends.gsmini.execution import load_app_launcher
         launcher = load_app_launcher()

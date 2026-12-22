@@ -12,12 +12,27 @@ import numpy as np
 from openvitac_transfer import pack_history, receive, send
 
 
-TASKS = ("precision/04","dynamic/00")
+INSERTION = ("precision/04","dynamic/00")
+RECOG = ("recog/03","recog/07")
+TASKS = INSERTION + RECOG
 MODES = ("vision","parallel","query","hybrid")
 SEEDS = tuple(range(9000,9005))
 CAMERAS = ("agentview","wristview")
 PADS = ("gsmini_left","gsmini_right")
 PREFIX = 4
+
+
+def internal_run(task):
+    require(task in TASKS, "unknown development task")
+    return "caps01" if task in RECOG else "pilot01"
+
+
+def valid_request(root, task, seed, step):
+    """No common insertion horizon. The simulator checks the same field against evaluation_schedule."""
+    if task not in TASKS or seed not in SEEDS or step < 0 or step % PREFIX:
+        return False
+    spec = read(root/"hdf5"/task/"verified.json")
+    return spec["task"] == task and step < spec["max_steps"]
 
 
 def require(value, message):

@@ -7,7 +7,7 @@ sim="${2:?simulation host}"; ssock="${3:?control socket}"; sbase="${4:?simulatio
 host="${5:?inference host}"; hsock="${6:?control socket}"; hbase="${7:?inference project}"
 op="${8:?check or run}"; name="${9:?run name}"; task="${10:?task}"
 [[ "$name" =~ ^[a-z0-9_]+$ && "$sbase" =~ ^/home/[a-z0-9_]+/casr_[a-z0-9_]+$ && "$hbase" =~ ^/data/wyx/[a-zA-Z0-9_]+$ ]]
-[[ "$task" == precision/04 || "$task" == dynamic/00 ]]
+[[ "$task" == precision/04 || "$task" == dynamic/00 || "$task" == recog/03 || "$task" == recog/07 ]]
 [[ "$sim" =~ ^[a-zA-Z0-9][a-zA-Z0-9@_.-]*$ && "$host" =~ ^[a-zA-Z0-9][a-zA-Z0-9@_.-]*$ ]]
 [[ "$ssock" =~ ^/[a-zA-Z0-9/_%.~-]+$ && "$hsock" =~ ^/[a-zA-Z0-9/_%.~-]+$ ]]
 [[ "$op" == check || ( "$op" == run && "${11:-}" == --accept-nvidia-eula ) ]]

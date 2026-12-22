@@ -1,0 +1,204 @@
+{
+  "task": "weight_classification",
+  "models": {
+    "vision": {
+      "rmse": [
+        1.852010202220723,
+        0.3546134541084616
+      ],
+      "by_seed": [
+        [
+          1.8694073444561958,
+          0.34632817553158474
+        ],
+        [
+          1.7035820148961045,
+          0.3795011579168759
+        ],
+        [
+          1.9730559714323088,
+          0.3365824883693689
+        ]
+      ]
+    },
+    "parallel": {
+      "rmse": [
+        1.8827883479671181,
+        0.33141205123816425
+      ],
+      "by_seed": [
+        [
+          1.774307735780855,
+          0.3277078694138643
+        ],
+        [
+          1.7362061349131226,
+          0.2985362082657569
+        ],
+        [
+          2.114733128685627,
+          0.3646718083375696
+        ]
+      ]
+    },
+    "query": {
+      "rmse": [
+        2.020969889885497,
+        0.43769632420748206
+      ],
+      "by_seed": [
+        [
+          2.2168623376689065,
+          0.47495164146878205
+        ],
+        [
+          1.7544534102207143,
+          0.4702528082839547
+        ],
+        [
+          2.064066979209117,
+          0.3577952644200136
+        ]
+      ]
+    },
+    "hybrid": {
+      "rmse": [
+        1.8802972884839106,
+        0.3948515771506224
+      ],
+      "by_seed": [
+        [
+          1.9004176631332388,
+          0.45972085297055065
+        ],
+        [
+          1.6000530905184502,
+          0.38158154113360165
+        ],
+        [
+          2.1058956508842974,
+          0.3328296392227359
+        ]
+      ]
+    },
+    "hold_state": {
+      "rmse": [
+        32.488744405413456,
+        4.38227161381006
+      ]
+    },
+    "ridge": {
+      "rmse": [
+        12.198217694767724,
+        3.1417442141335252
+      ]
+    }
+  },
+  "unit": [
+    "arm mrad",
+    "mean finger position mm"
+  ],
+  "models_sha256": {
+    "vision_s0": {
+      "git": "6cdc9971d50de859902c67b8b0a7a04f2c123f21",
+      "plan": "7e42a8e63871daee4f7d6b702daa30bd8c7334648209d84eff8dffba1a58f844",
+      "predictions": "f906577ea185e89fd79834f722ea168faa46155489dc6f8bb7ab276b76c2bda4",
+      "weights": "256c373ee4e47f245bc7cca3c658d63bd8f15a23876a11c7595ce9c78b6c9878",
+      "train": 8384,
+      "seconds": 108.35927200317383
+    },
+    "vision_s1": {
+      "git": "6cdc9971d50de859902c67b8b0a7a04f2c123f21",
+      "plan": "fd9a1229757be0375950ee726d7a64152d7dc3e392e14c0167ce18cec2502302",
+      "predictions": "828c2806d23bb33b6003c35fb2b5a92f80bc7f2696e89be895a025346bb0ee65",
+      "weights": "f1826774a4580f7e87ebcdd38034cf9dd74ff9d3a63cc9af304e98390d657344",
+      "train": 8384,
+      "seconds": 107.11596143431962
+    },
+    "vision_s2": {
+      "git": "6cdc9971d50de859902c67b8b0a7a04f2c123f21",
+      "plan": "a8a0a39c776a68f247b0f4f6fb222a3b54a1ee89538f032994cc2ae9e9b57b58",
+      "predictions": "4141ed2e044572138dc18987c39052e3137f830b20e40e3a01d24b3bd1c42ab6",
+      "weights": "9f4d0d3d9849332e6953473431de997d0d28a0b2eedbbb8310dc3ce19339b442",
+      "train": 8384,
+      "seconds": 111.54459189809859
+    },
+    "parallel_s0": {
+      "git": "6cdc9971d50de859902c67b8b0a7a04f2c123f21",
+      "plan": "3d491fe18de1af851205dbaf963b68e14256d32a1db9d1db7a87e2918c4aeaab",
+      "predictions": "e212841452c6e2d746fed72f88b468f157b4e492db77bdade5dd4885cf76f231",
+      "weights": "848ae47209402f20bf7f628e88a8f22a814c695e19318de3173190f729757a82",
+      "train": 8384,
+      "seconds": 123.38341402821243
+    },
+    "parallel_s1": {
+      "git": "6cdc9971d50de859902c67b8b0a7a04f2c123f21",
+      "plan": "1335f47091b452918eb61298d3f63d71f0e0304cb109f97500c1e132af05abda",
+      "predictions": "c8dc1802ed19c33671b326228254876c07e28f6d47c87ce20a0b2c427c7affb4",
+      "weights": "39adcf27a307cbaefe01be6a02630842d7f0173dae3eb9e92677fdd67394a952",
+      "train": 8384,
+      "seconds": 123.46118796989322
+    },
+    "parallel_s2": {
+      "git": "6cdc9971d50de859902c67b8b0a7a04f2c123f21",
+      "plan": "7adfa88bed81f2d023ddb0ca5c79c2103ae3a06287958255093ce157d47d5695",
+      "predictions": "837f78c7629b0d85a6c575e82f9dce3decae1ee8e33b877f43094f5add41fa36",
+      "weights": "7619fca56ec4a12633e797efc8b71635571630d48188a5c5f01259c9a5ae2244",
+      "train": 8384,
+      "seconds": 123.48887558840215
+    },
+    "query_s0": {
+      "git": "6cdc9971d50de859902c67b8b0a7a04f2c123f21",
+      "plan": "d5e8019730df66939b4539efbebcaf48a41d87228a0d8b7753b7f2246d7ae2cf",
+      "predictions": "1e26a1d729bd37cfdc39684fbdaa475418682390568cbe72b1cea44cbb484685",
+      "weights": "f26ac2dabc41011fb79e62958214fcde84e94dc5869983652e86be93a78796b9",
+      "train": 8384,
+      "seconds": 122.56260872446
+    },
+    "query_s1": {
+      "git": "6cdc9971d50de859902c67b8b0a7a04f2c123f21",
+      "plan": "064cc378cfd53698a550b5f15d9b745f351c0f5e6c9d3c954c38f366f1ff228f",
+      "predictions": "1d11bfb12900a7981f9614c97362a32b9377b16ef0162959352ddcc95faf1894",
+      "weights": "d486659e5e92e33b62dd45f629521d78643a42ab135d4714b3b9d05acdcb4f6d",
+      "train": 8384,
+      "seconds": 122.39256110601127
+    },
+    "query_s2": {
+      "git": "6cdc9971d50de859902c67b8b0a7a04f2c123f21",
+      "plan": "83388cd615cd86682fc40d3b51118756e78b62457963303598cbb34898ab0a55",
+      "predictions": "6a04b5b259343e21881495b51585574324319bb8bd5c2c7acc2d20b638904830",
+      "weights": "482d2ee7ddd46209876f3331e211c6b57d0b0b8d50d9e2c50c23f45a0b9d7b20",
+      "train": 8384,
+      "seconds": 123.08809913881123
+    },
+    "hybrid_s0": {
+      "git": "6cdc9971d50de859902c67b8b0a7a04f2c123f21",
+      "plan": "5371cee8f34a7b3f3cd6e96a325bf9a5ab4a3aa7bff2a4761b1a452316bf8602",
+      "predictions": "8f03be0bbf2c57521721013aeb7aa9c11a8aef3f25574d8ebc5900f5f82a81c3",
+      "weights": "9ce64aaa076cb58c745a95eba1bc9a2f4394c29c7ce3fb125514ff5e71c9e524",
+      "train": 8384,
+      "seconds": 119.52899805642664
+    },
+    "hybrid_s1": {
+      "git": "6cdc9971d50de859902c67b8b0a7a04f2c123f21",
+      "plan": "309cbe054a03be6271754f4af04478d478abeb19f9c7980f182caa5855eadb4b",
+      "predictions": "4a3a0e7fb0cdc9f6b2141c1709d732102c19f7454806fb633e694f51cadbc001",
+      "weights": "e3208d4a033086cdb761671f5c0981c16db4e0479e2478bebd1507edf46fd884",
+      "train": 8384,
+      "seconds": 123.63498632982373
+    },
+    "hybrid_s2": {
+      "git": "6cdc9971d50de859902c67b8b0a7a04f2c123f21",
+      "plan": "6ef1a958ee2daab7c2ef006675eccc07c86c7519b75fac729aa78f319c51becd",
+      "predictions": "5bd88905939c25bc09d0707c7fdd10fc1de3101b8c05e12e9827b6efe3745227",
+      "weights": "44107661da0bb859aeaa83deaf0fbf1c0e29a1b1903ec5c18e3b5849541bed31",
+      "train": 8384,
+      "seconds": 122.7371869739145
+    }
+  },
+  "origins": 1048,
+  "seed_count": 3,
+  "validation_episodes": 2,
+  "collection": "f6499acf192c48c6200877d52f16ce810c1acf2d12bfbda9de36c692e53f739c",
+  "scope": "Unpadded development command windows only"
+}
