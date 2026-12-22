@@ -1,5 +1,12 @@
 # CASR 研究交接
 
+T01、T02 的 `stage_pi_control.sh check` 已在两项上重现第一帧。在线运行指定
+`run` 和开发任务，完成后用 `report_tacmind_trials.py --pi05` 复算。
+O01–O03 的四个内部模型由 `stage_native_train.sh` 调度，π0.5 由
+`stage_openvitac_pi.sh` 运行。四步加载检查使用拉抽屉的前三个训练编号。
+未确认正式实验时不调用留出划分。
+
+
 ## 主实验优先
 
 仅按五个主任务推进 T01、T02、O01、O02、O03。开发预算不计入正式 1,800 次。
