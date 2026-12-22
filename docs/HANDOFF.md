@@ -1,5 +1,10 @@
 # CASR 研究交接
 
+FR3 `time01` 的 48 次训练和验证复算完成，取滴管、滴碘伏的完整 Query
+优于同机 Parallel，查询触觉干预区间仍含零。下一组为同机 Vision 和空间均值对照。
+ACT Tactile 开发闭环每任务 0/5，和 D05 分开记录。详见[台账](EXPERIMENTS.md)。
+
+
 完成 48 个连续 AE、144 个触觉消融策略和 12 个 ACT Tactile 的配对复算。
 `docs/results/tacmind_pilot/extensions` 中 204 份记录分开于 M01/Loop 的 204 个模型。
 Recog 03/07 八格中置换 Query 触觉的代价区间均高于零。四任务主模型
