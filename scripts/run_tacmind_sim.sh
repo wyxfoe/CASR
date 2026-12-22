@@ -58,6 +58,15 @@ case "$action" in
             cat "$out/$key.json"
         done
         ;;
+    pi)
+        "$py" -u "$project/scripts/eval_tacmind_pi.py" --root "$base" --out "$out" \
+            --headless --device cuda:0 "${kit[@]}" "$@" > "$out.log" 2>&1 || {
+            tail -n 28 "$out.log"
+            exit 1
+        }
+        test -s "$out/complete.json"
+        tail -n 6 "$out/complete.json"
+        ;;
     pilot|preview)
         flags=()
         if [[ "$action" == preview ]]; then flags+=(--preview); fi

@@ -93,9 +93,22 @@ def task_report(root,run,task,*,modes=MODES,reference="pilot01"):
         mode = row["mode"]
         require(mode in modes and mode not in trials and row["task"]==task,"wrong or repeated arm")
         source = root/"policy"/reference/task/(mode+"_s0")
-        model = "policy.pt" if reference=="pilot01" else "model.safetensors"
+        model = {"pilot01":"policy.pt","act01":"model.safetensors",
+                 "pi01dev":"checkpoints/tacmind/run/8000/model.safetensors"}[reference]
         weights = read(source/"completed.json")["sha256"][model]
-        require(checksum(source/model)==weights,"unmatched model artifact")
+        if reference=="pi01dev":
+            require((source/"weights.sha256").read_text().strip()==weights==done["weights"],
+                    "remote pi0.5 checkpoint mismatch")
+            trace = base/task/mode/"commands.npz"
+            require(checksum(trace)==row["trace"],"changed command trace")
+            with np.load(trace) as z:
+                target = read(trace.parent/"results.json")
+                ids = [(v["seed"],t) for v in target["episodes"] for t in range(v["steps"])]
+                np.testing.assert_array_equal(np.column_stack((z["seed"],z["t"])),ids)
+                require(z["state"].shape==(len(ids),9) and z["requested"].shape==(len(ids),8)
+                        and np.isfinite(z["state"]).all() and np.isfinite(z["requested"]).all(),"bad trace")
+        else:
+            require(checksum(source/model)==weights,"unmatched model artifact")
         trials[mode],here = read_trial(base,row,weights,task,mode,plan["max_steps"])
         require(contract is None or contract==here,"different scoring rules")
         contract = here
@@ -115,9 +128,13 @@ def main():
     parser.add_argument("--root",type=Path,required=True)
     parser.add_argument("--runs",nargs=2,default=["d05precision01","d05dynamic01"])
     parser.add_argument("--out",type=Path,required=True)
-    parser.add_argument("--act",action="store_true")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--act",action="store_true")
+    group.add_argument("--pi05",action="store_true")
     a = parser.parse_args()
     extra = dict(reference="act01",modes=("act_tactile",)) if a.act else {}
+    if a.pi05:
+        extra = dict(reference="pi01dev",modes=("pi05",))
     result = dict(scope="TacMind nominal development episodes only, common five scenes per task",
                   fixed_training_seed=0,score_source="benchmark.learning.evaluation.evaluate",
                   tasks={t:task_report(a.root,n,t,**extra) for t,n in zip(TASKS,a.runs)})
