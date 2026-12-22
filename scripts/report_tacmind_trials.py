@@ -1,0 +1,130 @@
+"""Recheck complete development rollouts and official raw-to-applied command records."""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+
+import numpy as np
+
+from eval_tacmind import validate
+from tacmind_rollout import MODES, PREFIX, SEEDS, TASKS, checksum, read, require
+
+
+def clipping(path,entry):
+    info = entry["action_clipping"]
+    size = info["clipped_steps"]
+    require(0<=size<=entry["steps"],"impossible clipping count")
+    result = {k:info[k] for k in ("clipped_steps","arm_steps","gripper_steps",
+                                  "max_arm_excess_rad","max_gripper_excess")}
+    if size==0:
+        require(not any(result.values()),"inconsistent unclipped episode")
+        return result
+    file = path/f'seed{entry["seed"]:05d}_clipped_actions.npz'
+    require(file.name==Path(info["file"]).name,"wrong clipping record")
+    with np.load(file,allow_pickle=False) as z:
+        index,raw,applied = z["steps"],z["raw_targets"],z["applied_targets"]
+    require(index.shape==(size,) and 1<=index[0]<=index[-1]<=entry["steps"] and
+            (np.diff(index)>0).all() and raw.shape==applied.shape==(size,8)
+            and np.isfinite(raw).all() and np.isfinite(applied).all(),"bad command log")
+    diff = np.abs(raw-applied)
+    arm,grip = diff[:,:7].max(axis=-1),diff[:,7]
+    require(((arm>0)|(grip>0)).all() and int((arm>0).sum())==result["arm_steps"] and
+            int((grip>0).sum())==result["gripper_steps"] and
+            float(arm.max())==result["max_arm_excess_rad"] and
+            float(grip.max())==result["max_gripper_excess"],"raw clipping mismatch")
+    result.update(sha256=checksum(file),first_clipped_step=int(index[0]))
+    return result
+
+
+def summarize_scenes(rows):
+    require([r["seed"] for r in rows]==list(SEEDS),"unmatched scenes")
+    total = sum(r["steps"] for r in rows)
+    return dict(successes=sum(r["success"] for r in rows),n=len(rows),steps=total,
+                termination=dict(Counter(r["reason"] for r in rows)),
+                elapsed_seconds=sum(r["elapsed_seconds"] for r in rows),
+                **{k:sum(r["clipping"][k] for r in rows)
+                   for k in ("arm_steps","gripper_steps","clipped_steps")})
+
+
+def read_trial(base,stamp,weights,task,mode,max_steps):
+    folder = base/task/mode
+    result = folder/"results.json"
+    require(checksum(result)==stamp["result_sha256"],"modified result")
+    data = read(result)
+    validate(data)
+    require(data["score_type"]=="nominal" and data["development_only"] and
+            data["replan_every_steps"]==PREFIX and data["model"]==mode
+            and data["train_seed"]==0 and data["checkpoint_sha256"]==weights
+            and stamp["successes"]==data["successes"],"unmatched policy")
+    latencies = np.asarray(read(folder/"worker_ms.json"))
+    episodes = []
+    for e in data["episodes"]:
+        require(0<e["steps"]<=max_steps and not e["perturbation"]["enabled"]
+                and e["recording_alignment"]["matching_task_definition_episodes"]==
+                    (80 if task=="precision/04" else 0),"incompatible preset")
+        keys = ("seed","steps","success","reason","initialization_steps","simulation_seconds",
+                "terminated","truncated","elapsed_seconds")
+        episodes.append(dict(**{k:e[k] for k in keys},clipping=clipping(folder,e),
+                             goal_status=e["goal_status"]))
+    replans = sum((r["steps"]+PREFIX-1)//PREFIX for r in episodes)
+    require(latencies.shape==(replans,) and stamp["replans"]==replans
+            and np.isfinite(latencies).all() and (latencies>0).all(),"missing replan timing")
+    warm = latencies[1:]
+    p50,p95 = np.percentile(warm,[50,95])
+    require(abs(p95-stamp["warm_p95_ms"])<1e-6,"modified inference times")
+    return dict(checkpoint_sha256=weights,results_sha256=stamp["result_sha256"],
+                episodes=episodes,totals=summarize_scenes(episodes),worker_ms=dict(
+                    measured=replans,first=float(latencies[0]),p50_warm=float(p50),
+                    p95_warm=float(p95),above_200ms_warm=int((warm>200).sum()))),data["success_contract"]
+
+
+def task_report(root,run,task,*,modes=MODES,reference="pilot01"):
+    base = root/"l20"/run
+    done = read(base/"complete.json")
+    plan = read(base/"plan.json")[task]
+    require(not done["preview"] and plan["models"]==list(modes)
+            and plan["seeds"]==list(SEEDS) and done["episodes"]==len(SEEDS)*len(modes)
+            and len(done["reports"])==len(modes),"partial or preview run")
+    trials = {}
+    contract = None
+    for row in done["reports"]:
+        mode = row["mode"]
+        require(mode in modes and mode not in trials and row["task"]==task,"wrong or repeated arm")
+        source = root/"policy"/reference/task/(mode+"_s0")
+        model = "policy.pt" if reference=="pilot01" else "model.safetensors"
+        weights = read(source/"completed.json")["sha256"][model]
+        require(checksum(source/model)==weights,"unmatched model artifact")
+        trials[mode],here = read_trial(base,row,weights,task,mode,plan["max_steps"])
+        require(contract is None or contract==here,"different scoring rules")
+        contract = here
+    episodes = [r for t in trials.values() for r in t["episodes"]]
+    require(done["successes"]==sum(r["success"] for r in episodes),"summary mismatch")
+    totals = {k:sum(t["totals"][k] for t in trials.values())
+              for k in ("n","successes","steps","arm_steps","gripper_steps","clipped_steps","elapsed_seconds")}
+    totals["termination"] = dict(Counter(r["reason"] for r in episodes))
+    paired = {str(seed):[mode for mode in modes if trials[mode]["episodes"][i]["success"]]
+              for i,seed in enumerate(SEEDS)}
+    return dict(plan=plan,source=run,success_contract=contract,trials=trials,
+                paired_successes=paired,totals=totals)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root",type=Path,required=True)
+    parser.add_argument("--runs",nargs=2,default=["d05precision01","d05dynamic01"])
+    parser.add_argument("--out",type=Path,required=True)
+    a = parser.parse_args()
+    result = dict(scope="TacMind nominal development episodes only, common five scenes per task",
+                  fixed_training_seed=0,score_source="benchmark.learning.evaluation.evaluate",
+                  tasks={t:task_report(a.root,n,t) for t,n in zip(TASKS,a.runs)})
+    for task,report in result["tasks"].items():
+        print(task,report["totals"])
+    with a.out.open("x") as f:
+        json.dump(result,f,indent=2,allow_nan=False)
+        f.write("\n")
+
+
+if __name__=="__main__":
+    main()
