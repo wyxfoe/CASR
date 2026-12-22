@@ -26,7 +26,8 @@ def check(root,folder,idx,task,mode,view,seed,ref,ledger):
     plan = protocol(root,idx,task,mode,seed,STEPS,m["git"],sha(folder/"validation.npz"))
     plan["config"]["video_features"] = view
     plan["config_sha256"] = digest(plan["config"])
-    plan["source_sha256"]["scripts/train_fr3_time.py"] = sha(ROOT/"scripts/train_fr3_time.py")
+    driver = "scripts/train_fr3_space.py" if mode=="vision" or view=="space_mean" else "scripts/train_fr3_time.py"
+    plan["source_sha256"][driver] = sha(ROOT/driver)
     if any(m[k]!=v for k,v in plan.items()) or m["params"]!=23149577:
         raise ValueError(f"mismatched protocol {path}")
     log = [json.loads(x) for x in (path/"progress.jsonl").read_text().splitlines()]

@@ -1,5 +1,10 @@
 # CASR 研究交接
 
+新增 M02 视频内容匹配重训方案，入口为 `scripts/casr_memory.py`。
+π0.5 每个最终权重在 H200 用 `check_tacmind_pi.sh` 二次核验，配对报告由
+`report_tacmind_pi.py` 生成。FR3 空间验证合并 36 个新增和 24 个复用的 H20 结果。
+
+
 FR3 `time01` 的 48 次训练和验证复算完成，取滴管、滴碘伏的完整 Query
 优于同机 Parallel，查询触觉干预区间仍含零。下一组为同机 Vision 和空间均值对照。
 ACT Tactile 开发闭环每任务 0/5，和 D05 分开记录。详见[台账](EXPERIMENTS.md)。
