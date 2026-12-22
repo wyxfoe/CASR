@@ -1,5 +1,16 @@
 # CASR 研究交接
 
+M03 已收口。视频在 `runs/casr_main_experiments/videos/m03_crossed/`，含 `comparison.mp4` 和
+`handoff_quarter.mp4`。逐回合数据、配对和置信区间在同一实验根目录的 `reports/m03_*`。
+跨机取回完成的 TacMind 回合后运行 `scripts/sync_tacmind_evidence.sh` 复核远端和本地哈希。
+
+
+Recog 07 复现核对见 `l20/pilotpre03` 和 `l20/valrecog07singlea`。
+运行 `stage_tacmind_sim.sh singleton` 前需要 1201007.npz 原始验证特征。
+M03 用 `scripts/report_physical.py m03` 与 `scripts/render_physical.py m03` 核验和渲染。
+
+
+
 Precision 04 的 Expert、Vision、Query 已在本机 `runs/isaac_visual_diagnosis/precision_04/seed_9000/`。
 原始仿真结果在 `runs/bench_dev_20261221/l20/`，按运行名独立保存。
 Weight 用 `scripts/run_openvitac_native.py` 连接传感器与原生模型，按完整回合续跑。

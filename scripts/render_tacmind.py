@@ -149,7 +149,7 @@ def reset_comparison(reference,other):
                 values[k+"_max_abs"] = float(np.abs(a-b).max())
         diff[stage] = values
     fields = ("task","scene_seed","decimation","dt","physics_dt","score","contract","external_camera",
-              "joint_names","arm_limits","object_names","filters")
+              "joint_names","arm_limits","object_names","filters","platform_mount","initial_fixture_velocity_y")
     diff["different_fields"] = [k for k in fields if reference.get(k)!=other.get(k)]
     diff["bitwise_states"] = all(reference[k]==other[k] for k in ("initial","reset"))
     return diff

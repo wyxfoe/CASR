@@ -1,5 +1,28 @@
 # Audit of the A/B/C/D mechanism screen
 
+## Development control recordings
+
+* The historical insertion ledger contains clipped targets only on out-of-bounds
+  steps. A repeated seed may follow a different path. Keep its object states separate
+  from the original command timestamps. The first Precision 04 Parallel 9001 clip
+  was −1.00299 at step 3, the first magnitude above 1.1 occurred at step 205 and the
+  peak was +7.32071 at step 278. The original episode stores no synchronized poses.
+* A PhysX callback without any actor headers cannot establish absence of contact.
+  The two collider meshes give sampled separation at 20 Hz. Use the native filtered
+  gel and case histories at 100 Hz for gripper contact. A near mesh gap cannot
+  establish an impulse or the absence of contact between samples.
+* Recog cap #0 is smooth. Resolve the horizontal cap using the task goal and verify
+  the per-body sensor filter order. For Recog 07, archive-vs-live first-frame arm
+  errors exceed 5 mrad on Vision and Parallel. Offline and online singleton paths
+  on L20 match exactly. Keep the two failed cross-device checks in the record.
+* In OpenViTac, pad contact_count can be nonzero at rest. Use contact_vertices.
+  A temporary loss of one pad does not prove a drop. The official release and
+  retraction gate can fail even after placement on the correct plate.
+* In Kit 6.1 publish the completed action traces and peer receipts before leaving
+  the simulator context. The first M03 layout replay produced all four intact
+  records but the outer script reported failure after shutdown. The six replay
+  traces were independently matched to the original measured state sequences.
+
 **M02.** The first g107 quartet had invisible targets in both recordings of layout 0.
 The input check ran before the geometry comparison. All four recordings were reacquired
 with identical parameters and retained separately. No geometry was dropped.

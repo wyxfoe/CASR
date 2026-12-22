@@ -26,12 +26,15 @@ if [[ "$op" == "retrieve" ]]; then
     exit
 fi
 [[ "$op" == install || "$op" == replay || "$op" == pilot || "$op" == preview ||
-   "$op" == preflight || "$op" == efficiency || "$op" == prepare || "$op" == upload ]]
+   "$op" == preflight || "$op" == efficiency || "$op" == prepare || "$op" == upload || "$op" == singleton ]]
 if [[ "$op" == install || "$op" == replay || "$op" == pilot || "$op" == preview ]]; then
     [[ "${1:-}" == "--accept-nvidia-eula" ]] || exit 2
     shift
 fi
 selection=""
+if [[ "$op" == singleton ]]; then
+    selection=" --trace recog/07"
+fi
 if [[ "$op" == pilot || "$op" == preview || "$op" == replay ]]; then
     for arg in "$@"; do
         case "$arg" in
@@ -166,7 +169,12 @@ export TACLOOP_JEPA_DIR=\"\$PWD/jepa\" CASR_WORKER_PYTHON=\"\$PWD/worker/bin/pyt
 lab=\"\$PWD/TacMind/third_party/IsaacLab/source\"
 export PYTHONPATH=\"\$lab/isaaclab:\$lab/isaaclab_assets:\$lab/isaaclab_tasks\"
 if test -d cuda_core12/cuda/core; then export PYTHONPATH=\"\$PWD/cuda_core12:\$PYTHONPATH\"; fi
-if test '$op' = preflight || test '$op' = efficiency; then
+if test '$op' = singleton; then
+    unset PYTHONPATH
+    export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=3 OPENBLAS_NUM_THREADS=2
+    worker/bin/python -u runtime/$hash/scripts/check_tacmind_singleton.py --root \"\$PWD\" --out \"\$PWD/$name\"
+    echo '$hash' > $name/source.sha256
+elif test '$op' = preflight || test '$op' = efficiency; then
     unset PYTHONPATH
     export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=3 OPENBLAS_NUM_THREADS=2
     worker/bin/python -u runtime/$hash/scripts/tacmind_worker.py --root \"\$PWD\" --$op --out \"\$PWD/$name\"

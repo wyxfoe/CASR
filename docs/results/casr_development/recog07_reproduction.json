@@ -1,0 +1,346 @@
+{
+  "task": "recog/07",
+  "device": "NVIDIA L20",
+  "cache_sha256": "693881729b3ec4917497999a9ed9b58f91a5238ebacbdd7077bf513f95008127",
+  "rows": [
+    {
+      "mode": "vision",
+      "seed": 1201007,
+      "t": 0,
+      "checkpoint": "68e7dea380135cdceaccbe44797bc54a877afc33e2680fdbcf451ccafede817c",
+      "online_vs_original": {
+        "max_arm_mrad": 43.1097149848938,
+        "max_grip": 0.002541661262512207,
+        "passed": false
+      },
+      "online_vs_same_device_offline": {
+        "max_arm_mrad": 0.0,
+        "max_grip": 0.0,
+        "passed": true
+      },
+      "cached_single_vs_original": {
+        "max_arm_mrad": 0.5195736885070801,
+        "max_grip": 0.0010728836059570312,
+        "passed": true
+      },
+      "online_vs_cached_single": {
+        "max_arm_mrad": 43.22630167007446,
+        "max_grip": 0.002393364906311035,
+        "passed": false
+      },
+      "visual_token_rms": 0.08375398069620132,
+      "tactile_token_rms": 0.00012563126801978797
+    },
+    {
+      "mode": "vision",
+      "seed": 1201007,
+      "t": 31,
+      "checkpoint": "68e7dea380135cdceaccbe44797bc54a877afc33e2680fdbcf451ccafede817c",
+      "online_vs_original": {
+        "max_arm_mrad": 0.26798248291015625,
+        "max_grip": 0.0020074844360351562,
+        "passed": true
+      },
+      "online_vs_same_device_offline": {
+        "max_arm_mrad": 0.0,
+        "max_grip": 0.0,
+        "passed": true
+      },
+      "cached_single_vs_original": {
+        "max_arm_mrad": 0.2963542938232422,
+        "max_grip": 0.0018351078033447266,
+        "passed": true
+      },
+      "online_vs_cached_single": {
+        "max_arm_mrad": 0.31256675720214844,
+        "max_grip": 0.0014538764953613281,
+        "passed": true
+      },
+      "visual_token_rms": 0.07262468338012695,
+      "tactile_token_rms": 0.00012563126801978797
+    },
+    {
+      "mode": "vision",
+      "seed": 1201007,
+      "t": 63,
+      "checkpoint": "68e7dea380135cdceaccbe44797bc54a877afc33e2680fdbcf451ccafede817c",
+      "online_vs_original": {
+        "max_arm_mrad": 0.28014183044433594,
+        "max_grip": 0.0008206367492675781,
+        "passed": true
+      },
+      "online_vs_same_device_offline": {
+        "max_arm_mrad": 0.0,
+        "max_grip": 0.0,
+        "passed": true
+      },
+      "cached_single_vs_original": {
+        "max_arm_mrad": 0.26607513427734375,
+        "max_grip": 0.0009481906890869141,
+        "passed": true
+      },
+      "online_vs_cached_single": {
+        "max_arm_mrad": 0.23412704467773438,
+        "max_grip": 0.0008889436721801758,
+        "passed": true
+      },
+      "visual_token_rms": 0.09465864300727844,
+      "tactile_token_rms": 0.00010973803728120402
+    },
+    {
+      "mode": "parallel",
+      "seed": 1201007,
+      "t": 0,
+      "checkpoint": "f8d6a6bd3fade126422b63d88eb4ea389e0071cc8ac1ea3a4609beeb5788dd80",
+      "online_vs_original": {
+        "max_arm_mrad": 31.47786855697632,
+        "max_grip": 0.0014204978942871094,
+        "passed": false
+      },
+      "online_vs_same_device_offline": {
+        "max_arm_mrad": 0.0,
+        "max_grip": 0.0,
+        "passed": true
+      },
+      "cached_single_vs_original": {
+        "max_arm_mrad": 0.8982419967651367,
+        "max_grip": 0.001295924186706543,
+        "passed": true
+      },
+      "online_vs_cached_single": {
+        "max_arm_mrad": 32.3682427406311,
+        "max_grip": 0.0016283988952636719,
+        "passed": false
+      },
+      "visual_token_rms": 0.08375398069620132,
+      "tactile_token_rms": 0.00012563126801978797
+    },
+    {
+      "mode": "parallel",
+      "seed": 1201007,
+      "t": 31,
+      "checkpoint": "f8d6a6bd3fade126422b63d88eb4ea389e0071cc8ac1ea3a4609beeb5788dd80",
+      "online_vs_original": {
+        "max_arm_mrad": 0.3731250762939453,
+        "max_grip": 0.0007753372192382812,
+        "passed": true
+      },
+      "online_vs_same_device_offline": {
+        "max_arm_mrad": 0.0,
+        "max_grip": 0.0,
+        "passed": true
+      },
+      "cached_single_vs_original": {
+        "max_arm_mrad": 0.2276897430419922,
+        "max_grip": 0.0003407597541809082,
+        "passed": true
+      },
+      "online_vs_cached_single": {
+        "max_arm_mrad": 0.3719329833984375,
+        "max_grip": 0.0006589293479919434,
+        "passed": true
+      },
+      "visual_token_rms": 0.07262468338012695,
+      "tactile_token_rms": 0.00012563126801978797
+    },
+    {
+      "mode": "parallel",
+      "seed": 1201007,
+      "t": 63,
+      "checkpoint": "f8d6a6bd3fade126422b63d88eb4ea389e0071cc8ac1ea3a4609beeb5788dd80",
+      "online_vs_original": {
+        "max_arm_mrad": 0.3230571746826172,
+        "max_grip": 0.0009644031524658203,
+        "passed": true
+      },
+      "online_vs_same_device_offline": {
+        "max_arm_mrad": 0.0,
+        "max_grip": 0.0,
+        "passed": true
+      },
+      "cached_single_vs_original": {
+        "max_arm_mrad": 0.20813941955566406,
+        "max_grip": 0.00031054019927978516,
+        "passed": true
+      },
+      "online_vs_cached_single": {
+        "max_arm_mrad": 0.3199577331542969,
+        "max_grip": 0.0009126663208007812,
+        "passed": true
+      },
+      "visual_token_rms": 0.09465864300727844,
+      "tactile_token_rms": 0.00010973803728120402
+    },
+    {
+      "mode": "query",
+      "seed": 1201007,
+      "t": 0,
+      "checkpoint": "8aee23f2339a8bbfa4e291fc807849d858fe77afae8100e17fe054c43caabdd9",
+      "online_vs_original": {
+        "max_arm_mrad": 0.8696913719177246,
+        "max_grip": 0.0007381439208984375,
+        "passed": true
+      },
+      "online_vs_same_device_offline": {
+        "max_arm_mrad": 0.0,
+        "max_grip": 0.0,
+        "passed": true
+      },
+      "cached_single_vs_original": {
+        "max_arm_mrad": 0.7939934730529785,
+        "max_grip": 0.0006947517395019531,
+        "passed": true
+      },
+      "online_vs_cached_single": {
+        "max_arm_mrad": 0.9717941284179688,
+        "max_grip": 0.0008561611175537109,
+        "passed": true
+      },
+      "visual_token_rms": 0.08375398069620132,
+      "tactile_token_rms": 0.00012563126801978797
+    },
+    {
+      "mode": "query",
+      "seed": 1201007,
+      "t": 31,
+      "checkpoint": "8aee23f2339a8bbfa4e291fc807849d858fe77afae8100e17fe054c43caabdd9",
+      "online_vs_original": {
+        "max_arm_mrad": 0.37169456481933594,
+        "max_grip": 0.0013176798820495605,
+        "passed": true
+      },
+      "online_vs_same_device_offline": {
+        "max_arm_mrad": 0.0,
+        "max_grip": 0.0,
+        "passed": true
+      },
+      "cached_single_vs_original": {
+        "max_arm_mrad": 0.38695335388183594,
+        "max_grip": 0.001230001449584961,
+        "passed": true
+      },
+      "online_vs_cached_single": {
+        "max_arm_mrad": 0.28777122497558594,
+        "max_grip": 0.001756429672241211,
+        "passed": true
+      },
+      "visual_token_rms": 0.07262468338012695,
+      "tactile_token_rms": 0.00012563126801978797
+    },
+    {
+      "mode": "query",
+      "seed": 1201007,
+      "t": 63,
+      "checkpoint": "8aee23f2339a8bbfa4e291fc807849d858fe77afae8100e17fe054c43caabdd9",
+      "online_vs_original": {
+        "max_arm_mrad": 0.39887428283691406,
+        "max_grip": 0.0007599592208862305,
+        "passed": true
+      },
+      "online_vs_same_device_offline": {
+        "max_arm_mrad": 0.0,
+        "max_grip": 0.0,
+        "passed": true
+      },
+      "cached_single_vs_original": {
+        "max_arm_mrad": 0.3762245178222656,
+        "max_grip": 0.0008760690689086914,
+        "passed": true
+      },
+      "online_vs_cached_single": {
+        "max_arm_mrad": 0.31638145446777344,
+        "max_grip": 0.0008912086486816406,
+        "passed": true
+      },
+      "visual_token_rms": 0.09465864300727844,
+      "tactile_token_rms": 0.00010973803728120402
+    },
+    {
+      "mode": "hybrid",
+      "seed": 1201007,
+      "t": 0,
+      "checkpoint": "4a24c26b1819846e6fdf039f6ad234cc5dd7cb622cdda80c995d5ba55eec7936",
+      "online_vs_original": {
+        "max_arm_mrad": 0.5657672882080078,
+        "max_grip": 0.0009098052978515625,
+        "passed": true
+      },
+      "online_vs_same_device_offline": {
+        "max_arm_mrad": 0.0,
+        "max_grip": 0.0,
+        "passed": true
+      },
+      "cached_single_vs_original": {
+        "max_arm_mrad": 0.7480382919311523,
+        "max_grip": 0.001048445701599121,
+        "passed": true
+      },
+      "online_vs_cached_single": {
+        "max_arm_mrad": 0.8001923561096191,
+        "max_grip": 0.0008230209350585938,
+        "passed": true
+      },
+      "visual_token_rms": 0.08375398069620132,
+      "tactile_token_rms": 0.00012563126801978797
+    },
+    {
+      "mode": "hybrid",
+      "seed": 1201007,
+      "t": 31,
+      "checkpoint": "4a24c26b1819846e6fdf039f6ad234cc5dd7cb622cdda80c995d5ba55eec7936",
+      "online_vs_original": {
+        "max_arm_mrad": 0.22336840629577637,
+        "max_grip": 0.0007379055023193359,
+        "passed": true
+      },
+      "online_vs_same_device_offline": {
+        "max_arm_mrad": 0.0,
+        "max_grip": 0.0,
+        "passed": true
+      },
+      "cached_single_vs_original": {
+        "max_arm_mrad": 0.22649765014648438,
+        "max_grip": 0.0008593201637268066,
+        "passed": true
+      },
+      "online_vs_cached_single": {
+        "max_arm_mrad": 0.23642182350158691,
+        "max_grip": 0.0007497668266296387,
+        "passed": true
+      },
+      "visual_token_rms": 0.07262468338012695,
+      "tactile_token_rms": 0.00012563126801978797
+    },
+    {
+      "mode": "hybrid",
+      "seed": 1201007,
+      "t": 63,
+      "checkpoint": "4a24c26b1819846e6fdf039f6ad234cc5dd7cb622cdda80c995d5ba55eec7936",
+      "online_vs_original": {
+        "max_arm_mrad": 0.39005279541015625,
+        "max_grip": 0.0007948875427246094,
+        "passed": true
+      },
+      "online_vs_same_device_offline": {
+        "max_arm_mrad": 0.0,
+        "max_grip": 0.0,
+        "passed": true
+      },
+      "cached_single_vs_original": {
+        "max_arm_mrad": 0.339508056640625,
+        "max_grip": 0.0009055137634277344,
+        "passed": true
+      },
+      "online_vs_cached_single": {
+        "max_arm_mrad": 0.31447410583496094,
+        "max_grip": 0.0005251169204711914,
+        "passed": true
+      },
+      "visual_token_rms": 0.09465864300727844,
+      "tactile_token_rms": 0.00010973803728120402
+    }
+  ],
+  "archived_passed": false,
+  "same_device_passed": true,
+  "pixels_tactile_state_commands_identical": true
+}

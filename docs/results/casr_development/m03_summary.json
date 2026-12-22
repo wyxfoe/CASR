@@ -1,0 +1,478 @@
+{
+  "n": 288,
+  "geometries": 12,
+  "seed": 0,
+  "draw": 0,
+  "summary": {
+    "vision": {
+      "n": 48,
+      "mean": {
+        "predicted_direction_correct": 0.5,
+        "direction_correct": 0.5,
+        "no_effective_motion": 0.0,
+        "first_prefix_mm": -0.0008492982791115841,
+        "signed_object_y_mm": -0.022263343756397564,
+        "distance_reduction_mm": 19.4797978086186,
+        "retained": 1.0,
+        "lost_height": 0.0,
+        "z_start_mm": 51.3322688639164,
+        "z_end_mm": 53.13719576224685,
+        "z_change_mm": 1.80492689833045,
+        "max_hand_object_relative_drift_mm": 1.6752173725072466,
+        "initial_target_xy_mm": 103.92427194341737,
+        "final_target_xy_mm": 84.44447413479877
+      },
+      "correct": 24,
+      "predicted_correct": 24,
+      "no_motion": 0,
+      "retained": 48,
+      "min_abs_motion_mm": 45.275989919900894,
+      "max_relative_drift_mm": 2.277723156460421,
+      "max_finger_mm": 2.936246395111084
+    },
+    "parallel": {
+      "n": 48,
+      "mean": {
+        "predicted_direction_correct": 1.0,
+        "direction_correct": 1.0,
+        "no_effective_motion": 0.0,
+        "first_prefix_mm": 2.038444089218198,
+        "signed_object_y_mm": 49.23091161375245,
+        "distance_reduction_mm": 65.24849470604826,
+        "retained": 1.0,
+        "lost_height": 0.0,
+        "z_start_mm": 51.3322688639164,
+        "z_end_mm": 53.14563183734814,
+        "z_change_mm": 1.8133629734317462,
+        "max_hand_object_relative_drift_mm": 1.61903682582361,
+        "initial_target_xy_mm": 103.92427194341737,
+        "final_target_xy_mm": 38.6757772373691
+      },
+      "correct": 48,
+      "predicted_correct": 48,
+      "no_motion": 0,
+      "retained": 48,
+      "min_abs_motion_mm": 44.51771453022957,
+      "max_relative_drift_mm": 2.251566882614425,
+      "max_finger_mm": 2.936246871948242
+    },
+    "query": {
+      "n": 48,
+      "mean": {
+        "predicted_direction_correct": 0.9791666666666666,
+        "direction_correct": 0.9791666666666666,
+        "no_effective_motion": 0.0,
+        "first_prefix_mm": 2.0047922516823746,
+        "signed_object_y_mm": 47.61335843553146,
+        "distance_reduction_mm": 63.52616056377332,
+        "retained": 1.0,
+        "lost_height": 0.0,
+        "z_start_mm": 51.3322688639164,
+        "z_end_mm": 53.14265284687281,
+        "z_change_mm": 1.8103839829564095,
+        "max_hand_object_relative_drift_mm": 1.6369387400385673,
+        "initial_target_xy_mm": 103.92427194341737,
+        "final_target_xy_mm": 40.39811137964405
+      },
+      "correct": 47,
+      "predicted_correct": 47,
+      "no_motion": 0,
+      "retained": 48,
+      "min_abs_motion_mm": 45.43871805071831,
+      "max_relative_drift_mm": 2.2483188967050554,
+      "max_finger_mm": 2.936244487762451
+    },
+    "hybrid": {
+      "n": 48,
+      "mean": {
+        "predicted_direction_correct": 0.9791666666666666,
+        "direction_correct": 0.9791666666666666,
+        "no_effective_motion": 0.0,
+        "first_prefix_mm": 2.007204993181707,
+        "signed_object_y_mm": 47.24061496866246,
+        "distance_reduction_mm": 63.49543134265127,
+        "retained": 1.0,
+        "lost_height": 0.0,
+        "z_start_mm": 51.3322688639164,
+        "z_end_mm": 53.15980175510049,
+        "z_change_mm": 1.8275328911840916,
+        "max_hand_object_relative_drift_mm": 1.608791433072371,
+        "initial_target_xy_mm": 103.92427194341737,
+        "final_target_xy_mm": 40.4288406007661
+      },
+      "correct": 47,
+      "predicted_correct": 47,
+      "no_motion": 0,
+      "retained": 48,
+      "min_abs_motion_mm": 35.65019741654396,
+      "max_relative_drift_mm": 2.221255744787461,
+      "max_finger_mm": 2.936246395111084
+    },
+    "query_other_touch": {
+      "n": 48,
+      "mean": {
+        "predicted_direction_correct": 0.0,
+        "direction_correct": 0.0,
+        "no_effective_motion": 0.0,
+        "first_prefix_mm": -2.0813628580071963,
+        "signed_object_y_mm": -49.674540447692074,
+        "distance_reduction_mm": -26.494455251165828,
+        "retained": 1.0,
+        "lost_height": 0.0,
+        "z_start_mm": 51.3322688639164,
+        "z_end_mm": 53.14004219447573,
+        "z_change_mm": 1.807773330559333,
+        "max_hand_object_relative_drift_mm": 1.6339773814791811,
+        "initial_target_xy_mm": 103.92427194341737,
+        "final_target_xy_mm": 130.4187271945832
+      },
+      "correct": 0,
+      "predicted_correct": 0,
+      "no_motion": 0,
+      "retained": 48,
+      "min_abs_motion_mm": 44.13606598973274,
+      "max_relative_drift_mm": 2.1841456087862055,
+      "max_finger_mm": 2.936245918273926,
+      "flips": 47
+    },
+    "query_other_layout": {
+      "n": 48,
+      "mean": {
+        "predicted_direction_correct": 0.0,
+        "direction_correct": 0.0,
+        "no_effective_motion": 0.0,
+        "first_prefix_mm": -2.0867712179703326,
+        "signed_object_y_mm": -49.66189137970408,
+        "distance_reduction_mm": -26.42376720303729,
+        "retained": 1.0,
+        "lost_height": 0.0,
+        "z_start_mm": 51.3322688639164,
+        "z_end_mm": 53.14314675827821,
+        "z_change_mm": 1.8108778943618138,
+        "max_hand_object_relative_drift_mm": 1.6381302989340503,
+        "initial_target_xy_mm": 103.92427194341737,
+        "final_target_xy_mm": 130.34803914645465
+      },
+      "correct": 0,
+      "predicted_correct": 0,
+      "no_motion": 0,
+      "retained": 48,
+      "min_abs_motion_mm": 45.43805867433548,
+      "max_relative_drift_mm": 2.2471708442580414,
+      "max_finger_mm": 2.936244487762451,
+      "flips": 47
+    }
+  },
+  "query_minus_parallel": {
+    "predicted_direction_correct": {
+      "mean": -0.020833333333333332,
+      "interval": [
+        -0.0625,
+        0.0
+      ],
+      "by_geometry": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.25,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "direction_correct": {
+      "mean": -0.020833333333333332,
+      "interval": [
+        -0.0625,
+        0.0
+      ],
+      "by_geometry": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.25,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "no_effective_motion": {
+      "mean": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "by_geometry": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "first_prefix_mm": {
+      "mean": -0.03365183753582338,
+      "interval": [
+        -0.18301337440789212,
+        0.06278388373175402
+      ],
+      "by_geometry": [
+        0.01693767262622714,
+        -0.06692245369777083,
+        0.12258312199264765,
+        0.15476465341635048,
+        0.007965252734720707,
+        0.10713323717936873,
+        0.030005088774487376,
+        0.062042614445090294,
+        -0.7673740619793534,
+        -0.005143636371940374,
+        -0.05669280653819442,
+        -0.009120733011513948
+      ]
+    },
+    "signed_object_y_mm": {
+      "mean": -1.6175531782209873,
+      "interval": [
+        -5.968030833173543,
+        0.9617894538678229
+      ],
+      "by_geometry": [
+        1.894453540444374,
+        -1.6264384612441063,
+        0.31492672860622406,
+        0.7438110187649727,
+        -0.48689451068639755,
+        2.6892684400081635,
+        0.23583229631185532,
+        1.650799997150898,
+        -24.042236618697643,
+        0.912075862288475,
+        -1.3260096311569214,
+        -0.37022680044174194
+      ]
+    },
+    "distance_reduction_mm": {
+      "mean": -1.7223341422749485,
+      "interval": [
+        -5.724602535403782,
+        0.5649603343108656
+      ],
+      "by_geometry": [
+        1.380628843951774,
+        -1.3650827852957121,
+        0.6416405197535582,
+        0.608292022390124,
+        -0.7026791110223236,
+        1.6399037148863815,
+        -0.2111833267080634,
+        0.8820709171609984,
+        -22.68861715778531,
+        0.12661834706979924,
+        -0.8988202846435964,
+        -0.08078140705700854
+      ]
+    },
+    "retained": {
+      "mean": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "by_geometry": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "lost_height": {
+      "mean": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "by_geometry": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "z_start_mm": {
+      "mean": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "by_geometry": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "z_end_mm": {
+      "mean": -0.0029789904753367105,
+      "interval": [
+        -0.014884575890998047,
+        0.007276281636829176
+      ],
+      "by_geometry": [
+        -0.017784535884857178,
+        -0.050045549869537354,
+        0.017687678337097168,
+        -0.022448599338531494,
+        -0.014491379261016846,
+        -0.0016726553440093994,
+        0.014040619134902954,
+        -0.007652677595615387,
+        0.014939345419406891,
+        0.018835067749023438,
+        0.005995854735374451,
+        0.006848946213722229
+      ]
+    },
+    "z_change_mm": {
+      "mean": -0.0029789904753367105,
+      "interval": [
+        -0.014884575890998047,
+        0.007276281636829176
+      ],
+      "by_geometry": [
+        -0.017784535884857178,
+        -0.050045549869537354,
+        0.017687678337097168,
+        -0.022448599338531494,
+        -0.014491379261016846,
+        -0.0016726553440093994,
+        0.014040619134902954,
+        -0.007652677595615387,
+        0.014939345419406891,
+        0.018835067749023438,
+        0.005995854735374451,
+        0.006848946213722229
+      ]
+    },
+    "max_hand_object_relative_drift_mm": {
+      "mean": 0.01790191421495697,
+      "interval": [
+        0.010737792329383267,
+        0.024604043923941724
+      ],
+      "by_geometry": [
+        0.03044386718081843,
+        0.02967137228513489,
+        0.02612240570161989,
+        0.033072829142759,
+        0.01638455385239146,
+        0.03065123199971226,
+        0.01302129474298186,
+        0.018790336544919184,
+        -0.006856553771024287,
+        0.0009638556189602299,
+        0.0073993620461346166,
+        0.015158415235076106
+      ]
+    },
+    "initial_target_xy_mm": {
+      "mean": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "by_geometry": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "final_target_xy_mm": {
+      "mean": 1.7223341422749476,
+      "interval": [
+        -0.5649603343108643,
+        5.724602535403779
+      ],
+      "by_geometry": [
+        -1.3806288439517722,
+        1.3650827852957086,
+        -0.6416405197535582,
+        -0.6082920223901311,
+        0.7026791110223254,
+        -1.6399037148863753,
+        0.21118332670806694,
+        -0.8820709171609966,
+        22.688617157785302,
+        -0.12661834706979658,
+        0.8988202846435946,
+        0.08078140705700587
+      ]
+    }
+  },
+  "bootstrap": "10000 paired resamples of 12 geometries, averaging all 4 mass/layout cells per geometry",
+  "duration_s": 0.8,
+  "predicted_direction": "first 16 targets projected onto paired expert commands at takeover",
+  "measured": "signed y displacement toward actual goal, >10 mm correct, within +/-10 mm no effective motion",
+  "distance": "horizontal distance to plate centre, initial minus final in mm",
+  "retained": "object z >= 20 mm throughout, height proxy. Hand-relative drift also reported.",
+  "lost_height": "failure of retention proxy, detects drops, cannot measure all finger slip",
+  "selection": "all geometries including the failed visibility check",
+  "full_task_success": null,
+  "source_sha256": "9ba48ddbea76f477c63565b64987d4281b2987c869f3e5e3b69f61b9d8b45def",
+  "checkpoints": {
+    "vision": "cef6dd0c5ea5d19aff3a8ae3e6a5bd98b0ddee1cc9b8772570d89bacf22c7e50",
+    "parallel": "c1db7fe994625dcd9ff209a9b0f6ec2405bfef84199b996784e88b7f66d378be",
+    "query": "c09149e1c364c1c28d528d72ab64e78f64d69481eb50cdf54a418836210ac3dc",
+    "hybrid": "070bb9861c1c6170b2eb439f2dbe883ba739da9be445949959d9c24ead4f6e90"
+  }
+}
