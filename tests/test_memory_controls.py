@@ -61,3 +61,23 @@ def test_pi_common_noise_not_common_output():
         y = torch.stack([noise(draw,task,*row) for row in ids])
         torch.testing.assert_close(x[:,:,:8],y,atol=0,rtol=0)
         assert not torch.equal(x[:,:,8:16],y)
+
+
+def test_native_causal_history_matches_live_and_no_future_labels():
+    from train_openvitac_native import native_windows,probes
+    from openvitac_fm import condition
+    from openvitac_policy import sim_state
+    from tacmind_features import frames,history
+    rng = np.random.default_rng(91)
+    q,y = [rng.uniform(0,.04,(40,8)).astype("f") for _ in range(2)]
+    x,target = native_windows(q,y)
+    assert x.shape==(25,32) and target.shape==(25,16,8)
+    for t in (0,3,12,24):
+        np.testing.assert_array_equal(x[t],condition(np.stack([sim_state(s) for s in q[history(t,9)]])))
+        np.testing.assert_array_equal(target[t,:,:7],y[t:t+16,:7])
+        np.testing.assert_allclose(target[t,:,7]*.04,y[t:t+16,7])
+        assert frames(t).max()==t
+    control = probes(x,target,20)
+    target[20:] += 10
+    np.testing.assert_array_equal(control["ridge"],probes(x,target,20)["ridge"])
+    np.testing.assert_array_equal(control["hold_state"][:,0],x[20:,:8])

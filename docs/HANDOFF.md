@@ -1,5 +1,14 @@
 # CASR 研究交接
 
+已核验 [M02 内容消融](results/tacmind_pilot/m02_content.json) 与
+[π0.5 插入开发对照](results/tacmind_pilot/pi05_insert.json)。H200 的 `content01`
+共 24 个模型，同一几何上 Query 空间均值为 152/288，时间均值为 286/288。
+完整和全局均值分别为 288/288 与 0/288。Parallel 四组均为 288/288。
+`pi01dev` 已完成 8 个模型，`pi12dev` 补充识别两任务其余 4 个模型。
+L20 采集权重分拣第三条时受 32 GB 内存压力阻塞，保留前两条，改用每进程两条。
+本机分担 Pull Drawer。三任务命令记录与训练入口为 `scripts/stage_native_train.sh`。
+
+
 新增 M02 视频内容匹配重训方案，入口为 `scripts/casr_memory.py`。
 π0.5 每个最终权重在 H200 用 `check_tacmind_pi.sh` 二次核验，配对报告由
 `report_tacmind_pi.py` 生成。FR3 空间验证合并 36 个新增和 24 个复用的 H20 结果。

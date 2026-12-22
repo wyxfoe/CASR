@@ -80,9 +80,14 @@ cd ov61/source
 ulimit -c 0
 export OPENVITAC_ASSETS="$PWD/assets" PATH="$base/ov61/python/bin:$PATH" PYTHONNOUSERSITE=1
 export OMNI_KIT_ACCEPT_EULA=YES HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2
-python -u "$base/ov61/$rev/scripts/collect_openvitac_native.py" --root "$base/$name" --tasks "$task" > "$log" 2>&1 || {
-    tail -n 25 "$log"; exit 1
-}
+export MALLOC_ARENA_MAX=2 MALLOC_TRIM_THRESHOLD_=131072
+for attempt in {1..18}; do
+    [[ ! -s "$base/$name/$task/complete.json" ]] || break
+    python -u "$base/ov61/$rev/scripts/collect_openvitac_limited.py" --root "$base/$name" \
+        --task "$task" --limit 2 >> "$log" 2>&1 || {
+        tail -n 25 "$log"; exit 1
+    }
+done
 test -s "$base/$name/$task/complete.json"
 tail -n 3 "$log"
 REMOTE
