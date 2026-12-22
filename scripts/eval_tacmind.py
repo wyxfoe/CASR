@@ -12,7 +12,7 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from tacmind_rollout import (MODES, PREFIX, SEEDS, TASKS, Runner, checksum, read, receive, require,
+from tacmind_rollout import (MODES, PREFIX, SEEDS, TASKS, CurrentFrameRunner, Runner, checksum, read, receive, require,
                              selected, send)
 
 
@@ -50,14 +50,14 @@ def resolve(root,task):
 
 
 @contextmanager
-def service(python,root):
+def service(python,root,worker="tacmind_worker.py"):
     env = {k:v for k,v in os.environ.items() if k in
            ("HOME","CUDA_VISIBLE_DEVICES","TMPDIR","TACLOOP_JEPA_DIR","LANG","LC_ALL")}
     env.update(HF_HUB_OFFLINE="1",TRANSFORMERS_OFFLINE="1",OMP_NUM_THREADS="3",
                MKL_NUM_THREADS="2",OPENBLAS_NUM_THREADS="2",PYTHONNOUSERSITE="1",
                PATH=str(python.parent)+":/usr/bin:/bin")
     with _pair() as (sock,child):
-        command = [str(python),"-u",str(Path(__file__).with_name("tacmind_worker.py")),
+        command = [str(python),"-u",str(Path(__file__).with_name(worker)),
                    "--root",str(root),"--fd",str(child.fileno())]
         proc = subprocess.Popen(command,pass_fds=(child.fileno(),),env=env,cwd=root)
         child.close()
@@ -97,15 +97,16 @@ def trial(app,sock,args,task,mode,metadata,schedule):
     from benchmark.scene.perturbations import EvalPerturbationSpec
     target = args.out/task/mode
     target.mkdir(parents=True,exist_ok=False)
-    policy = args.root/"policy/pilot01"/task/(mode+"_s0")
-    checkpoint = policy/"policy.pt"
+    external = mode=="act_tactile"
+    policy = args.root/"policy"/("act01" if external else "pilot01")/task/(mode+"_s0")
+    checkpoint = policy/("model.safetensors" if external else "policy.pt")
     sha = checksum(checkpoint)
-    require(sha==read(policy/"completed.json")["sha256"]["policy.pt"]
+    require(sha==read(policy/"completed.json")["sha256"][checkpoint.name]
             and read(policy/"manifest.json")["split_sha256"]==read(
                 args.root/"hdf5"/task/"verified.json")["split_sha256"],"wrong checkpoint")
     opts = SimpleNamespace(**schedule,device=args.device,policy_type="casr",video_mode="none",
                            perturbation=EvalPerturbationSpec(),output_dir=target)
-    runner = Runner(sock,task,mode,opts.seeds)
+    runner = (CurrentFrameRunner if external else Runner)(sock,task,mode,opts.seeds)
     run = SimpleNamespace(task_metadata=metadata,dataset=args.root/"hdf5"/task,checkpoint=checkpoint,
                           saved_config={},policy=lambda args,spec:(runner,dict(replan_every_steps=PREFIX,
                           model=mode,train_seed=0,checkpoint_sha256=sha,development_only=True)))
@@ -134,10 +135,12 @@ def main():
     p.add_argument("--worker",type=Path,required=True)
     p.add_argument("--preview",action="store_true")
     p.add_argument("--tasks",choices=TASKS,nargs="+",default=TASKS)
-    p.add_argument("--modes",choices=MODES,nargs="+",default=MODES)
+    p.add_argument("--modes",choices=(*MODES,"act_tactile"),nargs="+",default=MODES)
     launcher = load_app_launcher()
     launcher.add_app_launcher_args(p)
     args = p.parse_args()
+    external = "act_tactile" in args.modes
+    require(not external or args.modes==["act_tactile"],"use an isolated external worker")
     args.enable_cameras = True
     resolved = {task:resolve(args.root,task) for task in args.tasks}
     plan = {task:dict(**schedule,alignment=m["recording_alignment"],models=args.modes)
@@ -149,7 +152,7 @@ def main():
         return
     results = []
     with simulation_app(launcher(args)) as app:
-        with service(args.worker,args.root) as sock:
+        with service(args.worker,args.root,"tacmind_act_worker.py" if external else "tacmind_worker.py") as sock:
             for task,(metadata,schedule) in resolved.items():
                 for mode in args.modes:
                     results.append(trial(app,sock,args,task,mode,metadata,schedule))

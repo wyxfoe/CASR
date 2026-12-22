@@ -1,5 +1,15 @@
 # CASR 研究交接
 
+完成 48 个连续 AE、144 个触觉消融策略和 12 个 ACT Tactile 的配对复算。
+`docs/results/tacmind_pilot/extensions` 中 204 份记录分开于 M01/Loop 的 204 个模型。
+Recog 03/07 八格中置换 Query 触觉的代价区间均高于零。四任务主模型
+离线 RMSE 都低于相同更新预算的 ACT Tactile，Query 未稳定超过 Parallel。
+H20 的 `time01` 使用训练与验证冻结特征。H200 的 `pis0` 仅用于 4 步原生训练及
+重载核对，开发微调首批为 `pi01dev`，后续瓶盖种子为 `pi12dev`。
+L20 的 `actprecision01`、`actdynamic01` 是 D05 外部对照。
+OpenViTac 的 `native01` 仅作真实命令开发，和已发布的无动作数据分开。
+
+
 D05 已核对 40/40 个官方回合。静态、动态均 0/20，各模型各 0/5。
 L20 的两组完整命令记录位于 `d05precision01`、`d05dynamic01`。
 `scripts/report_tacmind_trials.py` 从原始文件重算，正式测试保持封存。

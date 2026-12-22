@@ -103,6 +103,30 @@ class Runner:
         return torch.from_numpy(self.pending.popleft().copy()[None])
 
 
+class CurrentFrameRunner(Runner):
+    """Feed native, unscaled byte images to the external baseline on each replan."""
+    def __init__(self,sock,task,mode,seeds):
+        require(mode=="act_tactile","unknown current-frame policy")
+        self.sock,self.task,self.seeds = sock,TASKS.index(task),iter(seeds)
+        self.latencies = []
+
+    def select_action(self,observation):
+        import time
+        import torch
+        if not self.pending:
+            start = time.perf_counter()
+            images = {k:observation["observation.images."+k].detach().cpu().numpy()
+                      for k in CAMERAS+PADS}
+            state = observation["observation.state"].detach().cpu().numpy().astype("f")
+            send(self.sock,key=np.array([self.task,self.seed,self.step]),state=state,**images)
+            target = receive(self.sock)["target"]
+            require(target.shape==(16,8) and np.isfinite(target).all(),"invalid external command")
+            self.pending.extend(target[:PREFIX])
+            self.latencies.append((time.perf_counter()-start)*1000)
+        self.step += 1
+        return torch.from_numpy(self.pending.popleft().copy()[None])
+
+
 if __name__=="__main__":
     import sys
     for item in selected(Path(sys.argv[1]),sys.argv[2]):

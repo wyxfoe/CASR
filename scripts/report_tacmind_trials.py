@@ -115,10 +115,12 @@ def main():
     parser.add_argument("--root",type=Path,required=True)
     parser.add_argument("--runs",nargs=2,default=["d05precision01","d05dynamic01"])
     parser.add_argument("--out",type=Path,required=True)
+    parser.add_argument("--act",action="store_true")
     a = parser.parse_args()
+    extra = dict(reference="act01",modes=("act_tactile",)) if a.act else {}
     result = dict(scope="TacMind nominal development episodes only, common five scenes per task",
                   fixed_training_seed=0,score_source="benchmark.learning.evaluation.evaluate",
-                  tasks={t:task_report(a.root,n,t) for t,n in zip(TASKS,a.runs)})
+                  tasks={t:task_report(a.root,n,t,**extra) for t,n in zip(TASKS,a.runs)})
     for task,report in result["tasks"].items():
         print(task,report["totals"])
     with a.out.open("x") as f:

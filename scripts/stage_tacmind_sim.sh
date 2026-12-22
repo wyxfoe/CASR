@@ -35,7 +35,7 @@ selection=""
 if [[ "$op" == pilot || "$op" == preview || "$op" == replay ]]; then
     for arg in "$@"; do
         case "$arg" in
-            --tasks|--modes|precision/04|dynamic/00|vision|query|hybrid|parallel) selection+=" $arg" ;;
+            --tasks|--modes|precision/04|dynamic/00|vision|query|hybrid|parallel|act_tactile) selection+=" $arg" ;;
             *) exit 2 ;;
         esac
     done
@@ -117,6 +117,11 @@ if [[ "$op" != replay ]]; then
     done
     "${transfer[@]}" "$root/offline/" "$host:$target/offline/"
     "${transfer[@]}" "$root/policy/pilot01" "$host:$target/policy/"
+    if [[ "$selection" == *" act_tactile"* ]]; then
+        for task in precision/04 dynamic/00; do
+            "${transfer[@]}" "$root/policy/act01/$task/act_tactile_s0" "$host:$target/policy/act01/$task/"
+        done
+    fi
     "${transfer[@]}" "$root/cache_v1/precision" "$root/cache_v1/dynamic" "$host:$target/cache_v1/"
     video="${TACLOOP_JEPA_DIR:-$HOME/Workspace/model/models--facebook--vjepa2-vitl-fpc32-256-diving48}"
     "${transfer[@]}" -L "$video/snapshots" "$host:$target/jepa/"
