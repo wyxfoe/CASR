@@ -1,5 +1,18 @@
 # Audit of the A/B/C/D mechanism screen
 
+## Completion and numerical cross-checks
+
+* Hardness stage01 ran seven complete rows using the initial IPC wait, then nine with
+  the longer host wait, as traced by the launch logs ending NiiByQu6, LHYd7XXj and
+  XMU5wj46. Kit did not publish the process-local timing ledger. No exchange duration
+  or count was imputed. The supervisor now records the wrapper hash, requested timeout
+  and completed file hashes separately even if the child skips Python cleanup.
+* A dropped plug in the Dynamic 00 Parallel replay travels metres. A float32 vs float64
+  pose projection differed by about four micrometres at 8.1 m. The video renderer
+  checks projection agreement with 2 µm absolute plus eight float32 epsilons times
+  distance. This change affects only postprocessing. All scores and thresholds come
+  from the original official records.
+
 ## Development IPC timeouts
 
 OpenViTac Hardness Vision 7804 lost four attempts to the host's 20 ms tactile worker

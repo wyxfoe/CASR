@@ -110,8 +110,11 @@ def summarize(trace,z,goals):
         if task=="dynamic/00":
             for k,q in enumerate(goals,1):
                 if "radial_error_m" in q:
-                    np.testing.assert_allclose(z["radial_m"][k],q["radial_error_m"],atol=2e-6)
-                    np.testing.assert_allclose(z["axial_m"][k],q["axial_error_m"],atol=2e-6)
+                    # Official float32 rotations/projections vs SciPy float64. A dropped
+                    # plug can fall metres. Scale the rounding budget with displacement.
+                    tol = 2e-6 + 8*np.finfo(np.float32).eps*z["goal_distance_m"][k]
+                    np.testing.assert_allclose(z["radial_m"][k],q["radial_error_m"],atol=tol,rtol=0.)
+                    np.testing.assert_allclose(z["axial_m"][k],q["axial_error_m"],atol=tol,rtol=0.)
         for key,idx in [("first_out_of_range",first(grip)),("peak_gripper",int(np.argmax(a))),
                         ("first_over_1_1",first(a>1.1))]:
             g[key] = grip_event(z,idx)

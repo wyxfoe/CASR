@@ -1,5 +1,11 @@
 # CASR 研究交接
 
+两项插入专家和六策略视频已在 `runs/isaac_visual_diagnosis/{precision_04,dynamic_00}/seed_9000/`
+同步，包含 `comparison.mp4` 和 `expert_vs_query.mp4`。核验记录见
+`runs/casr_main_experiments/tacmind_insertion/insertion_diagnostics.{csv,json}`，补录不增加分母。
+Hardness 内部 15/16，保留 7807 Hybrid 超时与四次 IPC 中断日志。恢复运行的证据要同时查
+`transport_*.json` 和各启动日志，不能假定 Kit 一定会执行 Python finally。
+
 四任务每项六策略的 120 次 TacMind 名义闭环复核完成。Recog 03 为 2/30，Recog 07 为 5/30，
 两插入共 0/60。同步识别视频在 `runs/isaac_visual_diagnosis/recog_{03,07}/seed_9000/comparison.mp4`。
 后续附加基线和标准泛化各自单列表格。Hardness 的触觉进程通信若超时，使用

@@ -1,5 +1,11 @@
 # CASR — Contact-conditioned Action-guided Spatiotemporal Retrieval
 
+当前优先核验 OpenViTac、TacMind-Bench 与 UniVTAC 的原生完整任务成功率。
+[最新实测](docs/EXPERIMENTS.md)和[交接记录](docs/HANDOFF.md)区分开发回合、
+官方场景泛化、诊断性录像、历史短程接管和 FR3 离线结果。保持正式留出集封存。
+本地统一结果在 `runs/casr_main_experiments/`，TacMind 视频在
+`runs/isaac_visual_diagnosis/`。大文件不进入版本库。
+
 研究接触反馈能否改变动作生成时对历史视频证据的选择，并改善机器人精细操作。
 投稿方向为 Machine Intelligence Research (MIR) 的视频理解特刊。
 此前 FR3 指定的五项工作均已完成。见[交付清单](docs/HANDOFF.md)和[实验台账](docs/EXPERIMENTS.md)。

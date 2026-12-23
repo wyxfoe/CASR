@@ -3,10 +3,12 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 from pathlib import Path
 import re
 import shlex
 import subprocess
+import time
 
 from casr_stdio import joined
 from collect_openvitac_native import TASKS
@@ -96,7 +98,34 @@ def main():
             print("VERIFIED COMPLETION FILE",local,flush=True)
             break
         print("RUN",args.task,args.group,i+1,flush=True)
-        joined(model,sim)
+        if args.ipc_wait:
+            # Kit can exit without running Python finally blocks. The supervisor
+            # records the selected IPC policy and all published rows separately.
+            def rows():
+                return {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                        for p in local.glob("[0-9]*_*.json")}
+            original = rows()
+            begin = time.time_ns()
+            ok = False
+            try:
+                joined(model,sim)
+                ok = True
+            finally:
+                local.mkdir(exist_ok=True,parents=True)
+                current = rows()
+                published = {k:v for k,v in current.items() if k not in original}
+                data = dict(revision=rev,group=args.group,task=args.task,family=args.family,
+                            wait_ms=1000,original_ms=20,start_ns=begin,end_ns=time.time_ns(),
+                            process_ok=ok,published=published,
+                            source={k:hashlib.sha256((ROOT/"scripts"/k).read_bytes()).hexdigest()
+                                    for k in ("openvitac_ipc.py","openvitac_native_peer.sh",
+                                              "run_openvitac_native.py","eval_openvitac_native.py")})
+                with (local/f"transport_{begin}.json").open("x") as f:
+                    json.dump(data,f,indent=2)
+                if not original.items() <= current.items():
+                    raise RuntimeError("previously recorded trials changed")
+        else:
+            joined(model,sim)
         if args.l20:
             subprocess.run([*copy,f"{host}:{base}/{path}/",str(local)+"/"],check=True)
     if not (local/"complete.json").is_file():
