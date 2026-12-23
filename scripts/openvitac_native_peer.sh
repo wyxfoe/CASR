@@ -57,7 +57,9 @@ test ! -f "$dst/$task/$group/complete.json"
 log="$(mktemp "$dst/${task}_${group}.XXXXXXXX.log")"
 echo "SIMULATION $log"
 ulimit -c 0
-OMNI_KIT_ACCEPT_EULA=YES "$py" -u "$src/scripts/eval_openvitac_native.py" --out "$dst" --limit "$count" \
+entry=eval_openvitac_native.py
+if [[ "${CASR_OV_WAIT:-0}" == 1 && "$task" == hardness_classification ]]; then entry=openvitac_ipc.py; fi
+OMNI_KIT_ACCEPT_EULA=YES "$py" -u "$src/scripts/$entry" --out "$dst" --limit "$count" \
     "${flags[@]}" > "$log" 2>&1 || {
     grep -E 'Error:|Timeout:|RESULT|START|Traceback' "$log" | tail -n 15
     tail -n 3 "$log"; exit 1

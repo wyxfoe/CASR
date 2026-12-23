@@ -1,5 +1,10 @@
 # CASR 研究交接
 
+四任务每项六策略的 120 次 TacMind 名义闭环复核完成。Recog 03 为 2/30，Recog 07 为 5/30，
+两插入共 0/60。同步识别视频在 `runs/isaac_visual_diagnosis/recog_{03,07}/seed_9000/comparison.mp4`。
+后续附加基线和标准泛化各自单列表格。Hardness 的触觉进程通信若超时，使用
+`run_openvitac_native.py --ipc-wait` 并核对 `ipc_*.json`。不得降低物理频率或放宽允许的滞后。
+
 2026-12-23 优先执行 OpenViTac、TacMind-Bench 和 UniVTAC 的正常闭环、
 代表性策略、官方泛化与 FR3 离线部署准备。主指标仅为完整任务成功率。
 不新增人为干预或新场景。旧消融和 M03 只作辅助证据。下文历史优先级不再生效。

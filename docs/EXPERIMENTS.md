@@ -1,5 +1,19 @@
 # 实验台账
 
+## 2026-12-23 · TacMind 名义开发回合补齐
+
+**假设**　Query 在需要提起目标并正确放置的任务中优于直接融合。
+**对照**　训练 seed 0，场景 9000–9004，每任务每种方法五次。20 Hz，前缀四步。
+**实测**　按 Vision、Parallel、Query、Hybrid、ACT Tactile、π0.5 顺序，
+Recog 03 成功数 1、0、0、0、0、1，Recog 07 为 2、0、3、0、0、0。
+两种插入各 0/30。π0.5 补录十次使用 H200 远端推理，静态 4 次超时、1 次环境终止，
+动态 5 次超时。详见 `docs/results/tacmind_pilot/{recog_pi,pi05_development}.json`。
+**解释**　Recog 07 首次有效提起为目标的次数 Query 4/5、Parallel 1/5、Vision 3/5。
+60 次识别记录的 reset 与初始状态、契约逐组一致。实际接触和提起数据位于
+`runs/casr_main_experiments/tacmind_recog/recog_diagnostics.json`。
+**局限**　单训练种子，场景少，不能推断显著性、触觉必要性或跨任务优势。
+**下一步**　补齐原生 ACT、Diffusion Policy 对照和基准预设的开发场景泛化结果。
+
 ## 2026-12-23 · 原生完整任务开发闭环
 
 **假设**　触觉调制历史视觉查询有助于完成分拣和目标选择。

@@ -59,10 +59,13 @@ def main():
     p.add_argument("--family",choices=("fm","pi"),required=True)
     p.add_argument("--group",required=True)
     p.add_argument("--name",required=True)
+    p.add_argument("--ipc-wait",action="store_true",help="allow a 1 s sensor IPC deadline for local Hardness")
     p.add_argument("--l20",nargs=3,metavar=("HOST","CONTROL","DIR"))
     p.add_argument("--h200",nargs=3,metavar=("HOST","CONTROL","DIR"))
     p.add_argument("--accept-nvidia-eula",action="store_true",required=True)
     args = p.parse_args()
+    if args.ipc_wait and (args.task!="hardness_classification" or args.l20):
+        p.error("the IPC recovery is scoped to local Hardness")
     args.root = args.root.resolve()
     if not all(re.fullmatch(r"[a-z0-9_]+",s) for s in (args.group,args.name)):
         p.error("invalid run directory")
@@ -78,6 +81,8 @@ def main():
         if role=="sim":
             cmd.append("--accept-nvidia-eula")
         text = f"exec 3<&0 4>&1 1>&2; cd {shlex.quote(str(base))} && exec {shlex.join(cmd)}"
+        if role=="sim":
+            text = f"export CASR_OV_WAIT={int(args.ipc_wait)}; " + text
         return [*ssh,text] if ssh else ["bash","-c",text]
     model = peer("model","h200" if args.h200 else "local")
     sim = peer("sim","l20" if args.l20 else "local")

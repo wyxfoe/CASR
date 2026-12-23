@@ -1,0 +1,509 @@
+{
+  "scope": "TacMind nominal development episodes only, common five scenes per task",
+  "fixed_training_seed": 0,
+  "score_source": "benchmark.learning.evaluation.evaluate",
+  "tasks": {
+    "precision/04": {
+      "plan": {
+        "suite": "tac_precision",
+        "task_id": 4,
+        "collection_index": 0,
+        "seeds": [
+          9000,
+          9001,
+          9002,
+          9003,
+          9004
+        ],
+        "seed_start": 9000,
+        "max_steps": 293,
+        "catalog_max_steps": 287,
+        "alignment": {
+          "selected_episodes": 80,
+          "source": "checkpoint",
+          "version_counts": [
+            80
+          ],
+          "matching_task_definition_episodes": 80,
+          "matching_control_and_camera_episodes": 80
+        },
+        "models": [
+          "pi05"
+        ]
+      },
+      "source": "devprec04pia",
+      "success_contract": {
+        "format": "tacmind.task-goals",
+        "suite": "tac_precision",
+        "task_id": 4,
+        "backend": "gsmini",
+        "pose_window_s": 0.5,
+        "stable_steps": 1,
+        "frame": "target",
+        "goal": {
+          "relationship": "in",
+          "ref_obj": "power_plug_1",
+          "target": "power_socket_1",
+          "target_local_offset": [
+            -0.00475,
+            0.003406,
+            0.00916
+          ],
+          "xy_threshold": 0.002,
+          "height_threshold": 0.012,
+          "expected_object_local_quat": [
+            0,
+            0.120557548,
+            0,
+            0.99270634
+          ],
+          "alignment_axis": [
+            0,
+            0,
+            1
+          ],
+          "axis_alignment_threshold": 0.98
+        },
+        "check_velocity": false,
+        "min_hand_gap_m": 0.06,
+        "max_tilt_rad": 0.17,
+        "max_linear_speed_m_s": 0.01,
+        "max_angular_speed_rad_s": 0.1,
+        "require_two_pad_contact": false,
+        "max_position_drift_m": 0.002,
+        "max_orientation_drift_rad": 0.02
+      },
+      "trials": {
+        "pi05": {
+          "checkpoint_sha256": "5764dd1cc19cf08bbc0af04f11e2724037045827fd7038ede911c05b9c29a6e7",
+          "results_sha256": "210c45166d6a36421e2dabfc2c763a0d75d80a8c0bfb45249958a1d4ef299de4",
+          "episodes": [
+            {
+              "seed": 9000,
+              "steps": 293,
+              "success": false,
+              "reason": "policy time limit",
+              "initialization_steps": 10,
+              "simulation_seconds": 14.65,
+              "terminated": false,
+              "truncated": true,
+              "elapsed_seconds": 90.60700381360948,
+              "clipping": {
+                "clipped_steps": 59,
+                "arm_steps": 0,
+                "gripper_steps": 59,
+                "max_arm_excess_rad": 0.0,
+                "max_gripper_excess": 0.009314894676208496,
+                "sha256": "d71259d08882a16146819a42c63322b2bf9378333184018448adeda9a84ccfa8",
+                "first_clipped_step": 1
+              },
+              "goal_status": {
+                "success": false,
+                "reason": "Insertion unverified: xy=0.0050m, dz=0.0399m, xyz=[-0.003024451434612274, -0.003960274159908295, 0.03985112905502319], tilt=0.619rad, speed=0.0332m/s, linear=[0.004892400931566954, -0.003962788265198469, 0.03257593512535095], angular=[-0.9227390885353088, -1.1816706657409668, -0.9472012519836426], joint_speed=0.0118rad/s, hand gap=0.100m"
+              }
+            },
+            {
+              "seed": 9001,
+              "steps": 293,
+              "success": false,
+              "reason": "policy time limit",
+              "initialization_steps": 10,
+              "simulation_seconds": 14.65,
+              "terminated": false,
+              "truncated": true,
+              "elapsed_seconds": 68.4443164113909,
+              "clipping": {
+                "clipped_steps": 109,
+                "arm_steps": 0,
+                "gripper_steps": 109,
+                "max_arm_excess_rad": 0.0,
+                "max_gripper_excess": 0.011644840240478516,
+                "sha256": "b28bd48455319ff9d3819e07aacb0a17124222fdae634e72a42abd5ac4303c83",
+                "first_clipped_step": 1
+              },
+              "goal_status": {
+                "success": false,
+                "reason": "Insertion unverified: xy=0.0268m, dz=0.0256m, xyz=[0.02585836499929428, 0.007057622075080872, 0.02560979127883911], tilt=1.625rad, speed=0.0043m/s, linear=[-0.0014235061826184392, -0.0021459111012518406, -0.0034180530346930027], angular=[-0.08792983740568161, -0.18747004866600037, 0.06892704218626022], joint_speed=0.0712rad/s, hand gap=0.240m"
+              }
+            },
+            {
+              "seed": 9002,
+              "steps": 293,
+              "success": false,
+              "reason": "policy time limit",
+              "initialization_steps": 10,
+              "simulation_seconds": 14.65,
+              "terminated": false,
+              "truncated": true,
+              "elapsed_seconds": 68.19860832300037,
+              "clipping": {
+                "clipped_steps": 138,
+                "arm_steps": 0,
+                "gripper_steps": 138,
+                "max_arm_excess_rad": 0.0,
+                "max_gripper_excess": 0.020810246467590332,
+                "sha256": "faa93e63de4b971870977d387bd65ccabb8fc22f16e9cc4ee40e6f59b05b4c90",
+                "first_clipped_step": 1
+              },
+              "goal_status": {
+                "success": false,
+                "reason": "Insertion unverified: xy=0.0250m, dz=0.0326m, xyz=[0.024954043328762054, 0.001018766313791275, 0.03263792395591736], tilt=1.694rad, speed=0.0008m/s, linear=[0.0006088857771828771, 0.0002411037276033312, -0.0004812430124729872], angular=[-0.049186404794454575, -0.013451284728944302, 0.015031948685646057], joint_speed=0.1927rad/s, hand gap=0.371m"
+              }
+            },
+            {
+              "seed": 9003,
+              "steps": 293,
+              "success": false,
+              "reason": "policy time limit",
+              "initialization_steps": 10,
+              "simulation_seconds": 14.65,
+              "terminated": false,
+              "truncated": true,
+              "elapsed_seconds": 71.88871931005269,
+              "clipping": {
+                "clipped_steps": 90,
+                "arm_steps": 0,
+                "gripper_steps": 90,
+                "max_arm_excess_rad": 0.0,
+                "max_gripper_excess": 0.019194602966308594,
+                "sha256": "fa19d98e46eda813f17177fb1e31a56271401deb3d93995a5b80e50fc86f00bc",
+                "first_clipped_step": 37
+              },
+              "goal_status": {
+                "success": false,
+                "reason": "Insertion unverified: xy=0.0280m, dz=0.0217m, xyz=[0.02659091167151928, 0.008879111148416996, 0.02165907621383667], tilt=1.590rad, speed=0.0198m/s, linear=[0.017272476106882095, 0.0006208964623510838, -0.00975580420345068], angular=[-0.030387964099645615, 0.876002848148346, -0.0018682579975575209], joint_speed=0.1254rad/s, hand gap=0.245m"
+              }
+            },
+            {
+              "seed": 9004,
+              "steps": 274,
+              "success": false,
+              "reason": "environment termination",
+              "initialization_steps": 10,
+              "simulation_seconds": 13.700000000000001,
+              "terminated": true,
+              "truncated": false,
+              "elapsed_seconds": 66.63990382198244,
+              "clipping": {
+                "clipped_steps": 128,
+                "arm_steps": 0,
+                "gripper_steps": 128,
+                "max_arm_excess_rad": 0.0,
+                "max_gripper_excess": 0.018409371376037598,
+                "sha256": "e0cf88cb40606b94d97ec3815d40d0b1e9a00413f8d54f83286c025f9680ef7c",
+                "first_clipped_step": 1
+              },
+              "goal_status": {
+                "success": false,
+                "reason": "Insertion unverified: xy=2.5374m, dz=0.4900m, xyz=[-0.0031528472900390625, -2.5373690128326416, -0.48997604846954346], tilt=1.227rad, speed=5.6122m/s, linear=[-0.12530556321144104, -2.8524317741394043, -4.831677436828613], angular=[-47.834495544433594, -56.78575134277344, -56.4882926940918], joint_speed=0.1250rad/s, hand gap=2.632m"
+              }
+            }
+          ],
+          "totals": {
+            "successes": 0,
+            "n": 5,
+            "steps": 1446,
+            "termination": {
+              "policy time limit": 4,
+              "environment termination": 1
+            },
+            "elapsed_seconds": 365.7785516800359,
+            "arm_steps": 0,
+            "gripper_steps": 524,
+            "clipped_steps": 524
+          },
+          "worker_ms": {
+            "measured": 365,
+            "first": 187.59848084300756,
+            "p50_warm": 178.5515691153705,
+            "p95_warm": 188.0254177376628,
+            "above_200ms_warm": 6
+          }
+        }
+      },
+      "paired_successes": {
+        "9000": [],
+        "9001": [],
+        "9002": [],
+        "9003": [],
+        "9004": []
+      },
+      "totals": {
+        "n": 5,
+        "successes": 0,
+        "steps": 1446,
+        "arm_steps": 0,
+        "gripper_steps": 524,
+        "clipped_steps": 524,
+        "elapsed_seconds": 365.7785516800359,
+        "termination": {
+          "policy time limit": 4,
+          "environment termination": 1
+        }
+      }
+    },
+    "dynamic/00": {
+      "plan": {
+        "suite": "tac_dynamic",
+        "task_id": 0,
+        "collection_index": 0,
+        "seeds": [
+          9000,
+          9001,
+          9002,
+          9003,
+          9004
+        ],
+        "seed_start": 9000,
+        "max_steps": 422,
+        "catalog_max_steps": 276,
+        "alignment": {
+          "selected_episodes": 80,
+          "source": "checkpoint",
+          "version_counts": [
+            80
+          ],
+          "matching_task_definition_episodes": 0,
+          "matching_control_and_camera_episodes": 80
+        },
+        "models": [
+          "pi05"
+        ]
+      },
+      "source": "devdyn00pia",
+      "success_contract": {
+        "format": "tacmind.task-goals",
+        "suite": "tac_dynamic",
+        "task_id": 0,
+        "backend": "gsmini",
+        "pose_window_s": 0.0,
+        "stable_steps": 3,
+        "frame": "fixture",
+        "goal": {
+          "bore_axis_local": [
+            0.3494621723,
+            0.0,
+            0.9369504737
+          ],
+          "goal_offset_in_fixture_m": [
+            -0.00625,
+            0.003406,
+            0.0215
+          ],
+          "success_axis_alignment": 0.98,
+          "object_family": "power_plug",
+          "release_after_insert": false,
+          "expected_object_local_quat_wxyz": [
+            0.0,
+            0.177552142,
+            0.0,
+            0.984111395
+          ],
+          "success_radial_tolerance_m": 0.003,
+          "require_full_orientation": true,
+          "require_thread_rotation": false,
+          "success_axial_range_m": [
+            -0.001,
+            0.004
+          ]
+        }
+      },
+      "trials": {
+        "pi05": {
+          "checkpoint_sha256": "e10c106d81f1f7bd242b73e1d65f1de0f3797500d6c3c077fd881ca0b4b9c6ad",
+          "results_sha256": "b690aa3a9442f10aecfe05d10607ccddefd6b2e94b2850531c6205e467bbe702",
+          "episodes": [
+            {
+              "seed": 9000,
+              "steps": 422,
+              "success": false,
+              "reason": "policy time limit",
+              "initialization_steps": 46,
+              "simulation_seconds": 21.1,
+              "terminated": false,
+              "truncated": true,
+              "elapsed_seconds": 126.86833293735981,
+              "clipping": {
+                "clipped_steps": 0,
+                "arm_steps": 0,
+                "gripper_steps": 0,
+                "max_arm_excess_rad": 0.0,
+                "max_gripper_excess": 0.0
+              },
+              "goal_status": {
+                "success": false,
+                "radial_error_m": 0.08404123783111572,
+                "radial_error_local_m": [
+                  0.015072907321155071,
+                  0.08248716592788696,
+                  -0.005621865391731262
+                ],
+                "axial_error_m": 0.03091507777571678,
+                "axis_alignment": 0.9387485980987549,
+                "orientation_error_rad": 0.3940962553024292
+              }
+            },
+            {
+              "seed": 9001,
+              "steps": 422,
+              "success": false,
+              "reason": "policy time limit",
+              "initialization_steps": 46,
+              "simulation_seconds": 21.1,
+              "terminated": false,
+              "truncated": true,
+              "elapsed_seconds": 108.8308364097029,
+              "clipping": {
+                "clipped_steps": 0,
+                "arm_steps": 0,
+                "gripper_steps": 0,
+                "max_arm_excess_rad": 0.0,
+                "max_gripper_excess": 0.0
+              },
+              "goal_status": {
+                "success": false,
+                "radial_error_m": 0.17614302039146423,
+                "radial_error_local_m": [
+                  -0.019400829449295998,
+                  0.17492172122001648,
+                  0.007236085832118988
+                ],
+                "axial_error_m": 0.07536744326353073,
+                "axis_alignment": 0.979127824306488,
+                "orientation_error_rad": 0.20804224908351898
+              }
+            },
+            {
+              "seed": 9002,
+              "steps": 422,
+              "success": false,
+              "reason": "policy time limit",
+              "initialization_steps": 46,
+              "simulation_seconds": 21.1,
+              "terminated": false,
+              "truncated": true,
+              "elapsed_seconds": 111.50485384464264,
+              "clipping": {
+                "clipped_steps": 0,
+                "arm_steps": 0,
+                "gripper_steps": 0,
+                "max_arm_excess_rad": 0.0,
+                "max_gripper_excess": 0.0
+              },
+              "goal_status": {
+                "success": false,
+                "radial_error_m": 0.23773075640201569,
+                "radial_error_local_m": [
+                  -0.048688776791095734,
+                  0.23198175430297852,
+                  0.018159858882427216
+                ],
+                "axial_error_m": 0.1138310432434082,
+                "axis_alignment": 0.9987820386886597,
+                "orientation_error_rad": 0.04935963824391365
+              }
+            },
+            {
+              "seed": 9003,
+              "steps": 422,
+              "success": false,
+              "reason": "policy time limit",
+              "initialization_steps": 46,
+              "simulation_seconds": 21.1,
+              "terminated": false,
+              "truncated": true,
+              "elapsed_seconds": 108.33828327897936,
+              "clipping": {
+                "clipped_steps": 0,
+                "arm_steps": 0,
+                "gripper_steps": 0,
+                "max_arm_excess_rad": 0.0,
+                "max_gripper_excess": 0.0
+              },
+              "goal_status": {
+                "success": false,
+                "radial_error_m": 0.15322178602218628,
+                "radial_error_local_m": [
+                  0.0075222281739115715,
+                  0.15301130712032318,
+                  -0.0028056222945451736
+                ],
+                "axial_error_m": 0.03410898149013519,
+                "axis_alignment": 0.9784071445465088,
+                "orientation_error_rad": 0.20913276076316833
+              }
+            },
+            {
+              "seed": 9004,
+              "steps": 422,
+              "success": false,
+              "reason": "policy time limit",
+              "initialization_steps": 46,
+              "simulation_seconds": 21.1,
+              "terminated": false,
+              "truncated": true,
+              "elapsed_seconds": 108.65626394655555,
+              "clipping": {
+                "clipped_steps": 0,
+                "arm_steps": 0,
+                "gripper_steps": 0,
+                "max_arm_excess_rad": 0.0,
+                "max_gripper_excess": 0.0
+              },
+              "goal_status": {
+                "success": false,
+                "radial_error_m": 0.23636232316493988,
+                "radial_error_local_m": [
+                  -0.011465642601251602,
+                  0.23604533076286316,
+                  0.004276437684893608
+                ],
+                "axial_error_m": 0.020009398460388184,
+                "axis_alignment": 0.9882639646530151,
+                "orientation_error_rad": 0.15608368813991547
+              }
+            }
+          ],
+          "totals": {
+            "successes": 0,
+            "n": 5,
+            "steps": 2110,
+            "termination": {
+              "policy time limit": 5
+            },
+            "elapsed_seconds": 564.1985704172403,
+            "arm_steps": 0,
+            "gripper_steps": 0,
+            "clipped_steps": 0
+          },
+          "worker_ms": {
+            "measured": 530,
+            "first": 185.8420241624117,
+            "p50_warm": 182.21149034798145,
+            "p95_warm": 208.2029193639755,
+            "above_200ms_warm": 74
+          }
+        }
+      },
+      "paired_successes": {
+        "9000": [],
+        "9001": [],
+        "9002": [],
+        "9003": [],
+        "9004": []
+      },
+      "totals": {
+        "n": 5,
+        "successes": 0,
+        "steps": 2110,
+        "arm_steps": 0,
+        "gripper_steps": 0,
+        "clipped_steps": 0,
+        "elapsed_seconds": 564.1985704172403,
+        "termination": {
+          "policy time limit": 5
+        }
+      }
+    }
+  }
+}

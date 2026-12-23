@@ -1,5 +1,15 @@
 # Audit of the A/B/C/D mechanism screen
 
+## Development IPC timeouts
+
+OpenViTac Hardness Vision 7804 lost four attempts to the host's 20 ms tactile worker
+watchdog at PhysX updates 1441, 2288, 1356 and 1384. Preserve these logs and incomplete
+recordings. They are infrastructure errors. Count only full episodes. The opt-in
+`--ipc-wait` recovery waits up to one second for the exact same target step in the
+original exchange call. The default bounded lag, stale frame checks, actions, physics
+clock and task criteria are preserved. Keep per-process `ipc_*.json` receipts with the
+corresponding completed episode names. Wall-clock throughput may differ.
+
 ## Development control recordings
 
 * The historical insertion ledger contains clipped targets only on out-of-bounds
