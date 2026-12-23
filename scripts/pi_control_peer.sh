@@ -3,6 +3,7 @@
 set -euo pipefail
 umask 077
 side="$1"; op="$2"; name="$3"; task="$4"; rev="$5"
+mode="${6:-pi05}"; group="${7:-pi01dev}"
 src="$PWD/pi_control/$rev"
 if [[ "$side" == model ]]; then
     source casr_offline_env.sh
@@ -16,10 +17,17 @@ if [[ "$side" == model ]]; then
     test -n "$gpu"
     export CUDA_VISIBLE_DEVICES="$gpu"
     echo "Inference on H200 $gpu"
+    if [[ "$mode" != pi05 ]]; then
+        export PYTHONPATH="$src:$env/lerobot-src"
+        exec python -u "$src/scripts/tacmind_rgb_worker.py" --root "$base" --task "$task" --policy "$mode" --group "$group"
+    fi
     exec python -u "$src/scripts/tacmind_pi_worker.py" --root "$base" --task "$task"
 fi
 ref="$PWD/sources/pi_control_${rev}_${task/\//}.npz"
 args=(--task "$task" --reference "$ref")
+if [[ "$mode" != pi05 ]]; then
+    args=(--task "$task" --reference "$PWD/sources/$8" --mode "$mode" --group "$group")
+fi
 if [[ "$op" == check ]]; then
     exec worker/bin/python -u "$src/scripts/eval_tacmind_pi.py" --root "$PWD" "${args[@]}" --check
 fi

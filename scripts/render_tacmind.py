@@ -19,6 +19,7 @@ LABEL = dict(expert="Expert",vision="FM-DiT Vision",parallel="FM-DiT Parallel",q
              hybrid="CASR Hybrid",act_tactile="ACT Tactile",pi05="π0.5")
 TITLE = {"precision/04":"Precision 04","dynamic/00":"Dynamic 00","recog/03":"Recog 03","recog/07":"Recog 07"}
 ORDER = tuple(LABEL)
+LABEL.update(act="ACT",diffusion="Diffusion Policy")
 VIEWS = ["external","agentview","wristview","gsmini_left","gsmini_right"]
 BASE = Path("runs/bench_dev_20261221")
 ROOT = Path("runs/isaac_visual_diagnosis")
@@ -86,7 +87,8 @@ def summarize(trace,z,goals):
         z[kind+"_peak_N"] = np.linalg.norm(z[kind+"_force_w"],axis=-1).max(1)
     if trace["mode"]!="expert":
         c = z["predicted_chunks"]
-        require(c.shape==((n+3)//4,16,8),"replans")
+        reply = 4 if trace["mode"] in ("act","diffusion") else 16
+        require(c.shape==((n+3)//4,reply,8),"replans")
         np.testing.assert_array_equal(c[:,:4].reshape(-1,8)[:n],z["raw_targets"])
     success_i = first(z["success"])
     # A native expert keeps placing, opening and retreating after it first passes
@@ -247,7 +249,7 @@ def publish(run):
                     and entry["status"]=="completed" and result["train_seed"]==0,"different official result")
             m.update(checkpoint=result["checkpoint_sha256"],official_reason=entry["reason"],
                      status="Success" if entry["success"] else "Terminated" if entry["terminated"] else "Timeout",
-                     inference_rng="ACT deterministic" if mode=="act_tactile" else
+                     inference_rng="ACT deterministic" if mode in ("act_tactile","act") else
                          "native per-replan seed (0,task,scene,pre-action step)",
                      scene_rng=seed)
             xp = src.parent/f"seed{seed:05d}_clipped_actions.npz"
@@ -256,7 +258,7 @@ def publish(run):
                     ij = q["steps"]-1
                     for key in ("raw_targets","applied_targets"):
                         np.testing.assert_array_equal(z[key][ij],q[key])
-            if not task.startswith("recog") and mode!="pi05":
+            if not task.startswith("recog") and mode not in ("pi05","act","diffusion"):
                 old = BASE/"l20"/(("act" if mode=="act_tactile" else "d05")+task.split("/")[0]+"01")/task/mode
                 archived = read(old/"results.json")
                 require(archived["checkpoint_sha256"]==m["checkpoint"] and
@@ -296,7 +298,10 @@ def publish(run):
 
 def comparison(task,seed,version=""):
     path = target(task,seed)
-    meta = {k:read(path/k/"metrics.json") for k in ORDER if (path/k/"metrics.json").exists()}
+    layout = ORDER[1:]+("act","diffusion") if version=="_eight" else ORDER
+    meta = {k:read(path/k/"metrics.json") for k in layout if (path/k/"metrics.json").exists()}
+    if version=="_eight":
+        require(len(meta)==8, "incomplete eight-policy comparison")
     require(len(meta)>1 and all("video_qc" in m for m in meta.values()),"no shared views")
     raw = {k:read(source_of(m)/"trace.json") for k,m in meta.items()}
     ref = raw[next(iter(meta))]
@@ -322,7 +327,7 @@ def comparison(task,seed,version=""):
             pair_end = max(meta[k]["last_displayed_step"] for k in ("expert","query"))
         for i in range(final+1):
             tiles, pair = [],[]
-            for k in ORDER:
+            for k in layout:
                 if k not in meta:
                     tiles.append(lines(480,392,[(LABEL[k],GREY),"No recording in this edition"],18))
                     continue
@@ -338,7 +343,11 @@ def comparison(task,seed,version=""):
                 f"Simulation time   {i/20:05.2f} s", "20 Hz    ·    1x   /   external view",
                 ("Finished runs hold the last frame",GREY),("Success",GREEN),
                 ("Timeout or termination",AMBER)],21,inset=20))
-            main.frame(np.vstack([np.hstack(tiles[:4]),np.hstack(tiles[4:])]))
+            mosaic = np.vstack([np.hstack(tiles[:4]),np.hstack(tiles[4:8])])
+            if version=="_eight":
+                bar = lines(1920,56,[f"{TITLE[task]}     /     Scene {seed}     /     Step {i:03}     /     {i/20:.2f} s     /     20 Hz     /     Last frame held after termination"],21,inset=14)
+                mosaic = np.vstack([bar,mosaic])
+            main.frame(mosaic)
             if pair:
                 detail.frame(np.hstack(pair))
     for movie in (main,detail):
@@ -353,7 +362,7 @@ if __name__=="__main__":
     p.add_argument("--runs",nargs="+")
     p.add_argument("--compare",choices=TITLE)
     p.add_argument("--scene",type=int,default=9000)
-    p.add_argument("--version",choices=("", "_first3","_six"),default="")
+    p.add_argument("--version",choices=("", "_first3","_six","_eight"),default="")
     args = p.parse_args()
     for run in args.runs or ():
         publish(run)

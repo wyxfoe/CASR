@@ -80,21 +80,37 @@ def _pair():
         yield a,b
 
 
-def validate(report, expected=SEEDS):
+def validate(report, expected=SEEDS, *, look=None):
     rows = report["episodes"]
     require(report["score_complete"] and report["status"]=="completed"
             and report["episodes_completed"]==len(expected) and [e["seed"] for e in rows]==list(expected)
             and report["successes"]==sum(e["success"] for e in rows)
             and report["control_hz"]==20 and report["replan_hz"]==5,"incomplete development evaluation")
+    if look is not None:
+        require(look["enabled"] and len(look["kinds"]) == 1 and report["score_type"] == "robustness"
+                and report["nominal_recording_alignment"]["matching_control_and_camera_episodes"] == 80,
+                "unknown generalization protocol")
     for e in rows:
+        matched = e["recording_alignment"]["matching_control_and_camera_episodes"]
+        if look is not None:
+            scene = e["perturbation"]
+            require(all(k in scene and scene[k] == v for k, v in look.items()),
+                    "incorrect official environment preset")
+            require(bool(scene["agentview_orbit"]) == ("camera" in look["kinds"]) and
+                    bool(scene["lighting_runtime"]) == ("lighting" in look["kinds"]),
+                    "environment preset did not take effect")
+        # An official camera preset changes calibration by design. The nominal
+        # recordings must still all match, as must each non-camera episode.
+        camera = look is not None and "camera" in look["kinds"]
         require(e["status"]=="completed" and e["steps"]>0
-                and e["recording_alignment"]["matching_control_and_camera_episodes"]==80
+                and (matched==80 or (camera and matched==0))
                 and e["success"]==bool(e["goal_status"]["success"]),"invalid scene or outcome")
 
 
 def trial(app,sock,args,task,mode,metadata,schedule):
     from benchmark.learning.evaluation import evaluate
-    from benchmark.scene.perturbations import EvalPerturbationSpec
+    from benchmark.scene.perturbations import EvalPerturbationSpec, catalog_robustness_looks
+    preset = dict(catalog_robustness_looks())[args.look] if args.look else EvalPerturbationSpec()
     target = args.out/task/mode
     target.mkdir(parents=True,exist_ok=False)
     external = mode=="act_tactile"
@@ -105,7 +121,7 @@ def trial(app,sock,args,task,mode,metadata,schedule):
             and read(policy/"manifest.json")["split_sha256"]==read(
                 args.root/"hdf5"/task/"verified.json")["split_sha256"],"wrong checkpoint")
     opts = SimpleNamespace(**schedule,device=args.device,policy_type="casr",video_mode="none",
-                           perturbation=EvalPerturbationSpec(),output_dir=target)
+                           perturbation=preset,output_dir=target)
     runner = (CurrentFrameRunner if external else Runner)(sock,task,mode,opts.seeds)
     run = SimpleNamespace(task_metadata=metadata,dataset=args.root/"hdf5"/task,checkpoint=checkpoint,
                           saved_config={},policy=lambda args,spec:(runner,dict(replan_every_steps=PREFIX,
@@ -117,7 +133,7 @@ def trial(app,sock,args,task,mode,metadata,schedule):
         evaluate(app,opts,{},run=run)
     result = target/"results.json"
     report = read(result)
-    validate(report,opts.seeds)
+    validate(report,opts.seeds,look=preset.to_dict() if args.look else None)
     require(len(runner.latencies)==sum((e["steps"]+PREFIX-1)//PREFIX for e in report["episodes"]),
             "wrong number of policy calls")
     write(target/"worker_ms.json",runner.latencies)
@@ -132,6 +148,7 @@ def write(path,payload):
 
 def main():
     from benchmark.backends.gsmini.execution import load_app_launcher,simulation_app
+    from benchmark.scene.perturbations import catalog_robustness_looks
     p = argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     p.add_argument("--root",type=Path,required=True)
     p.add_argument("--out",type=Path,required=True)
@@ -141,9 +158,13 @@ def main():
     p.add_argument("--modes",choices=(*MODES,"act_tactile","expert"),nargs="+",default=MODES)
     p.add_argument("--trace",action="store_true")
     p.add_argument("--scene",type=int,choices=SEEDS)
+    p.add_argument("--look", choices=tuple(dict(catalog_robustness_looks())),
+                   help="single preset from the pinned benchmark environment, all development seeds")
     launcher = load_app_launcher()
     launcher.add_app_launcher_args(p)
     args = p.parse_args()
+    require(not args.look or (args.scene is None and "expert" not in args.modes),
+            "all common development scenes required for generalization")
     require(args.scene is None or args.trace,"single-scene runs are diagnostic only")
     require("expert" not in args.modes or (args.modes==["expert"] and args.scene is not None),
             "expert needs its own diagnostic scene")
@@ -157,6 +178,10 @@ def main():
             schedule.update(seeds=[args.scene],seed_start=args.scene)
     plan = {task:dict(**schedule,alignment=m["recording_alignment"],models=args.modes)
             for task,(m,schedule) in resolved.items()}
+    if args.look:
+        for entry in plan.values():
+            entry["look"] = args.look
+            entry["preset"] = dict(catalog_robustness_looks())[args.look].to_dict()
     write(args.out/"plan.json",plan)
     print("PLAN",plan,flush=True)
     if args.preview:

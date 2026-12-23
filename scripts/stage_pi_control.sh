@@ -12,14 +12,25 @@ op="${8:?check or run}"; name="${9:?run name}"; task="${10:?task}"
 [[ "$ssock" =~ ^/[a-zA-Z0-9/_%.~-]+$ && "$hsock" =~ ^/[a-zA-Z0-9/_%.~-]+$ ]]
 [[ "$op" == check || ( "$op" == run && "${11:-}" == --accept-nvidia-eula ) ]]
 cd "$(dirname "$0")/.."
+mode=pi05
+group=pi01dev
+args=()
+if [[ "$op" == run ]]; then shift 11; else shift 10; fi
+if (( $# )); then
+    [[ $# == 3 && "$1" == --rgb && ( "$2" == act || "$2" == diffusion ) && "$3" =~ ^rgb[a-z0-9_]+$ ]]
+    mode="$2"
+    group="$3"
+    args=(--mode "$mode" --group "$group")
+fi
 rev="$(git rev-parse HEAD)"
 archive="$root/sources/pi_control_$rev.tar"
 if [[ ! -e "$archive" ]]; then git archive --format=tar --output="$archive" "$rev" scripts tacloop; fi
 hash="$(sha256sum "$archive" | cut -d' ' -f1)"
 tag="${task/\//}"
 ref="pi_control_${rev}_$tag.npz"
+if [[ "$mode" != pi05 ]]; then ref="pi_control_${rev}_${tag}_${group}_$mode.npz"; fi
 "$root/worker126/bin/python" scripts/eval_tacmind_pi.py --prepare --root "$root" --task "$task" \
-    --reference "$root/sources/$ref"
+    --reference "$root/sources/$ref" "${args[@]}"
 conn=(ssh -T -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 -o ServerAliveInterval=40)
 copy=(rsync -rt --mkpath --ignore-existing --partial-dir=.rsync-partial --timeout=500)
 "${copy[@]}" -e "${conn[*]} -S $ssock" "$archive" "$root/sources/$ref" "$sim:$sbase/sources/"
@@ -46,8 +57,8 @@ if [[ "$3" == run && "$4" == sim ]]; then
 fi
 REMOTE
 done
-simcmd="exec 3<&0 4>&1 1>&2; cd $sbase && bash pi_control/$rev/scripts/pi_control_peer.sh sim $op $name $task $rev"
-modelcmd="exec 3<&0 4>&1 1>&2; cd $hbase && bash pi_control/$rev/scripts/pi_control_peer.sh model $op $name $task $rev"
+simcmd="exec 3<&0 4>&1 1>&2; cd $sbase && bash pi_control/$rev/scripts/pi_control_peer.sh sim $op $name $task $rev $mode $group $ref"
+modelcmd="exec 3<&0 4>&1 1>&2; cd $hbase && bash pi_control/$rev/scripts/pi_control_peer.sh model $op $name $task $rev $mode $group $ref"
 "$root/worker126/bin/python" scripts/casr_stdio.py "${conn[@]}" -S "$hsock" "$host" "$modelcmd" \
     --peer "${conn[@]}" -S "$ssock" "$sim" "$simcmd"
 if [[ "$op" == run ]]; then

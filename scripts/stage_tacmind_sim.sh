@@ -38,6 +38,7 @@ fi
 if [[ "$op" == pilot || "$op" == preview || "$op" == replay ]]; then
     for arg in "$@"; do
         case "$arg" in
+            --look|lighting_warm|lighting_cool|lighting_fluorescent|lighting_night|camera_left|camera_right|camera_high|camera_low|camera_far_110|camera_far_120|scale_085|scale_090) selection+=" $arg" ;;
             --tasks|--modes|--trace|--scene|900[0-4]|precision/04|dynamic/00|recog/03|recog/07|expert|vision|query|hybrid|parallel|act_tactile) selection+=" $arg" ;;
             *) exit 2 ;;
         esac
@@ -122,7 +123,7 @@ if [[ "$op" == upload || "$op" == preflight || "$op" == efficiency || "$selectio
         "${transfer[@]}" "$root/cache_v1/$task/" "$host:$target/cache_v1/$task/"
     done
 fi
-if [[ "$op" != replay && "$selection" != *" --trace"* ]]; then
+if [[ "$op" != replay && "$selection" != *" --trace"* && "$selection" != *" --look "* ]]; then
     for task in precision/04 dynamic/00; do
         sub="$root/hdf5/$task"
         list="$root/l20_bundle/${task/\//}_selected.txt"

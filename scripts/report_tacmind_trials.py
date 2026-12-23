@@ -48,22 +48,23 @@ def summarize_scenes(rows):
                    for k in ("arm_steps","gripper_steps","clipped_steps")})
 
 
-def read_trial(base,stamp,weights,task,mode,max_steps,aligned):
+def read_trial(base,stamp,weights,task,mode,max_steps,aligned,*,preset=None):
     folder = base/task/mode
     result = folder/"results.json"
     require(checksum(result)==stamp["result_sha256"],"modified result")
     data = read(result)
-    validate(data)
-    require(data["score_type"]=="nominal" and data["development_only"] and
+    validate(data,look=preset)
+    require(data["score_type"]==("robustness" if preset else "nominal") and data["development_only"] and
             data["replan_every_steps"]==PREFIX and data["model"]==mode
             and data["train_seed"]==0 and data["checkpoint_sha256"]==weights
             and stamp["successes"]==data["successes"],"unmatched policy")
     latencies = np.asarray(read(folder/"worker_ms.json"))
     episodes = []
     for e in data["episodes"]:
-        require(0<e["steps"]<=max_steps and not e["perturbation"]["enabled"]
-                and e["recording_alignment"]["matching_task_definition_episodes"]==
-                    aligned,"incompatible preset")
+        require(0<e["steps"]<=max_steps and e["perturbation"]["enabled"]==bool(preset)
+                and ((preset and "scale" in preset["kinds"]) or
+                     e["recording_alignment"]["matching_task_definition_episodes"]==aligned),
+                "incompatible preset")
         keys = ("seed","steps","success","reason","initialization_steps","simulation_seconds",
                 "terminated","truncated","elapsed_seconds")
         episodes.append(dict(**{k:e[k] for k in keys},clipping=clipping(folder,e),
@@ -80,11 +81,12 @@ def read_trial(base,stamp,weights,task,mode,max_steps,aligned):
                     p95_warm=float(p95),above_200ms_warm=int((warm>200).sum()))),data["success_contract"]
 
 
-def task_report(root,run,task,*,modes=MODES,reference=None):
+def task_report(root,run,task,*,modes=MODES,reference=None,look=None):
     reference = reference or internal_run(task)
     base = root/"l20"/run
     done = read(base/"complete.json")
     plan = read(base/"plan.json")[task]
+    require(plan.get("look")==look and bool(plan.get("preset"))==bool(look),"mixed score types")
     verified = read(root/"hdf5"/task/"verified.json")
     aligned = plan["alignment"]["matching_task_definition_episodes"]
     require(plan["max_steps"]==verified["max_steps"] and verified["task"]==task and
@@ -100,12 +102,13 @@ def task_report(root,run,task,*,modes=MODES,reference=None):
         mode = row["mode"]
         require(mode in modes and mode not in trials and row["task"]==task,"wrong or repeated arm")
         source = root/"policy"/reference/task/(mode+"_s0")
-        model = {"pilot01":"policy.pt","caps01":"policy.pt","act01":"model.safetensors",
+        rgb = mode in ("act","diffusion") and reference.startswith("rgb")
+        model = "model.safetensors" if rgb else {"pilot01":"policy.pt","caps01":"policy.pt","act01":"model.safetensors",
                  "pi01dev":"checkpoints/tacmind/run/8000/model.safetensors"}[reference]
         weights = read(source/"completed.json")["sha256"][model]
-        if reference=="pi01dev":
-            require((source/"weights.sha256").read_text().strip()==weights==done["weights"],
-                    "remote pi0.5 checkpoint mismatch")
+        if rgb or reference=="pi01dev":
+            found = checksum(source/model) if rgb else (source/"weights.sha256").read_text().strip()
+            require(found==weights==done["weights"],"remote checkpoint mismatch")
             trace = base/task/mode/"commands.npz"
             require(checksum(trace)==row["trace"],"changed command trace")
             with np.load(trace) as z:
@@ -116,7 +119,8 @@ def task_report(root,run,task,*,modes=MODES,reference=None):
                         and np.isfinite(z["state"]).all() and np.isfinite(z["requested"]).all(),"bad trace")
         else:
             require(checksum(source/model)==weights,"unmatched model artifact")
-        trials[mode],here = read_trial(base,row,weights,task,mode,plan["max_steps"],aligned)
+        trials[mode],here = read_trial(base,row,weights,task,mode,plan["max_steps"],aligned,
+                                       preset=plan.get("preset"))
         require(contract is None or contract==here,"different scoring rules")
         contract = here
     episodes = [r for t in trials.values() for r in t["episodes"]]
@@ -139,10 +143,14 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--act",action="store_true")
     group.add_argument("--pi05",action="store_true")
+    group.add_argument("--rgb",choices=("act","diffusion"))
+    parser.add_argument("--rgb-group",default="rgb01")
     a = parser.parse_args()
     extra = dict(reference="act01",modes=("act_tactile",)) if a.act else {}
     if a.pi05:
         extra = dict(reference="pi01dev",modes=("pi05",))
+    if a.rgb:
+        extra = dict(reference=a.rgb_group,modes=(a.rgb,))
     result = dict(scope="TacMind nominal development episodes only, common five scenes per task",
                   fixed_training_seed=0,score_source="benchmark.learning.evaluation.evaluate",
                   tasks={t:task_report(a.root,n,t,**extra) for t,n in zip(RECOG if a.recog else INSERTION,a.runs)})

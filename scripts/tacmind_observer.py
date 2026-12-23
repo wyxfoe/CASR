@@ -301,7 +301,8 @@ class Trace:
                     time=np.arange(len(self.states),dtype="d")*.05)
         if self.mode!="expert":
             chunks = np.stack(self.chunks)
-            require(chunks.shape==((len(raw)+PREFIX-1)//PREFIX,16,8),"missed action chunks")
+            returned = PREFIX if self.mode in ("act","diffusion") else 16
+            require(chunks.shape==((len(raw)+PREFIX-1)//PREFIX,returned,8),"missed action chunks")
             np.testing.assert_array_equal(chunks[:,:PREFIX].reshape(-1,8)[:len(raw)],raw)
             rows.update(predicted_chunks=chunks)
         path = self.folder/"trajectory.npz"

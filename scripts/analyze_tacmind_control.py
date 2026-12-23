@@ -288,7 +288,7 @@ def overlay(folder,m,z,gap,near):
 
 def analyze(root,task,scene,slow):
     base = root/task.replace("/","_")/f"seed_{scene}"
-    paths = {arm:base/arm for arm in ORDER if (base/arm/"metrics.json").exists()}
+    paths = {arm:base/arm for arm in LABEL if (base/arm/"metrics.json").exists()}
     if not paths:
         return []
     reference = next(iter(paths))
@@ -328,7 +328,7 @@ def summarize(rows,recog_mode):
     aggs = {}
     for task in sorted({r["task"] for r in rows}):
         aggs[task] = {}
-        for arm in ORDER:
+        for arm in LABEL:
             group = [r for r in rows if r["policy"]==arm and r["task"]==task]
             if not group:
                 continue
