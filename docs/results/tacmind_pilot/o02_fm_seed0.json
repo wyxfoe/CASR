@@ -1,0 +1,108 @@
+{
+  "task": "hardness_classification",
+  "models": {
+    "vision": {
+      "rmse": [
+        2.3944950075128615,
+        0.4542027225253843
+      ],
+      "by_seed": [
+        [
+          2.3944950075128615,
+          0.4542027225253843
+        ]
+      ]
+    },
+    "parallel": {
+      "rmse": [
+        2.098312881984819,
+        0.39319776338944007
+      ],
+      "by_seed": [
+        [
+          2.098312881984819,
+          0.39319776338944007
+        ]
+      ]
+    },
+    "query": {
+      "rmse": [
+        2.2578728990689183,
+        0.4436266143017909
+      ],
+      "by_seed": [
+        [
+          2.2578728990689183,
+          0.4436266143017909
+        ]
+      ]
+    },
+    "hybrid": {
+      "rmse": [
+        2.000499923502889,
+        0.4079555509919718
+      ],
+      "by_seed": [
+        [
+          2.000499923502889,
+          0.4079555509919718
+        ]
+      ]
+    },
+    "hold_state": {
+      "rmse": [
+        32.3780198271086,
+        4.38227160232056
+      ]
+    },
+    "ridge": {
+      "rmse": [
+        12.151064699731128,
+        3.142023643731356
+      ]
+    }
+  },
+  "unit": [
+    "arm mrad",
+    "mean finger position mm"
+  ],
+  "models_sha256": {
+    "vision_s0": {
+      "git": "220f6db45e8e82594c5ab87766a519495c800363",
+      "plan": "43205c06ed5804b51696340708e1958ec2a0fe1a14b879d4adae94793540d42c",
+      "predictions": "761590c029702449244b80b709eec25d8ba1548af124557fcf7835edaa6f2eba",
+      "weights": "c678d6b4f0ebd918e812ee7c63bb1215ada1285f0c552df7cb6fe2b7c552dfb8",
+      "train": 8384,
+      "seconds": 109.2466049734503
+    },
+    "parallel_s0": {
+      "git": "220f6db45e8e82594c5ab87766a519495c800363",
+      "plan": "1f70625c686e2d930f512577b92c70941f65e46a3ff36c874b87e3805df4a123",
+      "predictions": "09b555e5984620a06807ef14131c135695ee38a8a37a86abe77c4ceda3588fa1",
+      "weights": "61c67ab6b329a3392f3a5198df9ec930dedd178acd6d4e2c514dfb2e278780bf",
+      "train": 8384,
+      "seconds": 122.75160638801754
+    },
+    "query_s0": {
+      "git": "220f6db45e8e82594c5ab87766a519495c800363",
+      "plan": "f1f9bc1a300c1dd9d644ae03836e751a0c4fc9f0cb49706942c41a8cf03275ed",
+      "predictions": "22d792f85f3d42314602d0183e068eac00ba3da9547bf8cfb6fea982df3c34b3",
+      "weights": "dd3b80168478236464a09c774c974190cf98adc0796125d521c33f23426e1290",
+      "train": 8384,
+      "seconds": 107.68751852959394
+    },
+    "hybrid_s0": {
+      "git": "220f6db45e8e82594c5ab87766a519495c800363",
+      "plan": "668a448f5b8b123691605ca468fe2eba197ea474e0bf9e65942c850615fe0b8f",
+      "predictions": "5aeae7c89c8f898e51aad69815eb59055e034e2fd93ca44dc8e30848b2aa4b79",
+      "weights": "e36651e29b6bbdc2091bc32ce6aaff5c7549d3efe7b160ed53f2aa2d2e0e69e2",
+      "train": 8384,
+      "seconds": 113.1798727530986
+    }
+  },
+  "origins": 1048,
+  "seed_count": 1,
+  "validation_episodes": 2,
+  "collection": "68bd49a916363d4b5b2dadafca0081ef1e8fea2277ea42c64f598d794c6250d8",
+  "scope": "Unpadded development command windows only"
+}

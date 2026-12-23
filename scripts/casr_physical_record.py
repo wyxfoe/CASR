@@ -1,7 +1,7 @@
 """Capture physical rollouts without adding fields to the policy request.
 
 M03 video is a separately measured replay of the archived setpoints. The original
-288 closed loops remain the only scoring population. OpenViTac Weight videos are
+288 closed loops remain the only scoring population. OpenViTac classification videos are
 recorded during the original online runs (including the official expert reference).
 """
 from __future__ import annotations
@@ -19,10 +19,26 @@ from openvitac_transfer import block_pose,observe
 from tacmind_rollout import read,require
 
 WEIGHT = "weight_classification"
+HARDNESS = "hardness_classification"
 GROUP = "g100"
 MASS = 0
 CASES = [(0,"query"),(1,"query"),(0,"query_other_touch"),(0,"query_other_layout"),
          (0,"parallel"),(1,"parallel")]
+
+
+def scorer_objects(metadata, selected):
+    """Resolve native task-specific prim names only in the evidence recorder."""
+    table = {
+        "weight_label": (WEIGHT, {"heavy": "heavy_block", "light": "light_block"}),
+        "hardness_label": (HARDNESS, {"hard": "hard_red_block", "soft": "soft_red_block"}),
+    }
+    fields = [k for k in table if k in metadata]
+    require(len(fields) == 1, "unknown or ambiguous classification task")
+    key = fields[0]
+    task, objects = table[key]
+    label = metadata[key]
+    require(objects.get(label) == selected, "wrong primary object")
+    return task, label, next(x for x in objects.values() if x != selected)
 
 
 class RecordedScene:
@@ -33,13 +49,14 @@ class RecordedScene:
         self.frames = zipfile.ZipFile(self.file,"x",allowZip64=True)
         self.rows = []
         self.ticks = []
-        self.info = dict(label=env.randomization.metadata["weight_label"],
+        self.selected = env.randomization.contact_object.rsplit("/",1)[-1]
+        task,label,self.other = scorer_objects(env.randomization.metadata,self.selected)
+        self.info = dict(task=task,label=label,
                          target_plate=env.randomization.metadata["target_plate"],
                          goal=np.asarray(env.scene.object_pose(env.randomization.metadata["target_plate"])[0]).tolist(),
                          other_goal=np.asarray(env.scene.object_pose("yellow_plate" if
                              env.randomization.metadata["target_plate"]=="blue_plate" else "blue_plate")[0]).tolist(),
                          selected=env.randomization.contact_object,release=RELEASE,dt=1/120)
-        self.selected = env.randomization.contact_object.rsplit("/",1)[-1]
 
     def __enter__(self):
         return self
@@ -54,7 +71,7 @@ class RecordedScene:
         pos,source = block_pose(self.env,obs)
         sides = [pad.pads[k] for k in ("left","right")]
         obj = pad.objects.get(self.selected)
-        other = pad.objects.get("light_block" if self.selected=="heavy_block" else "heavy_block")
+        other = pad.objects.get(self.other)
         q = obj.pose_xyzw[3:] if obj is not None and obj.valid else self.env.scene.object_pose(
                 self.env.randomization.contact_object)[1]
         row = dict(tick=t,xyz=pos,quat=np.array(q),object_sensor=source=="tactile_object",
@@ -139,8 +156,8 @@ def playback(env,task,root,out,layout,arm):
     print("PLAYBACK",tag,"mm",round(float(end),3),"max error",round(float(max_error),3),flush=True)
 
 
-def expert_reference(env,task,out):
-    seed = protocol(WEIGHT)["control_scenes"][0]
+def expert_reference(env,task,out,task_id=WEIGHT):
+    seed = protocol(task_id)["control_scenes"][0]
     if check_saved(out,"expert"):
         return
     obs = env.reset(seed=seed)
@@ -166,15 +183,16 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--cohort",type=Path,required=True)
     p.add_argument("--out",type=Path,required=True)
-    p.add_argument("--case",choices=("m03a","m03b","weight"),required=True)
+    p.add_argument("--case",choices=("m03a","m03b","weight","hardness"),required=True)
     args = p.parse_args()
     require(subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()==RELEASE,"wrong release")
-    base = resolve_task(WEIGHT,sensor="gsmini")
+    task_id = HARDNESS if args.case=="hardness" else WEIGHT
+    base = resolve_task(task_id,sensor="gsmini")
     sim.require_tactile_worker(base.actors,tactile_worker=True)
     with sim.launch(dt=1/120) as cfg:
-        if args.case=="weight":
+        if args.case in ("weight","hardness"):
             with sim.Env(base,cfg,evaluate_success=True) as env:
-                expert_reference(env,base,args.out/"openvitac_weight"/"expert")
+                expert_reference(env,base,args.out/("openvitac_"+args.case)/"expert",task_id)
         else:
             layout = int(args.case=="m03b")
             task = paired_task(base,GROUP,layout)

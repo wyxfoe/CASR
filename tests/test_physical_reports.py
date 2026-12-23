@@ -5,6 +5,18 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from report_physical import first_run,classify,native_events
 
 
+def test_evidence_uses_native_block_ids():
+    import pytest
+    from casr_physical_record import scorer_objects
+    for field, a, b, suffix in (("weight", "light", "heavy", "_block"),
+                                 ("hardness", "soft", "hard", "_red_block")):
+        for label, other in ((a,b), (b,a)):
+            meta = {field+"_label": label}
+            assert scorer_objects(meta, label+suffix) == (field+"_classification", label, other+suffix)
+            with pytest.raises(ValueError):
+                scorer_objects(meta, other+suffix)
+
+
 def test_physical_no_motion_and_sustained_states():
     assert [classify(d) for d in (-10.1,-10,0,10,10.1)]==[-1,0,0,0,1]
     assert first_run([False,True,False,True,True],2)==3

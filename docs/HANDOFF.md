@@ -1,5 +1,14 @@
 # CASR 研究交接
 
+2026-12-23 优先执行 OpenViTac、TacMind-Bench 和 UniVTAC 的正常闭环、
+代表性策略、官方泛化与 FR3 离线部署准备。主指标仅为完整任务成功率。
+不新增人为干预或新场景。旧消融和 M03 只作辅助证据。下文历史优先级不再生效。
+Weight 五模型 20 回合与 Recog 内部 40 回合已核验。Weight 同步片为
+`runs/casr_main_experiments/videos/openvitac_weight/seed_7800/comparison.mp4`。
+Recog 07 Query 成功录像为 `runs/isaac_visual_diagnosis/recog_07/seed_9000/query/overview.mp4`。
+UniVTAC 仅使用官方 isaac51 分支及同版本数据，独立目录 `runs/univtac_20261223`。
+不启动真实机器人。
+
 M03 已收口。视频在 `runs/casr_main_experiments/videos/m03_crossed/`，含 `comparison.mp4` 和
 `handoff_quarter.mp4`。逐回合数据、配对和置信区间在同一实验根目录的 `reports/m03_*`。
 跨机取回完成的 TacMind 回合后运行 `scripts/sync_tacmind_evidence.sh` 复核远端和本地哈希。

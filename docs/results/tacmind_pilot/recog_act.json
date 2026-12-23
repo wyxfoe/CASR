@@ -1,0 +1,473 @@
+{
+  "scope": "TacMind nominal development episodes only, common five scenes per task",
+  "fixed_training_seed": 0,
+  "score_source": "benchmark.learning.evaluation.evaluate",
+  "tasks": {
+    "recog/03": {
+      "plan": {
+        "suite": "tac_recog",
+        "task_id": 3,
+        "collection_index": 0,
+        "seeds": [
+          9000,
+          9001,
+          9002,
+          9003,
+          9004
+        ],
+        "seed_start": 9000,
+        "max_steps": 696,
+        "catalog_max_steps": 644,
+        "alignment": {
+          "selected_episodes": 80,
+          "source": "checkpoint",
+          "version_counts": [
+            80
+          ],
+          "matching_task_definition_episodes": 80,
+          "matching_control_and_camera_episodes": 80
+        },
+        "models": [
+          "act_tactile"
+        ]
+      },
+      "source": "devrecog03acta",
+      "success_contract": {
+        "format": "tacmind.task-goals",
+        "suite": "tac_recog",
+        "task_id": 3,
+        "backend": "gsmini",
+        "pose_window_s": 0.5,
+        "stable_steps": 1,
+        "frame": "world",
+        "goals": [
+          {
+            "relationship": "in",
+            "ref_obj": "cap_horizontal",
+            "target": "recycle_cup",
+            "xy_threshold": 0.018,
+            "require_released": true
+          },
+          {
+            "relationship": "not_in",
+            "ref_obj": "cap_smooth",
+            "target": "recycle_cup",
+            "xy_threshold": 0.018
+          },
+          {
+            "relationship": "not_in",
+            "ref_obj": "cap_vertical",
+            "target": "recycle_cup",
+            "xy_threshold": 0.018
+          },
+          {
+            "relationship": "not_in",
+            "ref_obj": "cap_crosshatch",
+            "target": "recycle_cup",
+            "xy_threshold": 0.018
+          }
+        ],
+        "max_position_drift_m": 0.005,
+        "max_orientation_drift_rad": 0.1,
+        "support_tolerance_m": 0.001,
+        "floor_tolerance_m": 0.003
+      },
+      "trials": {
+        "act_tactile": {
+          "checkpoint_sha256": "04c8573df620caf1224667f83c83b58d0fdf9d28643950cd541fb53209a9006d",
+          "results_sha256": "2278f57aeb0f6b7669bc6d97a41bf40507cb7dc59b126f180e0f32dc9f224af8",
+          "episodes": [
+            {
+              "seed": 9000,
+              "steps": 696,
+              "success": false,
+              "reason": "policy time limit",
+              "initialization_steps": 5,
+              "simulation_seconds": 34.800000000000004,
+              "terminated": false,
+              "truncated": true,
+              "elapsed_seconds": 143.2220917083323,
+              "clipping": {
+                "clipped_steps": 313,
+                "arm_steps": 0,
+                "gripper_steps": 313,
+                "max_arm_excess_rad": 0.0,
+                "max_gripper_excess": 0.04001045227050781,
+                "sha256": "ef99139c8ec8b5335827b62df552e24d5583a6999de9fd7deb7ce349c6a4575a",
+                "first_clipped_step": 1
+              },
+              "goal_status": {
+                "success": false,
+                "reason": "Recog goal in failed for cap_horizontal: distance=0.1643m, target=recycle_cup, threshold=0.018"
+              }
+            },
+            {
+              "seed": 9001,
+              "steps": 696,
+              "success": false,
+              "reason": "policy time limit",
+              "initialization_steps": 5,
+              "simulation_seconds": 34.800000000000004,
+              "terminated": false,
+              "truncated": true,
+              "elapsed_seconds": 100.9503290085122,
+              "clipping": {
+                "clipped_steps": 393,
+                "arm_steps": 0,
+                "gripper_steps": 393,
+                "max_arm_excess_rad": 0.0,
+                "max_gripper_excess": 0.0373377799987793,
+                "sha256": "1c102431ddfae2d387367809c1fa74db71170b64bf2237bc994fd0b3dafe40ba",
+                "first_clipped_step": 1
+              },
+              "goal_status": {
+                "success": false,
+                "reason": "Recog goal in failed for cap_horizontal: distance=0.1643m, target=recycle_cup, threshold=0.018"
+              }
+            },
+            {
+              "seed": 9002,
+              "steps": 696,
+              "success": false,
+              "reason": "policy time limit",
+              "initialization_steps": 5,
+              "simulation_seconds": 34.800000000000004,
+              "terminated": false,
+              "truncated": true,
+              "elapsed_seconds": 100.99137532711029,
+              "clipping": {
+                "clipped_steps": 45,
+                "arm_steps": 0,
+                "gripper_steps": 45,
+                "max_arm_excess_rad": 0.0,
+                "max_gripper_excess": 0.06123661994934082,
+                "sha256": "4fed2399a62c0d2ca33f4d0efa9cffdddb9d5bb97e91dc1eb7ecd1a3a504dcfb",
+                "first_clipped_step": 1
+              },
+              "goal_status": {
+                "success": false,
+                "reason": "Recog goal in failed for cap_horizontal: distance=0.2566m, target=recycle_cup, threshold=0.018"
+              }
+            },
+            {
+              "seed": 9003,
+              "steps": 696,
+              "success": false,
+              "reason": "policy time limit",
+              "initialization_steps": 5,
+              "simulation_seconds": 34.800000000000004,
+              "terminated": false,
+              "truncated": true,
+              "elapsed_seconds": 101.84980732761323,
+              "clipping": {
+                "clipped_steps": 441,
+                "arm_steps": 0,
+                "gripper_steps": 441,
+                "max_arm_excess_rad": 0.0,
+                "max_gripper_excess": 0.07016301155090332,
+                "sha256": "b1aa848da1530d8090d7eb8ff4ea967b9d42166a7b5490861f81310bfd5c1d9d",
+                "first_clipped_step": 1
+              },
+              "goal_status": {
+                "success": false,
+                "reason": "Recog goal in failed for cap_horizontal: distance=0.2566m, target=recycle_cup, threshold=0.018"
+              }
+            },
+            {
+              "seed": 9004,
+              "steps": 696,
+              "success": false,
+              "reason": "policy time limit",
+              "initialization_steps": 5,
+              "simulation_seconds": 34.800000000000004,
+              "terminated": false,
+              "truncated": true,
+              "elapsed_seconds": 99.4471814353019,
+              "clipping": {
+                "clipped_steps": 60,
+                "arm_steps": 0,
+                "gripper_steps": 60,
+                "max_arm_excess_rad": 0.0,
+                "max_gripper_excess": 0.04900920391082764,
+                "sha256": "3a7bf2f2be3ade4ff24c80653a25091d3c6459fcda64414ed9ddcfa13b7582d8",
+                "first_clipped_step": 1
+              },
+              "goal_status": {
+                "success": false,
+                "reason": "Recog goal in failed for cap_horizontal: distance=0.1643m, target=recycle_cup, threshold=0.018"
+              }
+            }
+          ],
+          "totals": {
+            "successes": 0,
+            "n": 5,
+            "steps": 3480,
+            "termination": {
+              "policy time limit": 5
+            },
+            "elapsed_seconds": 546.4607848068699,
+            "arm_steps": 0,
+            "gripper_steps": 1252,
+            "clipped_steps": 1252
+          },
+          "worker_ms": {
+            "measured": 870,
+            "first": 12444.912165403366,
+            "p50_warm": 51.4698913320899,
+            "p95_warm": 58.96746274083852,
+            "above_200ms_warm": 0
+          }
+        }
+      },
+      "paired_successes": {
+        "9000": [],
+        "9001": [],
+        "9002": [],
+        "9003": [],
+        "9004": []
+      },
+      "totals": {
+        "n": 5,
+        "successes": 0,
+        "steps": 3480,
+        "arm_steps": 0,
+        "gripper_steps": 1252,
+        "clipped_steps": 1252,
+        "elapsed_seconds": 546.4607848068699,
+        "termination": {
+          "policy time limit": 5
+        }
+      }
+    },
+    "recog/07": {
+      "plan": {
+        "suite": "tac_recog",
+        "task_id": 7,
+        "collection_index": 0,
+        "seeds": [
+          9000,
+          9001,
+          9002,
+          9003,
+          9004
+        ],
+        "seed_start": 9000,
+        "max_steps": 552,
+        "catalog_max_steps": 552,
+        "alignment": {
+          "selected_episodes": 80,
+          "source": "checkpoint",
+          "version_counts": [
+            80
+          ],
+          "matching_task_definition_episodes": 80,
+          "matching_control_and_camera_episodes": 80
+        },
+        "models": [
+          "act_tactile"
+        ]
+      },
+      "source": "devrecog07acta",
+      "success_contract": {
+        "format": "tacmind.task-goals",
+        "suite": "tac_recog",
+        "task_id": 7,
+        "backend": "gsmini",
+        "pose_window_s": 0.5,
+        "stable_steps": 1,
+        "frame": "world",
+        "goals": [
+          {
+            "relationship": "in",
+            "ref_obj": "cap_horizontal",
+            "target": "bowl",
+            "xy_threshold": 0.018,
+            "require_released": true
+          },
+          {
+            "relationship": "not_in",
+            "ref_obj": "cap_smooth",
+            "target": "bowl",
+            "xy_threshold": 0.018
+          },
+          {
+            "relationship": "not_in",
+            "ref_obj": "cap_crosshatch",
+            "target": "bowl",
+            "xy_threshold": 0.018
+          }
+        ],
+        "max_position_drift_m": 0.005,
+        "max_orientation_drift_rad": 0.1,
+        "support_tolerance_m": 0.001,
+        "floor_tolerance_m": 0.003
+      },
+      "trials": {
+        "act_tactile": {
+          "checkpoint_sha256": "0c406c54469474e58e9b111bd5ca007e26578102bf8d62952c11d29bdbc5aff3",
+          "results_sha256": "50b4c42109cb3af2bb62ea7fffaf7eca01e0873cd50fa22e38db81f1b255a139",
+          "episodes": [
+            {
+              "seed": 9000,
+              "steps": 552,
+              "success": false,
+              "reason": "policy time limit",
+              "initialization_steps": 5,
+              "simulation_seconds": 27.6,
+              "terminated": false,
+              "truncated": true,
+              "elapsed_seconds": 126.90331581793725,
+              "clipping": {
+                "clipped_steps": 147,
+                "arm_steps": 0,
+                "gripper_steps": 147,
+                "max_arm_excess_rad": 0.0,
+                "max_gripper_excess": 0.06449401378631592,
+                "sha256": "c7bb2d33d1e2de0403257a1aa5ec91d443ea79fd7031f94a1f042bc3658a3d9c",
+                "first_clipped_step": 1
+              },
+              "goal_status": {
+                "success": false,
+                "reason": "Recog goal in failed for cap_horizontal: distance=0.3276m, target=bowl, threshold=0.018"
+              }
+            },
+            {
+              "seed": 9001,
+              "steps": 552,
+              "success": false,
+              "reason": "policy time limit",
+              "initialization_steps": 5,
+              "simulation_seconds": 27.6,
+              "terminated": false,
+              "truncated": true,
+              "elapsed_seconds": 84.85219232924283,
+              "clipping": {
+                "clipped_steps": 330,
+                "arm_steps": 0,
+                "gripper_steps": 330,
+                "max_arm_excess_rad": 0.0,
+                "max_gripper_excess": 0.05272340774536133,
+                "sha256": "50ede62054aa13415302ad1b21d7297a995393dc476c181bdbbc10ad1b3d78fc",
+                "first_clipped_step": 3
+              },
+              "goal_status": {
+                "success": false,
+                "reason": "Recog goal in failed for cap_horizontal: distance=0.2302m, target=bowl, threshold=0.018"
+              }
+            },
+            {
+              "seed": 9002,
+              "steps": 552,
+              "success": false,
+              "reason": "policy time limit",
+              "initialization_steps": 5,
+              "simulation_seconds": 27.6,
+              "terminated": false,
+              "truncated": true,
+              "elapsed_seconds": 93.98212421312928,
+              "clipping": {
+                "clipped_steps": 197,
+                "arm_steps": 0,
+                "gripper_steps": 197,
+                "max_arm_excess_rad": 0.0,
+                "max_gripper_excess": 0.17112338542938232,
+                "sha256": "73846e0dd385797053b7b3f0cad8f69b077abfaae9219a59a40e230fa23f5373",
+                "first_clipped_step": 1
+              },
+              "goal_status": {
+                "success": false,
+                "reason": "Recog goal in failed for cap_horizontal: distance=0.0550m, target=bowl, threshold=0.018"
+              }
+            },
+            {
+              "seed": 9003,
+              "steps": 552,
+              "success": false,
+              "reason": "policy time limit",
+              "initialization_steps": 5,
+              "simulation_seconds": 27.6,
+              "terminated": false,
+              "truncated": true,
+              "elapsed_seconds": 88.70416093058884,
+              "clipping": {
+                "clipped_steps": 345,
+                "arm_steps": 0,
+                "gripper_steps": 345,
+                "max_arm_excess_rad": 0.0,
+                "max_gripper_excess": 0.07422423362731934,
+                "sha256": "937ced459f3a24269e59fd77fb4c3b2c0882bdf0a3d2616cc9b3029c48561010",
+                "first_clipped_step": 5
+              },
+              "goal_status": {
+                "success": false,
+                "reason": "Recog goal in failed for cap_horizontal: distance=0.1903m, target=bowl, threshold=0.018"
+              }
+            },
+            {
+              "seed": 9004,
+              "steps": 552,
+              "success": false,
+              "reason": "policy time limit",
+              "initialization_steps": 5,
+              "simulation_seconds": 27.6,
+              "terminated": false,
+              "truncated": true,
+              "elapsed_seconds": 89.67062049824744,
+              "clipping": {
+                "clipped_steps": 244,
+                "arm_steps": 0,
+                "gripper_steps": 244,
+                "max_arm_excess_rad": 0.0,
+                "max_gripper_excess": 0.2668569087982178,
+                "sha256": "35c685516ce3c274200cd4de4f93e450764484b3065d5141321404a868f410c7",
+                "first_clipped_step": 1
+              },
+              "goal_status": {
+                "success": false,
+                "reason": "Recog goal in failed for cap_horizontal: distance=0.3276m, target=bowl, threshold=0.018"
+              }
+            }
+          ],
+          "totals": {
+            "successes": 0,
+            "n": 5,
+            "steps": 2760,
+            "termination": {
+              "policy time limit": 5
+            },
+            "elapsed_seconds": 484.11241378914565,
+            "arm_steps": 0,
+            "gripper_steps": 1263,
+            "clipped_steps": 1263
+          },
+          "worker_ms": {
+            "measured": 690,
+            "first": 12192.258923314512,
+            "p50_warm": 52.05960664898157,
+            "p95_warm": 62.09693755954504,
+            "above_200ms_warm": 0
+          }
+        }
+      },
+      "paired_successes": {
+        "9000": [],
+        "9001": [],
+        "9002": [],
+        "9003": [],
+        "9004": []
+      },
+      "totals": {
+        "n": 5,
+        "successes": 0,
+        "steps": 2760,
+        "arm_steps": 0,
+        "gripper_steps": 1263,
+        "clipped_steps": 1263,
+        "elapsed_seconds": 484.11241378914565,
+        "termination": {
+          "policy time limit": 5
+        }
+      }
+    }
+  }
+}

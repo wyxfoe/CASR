@@ -1,0 +1,117 @@
+{
+  "protocol": {
+    "task": "weight_classification",
+    "release": "1bf4d29a91eb52406919f4f6cd1e54e4e379e441",
+    "variants": [
+      "pi05"
+    ],
+    "weights": {
+      "pi05": "261e1c352ef14069a1db327af55e1e7a11937954da4ff9b0ce5f886ed9682b1c"
+    },
+    "group": "ovpi01",
+    "seed": 0,
+    "draw": 0,
+    "horizon": 16,
+    "prefix": 8,
+    "dt": 0.008333333333333333,
+    "ticks_per_command": 2,
+    "scenes": [
+      7800,
+      7804,
+      7801,
+      7807
+    ],
+    "scoring": "env.step.success at any tick, no expert prefix, native time limit",
+    "source": "854864ae8c827f95aac37325b661197a0ea093aec4a909288b47f9a42794dcc9",
+    "scope": "development only, nominal randomizer"
+  },
+  "summary": {
+    "pi05": {
+      "n": 4,
+      "successes": 3,
+      "inference_calls": 347,
+      "ticks": 5525
+    }
+  },
+  "episodes": {
+    "pi05": [
+      {
+        "task": "weight_classification",
+        "mode": "pi05",
+        "seed": 7800,
+        "success": true,
+        "truncated": false,
+        "weights": "261e1c352ef14069a1db327af55e1e7a11937954da4ff9b0ce5f886ed9682b1c",
+        "max_ticks": 2400,
+        "ticks": 1070,
+        "controls": 535,
+        "replans": 67,
+        "sha256": "e7017fb9b2020ccbc6fa680e2163d471bb43d4b5ae3485ff6536d0bec659be61",
+        "elapsed_seconds": 106.22579655610025,
+        "physical_sha256": "bbc9d1de5353714b00fb256f231e266aa8924fda6fa3e3888d49eade0a28e2b6",
+        "raw_gripper_clips": 60,
+        "measured_difference_ticks": 0,
+        "first_query_ms": 188.38867405429482,
+        "median_call_ms": 180.40878814645112
+      },
+      {
+        "task": "weight_classification",
+        "mode": "pi05",
+        "seed": 7804,
+        "success": true,
+        "truncated": false,
+        "weights": "261e1c352ef14069a1db327af55e1e7a11937954da4ff9b0ce5f886ed9682b1c",
+        "max_ticks": 2400,
+        "ticks": 1059,
+        "controls": 530,
+        "replans": 67,
+        "sha256": "7bf8a6e7a995d2797170c02d8824e9f5b6aed12469c9f2a78d14942e751a6ea5",
+        "elapsed_seconds": 101.85639163502492,
+        "physical_sha256": "68585319aa51dc7ac48d21693ce0b4f07a58ae12dd8c75f6838109a445ad2bc5",
+        "raw_gripper_clips": 81,
+        "measured_difference_ticks": 0,
+        "first_query_ms": 183.9384192135185,
+        "median_call_ms": 178.75101184472442
+      },
+      {
+        "task": "weight_classification",
+        "mode": "pi05",
+        "seed": 7801,
+        "success": false,
+        "truncated": true,
+        "weights": "261e1c352ef14069a1db327af55e1e7a11937954da4ff9b0ce5f886ed9682b1c",
+        "max_ticks": 2400,
+        "ticks": 2400,
+        "controls": 1200,
+        "replans": 150,
+        "sha256": "1fa1e791e828bd3d99cf964022a0e703667273425f2ae3f99dae2bc686c198b9",
+        "elapsed_seconds": 204.86621044087224,
+        "physical_sha256": "579a328c902f2bef4871af82cb52690d9f2963fd8f6a9997bd90db922660e47d",
+        "raw_gripper_clips": 52,
+        "measured_difference_ticks": 0,
+        "first_query_ms": 178.84910013526678,
+        "median_call_ms": 180.2879044553265
+      },
+      {
+        "task": "weight_classification",
+        "mode": "pi05",
+        "seed": 7807,
+        "success": true,
+        "truncated": false,
+        "weights": "261e1c352ef14069a1db327af55e1e7a11937954da4ff9b0ce5f886ed9682b1c",
+        "max_ticks": 2400,
+        "ticks": 996,
+        "controls": 498,
+        "replans": 63,
+        "sha256": "b1e13eb7d7be17f99007d3d1c734a0cd19071f81f4dc4b5f2c9cf6b87df9dbe6",
+        "elapsed_seconds": 93.93069115793332,
+        "physical_sha256": "8a012ea2487ae0dc705182b577f23bde0ceaf279fa1b67f14f39752abe73e57b",
+        "raw_gripper_clips": 77,
+        "measured_difference_ticks": 0,
+        "first_query_ms": 188.54628480039537,
+        "median_call_ms": 181.88901292160153
+      }
+    ]
+  },
+  "scope": "Development only, limited scene diversity"
+}

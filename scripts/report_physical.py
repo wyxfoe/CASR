@@ -14,7 +14,7 @@ from tacmind_rollout import MODES
 def table(path,rows):
     require(rows and all(set(r)==set(rows[0]) for r in rows),"inconsistent columns")
     with path.open("x",newline="") as f:
-        writer = csv.DictWriter(f,fieldnames=rows[0])
+        writer = csv.DictWriter(f,fieldnames=rows[0],lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 

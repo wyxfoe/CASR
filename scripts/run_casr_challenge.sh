@@ -14,7 +14,7 @@ cd "$root/OpenViTac"
 case "$action" in
   collect) file=collect_casr_challenge; out="$base/expert" ;;
   recover) file=recover_casr_challenge; out="$base/expert" ;;
-  m03a|m03b|weight)
+  m03a|m03b|weight|hardness)
     file=casr_physical_record
     out="$project/runs/casr_main_experiments"
     set -- --cohort "$base" --case "$action"
