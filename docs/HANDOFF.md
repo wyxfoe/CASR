@@ -1,5 +1,13 @@
 # CASR 研究交接
 
+Recog 07 同步八策略片为 `runs/isaac_visual_diagnosis/recog_07/seed_9000/comparison_eight.mp4`。
+普通 ACT 2/5、Diffusion Policy 3/5。OpenViTac 的 ACT/DP 使用
+`stage_rgb_baselines.sh` 的 `rgbnative01` 组及 `run_openvitac_native.py --family rgb`。
+旧五策略仍按原始协议校验，补充模型写在单独目录。泛化复算用
+`report_tacmind_generalization.py`。UniVTAC 首个任务是官方 clean51 的 grasp_classify，
+16 训练和 2 验证，视频和指尖图像来自官网记录，动作标签按官方未来实测关节位置处理。
+使用 `fetch_univtac.py`、`univtac_data.py`、`stage_univtac_train.sh`。仿真结果应等运行回执。
+
 两项插入专家和六策略视频已在 `runs/isaac_visual_diagnosis/{precision_04,dynamic_00}/seed_9000/`
 同步，包含 `comparison.mp4` 和 `expert_vs_query.mp4`。核验记录见
 `runs/casr_main_experiments/tacmind_insertion/insertion_diagnostics.{csv,json}`，补录不增加分母。

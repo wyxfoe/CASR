@@ -58,7 +58,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root",type=Path,required=True)
     p.add_argument("--task",choices=TASKS,required=True)
-    p.add_argument("--family",choices=("fm","pi"),required=True)
+    p.add_argument("--family",choices=("fm","pi","rgb"),required=True)
     p.add_argument("--group",required=True)
     p.add_argument("--name",required=True)
     p.add_argument("--ipc-wait",action="store_true",help="allow a 1 s sensor IPC deadline for local Hardness")
@@ -71,8 +71,10 @@ def main():
     args.root = args.root.resolve()
     if not all(re.fullmatch(r"[a-z0-9_]+",s) for s in (args.group,args.name)):
         p.error("invalid run directory")
-    if args.family=="pi" and not args.h200:
-        p.error("pi0.5 must use its original H200 worker")
+    if (args.family=="rgb")!=args.group.startswith("rgbnative"):
+        p.error("group and family must agree")
+    if args.family in ("pi","rgb") and not args.h200:
+        p.error("external models must use their original H200 worker")
     rev = subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
     subprocess.run(["git","diff","--exit-code","HEAD","--","scripts/eval_openvitac_native.py",
                     "scripts/openvitac_native_worker.py","scripts/openvitac_native_peer.sh"],cwd=ROOT,check=True)
@@ -90,7 +92,7 @@ def main():
     sim = peer("sim","l20" if args.l20 else "local")
     path = Path("native01")/args.name/args.task/args.group
     local = args.root/path
-    n = 16 if args.family=="fm" else 4
+    n = {"fm":16, "pi":4, "rgb":8}[args.family]
     if args.l20:
         _,copy,host,base = machine(args,"l20")
     for i in range(n):

@@ -202,16 +202,17 @@ def native_events(d,m):
                 max_pad_lag=int((ticks-d["pad_step"]).max()))
 
 
-def weight(source,main,out,task,run,fm,pi):
+def weight(source,main,out,task,run,fm,pi,rgb=None):
     from report_openvitac_native import online
     pi_modes = ["pi05"]
     rows = []
     init = {}
-    for group,p in ((fm,False),(pi,True)):
+    extra=("act","diffusion") if rgb else ()
+    for group,p in [(fm,False),(pi,True)]+([(rgb,False)] if rgb else []):
         result = online(source,task,group,run,p)
         base = source/run/task/group
         for mode,entries in result["episodes"].items():
-            require(mode in (pi_modes if p else MODES),"unregistered arm")
+            require(mode in (pi_modes if p else extra if group==rgb else MODES),"unregistered arm")
             for r in entries:
                 tag = f'{r["seed"]}_{mode}'
                 raw = base/"physical"/tag
@@ -241,7 +242,7 @@ def weight(source,main,out,task,run,fm,pi):
     fields = ("success","grasp","lift","retention","correct_classification","classified",
               "correct_placement","ever_placed","score_reproduced","wrong_classification","wrong_placement","drop_proxy")
     stats = {}
-    for mode in (*MODES,"pi05"):
+    for mode in (*MODES,"pi05",*extra):
         group = [r for r in rows if r["policy"]==mode]
         require([r["seed"] for r in group]==protocol(task)["control_scenes"],"incomplete rollout")
         stats[mode] = {key:dict(count=sum(bool(r[key]) for r in group),n=sum(r[key] is not None for r in group))
@@ -272,12 +273,13 @@ def main():
     p.add_argument("--run",default="control01")
     p.add_argument("--fm",default="stage01")
     p.add_argument("--pi",default="ovpi01")
+    p.add_argument("--rgb")
     a = p.parse_args()
     if a.case=="m03":
         m03(a.ov/"crossed"/a.cohort,a.out or a.main/"reports")
     else:
         path = a.main/("openvitac_"+a.case)
-        weight(a.ov/"native01",path,a.out or path,a.case+"_classification",a.run,a.fm,a.pi)
+        weight(a.ov/"native01",path,a.out or path,a.case+"_classification",a.run,a.fm,a.pi,a.rgb)
 
 
 if __name__=="__main__":

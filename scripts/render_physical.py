@@ -16,7 +16,7 @@ from tacmind_rollout import MODES
 
 TITLES = dict(vision="FM-DiT Vision",parallel="FM-DiT Parallel",query="CASR Query",hybrid="CASR Hybrid",
               query_other_touch="Query / swapped touch",query_other_layout="Query / swapped video",
-              pi05="Pi 0.5",expert="Official expert")
+              pi05="Pi 0.5",expert="Official expert",act="ACT",diffusion="Diffusion Policy")
 VIEWS = ("head","wrist","left","right")
 
 
@@ -135,13 +135,16 @@ def render_one(r,out):
 
 def compare(cases,out,tag,slow=False):
     path = out/("handoff_quarter.mp4" if slow else "comparison.mp4")
+    if len(cases)==8:
+        path=out/"comparison_eight.mp4"
     stamp = path.with_suffix(".json")
     hashes = [sha(r.file.with_suffix(".json")) for r in cases]
     if stamp.exists():
         require(read(stamp)["source"]==hashes and sha(path)==read(stamp)["video"]["sha256"],"changed group")
         return
     m03 = cases[0].m03
-    require(len(cases)==6,"2x3 comparison")
+    require(len(cases) in (6,8),"incomplete comparison")
+    width=len(cases)//2
     if not m03:
         key = ("state","xyz","quat","ee","other_xyz")
         for r in cases:
@@ -161,9 +164,9 @@ def compare(cases,out,tag,slow=False):
     with Movie(path,15 if slow else 60,threads=4) as movie:
         for j in range(start,last):
             header = title+f"    /    {j/60:05.2f} s    /    "+("0.25x" if slow else "1x")
-            panel = lines(1440,62,[(header,AQUA),(note,GREY)],18)
+            panel = lines(480*width,62,[(header,AQUA),(note,GREY)],18)
             cols = [r.cell(j) for r in cases]
-            grid = np.vstack([panel,np.hstack(cols[:3]),np.hstack(cols[3:])])
+            grid = np.vstack([panel,np.hstack(cols[:width]),np.hstack(cols[width:])])
             movie.frame(grid)
             if j in selected:
                 previews.append(fit(grid,1000,500))
@@ -179,6 +182,7 @@ def main():
     p.add_argument("--main",type=Path,default=Path("runs/casr_main_experiments"))
     p.add_argument("--fm",default="stage01")
     p.add_argument("--pi",default="ovpi01")
+    p.add_argument("--rgb")
     p.add_argument("--run",default="control01")
     p.add_argument("--available",action="store_true")
     p.add_argument("--seed",type=int,default=7800)
@@ -194,6 +198,8 @@ def main():
         raw = a.ov/"native01"/a.run/(a.case+"_classification")
         sources = [a.main/group/"expert/expert"] if a.seed==7800 else []
         sources += [raw/(a.pi if arm=="pi05" else a.fm)/"physical"/f"{a.seed}_{arm}" for arm in (*MODES,"pi05")]
+        if a.rgb:
+            sources += [raw/a.rgb/"physical"/f"{a.seed}_{arm}" for arm in ("act","diffusion")]
         if a.available:
             sources = [s for s in sources if s.with_suffix(".json").is_file()]
     out.mkdir(exist_ok=True,parents=True)
@@ -201,7 +207,7 @@ def main():
         recordings = [Recording(file,stack) for file in sources]
         for recording in recordings:
             render_one(recording,out)
-        if len(recordings)==6:
+        if len(recordings)==(8 if a.rgb else 6):
             compare(recordings,out,a.case)
             if a.case=="m03":
                 compare(recordings,out,a.case,True)

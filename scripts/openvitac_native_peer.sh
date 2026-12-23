@@ -7,7 +7,7 @@ src="$(cd "$(dirname "$0")/.." && pwd)"
 base="$(pwd -P)"
 [[ "$out" =~ ^[a-z0-9_]+$ && "$group" =~ ^[a-z0-9_]+$ ]]
 [[ "$task" == weight_classification || "$task" == hardness_classification || "$task" == pull_drawer ]]
-[[ "$family" == fm || "$family" == pi ]]
+[[ "$family" == fm || "$family" == pi || "$family" == rgb ]]
 export OMP_NUM_THREADS=3 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 PYTHONNOUSERSITE=1
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 MALLOC_ARENA_MAX=2
 flags=(--task "$task" --group "$group")
@@ -19,6 +19,12 @@ if [[ "$kind" == model ]]; then
             awk -F, '$2+0<1024 && $3+0<10 {print $1}' | sort -nr | sed -n '1p')"
         test -n "$gpu"
         export CUDA_VISIBLE_DEVICES="$gpu" PYTHONPATH="$src"
+        if [[ "$family" == rgb ]]; then
+            export PYTHONPATH="$src:$base/pi01/lerobot-src"
+            export PATH="$base/pi01/env/bin:$PATH" WANDB_MODE=disabled
+            echo "H200 RGB inference GPU $gpu"
+            exec python -u "$src/scripts/native_rgb_worker.py" --root "$base" "${flags[@]}"
+        fi
         if [[ "$family" == pi ]]; then
             env="$base/pi01"
             original="$base/ovpi/$group/${task}_seed0"

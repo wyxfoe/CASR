@@ -1,0 +1,36 @@
+{
+  "task": "hardness_classification",
+  "models": {
+    "pi05": {
+      "rmse": [
+        2.052483979432906,
+        0.4778749481080216
+      ],
+      "by_seed": [
+        [
+          2.052483979432906,
+          0.4778749481080216
+        ]
+      ]
+    }
+  },
+  "unit": [
+    "arm mrad",
+    "mean finger position mm"
+  ],
+  "models_sha256": {
+    "pi05_s0": {
+      "git": "220f6db45e8e82594c5ab87766a519495c800363",
+      "plan": "ff988fa3ededa4ab26f1ef36a9e25e99fca402515c7b0374503ee0258667d903",
+      "predictions": "b1d5566b0cabad72474d85cfe3f52c30d35bb81f40ca37a7317f5ef697c2a01a",
+      "weights": "dfb5cd41e1e523b332910413f7b456003a5a517f8c42c8160425ef300d0bb2ae",
+      "train": 8384,
+      "seconds": 14949.275079609826
+    }
+  },
+  "origins": 1048,
+  "seed_count": 1,
+  "validation_episodes": 2,
+  "collection": "68bd49a916363d4b5b2dadafca0081ef1e8fea2277ea42c64f598d794c6250d8",
+  "scope": "Unpadded development command windows only"
+}

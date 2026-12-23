@@ -9,7 +9,7 @@ import numpy as np
 
 from action_diagnostics import save_json
 from collect_openvitac_native import TASKS,protocol
-from eval_openvitac_native import get_plan,schedule
+from eval_openvitac_native import RGB,get_plan,schedule
 from openvitac_fm import digest,scores
 from openvitac_policy import sim_targets
 from tacmind_rollout import MODES,checksum,read,require
@@ -105,7 +105,8 @@ def trace(path,row):
                             ms=(calls,),blocks=(calls,16,8)).items():
             require(z[k].shape==shape and np.isfinite(z[k]).all(),"incomplete control sequence")
         require(row["replans"]==calls and row["controls"]==count and (z["ms"]>0).all(),"wrong call count")
-        x = z["blocks"][:,:EXEC].reshape(-1,8)[:count]
+        start = int(row["mode"]=="diffusion")
+        x = z["blocks"][:,start:start+EXEC].reshape(-1,8)[:count]
         np.testing.assert_array_equal(sim_targets(x),z["requested"])
         gap = abs(z["actual"]-z["requested"].repeat(2,axis=0)[:n])
         return dict(raw_gripper_clips=int(((x[:,7]<0)|(x[:,7]>.039/.04)).sum()),
@@ -117,8 +118,9 @@ def online(root,task,group,run,pi):
     folder = root/run/task/group
     rows = read(folder/"complete.json")
     plan = read(folder/"manifest.json")
-    arms = ("pi05",) if pi else MODES
-    cases = schedule(task,pi)
+    rgb = group.startswith("rgbnative")
+    arms = ("pi05",) if pi else RGB if rgb else MODES
+    cases = schedule(task,pi,group)
     weights = []
     for m in arms:
         d = root/group/task/(m+"_s0")
@@ -126,12 +128,23 @@ def online(root,task,group,run,pi):
         if pi:
             h = (d/"weights.sha256").read_text().strip()
             require(h==f["checkpoints/pi05/run/8000/model.safetensors"],"bad pi0.5 checksum")
+        elif rgb:
+            require(all(checksum(d/k)==v for k,v in f.items()),"bad RGB checkpoint")
+            meta=read(d/"manifest.json")
+            require(meta["split_sha256"]==digest(protocol(task)) and meta["policy"]==m
+                    and meta["config"]["prefix_start"]==int(m=="diffusion")
+                    and meta["seed"]==0 and meta["config"]["steps"]==STEPS,"wrong RGB model")
+            h=f["model.safetensors"]
         else:
             h = checksum(d/"policy.pt")
             require(h==f["policy.pt"],"bad FM checksum")
         weights.append(np.frombuffer(bytes.fromhex(h),dtype="u1"))
     reply = dict(weights=np.stack(weights),task=TASKS.index(task),execution=EXEC,preflight=np.zeros(len(arms)))
-    require(plan==get_plan(task,pi,reply,group) and len(rows)==len(cases),"wrong or incomplete protocol")
+    expected=get_plan(task,pi,reply,group)
+    # The first five policies were deployed before adding the RGB-only packet.
+    if not rgb and plan["source"]=="854864ae8c827f95aac37325b661197a0ea093aec4a909288b47f9a42794dcc9":
+        expected["source"]=plan["source"]
+    require(plan==expected and len(rows)==len(cases),"wrong or incomplete protocol")
     result = {m:[] for m in arms}
     for s,m in cases:
         name = f"{s}_{m}"
