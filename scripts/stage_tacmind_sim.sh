@@ -180,6 +180,12 @@ elif test '$op' = preflight || test '$op' = efficiency; then
     export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=3 OPENBLAS_NUM_THREADS=2
     worker/bin/python -u runtime/$hash/scripts/tacmind_worker.py --root \"\$PWD\" --$op --out \"\$PWD/$name\"
 else
-    bash runtime/$hash/scripts/run_tacmind_sim.sh \"\$PWD\" $name $op --accept-nvidia-eula$selection
-    echo '$hash' > $name/source.sha256
+    test ! -e $name
+    code=0
+    bash runtime/$hash/scripts/run_tacmind_sim.sh \"\$PWD\" $name $op --accept-nvidia-eula$selection || code=\$?
+    if test -d $name; then
+        echo '$hash' > $name/source.sha256
+        echo \"\$code\" > $name/launcher.exit
+    fi
+    exit \"\$code\"
 fi"

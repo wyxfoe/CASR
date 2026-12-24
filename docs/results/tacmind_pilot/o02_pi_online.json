@@ -1,0 +1,117 @@
+{
+  "protocol": {
+    "task": "hardness_classification",
+    "release": "1bf4d29a91eb52406919f4f6cd1e54e4e379e441",
+    "variants": [
+      "pi05"
+    ],
+    "weights": {
+      "pi05": "dfb5cd41e1e523b332910413f7b456003a5a517f8c42c8160425ef300d0bb2ae"
+    },
+    "group": "ovpi01",
+    "seed": 0,
+    "draw": 0,
+    "horizon": 16,
+    "prefix": 8,
+    "dt": 0.008333333333333333,
+    "ticks_per_command": 2,
+    "scenes": [
+      7800,
+      7804,
+      7801,
+      7807
+    ],
+    "scoring": "env.step.success at any tick, no expert prefix, native time limit",
+    "source": "f8ba4bd1ffb87be3ef9de1036b9b0a83600b41b3cf58f9c705e51940d1246552",
+    "scope": "development only, nominal randomizer"
+  },
+  "summary": {
+    "pi05": {
+      "n": 4,
+      "successes": 4,
+      "inference_calls": 252,
+      "ticks": 3996
+    }
+  },
+  "episodes": {
+    "pi05": [
+      {
+        "task": "hardness_classification",
+        "mode": "pi05",
+        "seed": 7800,
+        "success": true,
+        "truncated": false,
+        "weights": "dfb5cd41e1e523b332910413f7b456003a5a517f8c42c8160425ef300d0bb2ae",
+        "max_ticks": 3000,
+        "ticks": 941,
+        "controls": 471,
+        "replans": 59,
+        "sha256": "17f4d69b3c03fc9dbaaf3333ce290f0b6d87db066e5f19f5566690caa15f72b3",
+        "elapsed_seconds": 103.08933181501925,
+        "physical_sha256": "846e004b5e454f61b8e290ba227b0187ca4dc758d982f030485042bfc9ceb39c",
+        "raw_gripper_clips": 47,
+        "measured_difference_ticks": 0,
+        "first_query_ms": 176.94114590995014,
+        "median_call_ms": 174.18941296637058
+      },
+      {
+        "task": "hardness_classification",
+        "mode": "pi05",
+        "seed": 7804,
+        "success": true,
+        "truncated": false,
+        "weights": "dfb5cd41e1e523b332910413f7b456003a5a517f8c42c8160425ef300d0bb2ae",
+        "max_ticks": 3000,
+        "ticks": 1105,
+        "controls": 553,
+        "replans": 70,
+        "sha256": "cdb70f9d6277a84014d8011bc481a9ef2346edc3c02aeaf5d8b3feb27a20db06",
+        "elapsed_seconds": 111.01292443880811,
+        "physical_sha256": "d48b1452e70e1746361cf54aada24686b999e7507e4a1ab7ce15a0ef9cc785bf",
+        "raw_gripper_clips": 12,
+        "measured_difference_ticks": 0,
+        "first_query_ms": 176.49674485437572,
+        "median_call_ms": 174.88766240421683
+      },
+      {
+        "task": "hardness_classification",
+        "mode": "pi05",
+        "seed": 7801,
+        "success": true,
+        "truncated": false,
+        "weights": "dfb5cd41e1e523b332910413f7b456003a5a517f8c42c8160425ef300d0bb2ae",
+        "max_ticks": 3000,
+        "ticks": 968,
+        "controls": 484,
+        "replans": 61,
+        "sha256": "2148428ab31d950e6074f4b84e638fc3e62375352e8b06609cb917507961824c",
+        "elapsed_seconds": 98.26713784900494,
+        "physical_sha256": "955d04b7b270d6cd37f158a0a2a112de5121dfc4be47c4aae2329516a6ff674e",
+        "raw_gripper_clips": 49,
+        "measured_difference_ticks": 0,
+        "first_query_ms": 174.2217189166695,
+        "median_call_ms": 174.71581604331732
+      },
+      {
+        "task": "hardness_classification",
+        "mode": "pi05",
+        "seed": 7807,
+        "success": true,
+        "truncated": false,
+        "weights": "dfb5cd41e1e523b332910413f7b456003a5a517f8c42c8160425ef300d0bb2ae",
+        "max_ticks": 3000,
+        "ticks": 982,
+        "controls": 491,
+        "replans": 62,
+        "sha256": "d23dd3055e337b2363575bee69b4ccb2eaf603907470ab5625c44fbaeec155bd",
+        "elapsed_seconds": 101.92545902216807,
+        "physical_sha256": "999c28336560aec51c87818948320974cf2b0e190dd472129ac088bd3467ae69",
+        "raw_gripper_clips": 11,
+        "measured_difference_ticks": 0,
+        "first_query_ms": 176.88436014577746,
+        "median_call_ms": 174.75124797783792
+      }
+    ]
+  },
+  "scope": "Development only, limited scene diversity"
+}

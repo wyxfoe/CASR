@@ -1,5 +1,24 @@
 # Audit of the A/B/C/D mechanism screen
 
+## Native evaluation and replay, 24 December
+
+* At UniVTAC d541e55 the standalone smoke script requests `eval_test`, while the
+  PD configuration accepts only `collect` and `eval`. The official replay and policy
+  evaluation both use `eval`. They do not require changing the controller. Isaac 5.1
+  must load its bundled CUDA 12.8 PyTorch libraries together even when the compiled
+  extensions use the CUDA 12.6 toolkit. The cuRobo planner also needs scikit-image
+  at scene construction. Importing the library alone does not exercise this path.
+* Recog 07 scale_085 reached 20 validated results and a final simulator receipt.
+  The forwarding client exited 143 before the remote process finished. Its final
+  shell exit status and source sidecar are unavailable. The local source archive
+  and all 30 received files are retained. The simulator, policy worker, shell
+  entry and observation scripts match the first two looks. Count each scene once.
+* A moving time stamp cannot validate a tactile video. At Recog 03 seed 9000,
+  ACT, ACT Tactile and Diffusion Policy have one unique raw CRC on each pad.
+  The sustained contact records are also empty. Recog 07 Hybrid has one unique
+  left frame and 11 right frames. These are sensor observations in the recorded
+  runs. Keep the videos and flag the still intervals.
+
 ## Completion and numerical cross-checks
 
 * Hardness stage01 ran seven complete rows using the initial IPC wait, then nine with

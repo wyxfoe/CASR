@@ -1,5 +1,15 @@
 # CASR 研究交接
 
+UniVTAC 官方重放通过 2/2。环境和入口见 `scripts/build_univtac.sh`、
+`scripts/stage_univtac_sim.sh` 与 `scripts/univtac_peer.sh`。仅正式的 `eval` 支持本版控制器。
+`scripts/report_univtac.py` 复核逐步评分、姿态、控制分频、动作前缀与初始状态，
+将原版 10 fps 回放按 60 Hz 实际控制时钟另存。独立预设和测试集不得混入开发指标。
+
+第三个公开仿真基准已确定为 UniVTAC。只做正常任务与官方环境预设。保留历史机理结果，
+禁用新增干预。已完成 OpenViTac 56、TacMind 140 次正常闭环，权重、视频和回执留在 runs 下。
+用 `scripts/compile_casr_results.py` 按原始评测源分离复现与得分，`scripts/audit_casr_media.py` 对照解码回执。
+FR3 见 `docs/FR3_DEVELOPMENT.md`，未经另行授权不得启动机器人。
+
 Recog 07 同步八策略片为 `runs/isaac_visual_diagnosis/recog_07/seed_9000/comparison_eight.mp4`。
 普通 ACT 2/5、Diffusion Policy 3/5。OpenViTac 的 ACT/DP 使用
 `stage_rgb_baselines.sh` 的 `rgbnative01` 组及 `run_openvitac_native.py --family rgb`。
