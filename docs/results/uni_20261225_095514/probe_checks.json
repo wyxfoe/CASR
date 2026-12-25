@@ -1,0 +1,97 @@
+{
+  "counts": {
+    "vision0": 5,
+    "vision-rest": 155,
+    "parallel": 160,
+    "query": 160
+  },
+  "verified_keys": 480,
+  "paired_noise_keys": 160,
+  "verified_velocity_calls": 9600,
+  "stage_sha256": {
+    "vision0": "7dac5de3327dbe1ee9ee3f2514acd1ada918a34450caaef70b734a86cbd1715c",
+    "vision-rest": "fa2767a715137f1a0012bcbeb2868c84374fe36454926629bce15e220e1e74e4",
+    "parallel": "c7312ce66e6c6dbdadc7dd925793b56accc893659056dca208589c3be5e6b068",
+    "query": "31ecef2fda96e923dc041f18e335e05d2ec9c31d3fa261df47724ae69fe5bc0f"
+  },
+  "features_sha256": "243c8ba41becd3a2d9440236d50e64b15b92c9bccd91c54362b7707d980b535f",
+  "weights_sha256": {
+    "vision": "51e4f60d40f0317d18b12b5e289c6a5e363b892f255c63e7eec1744d70142ea7",
+    "parallel": "17a5e36e290d78d9c4a15714d11ee276fc91446d02b18841e535f0df97dee3fa",
+    "query": "e5a90794f1846434aecaac532c4c7c3193f92d477803fefa75a174112a6897e2"
+  },
+  "replay_max": {
+    "physical_arm_max_mrad": 0.0,
+    "physical_f1_max_um": 0.0,
+    "prefix_arm_max_mrad": 0.0,
+    "prefix_f1_max_um": 0.0
+  },
+  "run_id": "uni_20261225_095514",
+  "stage": "all",
+  "protocol_sha256": "ced16595bf9b145123ce0bc52fefc00526fd0bd01ce9910c84bc03bc997357e9",
+  "source_sha": "ad138fb28c6d6324abeab7033d8de4337576a9fe",
+  "inputs_sha256": "a3077f99d805ebf075b8d5e21ff9a6b10e4492573460998eb437273ded32a6cc",
+  "historical_vision": {
+    "successes": 2,
+    "rough_successes": 0,
+    "plain_successes": 2,
+    "first_green": 5,
+    "strict": 5,
+    "median_mae_mrad": 0.22916637837798112
+  },
+  "missing": {},
+  "plan_digest": "82f58dbcb74ce06b72219d3d697ba3bbd4dcdc2ea236065c0eca33aeb1967c1a",
+  "cache_sha256": "9673cbbbafabc269c9bbc09970ce4e2b022d7e5b54ee551c13653206f07c99fc",
+  "jobs_sha256": {
+    "parallel": "3e04521288fffb09717a0d28aea997d2a804c492a5116444ed6e99f8feaff92e",
+    "query": "5cc18a9b75c551634a5f0830bc27f620d8b3a8ba8372a5a014b40018d141a980"
+  },
+  "direction": {
+    "proxy": "1000 * (physical[k-1,6]-q0[6])",
+    "k": [
+      8,
+      16
+    ],
+    "neutral_mrad_inclusive": [
+      -1,
+      1
+    ],
+    "negative": "orange",
+    "positive": "green",
+    "observed": "mm from initial item along horizontal wrong-to-right axis at states 8,16"
+  },
+  "quantile_method": "linear",
+  "rows": {
+    "observations": 5,
+    "demonstrations": 16,
+    "demo_summary": 2,
+    "historical_vision": 5,
+    "vision_replay": 5,
+    "route_checks": 480,
+    "route_summary": 3,
+    "initial_steps": 240,
+    "initial_actions": 15,
+    "noise_draws": 480,
+    "noise_summary": 15,
+    "noise_classes": 6,
+    "noise_pairs": 160,
+    "noise_comparisons": 21
+  },
+  "generated_predictions": 0,
+  "files": {
+    "demo_summary.csv": "215661dc7b21b92bebe112742895ceb15f49361acfc1358a8202921d146f9993",
+    "demonstrations.csv": "d6e2af51d3dc8411b6fd12fd84942d2a42d42b4ad0fbf5e6d24adfcb91283130",
+    "historical_vision.csv": "2626d797e9c8e81d8866d0ec340b6318043a2e2cc25d0052c1536745ad4aaf95",
+    "initial_actions.csv": "dc166163092f65bcba1fd241273b30a2f5ede15bd181e8e3ff04e21c2f823148",
+    "initial_steps.csv": "19f4cb991d7b5b0a3a0fe7457f5c7e3d893d5109b62d256082d7c5895377b093",
+    "noise_classes.csv": "86ace964792e78dd6f30d19fee554cb055fbbbfb98927217938ad38170c396be",
+    "noise_comparisons.csv": "0f3f772ea0d0f2eb8d79a57592c4cee044ab41ab92a66a21346d1eb378dbb542",
+    "noise_draws.csv": "fdf6cc068187fef0f654e53b97a02ac4e0fcc32a8f5e9dcf1c59245edb43c4cf",
+    "noise_pairs.csv": "de3b860818d9e0f5a3e763a4edd60341a5766aa75717ab1e5e1cba92a548257f",
+    "noise_summary.csv": "6abda88de16ec05dbbaf86bbc676109f474cb6df6658b2b3a760b256313f753c",
+    "observations.csv": "f70386bfa0791ff67ec5a3ebc8fdda2245cbca5ca6e8badab9b586b5f36cbc7f",
+    "route_checks.csv": "2908e27d0872730b7d63ba1c9a2aeeda171b0bcadff6d9258dd4a3997fa38906",
+    "route_summary.csv": "bac095bc91e98b79c931596b93a508b70138138cd680902ed71673c09f793bf5",
+    "vision_replay.csv": "bf8eeafd78e459d458e30d7d7d06b73c6613d8b9875a82584607467496ddb059"
+  }
+}

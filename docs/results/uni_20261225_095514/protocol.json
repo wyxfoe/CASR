@@ -1,0 +1,293 @@
+{
+  "run_id": "uni_20261225_095514",
+  "task": "UniVTAC/clean51/grasp_classify",
+  "scope": "development",
+  "prompt_sha256": "d9d7d5829449dddb4f8123aca475269dc948048d71088cfbaec6b97ca8ee74a6",
+  "base_git": "2041245a1db2f7b40d5d5c4431c817e352ac66c3",
+  "train_git": "ad138fb28c6d6324abeab7033d8de4337576a9fe",
+  "version_rule": "Single clean snapshot per role. Separate immutable eval/probe pins at staging.",
+  "plan_digest": "82f58dbcb74ce06b72219d3d697ba3bbd4dcdc2ea236065c0eca33aeb1967c1a",
+  "reference_job": {
+    "job_id": "b_s3",
+    "task": "grasp_classify",
+    "mode": "vision",
+    "schema": "S3",
+    "variant": "native",
+    "indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "cond_dim": 8,
+    "train_seed": 0,
+    "scenes": [
+      8800,
+      8801,
+      8802,
+      8803,
+      8804
+    ],
+    "horizon": 16,
+    "prefix": 8,
+    "control_hz": 60,
+    "midpoint": 10,
+    "limit": 300,
+    "steps": 8000,
+    "batch": 128,
+    "order": "9bea9bed4bcd1526bf3c736377a5d40ebf546b751edf6ca5285201d0ec781acf",
+    "run_id": "uni_20261225_083247",
+    "source_sha": "8fe2f8d8359d016cd6be61db0428f32fd19ba21c",
+    "config_sha256": "ab5833f6e1466b061c685123d22df3d680678fd3509adae7c76cdb35bd60b50e",
+    "checkpoint_sha256": "51e4f60d40f0317d18b12b5e289c6a5e363b892f255c63e7eec1744d70142ea7"
+  },
+  "reference_manifest": "a808fd4a7434dd7d1bb065142b147ebe9e0189cf1be3142851da799cb296e755",
+  "reference_inputs": "a3077f99d805ebf075b8d5e21ff9a6b10e4492573460998eb437273ded32a6cc",
+  "official_git": "d541e5568227ca3b66104d294f63c80acad7c52c",
+  "official_task_sha256": "8fa90936310ff445a72eb716a53d68d88a4f6d272c4d684110f468cefcfcf500",
+  "split": "161d06fe1c802318d49947f12b8868094c1838c49c0e01bc6b1de097119afd6d",
+  "split_names": {
+    "train": [
+      "episode_097",
+      "episode_023",
+      "episode_022",
+      "episode_019",
+      "episode_050",
+      "episode_098",
+      "episode_085",
+      "episode_044",
+      "episode_071",
+      "episode_004",
+      "episode_025",
+      "episode_070",
+      "episode_034",
+      "episode_039",
+      "episode_064",
+      "episode_057"
+    ],
+    "val": [
+      "episode_083",
+      "episode_013"
+    ]
+  },
+  "cache": "9673cbbbafabc269c9bbc09970ce4e2b022d7e5b54ee551c13653206f07c99fc",
+  "index": {
+    "windows": {
+      "episode_097": 32,
+      "episode_023": 32,
+      "episode_022": 32,
+      "episode_019": 32,
+      "episode_050": 31,
+      "episode_098": 34,
+      "episode_085": 32,
+      "episode_044": 31,
+      "episode_071": 32,
+      "episode_004": 31,
+      "episode_025": 32,
+      "episode_070": 36,
+      "episode_034": 32,
+      "episode_039": 32,
+      "episode_064": 32,
+      "episode_057": 32,
+      "episode_083": 33,
+      "episode_013": 32
+    },
+    "ids_sha256": "c796c96b58c285d81497a4b2842813b91aa7f9a8e7f7217f8407ac92d35297a7",
+    "raw_sha256": "e2afc80c9bbb2d533bb496562a89c69cf63c6145ed58349caff2b3347c9c84fa",
+    "selected_sha256": "1bdf2453e6ab475fe638a212181096f1969deb47064dbc825e85d2cb0b82434a",
+    "target_sha256": "512d8b3e1da583d7e9f1755ba31fd18978f7d13bd8536846247bc88119fa3357"
+  },
+  "reference_config": {
+    "task": "grasp_classify",
+    "mode": "vision",
+    "seed": 0,
+    "horizon": 16,
+    "steps": 8000,
+    "batch": 128,
+    "lr": 0.0002,
+    "condition_dim": 8,
+    "history": 32,
+    "video_offsets": [
+      -6,
+      -4,
+      -2,
+      0
+    ],
+    "draws": 4,
+    "site": "block1",
+    "action_offset": 1,
+    "execution": 8,
+    "midpoint": 10,
+    "eval_hz": 60,
+    "command": "measured q[t+1,:8], first finger position divided by .04 m",
+    "control": "qpos, force=False, 120 Hz physical, 60 Hz control",
+    "scenes": [
+      8800,
+      8801,
+      8802,
+      8803,
+      8804
+    ],
+    "indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "schema": "S3",
+    "variant": "native",
+    "optimizer": "AdamW fused",
+    "weight_decay": 0.01,
+    "warmup": 250,
+    "cosine_floor": 0.05,
+    "clip_grad_norm": 1.0,
+    "precision": "bf16 autocast",
+    "generators": [
+      1000,
+      2000,
+      3000
+    ],
+    "order": "9bea9bed4bcd1526bf3c736377a5d40ebf546b751edf6ca5285201d0ec781acf"
+  },
+  "initialization": "6222b45d4c7165f6d20145e6551051fef33f287fcd874777447e77cc772e78fe",
+  "params": 23137289,
+  "encoder_hashes": {
+    "tok": "8c6c1edc882cae8db890e3fd0951c56669512ed66c8d24c6f64a49540b714cf9",
+    "sensor": "2af7405fe39ed06cee5893e1868f9beb22a0aa6de3bb6a079890584e42b8e4f2",
+    "jepa": {
+      "config.json": "b551a0a7da28acf386db6bf66d43f4ac841ed4f4d63b3c93cd527f9a24b8a7f1",
+      "model.safetensors": "b0dec8132070562db7bd5ee0ba650d51f76f9b31157c5e87e4c593f98e81155c"
+    }
+  },
+  "configs": {
+    "s3_parallel": "a8a43eeda9c3ec22cae55c8f9a90c2257ed8e9ca84b5722797e4e8c3f02a094a",
+    "s3_query": "9bacb2771bb51b27828a098fec0c9fa017fff349ae7ad0abe4c71975114f874c"
+  },
+  "scenes": [
+    8800,
+    8801,
+    8802,
+    8803,
+    8804
+  ],
+  "classes": {
+    "8800": "rough",
+    "8801": "rough",
+    "8802": "plain",
+    "8803": "rough",
+    "8804": "plain"
+  },
+  "targets": {
+    "rough": "orange",
+    "plain": "green"
+  },
+  "class_train_episodes_windows": {
+    "plain": [
+      11,
+      353
+    ],
+    "rough": [
+      5,
+      162
+    ]
+  },
+  "route_direct_query": {
+    "vision": [
+      0,
+      0
+    ],
+    "parallel": [
+      1,
+      0
+    ],
+    "query": [
+      0,
+      1
+    ]
+  },
+  "training": "random matched seed 0, terminal step 8000; no resampling or model selection",
+  "budget": {
+    "train": 2,
+    "closed": 10,
+    "vision_reused": 5,
+    "offline": 480,
+    "original_included": 15
+  },
+  "control": {
+    "physics_hz": 120,
+    "command_hz": 60,
+    "start": "after official pre_move",
+    "execution": 8,
+    "horizon": 16,
+    "step_limit": 300,
+    "midpoint": 10,
+    "nfe": 20
+  },
+  "noise": {
+    "online": "noise(0,TASK,scene,t)",
+    "offline": "noise(draw,TASK,scene,0)",
+    "draws": [
+      0,
+      31
+    ],
+    "input": "saved lossless Vision t=0; no online substitution",
+    "validation": "4 fixed draws x 65 windows per model, plus software checks, excluded"
+  },
+  "direction": {
+    "proxy": "1000 * (physical[k-1,6]-q0[6])",
+    "k": [
+      8,
+      16
+    ],
+    "neutral_mrad_inclusive": [
+      -1,
+      1
+    ],
+    "negative": "orange",
+    "positive": "green",
+    "observed": "mm from initial item along horizontal wrong-to-right axis at states 8,16"
+  },
+  "gates_mrad": {
+    "second_max": [
+      20,
+      25,
+      1
+    ],
+    "full_mean": 1.1,
+    "max_rewrite": 50,
+    "max_jump": 50,
+    "max_step_mae": 5
+  },
+  "geometry": {
+    "offset_mm": [
+      0,
+      0,
+      15
+    ],
+    "abs_less_mm": [
+      20,
+      20,
+      10
+    ],
+    "cos_greater": 0.965,
+    "first": "earliest simultaneous pose hit on either pad, no release required"
+  },
+  "endpoints": [
+    "official",
+    "first_correct",
+    "strict_second",
+    "strict_all",
+    "success_and_strict_all"
+  ],
+  "balanced": "0.5*(rough / 3 + plain / 2) separately for first-correct and success",
+  "missing": "Report unavailable outcomes as missing, never change denominators or impute; no-hit counts incorrect. All simulator entries consume the budget.",
+  "inference": "Descriptive only, nonidentical resets, seed 0, no held-out, interventions or retuning."
+}

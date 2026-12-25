@@ -1,5 +1,13 @@
 # CASR — Contact-conditioned Action-guided Spatiotemporal Retrieval
 
+## 2026-12-25 · UniVTAC 当前本体输入下的触觉融合
+
+[三策略研究报告](docs/results/uni_20261225_095514/README.md) · [逐场结果](docs/results/uni_20261225_095514/episodes.csv) · [8801、8803 对比录像索引](docs/results/uni_20261225_095514/video_index.md) · [CPU 复算](docs/results/uni_20261225_095514/REPRODUCE.md)
+
+S3 仅保留当前七关节与首指位置。Vision 复用历史 2/5，Parallel、CASR Query 各 3/5。两种触觉策略都在首块纠正了 8801 的方向，保留两场 plain 的成功，另外两场 rough 仍然选错。15 场全部连续。Query 与 Parallel 逐场持平，未显示检索的额外闭环优势。
+
+新增 2 次训练、10 场开发闭环和 480 个固定初态离线预测块。仅一个训练种子。已完成核验并停止，未扩大正式评估。
+
 ## 2026-12-25 · UniVTAC 四策略恢复与六任务失败定位
 
 [综合研究报告](docs/results/uni_20261225_083247/README.md) · [8801 与完整录像索引](docs/results/uni_20261225_083247/video_index.md) · [只读复算](docs/results/uni_20261225_083247/REPRODUCE.md)

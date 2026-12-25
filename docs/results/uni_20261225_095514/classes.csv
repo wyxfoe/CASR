@@ -1,0 +1,7 @@
+mode,choice,goal,n,orange,green,none,strict_second,strict_all,joint,wrong_then_success,first_correct,first_rate,success,success_rate
+vision,rough,orange,3,0,3,0,3,3,0,0,0,0.0,0,0.0
+vision,plain,green,2,0,2,0,2,2,2,0,2,1.0,2,1.0
+parallel,rough,orange,3,1,2,0,3,3,1,0,1,0.3333333333333333,1,0.3333333333333333
+parallel,plain,green,2,0,2,0,2,2,2,0,2,1.0,2,1.0
+query,rough,orange,3,1,2,0,3,3,1,0,1,0.3333333333333333,1,0.3333333333333333
+query,plain,green,2,0,2,0,2,2,2,0,2,1.0,2,1.0

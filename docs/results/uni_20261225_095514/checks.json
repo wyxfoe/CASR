@@ -1,0 +1,140 @@
+{
+  "run_id": "uni_20261225_095514",
+  "protocol_sha256": "ced16595bf9b145123ce0bc52fefc00526fd0bd01ce9910c84bc03bc997357e9",
+  "plan_sha256": "49249ee2ef6ecd772b6523d7706e6e72434ad546d65e84b0e2af2073a9b33642",
+  "packages": {
+    "ad138fb28c6d6324abeab7033d8de4337576a9fe": {
+      "archive": "35a26ac68c563342d79feb0e5c8da638d63c13c20921debdc9729e10d7edf4f2",
+      "files": 241,
+      "postrun_changes": [
+        "scripts/s3_campaign_launch.py",
+        "scripts/s3_campaign_score.py"
+      ]
+    }
+  },
+  "resources": {
+    "processes": 10,
+    "first": "2026-12-25T10:05:01.907758+00:00",
+    "last": "2026-12-25T10:19:25.737957+00:00",
+    "elapsed_seconds": 863.830199,
+    "occupancy_seconds": {
+      "train": 248.481,
+      "probe": 59.054,
+      "model": 684.207,
+      "sim": 689.522
+    }
+  },
+  "training": 2,
+  "closed_started": 10,
+  "closed_complete": 10,
+  "closed_success": 6,
+  "closed_failed": 4,
+  "missing": 0,
+  "infrastructure_interrupted": 0,
+  "historical_closed": 5,
+  "offline_blocks": 480,
+  "original_draws_included": 15,
+  "online_requests_new": 183,
+  "online_requests_reused": 122,
+  "validation_note": "65 x 4 per trained model, plus three startup windows per peer and software tests. Not probe draws.",
+  "master_files": {
+    "directions.csv": "391a20c7b08035e6b288c09fe4464a957507793ccdf6701a192a69c5e8206d68",
+    "ledger.csv": "9598cf46f814c692ae56f74583fd8b928fe9f3aa4d690e6c3da16f96a0dd7d4b",
+    "primary.csv": "062dcd6143e59b1e1b3a6e75bafb2d46988d368c3477f73d5a919301887f7699",
+    "processes.csv": "1b008cc8193309efdf2916c0ec08b4f0795341bc5967ca77fddc0a77339fcc08",
+    "projection.csv": "b103c8e452ff47e5810b16bbc432f32b6b537f3f4a089ac4d49c57b06b3805e3",
+    "scores.csv": "ee754352bc69f1c0b571e9b7c8d05797e48e673f6760cb08749466026b415965",
+    "timing.csv": "1af3a3f140d475e48353f27d8fcf868f56d871b5daced3017e61dcebbbb5d1d1"
+  },
+  "files": {
+    "TRAINING.md": "22de24d8023b401a91f9b6db5ce7333547ff9da2a0e4a529e50f097c8f95d866",
+    "classes.csv": "36df3c890ce03698d00adda2960d952906ab20a8230f7e11e22775d00259ba1f",
+    "demo_summary.csv": "215661dc7b21b92bebe112742895ceb15f49361acfc1358a8202921d146f9993",
+    "demonstrations.csv": "d6e2af51d3dc8411b6fd12fd84942d2a42d42b4ad0fbf5e6d24adfcb91283130",
+    "episodes.csv": "a9fdae8487c66a75df49a4c1c876a581274be12770fa454a09fdb6d86c498f57",
+    "events.csv": "172b49baa9a55ab02ea05e2e630223f2b8bc23acf9bab406b004e6673bc1f473",
+    "historical_vision.csv": "2626d797e9c8e81d8866d0ec340b6318043a2e2cc25d0052c1536745ad4aaf95",
+    "initial_actions.csv": "dc166163092f65bcba1fd241273b30a2f5ede15bd181e8e3ff04e21c2f823148",
+    "initial_actions.png": "9f85a314249b52e68e3480e0d58f08a9d306d881825a15e526094040ef2dede5",
+    "initial_steps.csv": "19f4cb991d7b5b0a3a0fe7457f5c7e3d893d5109b62d256082d7c5895377b093",
+    "ledger.csv": "9598cf46f814c692ae56f74583fd8b928fe9f3aa4d690e6c3da16f96a0dd7d4b",
+    "media_index.csv": "f7d678ed469f9fd8bdf16e279a4efbfd939697389d65dbf1f79975588ad28506",
+    "noise_classes.csv": "86ace964792e78dd6f30d19fee554cb055fbbbfb98927217938ad38170c396be",
+    "noise_comparisons.csv": "0f3f772ea0d0f2eb8d79a57592c4cee044ab41ab92a66a21346d1eb378dbb542",
+    "noise_distribution.png": "f1f6034cfa59ad8a5bb689f40fa21cbb1e19d375f8ff9149ecb36162278fba13",
+    "noise_draws.csv": "fdf6cc068187fef0f654e53b97a02ac4e0fcc32a8f5e9dcf1c59245edb43c4cf",
+    "noise_pairs.csv": "de3b860818d9e0f5a3e763a4edd60341a5766aa75717ab1e5e1cba92a548257f",
+    "noise_summary.csv": "6abda88de16ec05dbbaf86bbc676109f474cb6df6658b2b3a760b256313f753c",
+    "observations.csv": "f70386bfa0791ff67ec5a3ebc8fdda2245cbca5ca6e8badab9b586b5f36cbc7f",
+    "paired_directions.csv": "16fe13368ce752569ff1b9b30cf0b54e9f78ea7e7efc1ad60f60d664756129cf",
+    "paired_directions.png": "c8a051f65c23a1bc381ce255c15571947a8e8ac26f672f2baa7565fbecd9b369",
+    "pairs.csv": "f593d99319ef3552666457ad95fd42a415e55232101ace605f47e4f149a1563c",
+    "plan.json": "49249ee2ef6ecd772b6523d7706e6e72434ad546d65e84b0e2af2073a9b33642",
+    "probe_checks.json": "2fae35d266cd277cf3f6dcac72647ab6ad462a86749bf5d1a21e0dd71f549ac6",
+    "processes.csv": "2a0cc0a8ac1df85ad552e91a68cd2104a8d6b582e4cf03529503788cca89ce01",
+    "projection.png": "0449a7f6b8e853ac17254d795ee20e4ff408a8e0fef84e1a69eaa5428d409e71",
+    "protocol.json": "ced16595bf9b145123ce0bc52fefc00526fd0bd01ce9910c84bc03bc997357e9",
+    "requests.csv": "5b53279b4ee718295ae73287b8019d0a77af8d00922294c5e61ac57adab00657",
+    "reset.csv": "249f8b61d6d1ddb9296a993acdf422512c357a7ffad2685774b0ab6f1e0006d3",
+    "route_checks.csv": "2908e27d0872730b7d63ba1c9a2aeeda171b0bcadff6d9258dd4a3997fa38906",
+    "route_summary.csv": "bac095bc91e98b79c931596b93a508b70138138cd680902ed71673c09f793bf5",
+    "summary.csv": "5f6ce15db97df86fd298e1d618f85d4d2a23eeac1bdcae1740a9dff917bfcb37",
+    "training.csv": "a18add93a835283045d9a8d8c52c003f7acfaf918b7e4e41b6dc175b0e19a859",
+    "training_checks.json": "ce540e776811c932896429aa3581c18883dd31f4e7fe4a2b8b71fef8be277a80",
+    "training_curves.png": "aca66ac0267a8e43c53196fde8f362bab171c7b5e74dd21ea1437e5d0bb964c5",
+    "training_progress.csv": "6b819760b7f661aa4834eb75ff433d0d8695755446ee1259ebabe8807c9c2fa3",
+    "validation.csv": "e310278bf4c2cfc711edff29c8b2afde4a0f269ef1cb6bc2444ca7eb380d8b1a",
+    "validation_by_step.csv": "f6cb431b55905cb30f03835f5e226be5f62d07ec367cb11d0fc2a1f74671534b",
+    "validation_curves.png": "c805532b2da1fd1c520975c564714460e99f74d949b426049a145060e30bca03",
+    "validation_replay.csv": "e4cddb174ea1b79ac0572e659087b5a3915fb7b5078937debd24d4b8881700a6",
+    "vision_replay.csv": "bf8eeafd78e459d458e30d7d7d06b73c6613d8b9875a82584607467496ddb059"
+  },
+  "cross_checked": {
+    "episodes": 15,
+    "model_summaries": 3,
+    "offline_keys": 480,
+    "draw_zero_rows": 15,
+    "noise_quantile_rows": 15
+  },
+  "verified_tables": {
+    "training": [
+      "training.csv",
+      "training_progress.csv",
+      "validation_by_step.csv",
+      "validation_replay.csv"
+    ],
+    "closed_loop": [
+      "classes.csv",
+      "episodes.csv",
+      "events.csv",
+      "pairs.csv",
+      "projection.csv",
+      "requests.csv",
+      "reset.csv",
+      "summary.csv",
+      "validation.csv",
+      "videos.csv"
+    ],
+    "probes": [
+      "demo_summary.csv",
+      "demonstrations.csv",
+      "historical_vision.csv",
+      "initial_actions.csv",
+      "initial_steps.csv",
+      "noise_classes.csv",
+      "noise_comparisons.csv",
+      "noise_draws.csv",
+      "noise_pairs.csv",
+      "noise_summary.csv",
+      "observations.csv",
+      "route_checks.csv",
+      "route_summary.csv",
+      "vision_replay.csv"
+    ]
+  },
+  "videos": {
+    "count": 19,
+    "frames": 3160
+  },
+  "note": "Local master_files refer to the independent ledger folder. Public tables omit host, PID and GPU UUID. Movie comparison permits only a different local path."
+}
