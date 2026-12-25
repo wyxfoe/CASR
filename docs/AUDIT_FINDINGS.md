@@ -1,5 +1,9 @@
 # Audit of the A/B/C/D mechanism screen
 
+## 2026-12-25 · 同刻计划与跟踪不能混用
+
+`max(abs(target[8]-q[8]))` 同时包含前步欠跟踪、旧计划自身增量、重规划改写和下发转换。逐轴相加后才可取绝对值。UniVTAC 的 228.39 mrad 是目标与实测之差，原始 20 条 FM 同刻计划改写为 221.06 mrad。DP 把首个执行项对齐索引 1。OpenViTac 用 120 Hz 实测中的第 16 帧，TacMind 需比较物理关节目标并区分第 4 与第 8 步边界。见 [预案](results/fm_boundary/PREREGISTRATION.md)。
+
 ## UniVTAC policy and launcher evidence, 25 December
 
 * The RGB trial simulator exited 0. The old launcher exited 1 because its

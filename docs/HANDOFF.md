@@ -1,5 +1,9 @@
 # CASR 研究交接
 
+## 当前专项 · 2026-12-25 · FM 重规划
+
+接手先看 [闭环前锁定的选择标准](results/fm_boundary/PREREGISTRATION.md) 和 `runs/fm_boundary_20261225/`。已完成历史轨迹、训练统计、固定权重 JPEG 复算。新增仿真仅限 UniVTAC Vision seed 0 的 8800–8804，禁止重复已完成回合、正式评估和真机。
+
 ## 最新交接 · 2026-12-25
 
 [三基准结果](results/casr_development/README.md) · [D06](results/casr_development/d06_recommendation.md) ·
