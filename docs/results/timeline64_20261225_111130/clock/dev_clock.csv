@@ -1,0 +1,21 @@
+mode,scene,controls,approach_cap,touch_cap,approach_tick,approach_confirm_tick,first_tick,confirm_tick,bilateral_tick,bilateral_confirm_tick,first_request_t,confirmed_request_t,approach_to_touch_ms,approach_to_request_ms,actual_phase,have_rgb,fk_check_um,trace_sha256
+vision,9000,552,cap_horizontal,cap_horizontal,165,175,186,190,243,247,40,40,210,350,"100Hz after control, first tick 1",1,1.0848133412447347,886d077bbdc41675600c60b15e90028fbb4f6375a2caed4b735fc86f05825fa6
+vision,9001,141,cap_horizontal,cap_horizontal,165,175,237,241,243,247,48,52,720,750,"100Hz after control, first tick 1",0,1.1125217634051918,6370087d7a41087b6e132fb7950abd9be24566d89db777557d7f1681bda3336e
+vision,9002,552,cap_smooth,cap_smooth,160,170,235,239,243,247,48,48,750,800,"100Hz after control, first tick 1",0,1.1433553156888858,004a3ea36f6af9569d713d5ae4a97de4dcbcc8c6ae98018a2c88073c016a52db
+vision,9003,229,cap_crosshatch,cap_crosshatch,165,175,244,248,247,251,52,52,790,950,"100Hz after control, first tick 1",0,1.1315535163634292,2f6899efe92b3d2b8b0fdb31dde70e551f0db7af6f2f3b8c3ed2ab8f05996380
+vision,9004,552,cap_smooth,cap_smooth,165,175,241,245,248,252,52,52,760,950,"100Hz after control, first tick 1",0,1.1311750858305403,d812f1cd9d6fd93dbdb857f072c712183390bbf6d07c3bd39ed59e6ad2a70267
+parallel,9000,552,cap_horizontal,cap_horizontal,165,175,192,196,248,252,40,40,270,350,"100Hz after control, first tick 1",1,1.1579932638977133,c8b38312e723a2c2eb305e08cab6158188d298f8670522415fb56843b14609be
+parallel,9001,552,cap_horizontal,cap_horizontal,165,175,236,240,243,247,48,48,710,750,"100Hz after control, first tick 1",0,1.106189504908425,aa182c0cd337fa015365cbed260c78602aeb29af2624881467f8e15f5e5cb7ec
+parallel,9002,552,cap_smooth,cap_smooth,160,170,235,239,242,246,48,48,750,800,"100Hz after control, first tick 1",0,1.176152981942302,fe7cada1aee71c379a7d695d4ee1fee2b3cc7fc4c6e0084bc44a27daa2c16472
+parallel,9003,552,cap_crosshatch,cap_crosshatch,165,175,247,251,247,251,52,52,820,950,"100Hz after control, first tick 1",0,1.1343012141658486,218e15e3a93c1e8f816a2da5fdde513389758066678c47265b3083f0e8ced543
+parallel,9004,552,cap_smooth,cap_smooth,165,175,240,244,248,252,48,52,750,750,"100Hz after control, first tick 1",0,1.2806871143725973,4cae018be359dcbfcb0047288030e8b7f85a69b78141619293298f931157c5e5
+query,9000,198,cap_horizontal,cap_horizontal,160,170,231,235,243,247,48,48,710,800,"100Hz after control, first tick 1",1,1.044284141203035,bdd8da6586d38e0989f3a1624f7dadf4d01a566776ef21abe72e1a72b55dbd82
+query,9001,169,cap_horizontal,cap_horizontal,165,175,239,243,242,246,48,52,740,750,"100Hz after control, first tick 1",0,1.1124452227526835,6579fe1cca3c859b049ae8fa99d029aa81c91307be4c6f02169375b1e2b35f89
+query,9002,552,cap_smooth,cap_smooth,160,170,234,238,243,247,48,48,740,800,"100Hz after control, first tick 1",0,1.0548918231330175,61cf9b78548ec82df11a776f6aecd9af78c05629a5846a63e05917e0e18a8b44
+query,9003,552,cap_horizontal,cap_horizontal,155,165,233,237,237,241,48,48,780,850,"100Hz after control, first tick 1",0,1.0247639414492156,b1c7aa55469c7b87b1c901a6a058a9febb59c41465fc26291091b12ac0cb91d5
+query,9004,236,cap_crosshatch,cap_crosshatch,155,165,231,235,237,241,48,48,760,850,"100Hz after control, first tick 1",0,0.9598555725592955,2da55cf5995c563ebbdd4de49a28601bce1aab18f12657f3615855caaa0ebbbc
+hybrid,9000,552,cap_horizontal,cap_horizontal,170,180,208,212,,,44,44,380,500,"100Hz after control, first tick 1",1,1.2162189504777179,d34ab794cb5557bd2dfb7f51d37391ff7ab55d3aab42d7e2f7cdc6cd80d678a3
+hybrid,9001,552,cap_horizontal,cap_horizontal,165,175,237,241,242,246,48,52,720,750,"100Hz after control, first tick 1",0,1.2723716232455415,1fe96e6c550066e503e67eb6df1465db08aaa49009492f2dc1cbf4c92887a83d
+hybrid,9002,552,cap_smooth,cap_smooth,160,170,234,238,243,247,48,48,740,800,"100Hz after control, first tick 1",0,1.1027913302306998,99cb1820bd3e09a77c9bafa7a04dd8454ab363c8fbc71d6919054460995c7eea
+hybrid,9003,552,cap_crosshatch,cap_crosshatch,165,175,244,248,247,251,52,52,790,950,"100Hz after control, first tick 1",0,1.07266784134381,7ac3eb3e5e6f58b1293137014e78f4fd874894d273f35a0aba5a6f28b9109008
+hybrid,9004,552,cap_smooth,cap_smooth,165,175,241,245,248,252,52,52,760,950,"100Hz after control, first tick 1",0,1.1273140809578972,c6228850326189c046f0d2f77a58b8ecfecc20ccdb0f13ec1369b412c3f739fd

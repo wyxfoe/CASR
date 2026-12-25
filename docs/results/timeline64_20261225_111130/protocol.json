@@ -1,0 +1,2025 @@
+{
+  "run_id": "timeline64_20261225_111130",
+  "base_git": "d762fa1402af68149d91988470d711337334e54f",
+  "prompt_sha256": "b0ffbaf7dbfddff70e08df6ef556ac51d655ed9463f0001e3219bfc11e5240e7",
+  "configs_sha256": "5ab33bb5ffecb04f80072a313f4ee3819eed5d2fb995f34ceeae798282d7a8b3",
+  "paths": "relative to CASR_EVIDENCE_REPO",
+  "sources": {
+    "docs/results/uni_20261225_083247/c/per_episode.csv": "00b36ec85e903115676a12ecc9a19754e66fbf748c14af2428ea56bb5310a73f",
+    "runs/bench_dev_20261221/cache_v1/recog/07/complete.json": "1126cf9d41b5dcd29b2db87e619215c1c84d035a0e01b9b6438f763f2e40990e",
+    "runs/bench_dev_20261221/cache_v1/recog/07/sensor.npz": "e25ebf1dfa28b910ac4d0803abd9386a8655afb692318c5109d8f81e6c2d7ede",
+    "runs/bench_dev_20261221/hdf5/recog/07/collection.json": "9c8fc4cf626229d9b66a2ebf982dcca15ee0f9629fc70c960176fc86689d44d8",
+    "runs/bench_dev_20261221/hdf5/recog/07/verified.json": "9c6679880b526836c9dc664ad2cea9d24dad810b8bfe0ce7bc02c92dbe0a6387",
+    "runs/bench_dev_20261221/l20/devrecog07fma/recog/07/hybrid/results.json": "a988c899e2854afa0418db40b9415c55bc2be395cd3e7c49d43ba9f8426a8be0",
+    "runs/bench_dev_20261221/l20/devrecog07fma/recog/07/parallel/results.json": "6b9e0bb5e83680926e3d217cd8d0d5e37fba9fe9cee613d223c707c07a627825",
+    "runs/bench_dev_20261221/l20/devrecog07fma/recog/07/query/results.json": "4346d5f45f5eaebc8416cf8245d8cc0b59c74676f1a0a4093b26f54259fb36b4",
+    "runs/bench_dev_20261221/l20/devrecog07fma/recog/07/vision/results.json": "2b8c2bc7301efb565f3f975edd96ec7dfe23b5d1de8ba15ce96da67d2b9a480f",
+    "runs/bench_dev_20261221/policy/caps01/recog/07/query_s0/completed.json": "6b9ffab36aee9853b6f9112dc961d3db6a8f2d08d259041dc72158d3ba5af81b",
+    "runs/bench_dev_20261221/policy/caps01/recog/07/query_s0/manifest.json": "ac3a288c47eb4266a69539e052993648568993c71bca0398597ccb2bea1d5835",
+    "runs/bench_dev_20261221/policy/caps01/recog/07/query_s0/policy.pt": "8aee23f2339a8bbfa4e291fc807849d858fe77afae8100e17fe054c43caabdd9",
+    "runs/bench_dev_20261221/policy/caps01/recog/07/query_s0/val.npz": "694e2d9a6c58575df2b4e2dc0746d0d8a58a4e76cf0351835d0c3eb9f6c84014",
+    "runs/fr3_subtasks_20261217/index.json": "0834bfc531eb9a550c7133a831010ba208aa74278ee66d107bb1bb964743e53f",
+    "runs/fr3_subtasks_20261217/segments.csv": "c1ce1ff356ef776bac901e48cd2ad35955ca2b65f68b76d64a8e79e482e1fcee",
+    "runs/tactile_ae_v3.pt": "8c6c1edc882cae8db890e3fd0951c56669512ed66c8d24c6f64a49540b714cf9"
+  },
+  "jepa": {
+    "config.json": "b551a0a7da28acf386db6bf66d43f4ac841ed4f4d63b3c93cd527f9a24b8a7f1",
+    "model.safetensors": "b0dec8132070562db7bd5ee0ba650d51f76f9b31157c5e87e4c593f98e81155c"
+  },
+  "plan_git": "1bb3ada49fe38804187880f46af6df67bd9fa9da",
+  "config_sha256": "30bd5c6a7689f72755650de48de14ec5a4f3a31aa1aa187c89d7b1f3e86512ff",
+  "split_sha256": "384229da40904e6cd08b8b94a522a74c64c9c613fd8f99d36467085d8b7483ae",
+  "allowed_recog": {
+    "train": [
+      "recog/07/1200000",
+      "recog/07/1201000",
+      "recog/07/1201001",
+      "recog/07/1201002",
+      "recog/07/1201003",
+      "recog/07/1201005",
+      "recog/07/1201006",
+      "recog/07/1202002",
+      "recog/07/1203001",
+      "recog/07/1204000",
+      "recog/07/20000",
+      "recog/07/20001",
+      "recog/07/20002",
+      "recog/07/20005",
+      "recog/07/20006",
+      "recog/07/20007",
+      "recog/07/20009",
+      "recog/07/20010",
+      "recog/07/20013",
+      "recog/07/20017",
+      "recog/07/20018",
+      "recog/07/20019",
+      "recog/07/20022",
+      "recog/07/20024",
+      "recog/07/20025",
+      "recog/07/20027",
+      "recog/07/20033",
+      "recog/07/20041",
+      "recog/07/20042",
+      "recog/07/20043",
+      "recog/07/20044",
+      "recog/07/20050",
+      "recog/07/20051",
+      "recog/07/20053",
+      "recog/07/20054",
+      "recog/07/20055",
+      "recog/07/20056",
+      "recog/07/20059",
+      "recog/07/20060",
+      "recog/07/20061",
+      "recog/07/20062",
+      "recog/07/20065",
+      "recog/07/20067",
+      "recog/07/20068",
+      "recog/07/20071",
+      "recog/07/20072",
+      "recog/07/20073",
+      "recog/07/20075",
+      "recog/07/20076",
+      "recog/07/20077",
+      "recog/07/20079",
+      "recog/07/20080",
+      "recog/07/20081",
+      "recog/07/20093",
+      "recog/07/20094",
+      "recog/07/20095",
+      "recog/07/20096",
+      "recog/07/20097",
+      "recog/07/20098",
+      "recog/07/20099",
+      "recog/07/20105",
+      "recog/07/20106",
+      "recog/07/20109",
+      "recog/07/20111",
+      "recog/07/20114",
+      "recog/07/20115",
+      "recog/07/20116",
+      "recog/07/20121",
+      "recog/07/20123",
+      "recog/07/20124",
+      "recog/07/20125",
+      "recog/07/20126",
+      "recog/07/20127",
+      "recog/07/20131",
+      "recog/07/20132",
+      "recog/07/20136",
+      "recog/07/20137",
+      "recog/07/20139",
+      "recog/07/20141",
+      "recog/07/20142"
+    ],
+    "val": [
+      "recog/07/1201007",
+      "recog/07/1201008",
+      "recog/07/1201009",
+      "recog/07/1202000",
+      "recog/07/1203000",
+      "recog/07/20016",
+      "recog/07/20037",
+      "recog/07/20107",
+      "recog/07/20117",
+      "recog/07/20120"
+    ]
+  },
+  "allowed_fr3": [
+    {
+      "episode": "ep054",
+      "split": "train",
+      "task": "dispense",
+      "start": "3867",
+      "stop": "4522",
+      "windows": "76",
+      "reason": "included"
+    },
+    {
+      "episode": "ep060",
+      "split": "train",
+      "task": "dispense",
+      "start": "2917",
+      "stop": "3550",
+      "windows": "73",
+      "reason": "included"
+    },
+    {
+      "episode": "ep180",
+      "split": "train",
+      "task": "dispense",
+      "start": "1976",
+      "stop": "2454",
+      "windows": "54",
+      "reason": "included"
+    },
+    {
+      "episode": "ep140",
+      "split": "train",
+      "task": "dispense",
+      "start": "2195",
+      "stop": "2669",
+      "windows": "53",
+      "reason": "included"
+    },
+    {
+      "episode": "ep070",
+      "split": "train",
+      "task": "dispense",
+      "start": "2886",
+      "stop": "3523",
+      "windows": "74",
+      "reason": "included"
+    },
+    {
+      "episode": "ep005",
+      "split": "train",
+      "task": "dispense",
+      "start": "3141",
+      "stop": "3761",
+      "windows": "72",
+      "reason": "included"
+    },
+    {
+      "episode": "ep170",
+      "split": "train",
+      "task": "dispense",
+      "start": "1907",
+      "stop": "2382",
+      "windows": "53",
+      "reason": "included"
+    },
+    {
+      "episode": "ep133",
+      "split": "train",
+      "task": "dispense",
+      "start": "2417",
+      "stop": "2874",
+      "windows": "51",
+      "reason": "included"
+    },
+    {
+      "episode": "ep091",
+      "split": "train",
+      "task": "dispense",
+      "start": "2758",
+      "stop": "3312",
+      "windows": "64",
+      "reason": "included"
+    },
+    {
+      "episode": "ep187",
+      "split": "train",
+      "task": "dispense",
+      "start": "2069",
+      "stop": "2610",
+      "windows": "62",
+      "reason": "included"
+    },
+    {
+      "episode": "ep130",
+      "split": "train",
+      "task": "dispense",
+      "start": "2538",
+      "stop": "3041",
+      "windows": "57",
+      "reason": "included"
+    },
+    {
+      "episode": "ep131",
+      "split": "train",
+      "task": "dispense",
+      "start": "2218",
+      "stop": "2688",
+      "windows": "53",
+      "reason": "included"
+    },
+    {
+      "episode": "ep124",
+      "split": "train",
+      "task": "dispense",
+      "start": "2290",
+      "stop": "2807",
+      "windows": "58",
+      "reason": "included"
+    },
+    {
+      "episode": "ep135",
+      "split": "train",
+      "task": "dispense",
+      "start": "2244",
+      "stop": "2910",
+      "windows": "77",
+      "reason": "included"
+    },
+    {
+      "episode": "ep148",
+      "split": "train",
+      "task": "dispense",
+      "start": "2264",
+      "stop": "2998",
+      "windows": "86",
+      "reason": "included"
+    },
+    {
+      "episode": "ep010",
+      "split": "train",
+      "task": "dispense",
+      "start": "3228",
+      "stop": "3943",
+      "windows": "83",
+      "reason": "included"
+    },
+    {
+      "episode": "ep171",
+      "split": "train",
+      "task": "dispense",
+      "start": "2153",
+      "stop": "2768",
+      "windows": "71",
+      "reason": "included"
+    },
+    {
+      "episode": "ep165",
+      "split": "train",
+      "task": "dispense",
+      "start": "2025",
+      "stop": "2760",
+      "windows": "86",
+      "reason": "included"
+    },
+    {
+      "episode": "ep094",
+      "split": "train",
+      "task": "dispense",
+      "start": "2760",
+      "stop": "3168",
+      "windows": "46",
+      "reason": "included"
+    },
+    {
+      "episode": "ep013",
+      "split": "train",
+      "task": "dispense",
+      "start": "3692",
+      "stop": "4333",
+      "windows": "74",
+      "reason": "included"
+    },
+    {
+      "episode": "ep117",
+      "split": "train",
+      "task": "dispense",
+      "start": "3171",
+      "stop": "3788",
+      "windows": "71",
+      "reason": "included"
+    },
+    {
+      "episode": "ep035",
+      "split": "train",
+      "task": "dispense",
+      "start": "2960",
+      "stop": "3907",
+      "windows": "113",
+      "reason": "included"
+    },
+    {
+      "episode": "ep154",
+      "split": "train",
+      "task": "dispense",
+      "start": "2192",
+      "stop": "2859",
+      "windows": "78",
+      "reason": "included"
+    },
+    {
+      "episode": "ep163",
+      "split": "train",
+      "task": "dispense",
+      "start": "2155",
+      "stop": "2705",
+      "windows": "63",
+      "reason": "included"
+    },
+    {
+      "episode": "ep203",
+      "split": "train",
+      "task": "dispense",
+      "start": "2307",
+      "stop": "2848",
+      "windows": "62",
+      "reason": "included"
+    },
+    {
+      "episode": "ep159",
+      "split": "train",
+      "task": "dispense",
+      "start": "2224",
+      "stop": "2824",
+      "windows": "70",
+      "reason": "included"
+    },
+    {
+      "episode": "ep126",
+      "split": "train",
+      "task": "dispense",
+      "start": "2702",
+      "stop": "3323",
+      "windows": "72",
+      "reason": "included"
+    },
+    {
+      "episode": "ep098",
+      "split": "train",
+      "task": "dispense",
+      "start": "2762",
+      "stop": "3352",
+      "windows": "68",
+      "reason": "included"
+    },
+    {
+      "episode": "ep080",
+      "split": "train",
+      "task": "dispense",
+      "start": "2922",
+      "stop": "3739",
+      "windows": "96",
+      "reason": "included"
+    },
+    {
+      "episode": "ep123",
+      "split": "train",
+      "task": "dispense",
+      "start": "2111",
+      "stop": "2538",
+      "windows": "48",
+      "reason": "included"
+    },
+    {
+      "episode": "ep147",
+      "split": "train",
+      "task": "dispense",
+      "start": "2814",
+      "stop": "3381",
+      "windows": "65",
+      "reason": "included"
+    },
+    {
+      "episode": "ep042",
+      "split": "train",
+      "task": "dispense",
+      "start": "3966",
+      "stop": "4756",
+      "windows": "93",
+      "reason": "included"
+    },
+    {
+      "episode": "ep189",
+      "split": "train",
+      "task": "dispense",
+      "start": "2343",
+      "stop": "3047",
+      "windows": "82",
+      "reason": "included"
+    },
+    {
+      "episode": "ep142",
+      "split": "train",
+      "task": "dispense",
+      "start": "2358",
+      "stop": "2878",
+      "windows": "59",
+      "reason": "included"
+    },
+    {
+      "episode": "ep084",
+      "split": "train",
+      "task": "dispense",
+      "start": "2805",
+      "stop": "3491",
+      "windows": "80",
+      "reason": "included"
+    },
+    {
+      "episode": "ep053",
+      "split": "train",
+      "task": "dispense",
+      "start": "2935",
+      "stop": "4499",
+      "windows": "190",
+      "reason": "included"
+    },
+    {
+      "episode": "ep116",
+      "split": "train",
+      "task": "dispense",
+      "start": "2756",
+      "stop": "3420",
+      "windows": "77",
+      "reason": "included"
+    },
+    {
+      "episode": "ep050",
+      "split": "train",
+      "task": "dispense",
+      "start": "3354",
+      "stop": "4294",
+      "windows": "111",
+      "reason": "included"
+    },
+    {
+      "episode": "ep110",
+      "split": "train",
+      "task": "dispense",
+      "start": "2995",
+      "stop": "3506",
+      "windows": "58",
+      "reason": "included"
+    },
+    {
+      "episode": "ep185",
+      "split": "train",
+      "task": "dispense",
+      "start": "1917",
+      "stop": "2414",
+      "windows": "56",
+      "reason": "included"
+    },
+    {
+      "episode": "ep009",
+      "split": "train",
+      "task": "dispense",
+      "start": "3408",
+      "stop": "3922",
+      "windows": "59",
+      "reason": "included"
+    },
+    {
+      "episode": "ep028",
+      "split": "train",
+      "task": "dispense",
+      "start": "2801",
+      "stop": "3926",
+      "windows": "134",
+      "reason": "included"
+    },
+    {
+      "episode": "ep206",
+      "split": "train",
+      "task": "dispense",
+      "start": "2285",
+      "stop": "2962",
+      "windows": "79",
+      "reason": "included"
+    },
+    {
+      "episode": "ep087",
+      "split": "train",
+      "task": "dispense",
+      "start": "2172",
+      "stop": "2671",
+      "windows": "56",
+      "reason": "included"
+    },
+    {
+      "episode": "ep018",
+      "split": "train",
+      "task": "dispense",
+      "start": "3334",
+      "stop": "4076",
+      "windows": "87",
+      "reason": "included"
+    },
+    {
+      "episode": "ep209",
+      "split": "train",
+      "task": "dispense",
+      "start": "2363",
+      "stop": "2903",
+      "windows": "61",
+      "reason": "included"
+    },
+    {
+      "episode": "ep141",
+      "split": "train",
+      "task": "dispense",
+      "start": "2393",
+      "stop": "2969",
+      "windows": "66",
+      "reason": "included"
+    },
+    {
+      "episode": "ep152",
+      "split": "train",
+      "task": "dispense",
+      "start": "2258",
+      "stop": "2871",
+      "windows": "70",
+      "reason": "included"
+    },
+    {
+      "episode": "ep106",
+      "split": "train",
+      "task": "dispense",
+      "start": "2946",
+      "stop": "3420",
+      "windows": "53",
+      "reason": "included"
+    },
+    {
+      "episode": "ep016",
+      "split": "train",
+      "task": "dispense",
+      "start": "3764",
+      "stop": "4541",
+      "windows": "91",
+      "reason": "included"
+    },
+    {
+      "episode": "ep047",
+      "split": "train",
+      "task": "dispense",
+      "start": "2984",
+      "stop": "3812",
+      "windows": "98",
+      "reason": "included"
+    },
+    {
+      "episode": "ep043",
+      "split": "train",
+      "task": "dispense",
+      "start": "3191",
+      "stop": "4299",
+      "windows": "133",
+      "reason": "included"
+    },
+    {
+      "episode": "ep157",
+      "split": "train",
+      "task": "dispense",
+      "start": "2229",
+      "stop": "2784",
+      "windows": "64",
+      "reason": "included"
+    },
+    {
+      "episode": "ep008",
+      "split": "train",
+      "task": "dispense",
+      "start": "3582",
+      "stop": "4280",
+      "windows": "82",
+      "reason": "included"
+    },
+    {
+      "episode": "ep151",
+      "split": "train",
+      "task": "dispense",
+      "start": "1937",
+      "stop": "2367",
+      "windows": "47",
+      "reason": "included"
+    },
+    {
+      "episode": "ep064",
+      "split": "train",
+      "task": "dispense",
+      "start": "2365",
+      "stop": "3239",
+      "windows": "103",
+      "reason": "included"
+    },
+    {
+      "episode": "ep199",
+      "split": "train",
+      "task": "dispense",
+      "start": "2548",
+      "stop": "3551",
+      "windows": "119",
+      "reason": "included"
+    },
+    {
+      "episode": "ep082",
+      "split": "train",
+      "task": "dispense",
+      "start": "3040",
+      "stop": "3647",
+      "windows": "70",
+      "reason": "included"
+    },
+    {
+      "episode": "ep030",
+      "split": "train",
+      "task": "dispense",
+      "start": "2710",
+      "stop": "3708",
+      "windows": "119",
+      "reason": "included"
+    },
+    {
+      "episode": "ep105",
+      "split": "train",
+      "task": "dispense",
+      "start": "2223",
+      "stop": "2717",
+      "windows": "56",
+      "reason": "included"
+    },
+    {
+      "episode": "ep150",
+      "split": "train",
+      "task": "dispense",
+      "start": "2359",
+      "stop": "2924",
+      "windows": "65",
+      "reason": "included"
+    },
+    {
+      "episode": "ep109",
+      "split": "train",
+      "task": "dispense",
+      "start": "2738",
+      "stop": "3229",
+      "windows": "55",
+      "reason": "included"
+    },
+    {
+      "episode": "ep212",
+      "split": "train",
+      "task": "dispense",
+      "start": "2309",
+      "stop": "2978",
+      "windows": "78",
+      "reason": "included"
+    },
+    {
+      "episode": "ep044",
+      "split": "train",
+      "task": "dispense",
+      "start": "3749",
+      "stop": "4673",
+      "windows": "110",
+      "reason": "included"
+    },
+    {
+      "episode": "ep194",
+      "split": "train",
+      "task": "dispense",
+      "start": "2189",
+      "stop": "2881",
+      "windows": "81",
+      "reason": "included"
+    },
+    {
+      "episode": "ep001",
+      "split": "train",
+      "task": "dispense",
+      "start": "2714",
+      "stop": "3390",
+      "windows": "78",
+      "reason": "included"
+    },
+    {
+      "episode": "ep162",
+      "split": "train",
+      "task": "dispense",
+      "start": "2007",
+      "stop": "2624",
+      "windows": "72",
+      "reason": "included"
+    },
+    {
+      "episode": "ep002",
+      "split": "train",
+      "task": "dispense",
+      "start": "3432",
+      "stop": "4008",
+      "windows": "67",
+      "reason": "included"
+    },
+    {
+      "episode": "ep211",
+      "split": "train",
+      "task": "dispense",
+      "start": "2081",
+      "stop": "2775",
+      "windows": "80",
+      "reason": "included"
+    },
+    {
+      "episode": "ep214",
+      "split": "train",
+      "task": "dispense",
+      "start": "2201",
+      "stop": "2805",
+      "windows": "69",
+      "reason": "included"
+    },
+    {
+      "episode": "ep177",
+      "split": "train",
+      "task": "dispense",
+      "start": "1953",
+      "stop": "2451",
+      "windows": "56",
+      "reason": "included"
+    },
+    {
+      "episode": "ep112",
+      "split": "train",
+      "task": "dispense",
+      "start": "1594",
+      "stop": "2244",
+      "windows": "75",
+      "reason": "included"
+    },
+    {
+      "episode": "ep011",
+      "split": "train",
+      "task": "dispense",
+      "start": "2931",
+      "stop": "3428",
+      "windows": "56",
+      "reason": "included"
+    },
+    {
+      "episode": "ep122",
+      "split": "train",
+      "task": "dispense",
+      "start": "2677",
+      "stop": "3167",
+      "windows": "55",
+      "reason": "included"
+    },
+    {
+      "episode": "ep103",
+      "split": "train",
+      "task": "dispense",
+      "start": "2644",
+      "stop": "3231",
+      "windows": "67",
+      "reason": "included"
+    },
+    {
+      "episode": "ep048",
+      "split": "train",
+      "task": "dispense",
+      "start": "3297",
+      "stop": "4195",
+      "windows": "106",
+      "reason": "included"
+    },
+    {
+      "episode": "ep037",
+      "split": "train",
+      "task": "dispense",
+      "start": "2816",
+      "stop": "3430",
+      "windows": "71",
+      "reason": "included"
+    },
+    {
+      "episode": "ep052",
+      "split": "train",
+      "task": "dispense",
+      "start": "",
+      "stop": "",
+      "windows": "0",
+      "reason": "over_gauze"
+    },
+    {
+      "episode": "ep175",
+      "split": "train",
+      "task": "dispense",
+      "start": "2916",
+      "stop": "3487",
+      "windows": "65",
+      "reason": "included"
+    },
+    {
+      "episode": "ep015",
+      "split": "train",
+      "task": "dispense",
+      "start": "2878",
+      "stop": "3984",
+      "windows": "133",
+      "reason": "included"
+    },
+    {
+      "episode": "ep088",
+      "split": "train",
+      "task": "dispense",
+      "start": "1914",
+      "stop": "2499",
+      "windows": "67",
+      "reason": "included"
+    },
+    {
+      "episode": "ep192",
+      "split": "train",
+      "task": "dispense",
+      "start": "2343",
+      "stop": "3008",
+      "windows": "78",
+      "reason": "included"
+    },
+    {
+      "episode": "ep023",
+      "split": "train",
+      "task": "dispense",
+      "start": "",
+      "stop": "",
+      "windows": "0",
+      "reason": "dropper_grasp"
+    },
+    {
+      "episode": "ep139",
+      "split": "train",
+      "task": "dispense",
+      "start": "2165",
+      "stop": "2710",
+      "windows": "62",
+      "reason": "included"
+    },
+    {
+      "episode": "ep138",
+      "split": "train",
+      "task": "dispense",
+      "start": "2702",
+      "stop": "3149",
+      "windows": "50",
+      "reason": "included"
+    },
+    {
+      "episode": "ep132",
+      "split": "train",
+      "task": "dispense",
+      "start": "2466",
+      "stop": "3073",
+      "windows": "70",
+      "reason": "included"
+    },
+    {
+      "episode": "ep038",
+      "split": "train",
+      "task": "dispense",
+      "start": "2892",
+      "stop": "3785",
+      "windows": "106",
+      "reason": "included"
+    },
+    {
+      "episode": "ep055",
+      "split": "train",
+      "task": "dispense",
+      "start": "2638",
+      "stop": "3442",
+      "windows": "95",
+      "reason": "included"
+    },
+    {
+      "episode": "ep020",
+      "split": "train",
+      "task": "dispense",
+      "start": "3048",
+      "stop": "3831",
+      "windows": "92",
+      "reason": "included"
+    },
+    {
+      "episode": "ep034",
+      "split": "train",
+      "task": "dispense",
+      "start": "3273",
+      "stop": "4123",
+      "windows": "100",
+      "reason": "included"
+    },
+    {
+      "episode": "ep027",
+      "split": "train",
+      "task": "dispense",
+      "start": "3076",
+      "stop": "4123",
+      "windows": "125",
+      "reason": "included"
+    },
+    {
+      "episode": "ep114",
+      "split": "train",
+      "task": "dispense",
+      "start": "2771",
+      "stop": "3474",
+      "windows": "82",
+      "reason": "included"
+    },
+    {
+      "episode": "ep057",
+      "split": "train",
+      "task": "dispense",
+      "start": "3219",
+      "stop": "4034",
+      "windows": "96",
+      "reason": "included"
+    },
+    {
+      "episode": "ep136",
+      "split": "train",
+      "task": "dispense",
+      "start": "2116",
+      "stop": "2691",
+      "windows": "66",
+      "reason": "included"
+    },
+    {
+      "episode": "ep040",
+      "split": "train",
+      "task": "dispense",
+      "start": "2661",
+      "stop": "3411",
+      "windows": "88",
+      "reason": "included"
+    },
+    {
+      "episode": "ep144",
+      "split": "train",
+      "task": "dispense",
+      "start": "2386",
+      "stop": "2910",
+      "windows": "59",
+      "reason": "included"
+    },
+    {
+      "episode": "ep190",
+      "split": "train",
+      "task": "dispense",
+      "start": "2180",
+      "stop": "2928",
+      "windows": "88",
+      "reason": "included"
+    },
+    {
+      "episode": "ep022",
+      "split": "train",
+      "task": "dispense",
+      "start": "",
+      "stop": "",
+      "windows": "0",
+      "reason": "bottle_depth"
+    },
+    {
+      "episode": "ep019",
+      "split": "train",
+      "task": "dispense",
+      "start": "2666",
+      "stop": "3539",
+      "windows": "103",
+      "reason": "included"
+    },
+    {
+      "episode": "ep161",
+      "split": "train",
+      "task": "dispense",
+      "start": "2144",
+      "stop": "2871",
+      "windows": "85",
+      "reason": "included"
+    },
+    {
+      "episode": "ep108",
+      "split": "train",
+      "task": "dispense",
+      "start": "2252",
+      "stop": "2765",
+      "windows": "58",
+      "reason": "included"
+    },
+    {
+      "episode": "ep155",
+      "split": "train",
+      "task": "dispense",
+      "start": "2143",
+      "stop": "2826",
+      "windows": "80",
+      "reason": "included"
+    },
+    {
+      "episode": "ep004",
+      "split": "train",
+      "task": "dispense",
+      "start": "2821",
+      "stop": "3438",
+      "windows": "71",
+      "reason": "included"
+    },
+    {
+      "episode": "ep181",
+      "split": "train",
+      "task": "dispense",
+      "start": "1883",
+      "stop": "2288",
+      "windows": "45",
+      "reason": "included"
+    },
+    {
+      "episode": "ep081",
+      "split": "train",
+      "task": "dispense",
+      "start": "1915",
+      "stop": "2651",
+      "windows": "86",
+      "reason": "included"
+    },
+    {
+      "episode": "ep079",
+      "split": "train",
+      "task": "dispense",
+      "start": "2662",
+      "stop": "3535",
+      "windows": "103",
+      "reason": "included"
+    },
+    {
+      "episode": "ep145",
+      "split": "train",
+      "task": "dispense",
+      "start": "3207",
+      "stop": "3832",
+      "windows": "73",
+      "reason": "included"
+    },
+    {
+      "episode": "ep085",
+      "split": "train",
+      "task": "dispense",
+      "start": "2657",
+      "stop": "3696",
+      "windows": "124",
+      "reason": "included"
+    },
+    {
+      "episode": "ep003",
+      "split": "train",
+      "task": "dispense",
+      "start": "3092",
+      "stop": "3844",
+      "windows": "88",
+      "reason": "included"
+    },
+    {
+      "episode": "ep174",
+      "split": "train",
+      "task": "dispense",
+      "start": "2271",
+      "stop": "2770",
+      "windows": "57",
+      "reason": "included"
+    },
+    {
+      "episode": "ep143",
+      "split": "train",
+      "task": "dispense",
+      "start": "2891",
+      "stop": "3378",
+      "windows": "55",
+      "reason": "included"
+    },
+    {
+      "episode": "ep066",
+      "split": "train",
+      "task": "dispense",
+      "start": "3327",
+      "stop": "4358",
+      "windows": "123",
+      "reason": "included"
+    },
+    {
+      "episode": "ep158",
+      "split": "train",
+      "task": "dispense",
+      "start": "1879",
+      "stop": "2459",
+      "windows": "67",
+      "reason": "included"
+    },
+    {
+      "episode": "ep107",
+      "split": "train",
+      "task": "dispense",
+      "start": "2385",
+      "stop": "2955",
+      "windows": "65",
+      "reason": "included"
+    },
+    {
+      "episode": "ep200",
+      "split": "train",
+      "task": "dispense",
+      "start": "2407",
+      "stop": "2990",
+      "windows": "67",
+      "reason": "included"
+    },
+    {
+      "episode": "ep156",
+      "split": "train",
+      "task": "dispense",
+      "start": "2227",
+      "stop": "2746",
+      "windows": "59",
+      "reason": "included"
+    },
+    {
+      "episode": "ep146",
+      "split": "train",
+      "task": "dispense",
+      "start": "2692",
+      "stop": "3340",
+      "windows": "75",
+      "reason": "included"
+    },
+    {
+      "episode": "ep134",
+      "split": "train",
+      "task": "dispense",
+      "start": "3048",
+      "stop": "3600",
+      "windows": "64",
+      "reason": "included"
+    },
+    {
+      "episode": "ep067",
+      "split": "train",
+      "task": "dispense",
+      "start": "2833",
+      "stop": "3516",
+      "windows": "79",
+      "reason": "included"
+    },
+    {
+      "episode": "ep164",
+      "split": "train",
+      "task": "dispense",
+      "start": "2223",
+      "stop": "2973",
+      "windows": "88",
+      "reason": "included"
+    },
+    {
+      "episode": "ep024",
+      "split": "train",
+      "task": "dispense",
+      "start": "",
+      "stop": "",
+      "windows": "0",
+      "reason": "cap_grasp"
+    },
+    {
+      "episode": "ep210",
+      "split": "train",
+      "task": "dispense",
+      "start": "2247",
+      "stop": "2874",
+      "windows": "73",
+      "reason": "included"
+    },
+    {
+      "episode": "ep021",
+      "split": "train",
+      "task": "dispense",
+      "start": "3057",
+      "stop": "4118",
+      "windows": "126",
+      "reason": "included"
+    },
+    {
+      "episode": "ep179",
+      "split": "train",
+      "task": "dispense",
+      "start": "1922",
+      "stop": "2494",
+      "windows": "65",
+      "reason": "included"
+    },
+    {
+      "episode": "ep128",
+      "split": "train",
+      "task": "dispense",
+      "start": "2715",
+      "stop": "3279",
+      "windows": "64",
+      "reason": "included"
+    },
+    {
+      "episode": "ep062",
+      "split": "train",
+      "task": "dispense",
+      "start": "3600",
+      "stop": "4329",
+      "windows": "86",
+      "reason": "included"
+    },
+    {
+      "episode": "ep045",
+      "split": "train",
+      "task": "dispense",
+      "start": "3316",
+      "stop": "4088",
+      "windows": "91",
+      "reason": "included"
+    },
+    {
+      "episode": "ep086",
+      "split": "train",
+      "task": "dispense",
+      "start": "2819",
+      "stop": "3433",
+      "windows": "71",
+      "reason": "included"
+    },
+    {
+      "episode": "ep063",
+      "split": "train",
+      "task": "dispense",
+      "start": "3877",
+      "stop": "4721",
+      "windows": "100",
+      "reason": "included"
+    },
+    {
+      "episode": "ep125",
+      "split": "train",
+      "task": "dispense",
+      "start": "",
+      "stop": "",
+      "windows": "0",
+      "reason": "cap_grasp"
+    },
+    {
+      "episode": "ep026",
+      "split": "train",
+      "task": "dispense",
+      "start": "",
+      "stop": "",
+      "windows": "0",
+      "reason": "over_gauze"
+    },
+    {
+      "episode": "ep051",
+      "split": "train",
+      "task": "dispense",
+      "start": "3295",
+      "stop": "4324",
+      "windows": "123",
+      "reason": "included"
+    },
+    {
+      "episode": "ep101",
+      "split": "train",
+      "task": "dispense",
+      "start": "2320",
+      "stop": "2866",
+      "windows": "63",
+      "reason": "included"
+    },
+    {
+      "episode": "ep049",
+      "split": "train",
+      "task": "dispense",
+      "start": "2804",
+      "stop": "3671",
+      "windows": "102",
+      "reason": "included"
+    },
+    {
+      "episode": "ep188",
+      "split": "train",
+      "task": "dispense",
+      "start": "2902",
+      "stop": "3816",
+      "windows": "109",
+      "reason": "included"
+    },
+    {
+      "episode": "ep213",
+      "split": "train",
+      "task": "dispense",
+      "start": "2434",
+      "stop": "3097",
+      "windows": "77",
+      "reason": "included"
+    },
+    {
+      "episode": "ep168",
+      "split": "train",
+      "task": "dispense",
+      "start": "2072",
+      "stop": "2576",
+      "windows": "58",
+      "reason": "included"
+    },
+    {
+      "episode": "ep096",
+      "split": "train",
+      "task": "dispense",
+      "start": "2795",
+      "stop": "3263",
+      "windows": "52",
+      "reason": "included"
+    },
+    {
+      "episode": "ep197",
+      "split": "train",
+      "task": "dispense",
+      "start": "2762",
+      "stop": "3406",
+      "windows": "74",
+      "reason": "included"
+    },
+    {
+      "episode": "ep061",
+      "split": "train",
+      "task": "dispense",
+      "start": "3421",
+      "stop": "4075",
+      "windows": "76",
+      "reason": "included"
+    },
+    {
+      "episode": "ep012",
+      "split": "train",
+      "task": "dispense",
+      "start": "3426",
+      "stop": "4115",
+      "windows": "80",
+      "reason": "included"
+    },
+    {
+      "episode": "ep032",
+      "split": "train",
+      "task": "dispense",
+      "start": "3406",
+      "stop": "4728",
+      "windows": "160",
+      "reason": "included"
+    },
+    {
+      "episode": "ep056",
+      "split": "train",
+      "task": "dispense",
+      "start": "3618",
+      "stop": "4465",
+      "windows": "100",
+      "reason": "included"
+    },
+    {
+      "episode": "ep046",
+      "split": "train",
+      "task": "dispense",
+      "start": "3294",
+      "stop": "4112",
+      "windows": "97",
+      "reason": "included"
+    },
+    {
+      "episode": "ep058",
+      "split": "train",
+      "task": "dispense",
+      "start": "",
+      "stop": "",
+      "windows": "0",
+      "reason": "dropper_grasp"
+    },
+    {
+      "episode": "ep014",
+      "split": "train",
+      "task": "dispense",
+      "start": "2832",
+      "stop": "3610",
+      "windows": "92",
+      "reason": "included"
+    },
+    {
+      "episode": "ep073",
+      "split": "train",
+      "task": "dispense",
+      "start": "2358",
+      "stop": "2911",
+      "windows": "63",
+      "reason": "included"
+    },
+    {
+      "episode": "ep166",
+      "split": "train",
+      "task": "dispense",
+      "start": "2237",
+      "stop": "2831",
+      "windows": "68",
+      "reason": "included"
+    },
+    {
+      "episode": "ep201",
+      "split": "train",
+      "task": "dispense",
+      "start": "2606",
+      "stop": "3458",
+      "windows": "101",
+      "reason": "included"
+    },
+    {
+      "episode": "ep216",
+      "split": "train",
+      "task": "dispense",
+      "start": "2129",
+      "stop": "3021",
+      "windows": "105",
+      "reason": "included"
+    },
+    {
+      "episode": "ep115",
+      "split": "train",
+      "task": "dispense",
+      "start": "3818",
+      "stop": "4569",
+      "windows": "88",
+      "reason": "included"
+    },
+    {
+      "episode": "ep031",
+      "split": "train",
+      "task": "dispense",
+      "start": "3313",
+      "stop": "4357",
+      "windows": "124",
+      "reason": "included"
+    },
+    {
+      "episode": "ep202",
+      "split": "train",
+      "task": "dispense",
+      "start": "2102",
+      "stop": "2779",
+      "windows": "79",
+      "reason": "included"
+    },
+    {
+      "episode": "ep104",
+      "split": "train",
+      "task": "dispense",
+      "start": "3193",
+      "stop": "3736",
+      "windows": "62",
+      "reason": "included"
+    },
+    {
+      "episode": "ep176",
+      "split": "train",
+      "task": "dispense",
+      "start": "2587",
+      "stop": "2942",
+      "windows": "38",
+      "reason": "included"
+    },
+    {
+      "episode": "ep077",
+      "split": "train",
+      "task": "dispense",
+      "start": "3129",
+      "stop": "3681",
+      "windows": "63",
+      "reason": "included"
+    },
+    {
+      "episode": "ep076",
+      "split": "train",
+      "task": "dispense",
+      "start": "3433",
+      "stop": "4419",
+      "windows": "117",
+      "reason": "included"
+    },
+    {
+      "episode": "ep007",
+      "split": "train",
+      "task": "dispense",
+      "start": "3867",
+      "stop": "4533",
+      "windows": "77",
+      "reason": "included"
+    },
+    {
+      "episode": "ep191",
+      "split": "train",
+      "task": "dispense",
+      "start": "2163",
+      "stop": "2840",
+      "windows": "79",
+      "reason": "included"
+    },
+    {
+      "episode": "ep217",
+      "split": "train",
+      "task": "dispense",
+      "start": "2622",
+      "stop": "3221",
+      "windows": "69",
+      "reason": "included"
+    },
+    {
+      "episode": "ep069",
+      "split": "train",
+      "task": "dispense",
+      "start": "2449",
+      "stop": "3100",
+      "windows": "75",
+      "reason": "included"
+    },
+    {
+      "episode": "ep113",
+      "split": "train",
+      "task": "dispense",
+      "start": "3308",
+      "stop": "3931",
+      "windows": "72",
+      "reason": "included"
+    },
+    {
+      "episode": "ep127",
+      "split": "train",
+      "task": "dispense",
+      "start": "3092",
+      "stop": "3855",
+      "windows": "89",
+      "reason": "included"
+    },
+    {
+      "episode": "ep121",
+      "split": "train",
+      "task": "dispense",
+      "start": "2338",
+      "stop": "2847",
+      "windows": "57",
+      "reason": "included"
+    },
+    {
+      "episode": "ep078",
+      "split": "train",
+      "task": "dispense",
+      "start": "3458",
+      "stop": "4217",
+      "windows": "89",
+      "reason": "included"
+    },
+    {
+      "episode": "ep120",
+      "split": "train",
+      "task": "dispense",
+      "start": "2513",
+      "stop": "3008",
+      "windows": "56",
+      "reason": "included"
+    },
+    {
+      "episode": "ep059",
+      "split": "train",
+      "task": "dispense",
+      "start": "3412",
+      "stop": "3956",
+      "windows": "62",
+      "reason": "included"
+    },
+    {
+      "episode": "ep182",
+      "split": "train",
+      "task": "dispense",
+      "start": "2272",
+      "stop": "2804",
+      "windows": "61",
+      "reason": "included"
+    },
+    {
+      "episode": "ep029",
+      "split": "train",
+      "task": "dispense",
+      "start": "2967",
+      "stop": "3824",
+      "windows": "102",
+      "reason": "included"
+    },
+    {
+      "episode": "ep169",
+      "split": "train",
+      "task": "dispense",
+      "start": "2175",
+      "stop": "2863",
+      "windows": "80",
+      "reason": "included"
+    },
+    {
+      "episode": "ep184",
+      "split": "train",
+      "task": "dispense",
+      "start": "2061",
+      "stop": "2562",
+      "windows": "57",
+      "reason": "included"
+    },
+    {
+      "episode": "ep033",
+      "split": "train",
+      "task": "dispense",
+      "start": "2459",
+      "stop": "3561",
+      "windows": "132",
+      "reason": "included"
+    },
+    {
+      "episode": "ep207",
+      "split": "train",
+      "task": "dispense",
+      "start": "2142",
+      "stop": "2757",
+      "windows": "71",
+      "reason": "included"
+    },
+    {
+      "episode": "ep095",
+      "split": "train",
+      "task": "dispense",
+      "start": "1981",
+      "stop": "2555",
+      "windows": "66",
+      "reason": "included"
+    },
+    {
+      "episode": "ep041",
+      "split": "val",
+      "task": "dispense",
+      "start": "3332",
+      "stop": "4213",
+      "windows": "104",
+      "reason": "included"
+    },
+    {
+      "episode": "ep075",
+      "split": "val",
+      "task": "dispense",
+      "start": "3119",
+      "stop": "3982",
+      "windows": "102",
+      "reason": "included"
+    },
+    {
+      "episode": "ep017",
+      "split": "val",
+      "task": "dispense",
+      "start": "3390",
+      "stop": "4924",
+      "windows": "186",
+      "reason": "included"
+    },
+    {
+      "episode": "ep198",
+      "split": "val",
+      "task": "dispense",
+      "start": "2136",
+      "stop": "2737",
+      "windows": "70",
+      "reason": "included"
+    },
+    {
+      "episode": "ep090",
+      "split": "val",
+      "task": "dispense",
+      "start": "2438",
+      "stop": "3002",
+      "windows": "65",
+      "reason": "included"
+    },
+    {
+      "episode": "ep137",
+      "split": "val",
+      "task": "dispense",
+      "start": "2833",
+      "stop": "3355",
+      "windows": "59",
+      "reason": "included"
+    },
+    {
+      "episode": "ep102",
+      "split": "val",
+      "task": "dispense",
+      "start": "1882",
+      "stop": "2274",
+      "windows": "43",
+      "reason": "included"
+    },
+    {
+      "episode": "ep097",
+      "split": "val",
+      "task": "dispense",
+      "start": "1941",
+      "stop": "2529",
+      "windows": "68",
+      "reason": "included"
+    },
+    {
+      "episode": "ep149",
+      "split": "val",
+      "task": "dispense",
+      "start": "2022",
+      "stop": "2521",
+      "windows": "57",
+      "reason": "included"
+    },
+    {
+      "episode": "ep000",
+      "split": "val",
+      "task": "dispense",
+      "start": "3135",
+      "stop": "3775",
+      "windows": "74",
+      "reason": "included"
+    },
+    {
+      "episode": "ep205",
+      "split": "val",
+      "task": "dispense",
+      "start": "2062",
+      "stop": "2602",
+      "windows": "62",
+      "reason": "included"
+    },
+    {
+      "episode": "ep193",
+      "split": "val",
+      "task": "dispense",
+      "start": "3117",
+      "stop": "3810",
+      "windows": "81",
+      "reason": "included"
+    },
+    {
+      "episode": "ep071",
+      "split": "val",
+      "task": "dispense",
+      "start": "2768",
+      "stop": "3469",
+      "windows": "82",
+      "reason": "included"
+    },
+    {
+      "episode": "ep089",
+      "split": "val",
+      "task": "dispense",
+      "start": "2313",
+      "stop": "2830",
+      "windows": "58",
+      "reason": "included"
+    },
+    {
+      "episode": "ep196",
+      "split": "val",
+      "task": "dispense",
+      "start": "2673",
+      "stop": "3311",
+      "windows": "73",
+      "reason": "included"
+    },
+    {
+      "episode": "ep172",
+      "split": "val",
+      "task": "dispense",
+      "start": "2414",
+      "stop": "2933",
+      "windows": "59",
+      "reason": "included"
+    },
+    {
+      "episode": "ep208",
+      "split": "val",
+      "task": "dispense",
+      "start": "2741",
+      "stop": "3408",
+      "windows": "78",
+      "reason": "included"
+    },
+    {
+      "episode": "ep195",
+      "split": "val",
+      "task": "dispense",
+      "start": "2302",
+      "stop": "2921",
+      "windows": "72",
+      "reason": "included"
+    },
+    {
+      "episode": "ep111",
+      "split": "val",
+      "task": "dispense",
+      "start": "2528",
+      "stop": "3145",
+      "windows": "72",
+      "reason": "included"
+    },
+    {
+      "episode": "ep068",
+      "split": "val",
+      "task": "dispense",
+      "start": "2626",
+      "stop": "3314",
+      "windows": "80",
+      "reason": "included"
+    },
+    {
+      "episode": "ep065",
+      "split": "val",
+      "task": "dispense",
+      "start": "3510",
+      "stop": "4539",
+      "windows": "123",
+      "reason": "included"
+    },
+    {
+      "episode": "ep160",
+      "split": "val",
+      "task": "dispense",
+      "start": "2298",
+      "stop": "2883",
+      "windows": "67",
+      "reason": "included"
+    }
+  ],
+  "nominal_episodes": 20,
+  "scene_groups": [
+    9000,
+    9001,
+    9002,
+    9003,
+    9004
+  ],
+  "modes": [
+    "vision",
+    "parallel",
+    "query",
+    "hybrid"
+  ],
+  "hardware": "one idle H200 with physical UUID lock. No authorized RTX 4090 in inventory.",
+  "benchmark": {
+    "time_budget_ms": 200,
+    "input_manifest_sha256": "dd5d01fe489777291c37c3080eb43d86062f4d32ab03b6302e4229b64fdb94e1",
+    "validation_equivalence": [
+      "recog/07/1201007",
+      [
+        0,
+        31,
+        63
+      ]
+    ],
+    "ids": [
+      "R4",
+      "L4",
+      "L16",
+      "D32"
+    ],
+    "rounds": [
+      [
+        "R4",
+        "L4",
+        "L16",
+        "D32"
+      ],
+      [
+        "L4",
+        "L16",
+        "D32",
+        "R4"
+      ],
+      [
+        "L16",
+        "D32",
+        "R4",
+        "L4"
+      ],
+      [
+        "D32",
+        "R4",
+        "L4",
+        "L16"
+      ]
+    ],
+    "warm_min": 10,
+    "worker": 40,
+    "stages": 20,
+    "batch": 1,
+    "size": 256,
+    "cameras": 2,
+    "touch_frames": 32,
+    "tactile_tokens": 16,
+    "tactile_sides": [
+      "left",
+      "right"
+    ],
+    "camera_order": [
+      "agentview",
+      "wristview"
+    ],
+    "vision_tokens": 64,
+    "policy_dim": 36,
+    "action_dim": 8,
+    "horizon": 16,
+    "steps": 10,
+    "calls": 20,
+    "precision": "native Worker",
+    "seed": 0,
+    "endpoint": "CPU input packets to complete CPU actions",
+    "keep_all": "no latency trimming or remeasurement for slow results"
+  },
+  "timeline": {
+    "domains": {
+      "recog": [
+        "R4",
+        "L4",
+        "L16",
+        "D32",
+        "R4d4",
+        "R4d6",
+        "R4d7",
+        "R4d8"
+      ],
+      "fr3": [
+        "R4",
+        "L4",
+        "L16",
+        "D32",
+        "F4d3",
+        "F4d6"
+      ]
+    },
+    "baseline": {
+      "recog": "R4",
+      "fr3": "L4"
+    },
+    "control_grid_steps": {
+      "recog": 4,
+      "fr3": 8
+    },
+    "manual": "independent blind review at least 10% per evaluable stratum, deterministic order with conflict enrichment, no success-based filtering",
+    "main": "first qualified event per episode, request at or after readable fresh touch with still adjustable action, same cue absent now in BOTH views and observed earlier at a sampled policy-resolution input in either",
+    "uncertainty": "unknown if signals or annotation insufficient; no votes by missingness",
+    "strict": "earlier sampled cue strictly before physical contact or identified proxy",
+    "recent": "also count loss of cue hits from native sampling and of two-frame post-contact coverage, separately from new historical evidence",
+    "divisions": "early and late index halves, not causal temporal partitions",
+    "decision": "Recog train only, fixed common four GPU shapes. Rank challengers by paired net new primary hits, then retain native recent cue hits and two post-onset frames, then lower compute cost, then shorter span. Freeze one challenger before one validation comparison. No expansion if gains absent, fragile, lost in validation or infeasible. Additional four-frame strides are descriptive only. FR3 separate.",
+    "assess": "descriptive evidence only, no ablation or action performance"
+  },
+  "forbidden": [
+    "training",
+    "new rollouts",
+    "test payloads",
+    "presets",
+    "interventions",
+    "real robot"
+  ]
+}

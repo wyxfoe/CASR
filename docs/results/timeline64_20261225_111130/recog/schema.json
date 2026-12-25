@@ -1,0 +1,41 @@
+{
+  "version": "recog.1",
+  "role": "A",
+  "task": "recog",
+  "key": [
+    "split",
+    "episode",
+    "event_id"
+  ],
+  "scope": "train/val/dev; globally unique event_id; empty numeric cells are missing, 0 is a number. All frame numbers are zero based, stops exclusive.",
+  "files": {
+    "inventory.csv": "split,episode,scene,policy,n_frames,has_rgb,has_touch,has_force,events,source,sha256",
+    "events.csv": "split,episode,event_id,scene,policy,event_order,primary,cap,slot,first_touch_tick,confirm_tick,bilateral_tick,touch_frame,touch_confirm_frame,first_read_t,last_adjustable_t,t,adjustable,adjust_reason,tactile_reliable,cue_reliable,missing_reason,blind_id",
+    "visibility.csv": "split,episode,event_id,frame,view,cue,visible,raw_visible,confidence,reason,primary_cue,source_s",
+    "requests.csv": "split,episode,t,prefix_stop,source_s,kind",
+    "blind/index.csv": "blind_id,frame,start,stop,cache"
+  },
+  "units": {
+    "first_touch_tick": "10 ms from pre-action frame 0, first of five positive same-cap gel samples",
+    "confirm_tick": "first_touch_tick + 4",
+    "bilateral_tick": "first of five simultaneous left and right gel samples, or blank",
+    "touch_frame": "onset of sustained tactile image change at policy resolution",
+    "touch_confirm_frame": "first frame when duration requirement can be known",
+    "first_read_t": "first 4k request containing confirmed new tactile evidence",
+    "last_adjustable_t": "last 4k that could issue the observed change, null when unresolved",
+    "t": "first_read_t even if late, blank if unverifiable",
+    "source_s": "native environment clock (expert) or relative simulation clock (development)"
+  },
+  "flags": "1,0,-1 = yes,no,unknown for visible,raw_visible,adjustable,tactile_reliable,cue_reliable. primary and primary_cue = 0/1. Never infer visibility from labels. Current or historical binocular union per frame+cue: any 1 -> 1, two 0 -> 0, otherwise -1.",
+  "views": [
+    "agentview",
+    "wristview"
+  ],
+  "cues": {
+    "position_s0|position_s1|position_s2": "one cap at a spatial slot, independent of surface label. Touched and alternative roles by event.slot. s0 far on left, s1 near on left, s2 right in agentview at frame 0",
+    "layout": "relative positions of the three distinct caps in that view. For binocular sufficiency also check cross-view union per slot",
+    "surface_s0|surface_s1|surface_s2": "discriminable surface attribute in that view; conservative secondary criterion, never derived from filter identity"
+  },
+  "decision": "One primary event per episode incl. unknown. Earliest confirmed sustained touch with matched tactile evidence and adjustable request, retain other events independently. No candidate evaluation or ranking on validation.",
+  "continuity": "Both views recorded at all consecutive frames of each event neighborhood incl. at least [max(0,t-31),t], native images + 256x256 INTER_AREA retest. Missing video produces explicit unknowns. Blind index excludes labels. Additional columns may follow."
+}

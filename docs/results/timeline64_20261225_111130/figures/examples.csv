@@ -1,0 +1,6 @@
+task,episode,event_id,frame,figure,cue,status
+recog,recog/07/1203001,recog/07/1203001/e01,52,recog_gain.png,position_s0,11111111111??0000000000000000000
+fr3,ep054,ep054_002,4087,fr3_timeline.png,gauze_position,00000000000000000000000000000000
+recog,recog/07/1201009,recog/07/1201009/e02,140,recog_repeat.png,position_s0,11111111111??0000000000000000000
+recog,recog/07/parallel/9000,recog/07/parallel/9000/e02,144,recog_dev.png,position_s0,11111111111???000000000000000000
+fr3,ep195,ep195_002,2487,fr3_current.png,gauze_position,11111111111111111111111111111111

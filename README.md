@@ -1,5 +1,13 @@
 # CASR — Contact-conditioned Action-guided Spatiotemporal Retrieval
 
+## 2026-12-25 · 接触后历史画面能补回什么
+
+[中文研究报告](docs/results/timeline64_20261225_111130/README.md) · [同刻双视角帧带](docs/results/timeline64_20261225_111130/figures/recog_gain.png) · [复算](docs/results/timeline64_20261225_111130/REPRODUCE.md)
+
+Recog 07 示范中，长窗在 14/80 条训练轨迹补回一个备选盖的位置，验证首事件为 0/10。FR3 Dispense 可评训练 120 条、验证 20 条均无新增。四档同卡实测，R4 与 L16 的 H200 本地 Worker P95 为 89.63 和 89.81 ms。建议保留 R4，只将 L16 列为待审候选。没有验证压缩后的信息保留或闭环收益，没有改动默认模型。
+
+在仓库根目录执行 `python scripts/timeline_window_release.py verify --bundle docs/results/timeline64_20261225_111130` 可使用公开数据在 CPU 复算。
+
 ## 2026-12-25 · UniVTAC 当前本体输入下的触觉融合
 
 [三策略研究报告](docs/results/uni_20261225_095514/README.md) · [逐场结果](docs/results/uni_20261225_095514/episodes.csv) · [8801、8803 对比录像索引](docs/results/uni_20261225_095514/video_index.md) · [CPU 复算](docs/results/uni_20261225_095514/REPRODUCE.md)

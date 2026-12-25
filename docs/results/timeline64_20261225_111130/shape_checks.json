@@ -1,0 +1,854 @@
+{
+  "checks": {
+    "validation": [
+      {
+        "config": "R4",
+        "episode": "recog/07/1201007",
+        "t": 0,
+        "frames": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "state_sha256": "5c2684918997df80775659193020967895dbb5528de572c1396ca70023ad4032",
+        "condition_sha256": "a22496c82499286edd0178f77cb2bb3781d39bed60f5704fcb8e809f224dce82",
+        "touch_sha256": "9835f497d6c55de70390f60d926cd65355fa1a76a24492f3a324715a679f9251",
+        "rgb_sha256": "f6277e38a4a7374b9ff1adadea99b4c17c0933b4a61cd2819227fe51d5162508",
+        "tensors": {
+          "spatial": {
+            "shape": [
+              1,
+              64,
+              1024
+            ],
+            "dtype": "torch.float16",
+            "bytes": 131072,
+            "sha256": "034c327d226b2ccc4e992e251753e2aa0115f40e003021378edd63f8897e1fe6"
+          },
+          "video": {
+            "shape": [
+              1,
+              64,
+              1024
+            ],
+            "dtype": "torch.float16",
+            "bytes": 131072,
+            "sha256": "034c327d226b2ccc4e992e251753e2aa0115f40e003021378edd63f8897e1fe6"
+          },
+          "noise": {
+            "shape": [
+              1,
+              16,
+              8
+            ],
+            "dtype": "torch.float32",
+            "bytes": 512,
+            "sha256": "187bffd8681a0ac10f5d22eb7069d459d19d7a4b61eb990e8f900d7873bda907"
+          },
+          "normalized": {
+            "shape": [
+              1,
+              36
+            ],
+            "dtype": "torch.float32",
+            "bytes": 144,
+            "sha256": "abc6982f444583010370d61d1b5c5b483508b309007a72cebc364d46301c16c9"
+          },
+          "tactile": {
+            "shape": [
+              1,
+              16,
+              512
+            ],
+            "dtype": "torch.float32",
+            "bytes": 32768,
+            "sha256": "ce32b8eafe8c6a5a2e4609c0e3b240de7195f2eb99f4f84a0f94841c2a13b634"
+          },
+          "memory": {
+            "shape": [
+              1,
+              64,
+              512
+            ],
+            "dtype": "torch.float32",
+            "bytes": 131072,
+            "sha256": "36b1707383b3978175bd9b986382311cf701e00070b8da09a18a0d90a2ecde0b"
+          }
+        },
+        "encoder_shape": [
+          1,
+          2,
+          2,
+          16,
+          16,
+          1024
+        ],
+        "encoder_dtype": "torch.float32",
+        "calls": {
+          "encoder": 1,
+          "tactile_cnn": 1,
+          "tactile_ae": 1,
+          "project": 1,
+          "velocity": 20,
+          "block1": 20,
+          "casr": 20,
+          "block2": 20,
+          "block3": 20,
+          "block4": 20
+        },
+        "site": "block1 -> Query -> block2",
+        "sdpa_native_selector": {
+          "torch.bfloat16 q=[2, 16, 512, 64] k=[2, 16, 512, 64] FLASH_ATTENTION": 24,
+          "torch.float32 q=[1, 8, 16, 64] k=[1, 8, 16, 64] EFFICIENT_ATTENTION": 100,
+          "torch.float32 q=[1, 8, 16, 64] k=[1, 8, 64, 64] EFFICIENT_ATTENTION": 20
+        },
+        "action_shape": [
+          16,
+          8
+        ],
+        "repeated_exact": true,
+        "split_exact": true,
+        "finite": true,
+        "native_exact": true,
+        "native_prefix_exact": true,
+        "native_features_exact": true,
+        "native_sha256": "81430325d627aea21a3c36d7913cceaf264cdfcdbecfe6b185c923e14a2eaa2a",
+        "native_prefix_sha256": "f7b9c8aaf71a6f1dcb8d8846bebe9c7cf026d0c1f6ead89305a00b0f6c559ec8",
+        "archive_sha256": "d9af6111dc67ee7ee4b8c2abf19fb0ecea67b17beedf8941b8a68ec30f40e5b0",
+        "max_arm_mrad": 0.8072853088378906,
+        "max_gripper": 0.0006554126739501953,
+        "arm_rms_mrad": 0.1628456375328824,
+        "prefix_arm_mrad": 0.8072853088378906,
+        "prefix_gripper": 0.0006554126739501953,
+        "archive_passed": true
+      },
+      {
+        "config": "R4",
+        "episode": "recog/07/1201007",
+        "t": 31,
+        "frames": [
+          25,
+          27,
+          29,
+          31
+        ],
+        "state_sha256": "5a9b42a7a95e7da95ffd940339d8400145888e13ea380c0240a9a00ca1d7b589",
+        "condition_sha256": "5e9fa7ffa30ae879111e54bdf072f5342db5150d689b39da1288be332a555d36",
+        "touch_sha256": "9835f497d6c55de70390f60d926cd65355fa1a76a24492f3a324715a679f9251",
+        "rgb_sha256": "77f9e0a1391d0fbbc1fec1d110e46def5818f77f87f59b3186e21c09f0497d7b",
+        "tensors": {
+          "spatial": {
+            "shape": [
+              1,
+              64,
+              1024
+            ],
+            "dtype": "torch.float16",
+            "bytes": 131072,
+            "sha256": "9ec8e660cc35f59198f45e5a5bf18eb337b5ec28e9eb3cc5debc49e18af339d0"
+          },
+          "video": {
+            "shape": [
+              1,
+              64,
+              1024
+            ],
+            "dtype": "torch.float16",
+            "bytes": 131072,
+            "sha256": "9ec8e660cc35f59198f45e5a5bf18eb337b5ec28e9eb3cc5debc49e18af339d0"
+          },
+          "noise": {
+            "shape": [
+              1,
+              16,
+              8
+            ],
+            "dtype": "torch.float32",
+            "bytes": 512,
+            "sha256": "190aaad3bea9f651319b9d262a166fd8b77c60b9d2d5f74f5c7522b791947ca1"
+          },
+          "normalized": {
+            "shape": [
+              1,
+              36
+            ],
+            "dtype": "torch.float32",
+            "bytes": 144,
+            "sha256": "348dec2c758402900387525ff98d7a1d5ad52a7c1749085583e3c27e34bbaeca"
+          },
+          "tactile": {
+            "shape": [
+              1,
+              16,
+              512
+            ],
+            "dtype": "torch.float32",
+            "bytes": 32768,
+            "sha256": "ce32b8eafe8c6a5a2e4609c0e3b240de7195f2eb99f4f84a0f94841c2a13b634"
+          },
+          "memory": {
+            "shape": [
+              1,
+              64,
+              512
+            ],
+            "dtype": "torch.float32",
+            "bytes": 131072,
+            "sha256": "c11ffba020cfcd4fe710fca440de4b3d26125999b4aa9f12874f63db286ce28d"
+          }
+        },
+        "encoder_shape": [
+          1,
+          2,
+          2,
+          16,
+          16,
+          1024
+        ],
+        "encoder_dtype": "torch.float32",
+        "calls": {
+          "encoder": 1,
+          "tactile_cnn": 1,
+          "tactile_ae": 1,
+          "project": 1,
+          "velocity": 20,
+          "block1": 20,
+          "casr": 20,
+          "block2": 20,
+          "block3": 20,
+          "block4": 20
+        },
+        "site": "block1 -> Query -> block2",
+        "sdpa_native_selector": {
+          "torch.bfloat16 q=[2, 16, 512, 64] k=[2, 16, 512, 64] FLASH_ATTENTION": 24,
+          "torch.float32 q=[1, 8, 16, 64] k=[1, 8, 16, 64] EFFICIENT_ATTENTION": 100,
+          "torch.float32 q=[1, 8, 16, 64] k=[1, 8, 64, 64] EFFICIENT_ATTENTION": 20
+        },
+        "action_shape": [
+          16,
+          8
+        ],
+        "repeated_exact": true,
+        "split_exact": true,
+        "finite": true,
+        "native_exact": true,
+        "native_prefix_exact": true,
+        "native_features_exact": true,
+        "native_sha256": "315b3774cc42b54450582ae66e9ed8ed0eddd0b20b237dc39db8f1b6b630b43e",
+        "native_prefix_sha256": "ad9a39869cd9e717dc2e2b13e3c64bee22d5354ddbf2c15bf660ba0ad6d97025",
+        "archive_sha256": "8e86bbae2fb414ef10359269405488a12c73e0b4e036da7cb067bf2e79c71af6",
+        "max_arm_mrad": 0.40221214294433594,
+        "max_gripper": 0.0003616213798522949,
+        "arm_rms_mrad": 0.08143318700604141,
+        "prefix_arm_mrad": 0.25200843811035156,
+        "prefix_gripper": 0.00022536516189575195,
+        "archive_passed": true
+      },
+      {
+        "config": "R4",
+        "episode": "recog/07/1201007",
+        "t": 63,
+        "frames": [
+          57,
+          59,
+          61,
+          63
+        ],
+        "state_sha256": "56f706027540254ae1d477e7c54abde89be9bd6b47053126fea542a8220faa4d",
+        "condition_sha256": "d77b586754eed4dddb9a81caf5778a0b663a6d938b8b8cbdce39ee59927d3e7a",
+        "touch_sha256": "b183858dbca1679913e4aeb3277fe51167f2966ced746cbd90665bd747cf3c45",
+        "rgb_sha256": "c13e1ec16d85d69ee196ceafc3c300c979deb5c9401c6bfde6b40a16dc7c6562",
+        "tensors": {
+          "spatial": {
+            "shape": [
+              1,
+              64,
+              1024
+            ],
+            "dtype": "torch.float16",
+            "bytes": 131072,
+            "sha256": "fcb34d326ffe4205b19e389c5967b49dd18b1f427115fe1eb50a3dbdfcf835f7"
+          },
+          "video": {
+            "shape": [
+              1,
+              64,
+              1024
+            ],
+            "dtype": "torch.float16",
+            "bytes": 131072,
+            "sha256": "fcb34d326ffe4205b19e389c5967b49dd18b1f427115fe1eb50a3dbdfcf835f7"
+          },
+          "noise": {
+            "shape": [
+              1,
+              16,
+              8
+            ],
+            "dtype": "torch.float32",
+            "bytes": 512,
+            "sha256": "0730b21d19d0e3b101f576711fc48db264b449553db40c4b34243b9b8558e929"
+          },
+          "normalized": {
+            "shape": [
+              1,
+              36
+            ],
+            "dtype": "torch.float32",
+            "bytes": 144,
+            "sha256": "c0c0366b22bedca3d12096f0d25b5d0c71a8997fe6ec3920bc8045060e5f4fa6"
+          },
+          "tactile": {
+            "shape": [
+              1,
+              16,
+              512
+            ],
+            "dtype": "torch.float32",
+            "bytes": 32768,
+            "sha256": "fc99f53b4a6f1f6e578cc2333893d4a7cde55018e4805718ded7ea1ddc09549b"
+          },
+          "memory": {
+            "shape": [
+              1,
+              64,
+              512
+            ],
+            "dtype": "torch.float32",
+            "bytes": 131072,
+            "sha256": "d5d1940f019078959c119eed6c4465d259b7ead1a940b662b6cf7fe22155e1f9"
+          }
+        },
+        "encoder_shape": [
+          1,
+          2,
+          2,
+          16,
+          16,
+          1024
+        ],
+        "encoder_dtype": "torch.float32",
+        "calls": {
+          "encoder": 1,
+          "tactile_cnn": 1,
+          "tactile_ae": 1,
+          "project": 1,
+          "velocity": 20,
+          "block1": 20,
+          "casr": 20,
+          "block2": 20,
+          "block3": 20,
+          "block4": 20
+        },
+        "site": "block1 -> Query -> block2",
+        "sdpa_native_selector": {
+          "torch.bfloat16 q=[2, 16, 512, 64] k=[2, 16, 512, 64] FLASH_ATTENTION": 24,
+          "torch.float32 q=[1, 8, 16, 64] k=[1, 8, 16, 64] EFFICIENT_ATTENTION": 100,
+          "torch.float32 q=[1, 8, 16, 64] k=[1, 8, 64, 64] EFFICIENT_ATTENTION": 20
+        },
+        "action_shape": [
+          16,
+          8
+        ],
+        "repeated_exact": true,
+        "split_exact": true,
+        "finite": true,
+        "native_exact": true,
+        "native_prefix_exact": true,
+        "native_features_exact": true,
+        "native_sha256": "18e8087676d0eb23668636c674a90669516afcaf14d05ec6cc182e5dd3d57c43",
+        "native_prefix_sha256": "fd1e442489789ef387113fe7862def7c75575b148bb416ded0e311b7e6be54fa",
+        "archive_sha256": "b2cfc94e28e0840bd86771a879e88388a30f3178bad6216cec78f0a94d157ec2",
+        "max_arm_mrad": 0.39124488830566406,
+        "max_gripper": 0.0008903741836547852,
+        "arm_rms_mrad": 0.06307935109362006,
+        "prefix_arm_mrad": 0.18644332885742188,
+        "prefix_gripper": 0.0008903741836547852,
+        "archive_passed": true
+      }
+    ],
+    "R4": {
+      "config": "R4",
+      "episode": "recog/07/1200000",
+      "t": 76,
+      "frames": [
+        70,
+        72,
+        74,
+        76
+      ],
+      "state_sha256": "100a448edb6801c355f04ec3ffa6dcaf9ea536834d5f1185ab1d3bebaeeab785",
+      "condition_sha256": "c05fc3fd559c1be0ddb370f364a874df4122be0c6ce7563c4b76c9ebc0019c69",
+      "touch_sha256": "1d49b02012c58f278ed819b809a6988f272a0ff35d52d45b14feb06a72ec7c36",
+      "rgb_sha256": "44b1653e4f9c89387e80e8ae8d904d377a9bc954678419e7d931b0b8ebfa8c94",
+      "tensors": {
+        "spatial": {
+          "shape": [
+            1,
+            64,
+            1024
+          ],
+          "dtype": "torch.float16",
+          "bytes": 131072,
+          "sha256": "d67ab834f27d737e2e1a783565ca39c4c691908f66ded661a25895875e853a93"
+        },
+        "video": {
+          "shape": [
+            1,
+            64,
+            1024
+          ],
+          "dtype": "torch.float16",
+          "bytes": 131072,
+          "sha256": "d67ab834f27d737e2e1a783565ca39c4c691908f66ded661a25895875e853a93"
+        },
+        "noise": {
+          "shape": [
+            1,
+            16,
+            8
+          ],
+          "dtype": "torch.float32",
+          "bytes": 512,
+          "sha256": "9329d72ce8d1066717ae3f1923c428bc92709adc3d9922fc3a95da3119c649c3"
+        },
+        "normalized": {
+          "shape": [
+            1,
+            36
+          ],
+          "dtype": "torch.float32",
+          "bytes": 144,
+          "sha256": "9b7546696b180bea8ec3577d36eb6e95805bdee50995cd0f7c608f99e4714750"
+        },
+        "tactile": {
+          "shape": [
+            1,
+            16,
+            512
+          ],
+          "dtype": "torch.float32",
+          "bytes": 32768,
+          "sha256": "fc5c0d1d0b5781d27baf08f10d889fdf5c2a3ed765ff7b7bb36fe33ad701513e"
+        },
+        "memory": {
+          "shape": [
+            1,
+            64,
+            512
+          ],
+          "dtype": "torch.float32",
+          "bytes": 131072,
+          "sha256": "d60b47fc100faf7c6ec2427667e419ed173c71a0145c67b4cd0d14cd3770ce0a"
+        }
+      },
+      "encoder_shape": [
+        1,
+        2,
+        2,
+        16,
+        16,
+        1024
+      ],
+      "encoder_dtype": "torch.float32",
+      "calls": {
+        "encoder": 1,
+        "tactile_cnn": 1,
+        "tactile_ae": 1,
+        "project": 1,
+        "velocity": 20,
+        "block1": 20,
+        "casr": 20,
+        "block2": 20,
+        "block3": 20,
+        "block4": 20
+      },
+      "site": "block1 -> Query -> block2",
+      "sdpa_native_selector": {
+        "torch.bfloat16 q=[2, 16, 512, 64] k=[2, 16, 512, 64] FLASH_ATTENTION": 24,
+        "torch.float32 q=[1, 8, 16, 64] k=[1, 8, 16, 64] EFFICIENT_ATTENTION": 100,
+        "torch.float32 q=[1, 8, 16, 64] k=[1, 8, 64, 64] EFFICIENT_ATTENTION": 20
+      },
+      "action_shape": [
+        16,
+        8
+      ],
+      "repeated_exact": true,
+      "split_exact": true,
+      "finite": true
+    },
+    "L4": {
+      "config": "L4",
+      "episode": "recog/07/1200000",
+      "t": 76,
+      "frames": [
+        46,
+        56,
+        66,
+        76
+      ],
+      "state_sha256": "100a448edb6801c355f04ec3ffa6dcaf9ea536834d5f1185ab1d3bebaeeab785",
+      "condition_sha256": "c05fc3fd559c1be0ddb370f364a874df4122be0c6ce7563c4b76c9ebc0019c69",
+      "touch_sha256": "1d49b02012c58f278ed819b809a6988f272a0ff35d52d45b14feb06a72ec7c36",
+      "rgb_sha256": "9451fc56285403c93048663d7aa6fde4860b173acd04db945e4d4b729402a2a6",
+      "tensors": {
+        "spatial": {
+          "shape": [
+            1,
+            64,
+            1024
+          ],
+          "dtype": "torch.float16",
+          "bytes": 131072,
+          "sha256": "147ab6f67b469b55ab1a219f5f440b9caeb53e191f469dc1dc8694d58e822664"
+        },
+        "video": {
+          "shape": [
+            1,
+            64,
+            1024
+          ],
+          "dtype": "torch.float16",
+          "bytes": 131072,
+          "sha256": "147ab6f67b469b55ab1a219f5f440b9caeb53e191f469dc1dc8694d58e822664"
+        },
+        "noise": {
+          "shape": [
+            1,
+            16,
+            8
+          ],
+          "dtype": "torch.float32",
+          "bytes": 512,
+          "sha256": "9329d72ce8d1066717ae3f1923c428bc92709adc3d9922fc3a95da3119c649c3"
+        },
+        "normalized": {
+          "shape": [
+            1,
+            36
+          ],
+          "dtype": "torch.float32",
+          "bytes": 144,
+          "sha256": "9b7546696b180bea8ec3577d36eb6e95805bdee50995cd0f7c608f99e4714750"
+        },
+        "tactile": {
+          "shape": [
+            1,
+            16,
+            512
+          ],
+          "dtype": "torch.float32",
+          "bytes": 32768,
+          "sha256": "fc5c0d1d0b5781d27baf08f10d889fdf5c2a3ed765ff7b7bb36fe33ad701513e"
+        },
+        "memory": {
+          "shape": [
+            1,
+            64,
+            512
+          ],
+          "dtype": "torch.float32",
+          "bytes": 131072,
+          "sha256": "c3f6cb1fa46038a71aed12937de83693e6d0c81b27cae3fbfb032dd803611acf"
+        }
+      },
+      "encoder_shape": [
+        1,
+        2,
+        2,
+        16,
+        16,
+        1024
+      ],
+      "encoder_dtype": "torch.float32",
+      "calls": {
+        "encoder": 1,
+        "tactile_cnn": 1,
+        "tactile_ae": 1,
+        "project": 1,
+        "velocity": 20,
+        "block1": 20,
+        "casr": 20,
+        "block2": 20,
+        "block3": 20,
+        "block4": 20
+      },
+      "site": "block1 -> Query -> block2",
+      "sdpa_native_selector": {
+        "torch.bfloat16 q=[2, 16, 512, 64] k=[2, 16, 512, 64] FLASH_ATTENTION": 24,
+        "torch.float32 q=[1, 8, 16, 64] k=[1, 8, 16, 64] EFFICIENT_ATTENTION": 100,
+        "torch.float32 q=[1, 8, 16, 64] k=[1, 8, 64, 64] EFFICIENT_ATTENTION": 20
+      },
+      "action_shape": [
+        16,
+        8
+      ],
+      "repeated_exact": true,
+      "split_exact": true,
+      "finite": true
+    },
+    "L16": {
+      "config": "L16",
+      "episode": "recog/07/1200000",
+      "t": 76,
+      "frames": [
+        46,
+        48,
+        50,
+        52,
+        54,
+        56,
+        58,
+        60,
+        62,
+        64,
+        66,
+        68,
+        70,
+        72,
+        74,
+        76
+      ],
+      "state_sha256": "100a448edb6801c355f04ec3ffa6dcaf9ea536834d5f1185ab1d3bebaeeab785",
+      "condition_sha256": "c05fc3fd559c1be0ddb370f364a874df4122be0c6ce7563c4b76c9ebc0019c69",
+      "touch_sha256": "1d49b02012c58f278ed819b809a6988f272a0ff35d52d45b14feb06a72ec7c36",
+      "rgb_sha256": "fe5da68c4c203575d8b2d398e4c18c037517ca442c1b390a0cc06ddfa0d970e2",
+      "tensors": {
+        "spatial": {
+          "shape": [
+            1,
+            256,
+            1024
+          ],
+          "dtype": "torch.float16",
+          "bytes": 524288,
+          "sha256": "639ecd8916a2c5dd26b5e813e9320e794f959a29055a49976b19ff912b1cea83"
+        },
+        "video": {
+          "shape": [
+            1,
+            64,
+            1024
+          ],
+          "dtype": "torch.float16",
+          "bytes": 131072,
+          "sha256": "acb5d02ca924f071dcd3ad1964a2be0ab3e4cdebf3d517d0d1869c243c1f7f5d"
+        },
+        "noise": {
+          "shape": [
+            1,
+            16,
+            8
+          ],
+          "dtype": "torch.float32",
+          "bytes": 512,
+          "sha256": "9329d72ce8d1066717ae3f1923c428bc92709adc3d9922fc3a95da3119c649c3"
+        },
+        "normalized": {
+          "shape": [
+            1,
+            36
+          ],
+          "dtype": "torch.float32",
+          "bytes": 144,
+          "sha256": "9b7546696b180bea8ec3577d36eb6e95805bdee50995cd0f7c608f99e4714750"
+        },
+        "tactile": {
+          "shape": [
+            1,
+            16,
+            512
+          ],
+          "dtype": "torch.float32",
+          "bytes": 32768,
+          "sha256": "fc5c0d1d0b5781d27baf08f10d889fdf5c2a3ed765ff7b7bb36fe33ad701513e"
+        },
+        "memory": {
+          "shape": [
+            1,
+            64,
+            512
+          ],
+          "dtype": "torch.float32",
+          "bytes": 131072,
+          "sha256": "7744dff77c375f66ccf0fcbd125d3341cb25c4a90b6035ef9f7f60cf7ffcb512"
+        }
+      },
+      "encoder_shape": [
+        1,
+        2,
+        8,
+        16,
+        16,
+        1024
+      ],
+      "encoder_dtype": "torch.float32",
+      "calls": {
+        "encoder": 1,
+        "tactile_cnn": 1,
+        "tactile_ae": 1,
+        "project": 1,
+        "velocity": 20,
+        "block1": 20,
+        "casr": 20,
+        "block2": 20,
+        "block3": 20,
+        "block4": 20
+      },
+      "site": "block1 -> Query -> block2",
+      "sdpa_native_selector": {
+        "torch.bfloat16 q=[2, 16, 2048, 64] k=[2, 16, 2048, 64] FLASH_ATTENTION": 24,
+        "torch.float32 q=[1, 8, 16, 64] k=[1, 8, 16, 64] EFFICIENT_ATTENTION": 100,
+        "torch.float32 q=[1, 8, 16, 64] k=[1, 8, 64, 64] EFFICIENT_ATTENTION": 20
+      },
+      "action_shape": [
+        16,
+        8
+      ],
+      "repeated_exact": true,
+      "split_exact": true,
+      "finite": true
+    },
+    "D32": {
+      "config": "D32",
+      "episode": "recog/07/1200000",
+      "t": 76,
+      "frames": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76
+      ],
+      "state_sha256": "100a448edb6801c355f04ec3ffa6dcaf9ea536834d5f1185ab1d3bebaeeab785",
+      "condition_sha256": "c05fc3fd559c1be0ddb370f364a874df4122be0c6ce7563c4b76c9ebc0019c69",
+      "touch_sha256": "1d49b02012c58f278ed819b809a6988f272a0ff35d52d45b14feb06a72ec7c36",
+      "rgb_sha256": "f450762e740ae385bf8ca6e1bbd04fc4e3158c3ad92fb9b96f755511938c41d9",
+      "tensors": {
+        "spatial": {
+          "shape": [
+            1,
+            512,
+            1024
+          ],
+          "dtype": "torch.float16",
+          "bytes": 1048576,
+          "sha256": "55943ada760445872d116d938e4a4686c898ce58bdbf7ff018fb38c2344b1ea8"
+        },
+        "video": {
+          "shape": [
+            1,
+            64,
+            1024
+          ],
+          "dtype": "torch.float16",
+          "bytes": 131072,
+          "sha256": "9dbda572cc218faf012b7972c8378397b629d58ad4f612e5f3740159b4696659"
+        },
+        "noise": {
+          "shape": [
+            1,
+            16,
+            8
+          ],
+          "dtype": "torch.float32",
+          "bytes": 512,
+          "sha256": "9329d72ce8d1066717ae3f1923c428bc92709adc3d9922fc3a95da3119c649c3"
+        },
+        "normalized": {
+          "shape": [
+            1,
+            36
+          ],
+          "dtype": "torch.float32",
+          "bytes": 144,
+          "sha256": "9b7546696b180bea8ec3577d36eb6e95805bdee50995cd0f7c608f99e4714750"
+        },
+        "tactile": {
+          "shape": [
+            1,
+            16,
+            512
+          ],
+          "dtype": "torch.float32",
+          "bytes": 32768,
+          "sha256": "fc5c0d1d0b5781d27baf08f10d889fdf5c2a3ed765ff7b7bb36fe33ad701513e"
+        },
+        "memory": {
+          "shape": [
+            1,
+            64,
+            512
+          ],
+          "dtype": "torch.float32",
+          "bytes": 131072,
+          "sha256": "322de29577c317d4a8e3858c2ee5fb5d930d7611aebefdf650d954cf99255c74"
+        }
+      },
+      "encoder_shape": [
+        1,
+        2,
+        16,
+        16,
+        16,
+        1024
+      ],
+      "encoder_dtype": "torch.float32",
+      "calls": {
+        "encoder": 1,
+        "tactile_cnn": 1,
+        "tactile_ae": 1,
+        "project": 1,
+        "velocity": 20,
+        "block1": 20,
+        "casr": 20,
+        "block2": 20,
+        "block3": 20,
+        "block4": 20
+      },
+      "site": "block1 -> Query -> block2",
+      "sdpa_native_selector": {
+        "torch.bfloat16 q=[2, 16, 4096, 64] k=[2, 16, 4096, 64] FLASH_ATTENTION": 24,
+        "torch.float32 q=[1, 8, 16, 64] k=[1, 8, 16, 64] EFFICIENT_ATTENTION": 100,
+        "torch.float32 q=[1, 8, 16, 64] k=[1, 8, 64, 64] EFFICIENT_ATTENTION": 20
+      },
+      "action_shape": [
+        16,
+        8
+      ],
+      "repeated_exact": true,
+      "split_exact": true,
+      "finite": true
+    }
+  },
+  "exact_all_rounds": true,
+  "md": "First frozen train request per shape checked before timing, full equivalent traces each round"
+}

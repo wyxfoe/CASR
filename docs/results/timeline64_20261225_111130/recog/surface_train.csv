@@ -1,0 +1,13 @@
+split,view,anchor,force_identity,n,ridge_detail,no_cap_support,unresolved,exact_surface_class_unknown
+train,agentview,current,cap_crosshatch,39,0,0,39,39
+train,agentview,current,cap_horizontal,80,0,0,80,80
+train,agentview,current,cap_smooth,39,0,0,39,39
+train,agentview,seen_frame0,cap_crosshatch,39,0,0,39,39
+train,agentview,seen_frame0,cap_horizontal,80,13,0,67,80
+train,agentview,seen_frame0,cap_smooth,39,0,0,39,39
+train,wristview,current,cap_crosshatch,39,0,0,39,39
+train,wristview,current,cap_horizontal,80,0,0,80,80
+train,wristview,current,cap_smooth,39,0,0,39,39
+train,wristview,seen_frame0,cap_crosshatch,39,0,0,39,39
+train,wristview,seen_frame0,cap_horizontal,80,0,0,80,80
+train,wristview,seen_frame0,cap_smooth,39,0,0,39,39

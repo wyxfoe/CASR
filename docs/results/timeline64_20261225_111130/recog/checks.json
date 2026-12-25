@@ -1,0 +1,43 @@
+{
+  "stage_receipts": {
+    "schema": "391d45319c4fc7672efcec49f4523509638d564d03135c5c946edb480a450ce3",
+    "method": "4937aa591449b7d486ca8ef04b6a662bd1f1595695df5bcb60d754278d139aba",
+    "clock": "0060365b67cfd871156e623459f3a8f00919ceefbc85dd162ffc68ce8dd69ebe",
+    "train_raw": "b16089bf01e9ee7baf3384032a14f58e7026eae071ae397049cff1ab77f29338",
+    "blind": "190b1891a8687d2219f45c4ebf421d2b6b52741de7870ac603755c6f4c98b703",
+    "events": "5d8191decd308ce977cef6753a3c3331344eab09f21d7e662def1c2a300d082e",
+    "evidence": "2a03f62549f00019172a7af2574e49b6f95aa12036a73dedd8a5458bc77a9736",
+    "paths": "8a417f44afc258b4a76fa05daedfb616033c46290c4762b5169f3893248b3143"
+  },
+  "manifest_files": 403,
+  "source_spot_image_count": {
+    "train": 8,
+    "val": 8,
+    "dev": 8
+  },
+  "clip_frames": 10431,
+  "clips": 183,
+  "episodes": 110,
+  "events": 219,
+  "force_subsamples_including_initial_history": 169370,
+  "pre_action_frames": 33854,
+  "requests_or_projections": 8158,
+  "tail_frames": 3,
+  "visibility_rows": 199776,
+  "unique_cue_view_events": 3504,
+  "independent_force_replay": "matched",
+  "histogram_votes": "no candidate scoring",
+  "git": "ebdbb7603e4e24a352523f5016f05e0de5fa7608",
+  "base": "d762fa1402af68149d91988470d711337334e54f",
+  "method_sha256": "97c438cbe3dc389fb0d973688b0a9230cb3460f717e8e1ca537da5000da62cb8",
+  "protocol_sha256": "d579076fa0ad0419738cd821d3c147e197ea6638b6ab51bd9f0c436301a79008",
+  "libraries": {
+    "python": "3.10.22",
+    "numpy": "1.26.4",
+    "scipy": "1.15.3",
+    "h5py": "3.16.0",
+    "av": "17.1.0",
+    "opencv": "4.11.0"
+  },
+  "passed": true
+}

@@ -1,0 +1,146 @@
+{
+  "receipts": {
+    "recog": {
+      "git": "6dc67d5f7dae2ab47761590078e86c8458821b2b",
+      "sha256": "0882823711d4f587c3a22268edb2abb174e8c461b32f9a1e20ea6a69951fc28e",
+      "files": 53
+    },
+    "fr3": {
+      "git": "174545dda7893c8114926f44731d57416a1dbd08",
+      "sha256": "fad2146020dd4cd24c0101534c57941f9bb2e5209b66e50abf32a762afa9da49",
+      "files": 629
+    },
+    "perf": {
+      "git": "320422016c0ccc69508c04c7393d8df47aafda61",
+      "sha256": "7f8580b2fc1ace04610038b6474f4dd68cfedaa27d17d36753c2f8d99e283d77",
+      "files": 16
+    }
+  },
+  "independent": {
+    "dev": {
+      "n": 624,
+      "known_bilateral_missing_cells": 16
+    },
+    "fr3": {
+      "segment_rows": 128362,
+      "grid_windows": 14936,
+      "windows_checked": 89616,
+      "repeated_neighbor_jpeg": {
+        "cam_front": 0,
+        "cam_high": 0,
+        "tactile_left": 85442,
+        "tactile_right": 85442
+      }
+    },
+    "fr3_images": {
+      "audited_clips": 21,
+      "exact_review_images": 126
+    },
+    "recog_images": {
+      "episodes_read": 20,
+      "audited_clips": 15,
+      "exact_native_review_images": 90,
+      "verified_dense_windows": 20,
+      "rgb_and_touch_order": [
+        "agentview",
+        "wristview",
+        "gsmini_left",
+        "gsmini_right"
+      ],
+      "verified_arrays": [
+        "rgb",
+        "touch",
+        "state"
+      ]
+    }
+  },
+  "cpu_replicated": true,
+  "unmodified_confirmation_sha256": "574e7a514aa9a6a07d64319d47d6e8498fcfec4fc0513012ffbb25520ee66ecf",
+  "group_C_and_master_matching_metrics": [
+    "config",
+    "device",
+    "encoder_maximum_ms",
+    "encoder_mean_ms",
+    "encoder_p50_ms",
+    "encoder_p95_ms",
+    "encoder_p99_ms",
+    "episodes",
+    "fm_maximum_ms",
+    "fm_mean_ms",
+    "fm_p50_ms",
+    "fm_p95_ms",
+    "fm_p99_ms",
+    "gpu_plan_maximum_ms",
+    "gpu_plan_mean_ms",
+    "gpu_plan_p50_ms",
+    "gpu_plan_p95_ms",
+    "gpu_plan_p99_ms",
+    "packet_bytes",
+    "projection_maximum_ms",
+    "projection_mean_ms",
+    "projection_p50_ms",
+    "projection_p95_ms",
+    "projection_p99_ms",
+    "rgb_bytes",
+    "rounds",
+    "spatial_maximum_ms",
+    "spatial_mean_ms",
+    "spatial_p50_ms",
+    "spatial_p95_ms",
+    "spatial_p99_ms",
+    "tactile_maximum_ms",
+    "tactile_mean_ms",
+    "tactile_p50_ms",
+    "tactile_p95_ms",
+    "tactile_p99_ms",
+    "temporal_maximum_ms",
+    "temporal_mean_ms",
+    "temporal_p50_ms",
+    "temporal_p95_ms",
+    "temporal_p99_ms",
+    "unique_keys",
+    "visual_maximum_ms",
+    "visual_mean_ms",
+    "visual_p50_ms",
+    "visual_p95_ms",
+    "visual_p99_ms",
+    "worker_maximum_ms",
+    "worker_mean_ms",
+    "worker_p50_ms",
+    "worker_p95_ms",
+    "worker_p99_ms"
+  ],
+  "row_counts": {
+    "inventory": 306,
+    "events": 755,
+    "visibility": 11050,
+    "windows": 2056,
+    "input_manifest": 83,
+    "latency_raw": 640,
+    "latency_stages": 320,
+    "resource_ledger": 32,
+    "processes": 17,
+    "adjudication": 852
+  },
+  "local_raw_sha256": {
+    "recog/visibility.csv": "bc72827e133c12b8c1b218fdf693be62ab4796ad025b243a1ac9c283f4c42230",
+    "fr3/visibility.csv": "9a2f5a2797e3edc73c369d31deabddfad5e64b72adb1daff35d81467afaab132",
+    "fr3/frames.csv": "98735ce38f54a1d7a09d9feccc00ddf7f0371fc5971f0de34a9f52707c89bd41",
+    "integration/artifacts/full/all_events_windows.csv": "6ce520ce8d7feb4dcf70398b3804244ec46d341b8664df4614cd56e959e91971",
+    "integration/artifacts/clock/fr3_spans.csv": "699cd9a04e7e34bc364e0d73999494af7740ed38ce05c99fa2f43a3d91353884",
+    "integration/logs/gpu_outputs.sha256": "283cd800699da7406b5b3c4794bfb142cd62362dacc555cfbd413c544cb536b9"
+  },
+  "master_script_sha256": {
+    "timeline_window_blind.py": "8b24b4ec7ed916c1ff8c17f6b6ed867643aa0462e9b8cfe87eb996498ff38af5",
+    "timeline_window_clock.py": "8e2b1e6b0eccb31b0c83fd8b9bc585864e4dee4b029e1dcbeb98969d9d703614",
+    "timeline_window_crosscheck.py": "3375e2674ad5564d2eb04c4169cdd7f0e8dd651bb6ace68ff59cd72ace3e2d94",
+    "timeline_window_diagnostics.py": "c79803cbb1278ff204459236b98ca38906e5ebad3a89891edaf3aa81f4242083",
+    "timeline_window_figures.py": "dce1b875fe48b9b2b7b61235ae2bcddfca0483aa221fa468251d5407175ddee8",
+    "timeline_window_perf.py": "0558a7fe63ee3f320425266c70720d973e7a4d7f128dd3d84b1106dec20ea8f1",
+    "timeline_window_protocol.py": "27378dfb2f24daa62524e287a445f07c60c1aee33cc8933668eec6af148c9d19",
+    "timeline_window_release.py": "26763e27861c4c8ba9574243e88ccd163d6a1a7e5f7335d1c6b0e7c0e0454c7b",
+    "timeline_window_review.py": "49c50a3404e81634cca0adfe73fd4b95b0b5acd9d95e174bac7726fb5703c7f4",
+    "timeline_window_runner.py": "6551dcb7279ae21243796adc60e6d6867ccc8fa527c36a0207c773aeefe2fd31",
+    "timeline_window_score.py": "32594bf69db8dcf4cf9fd4e05d924dc4d064f2fbb7429cc4d8c278dc46268dbd"
+  }
+}

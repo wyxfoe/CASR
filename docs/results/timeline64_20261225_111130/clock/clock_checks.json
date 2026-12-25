@@ -1,0 +1,45 @@
+{
+  "recog": {
+    "approach_to_touch_ms": [
+      210.0,
+      745.0,
+      820.0
+    ],
+    "approach_to_request_ms": [
+      350.0,
+      800.0,
+      950.0
+    ],
+    "scenes": 5,
+    "raw_dev": 20,
+    "with_video": 4,
+    "confirmed_request_delayed": 4
+  },
+  "fr3": {
+    "segments": 189,
+    "sample_sets": 89616,
+    "windows": 14936,
+    "nonpositive": 0,
+    "over100ms": 0,
+    "transitions": 128173,
+    "all_prior": 0,
+    "first_decision_range": [
+      31,
+      38
+    ],
+    "first_L4_range": [
+      1,
+      8
+    ]
+  },
+  "files": {
+    "dev_clock.csv": "12cdb6d0d4d1f69dd2c8766956e081f9199377f9c590cc611fc621378bea1d04",
+    "dev_index.csv": "2ed9c372cd74a35a527f8e16bd9b86b13e22e48e69b7a8feb0d63ef323dd515f",
+    "dev_timing.csv": "147fb5679e65380dbc250dfe813236eca7acbd937a22e98d39390ca9053334de",
+    "fr3_anchors.csv": "ffe25d0801c37100c853492436c82c3e19350aa62cf70e2c2fc66e8d3991729a",
+    "fr3_clocks.csv": "e578952fb7c1223a17c36a80800f7afc8c266d9e1b1c4f4c3e652e3ff18e3ad6",
+    "fr3_index.csv": "bc4414aa43743332d6cd87fcbce016b91afe2b444c2994a6575ab9d32c550a48",
+    "fr3_spans.csv": "699cd9a04e7e34bc364e0d73999494af7740ed38ce05c99fa2f43a3d91353884",
+    "sampling.csv": "e23fa5f87916fdd3370715ecdb46abf6e84c7148374954aa9905e0dc254c5dc9"
+  }
+}

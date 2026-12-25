@@ -1,0 +1,3403 @@
+split,episode,config,anchor,frame,in_segment,span_windows,sampled_windows,early,late,tactile_windows,action_windows,sampled_t,action_t
+train,ep054,R4,withdrawal,3867,1,0,0,0,0,0,0,,
+train,ep054,R4,over_gauze,4007,1,1,1,0,1,4,2,4007,3991 3999
+train,ep054,R4,stand_release,4510,1,0,0,0,0,0,2,,4495 4503
+train,ep054,L4,withdrawal,3867,1,0,0,0,0,0,0,,
+train,ep054,L4,over_gauze,4007,1,4,1,0,1,4,2,4007,3991 3999
+train,ep054,L4,stand_release,4510,1,0,0,0,0,0,2,,4495 4503
+train,ep054,L16,withdrawal,3867,1,0,0,0,0,0,0,,
+train,ep054,L16,over_gauze,4007,1,4,4,2,2,4,2,4007 4015 4023 4031,3991 3999
+train,ep054,L16,stand_release,4510,1,0,0,0,0,0,2,,4495 4503
+train,ep054,D32,withdrawal,3867,1,0,0,0,0,0,0,,
+train,ep054,D32,over_gauze,4007,1,4,4,2,2,4,2,4007 4015 4023 4031,3991 3999
+train,ep054,D32,stand_release,4510,1,0,0,0,0,0,2,,4495 4503
+train,ep054,F4d3,withdrawal,3867,1,0,0,0,0,0,0,,
+train,ep054,F4d3,over_gauze,4007,1,2,1,0,1,4,2,4007,3991 3999
+train,ep054,F4d3,stand_release,4510,1,0,0,0,0,0,2,,4495 4503
+train,ep054,F4d6,withdrawal,3867,1,0,0,0,0,0,0,,
+train,ep054,F4d6,over_gauze,4007,1,3,1,0,1,4,2,4007,3991 3999
+train,ep054,F4d6,stand_release,4510,1,0,0,0,0,0,2,,4495 4503
+train,ep060,R4,withdrawal,2917,1,0,0,0,0,0,0,,
+train,ep060,R4,over_gauze,3014,1,1,0,0,0,4,2,,2999 3007
+train,ep060,R4,stand_release,3538,1,0,0,0,0,0,1,,3527
+train,ep060,L4,withdrawal,2917,1,0,0,0,0,0,0,,
+train,ep060,L4,over_gauze,3014,1,4,0,0,0,4,2,,2999 3007
+train,ep060,L4,stand_release,3538,1,0,0,0,0,0,1,,3527
+train,ep060,L16,withdrawal,2917,1,0,0,0,0,0,0,,
+train,ep060,L16,over_gauze,3014,1,4,0,0,0,4,2,,2999 3007
+train,ep060,L16,stand_release,3538,1,0,0,0,0,0,1,,3527
+train,ep060,D32,withdrawal,2917,1,0,0,0,0,0,0,,
+train,ep060,D32,over_gauze,3014,1,4,4,2,2,4,2,3015 3023 3031 3039,2999 3007
+train,ep060,D32,stand_release,3538,1,0,0,0,0,0,1,,3527
+train,ep060,F4d3,withdrawal,2917,1,0,0,0,0,0,0,,
+train,ep060,F4d3,over_gauze,3014,1,2,1,1,0,4,2,3023,2999 3007
+train,ep060,F4d3,stand_release,3538,1,0,0,0,0,0,1,,3527
+train,ep060,F4d6,withdrawal,2917,1,0,0,0,0,0,0,,
+train,ep060,F4d6,over_gauze,3014,1,3,0,0,0,4,2,,2999 3007
+train,ep060,F4d6,stand_release,3538,1,0,0,0,0,0,1,,3527
+train,ep180,R4,withdrawal,1976,1,0,0,0,0,1,0,,
+train,ep180,R4,over_gauze,2109,1,1,1,0,1,4,2,2111,2095 2103
+train,ep180,R4,stand_release,2442,1,0,0,0,0,0,1,,2431
+train,ep180,L4,withdrawal,1976,1,0,0,0,0,1,0,,
+train,ep180,L4,over_gauze,2109,1,4,1,0,1,4,2,2119,2095 2103
+train,ep180,L4,stand_release,2442,1,0,0,0,0,0,1,,2431
+train,ep180,L16,withdrawal,1976,1,0,0,0,0,1,0,,
+train,ep180,L16,over_gauze,2109,1,4,4,2,2,4,2,2111 2119 2127 2135,2095 2103
+train,ep180,L16,stand_release,2442,1,0,0,0,0,0,1,,2431
+train,ep180,D32,withdrawal,1976,1,1,1,1,0,1,0,2007,
+train,ep180,D32,over_gauze,2109,1,4,4,2,2,4,2,2111 2119 2127 2135,2095 2103
+train,ep180,D32,stand_release,2442,1,0,0,0,0,0,1,,2431
+train,ep180,F4d3,withdrawal,1976,1,0,0,0,0,1,0,,
+train,ep180,F4d3,over_gauze,2109,1,1,0,0,0,4,2,,2095 2103
+train,ep180,F4d3,stand_release,2442,1,0,0,0,0,0,1,,2431
+train,ep180,F4d6,withdrawal,1976,1,0,0,0,0,1,0,,
+train,ep180,F4d6,over_gauze,2109,1,3,1,1,0,4,2,2127,2095 2103
+train,ep180,F4d6,stand_release,2442,1,0,0,0,0,0,1,,2431
+train,ep140,R4,withdrawal,2195,1,0,0,0,0,0,0,,
+train,ep140,R4,over_gauze,2286,1,1,0,0,0,4,2,,2271 2279
+train,ep140,R4,stand_release,2657,1,0,0,0,0,0,1,,2647
+train,ep140,L4,withdrawal,2195,1,0,0,0,0,0,0,,
+train,ep140,L4,over_gauze,2286,1,4,0,0,0,4,2,,2271 2279
+train,ep140,L4,stand_release,2657,1,0,0,0,0,0,1,,2647
+train,ep140,L16,withdrawal,2195,1,0,0,0,0,0,0,,
+train,ep140,L16,over_gauze,2286,1,4,0,0,0,4,2,,2271 2279
+train,ep140,L16,stand_release,2657,1,0,0,0,0,0,1,,2647
+train,ep140,D32,withdrawal,2195,1,0,0,0,0,0,0,,
+train,ep140,D32,over_gauze,2286,1,4,4,2,2,4,2,2287 2295 2303 2311,2271 2279
+train,ep140,D32,stand_release,2657,1,0,0,0,0,0,1,,2647
+train,ep140,F4d3,withdrawal,2195,1,0,0,0,0,0,0,,
+train,ep140,F4d3,over_gauze,2286,1,2,1,1,0,4,2,2295,2271 2279
+train,ep140,F4d3,stand_release,2657,1,0,0,0,0,0,1,,2647
+train,ep140,F4d6,withdrawal,2195,1,0,0,0,0,0,0,,
+train,ep140,F4d6,over_gauze,2286,1,3,0,0,0,4,2,,2271 2279
+train,ep140,F4d6,stand_release,2657,1,0,0,0,0,0,1,,2647
+train,ep070,R4,withdrawal,2886,1,0,0,0,0,0,0,,
+train,ep070,R4,over_gauze,3015,1,1,1,0,1,4,2,3015,2999 3007
+train,ep070,R4,stand_release,3511,1,0,0,0,0,0,2,,3495 3503
+train,ep070,L4,withdrawal,2886,1,0,0,0,0,0,0,,
+train,ep070,L4,over_gauze,3015,1,4,1,0,1,4,2,3015,2999 3007
+train,ep070,L4,stand_release,3511,1,0,0,0,0,0,2,,3495 3503
+train,ep070,L16,withdrawal,2886,1,0,0,0,0,0,0,,
+train,ep070,L16,over_gauze,3015,1,4,4,2,2,4,2,3015 3023 3031 3039,2999 3007
+train,ep070,L16,stand_release,3511,1,0,0,0,0,0,2,,3495 3503
+train,ep070,D32,withdrawal,2886,1,0,0,0,0,0,0,,
+train,ep070,D32,over_gauze,3015,1,4,4,2,2,4,2,3015 3023 3031 3039,2999 3007
+train,ep070,D32,stand_release,3511,1,0,0,0,0,0,2,,3495 3503
+train,ep070,F4d3,withdrawal,2886,1,0,0,0,0,0,0,,
+train,ep070,F4d3,over_gauze,3015,1,2,1,0,1,4,2,3015,2999 3007
+train,ep070,F4d3,stand_release,3511,1,0,0,0,0,0,2,,3495 3503
+train,ep070,F4d6,withdrawal,2886,1,0,0,0,0,0,0,,
+train,ep070,F4d6,over_gauze,3015,1,3,1,0,1,4,2,3015,2999 3007
+train,ep070,F4d6,stand_release,3511,1,0,0,0,0,0,2,,3495 3503
+train,ep005,R4,withdrawal,3141,1,0,0,0,0,0,0,,
+train,ep005,R4,over_gauze,3282,1,1,0,0,0,4,2,,3271 3279
+train,ep005,R4,stand_release,3749,1,0,0,0,0,0,2,,3735 3743
+train,ep005,L4,withdrawal,3141,1,0,0,0,0,0,0,,
+train,ep005,L4,over_gauze,3282,1,4,0,0,0,4,2,,3271 3279
+train,ep005,L4,stand_release,3749,1,0,0,0,0,0,2,,3735 3743
+train,ep005,L16,withdrawal,3141,1,0,0,0,0,0,0,,
+train,ep005,L16,over_gauze,3282,1,4,0,0,0,4,2,,3271 3279
+train,ep005,L16,stand_release,3749,1,0,0,0,0,0,2,,3735 3743
+train,ep005,D32,withdrawal,3141,1,0,0,0,0,0,0,,
+train,ep005,D32,over_gauze,3282,1,4,4,2,2,4,2,3287 3295 3303 3311,3271 3279
+train,ep005,D32,stand_release,3749,1,0,0,0,0,0,2,,3735 3743
+train,ep005,F4d3,withdrawal,3141,1,0,0,0,0,0,0,,
+train,ep005,F4d3,over_gauze,3282,1,1,0,0,0,4,2,,3271 3279
+train,ep005,F4d3,stand_release,3749,1,0,0,0,0,0,2,,3735 3743
+train,ep005,F4d6,withdrawal,3141,1,0,0,0,0,0,0,,
+train,ep005,F4d6,over_gauze,3282,1,2,0,0,0,4,2,,3271 3279
+train,ep005,F4d6,stand_release,3749,1,0,0,0,0,0,2,,3735 3743
+train,ep170,R4,withdrawal,1907,1,0,0,0,0,0,0,,
+train,ep170,R4,over_gauze,2024,1,0,0,0,0,4,2,,2015 2023
+train,ep170,R4,stand_release,2370,1,0,0,0,0,0,1,,2359
+train,ep170,L4,withdrawal,1907,1,0,0,0,0,0,0,,
+train,ep170,L4,over_gauze,2024,1,3,0,0,0,4,2,,2015 2023
+train,ep170,L4,stand_release,2370,1,0,0,0,0,0,1,,2359
+train,ep170,L16,withdrawal,1907,1,0,0,0,0,0,0,,
+train,ep170,L16,over_gauze,2024,1,3,0,0,0,4,2,,2015 2023
+train,ep170,L16,stand_release,2370,1,0,0,0,0,0,1,,2359
+train,ep170,D32,withdrawal,1907,1,0,0,0,0,0,0,,
+train,ep170,D32,over_gauze,2024,1,4,4,2,2,4,2,2031 2039 2047 2055,2015 2023
+train,ep170,D32,stand_release,2370,1,0,0,0,0,0,1,,2359
+train,ep170,F4d3,withdrawal,1907,1,0,0,0,0,0,0,,
+train,ep170,F4d3,over_gauze,2024,1,1,0,0,0,4,2,,2015 2023
+train,ep170,F4d3,stand_release,2370,1,0,0,0,0,0,1,,2359
+train,ep170,F4d6,withdrawal,1907,1,0,0,0,0,0,0,,
+train,ep170,F4d6,over_gauze,2024,1,2,0,0,0,4,2,,2015 2023
+train,ep170,F4d6,stand_release,2370,1,0,0,0,0,0,1,,2359
+train,ep133,R4,withdrawal,2417,1,0,0,0,0,0,0,,
+train,ep133,R4,over_gauze,2485,1,1,1,0,1,4,2,2487,2471 2479
+train,ep133,R4,stand_release,2862,1,0,0,0,0,0,2,,2847 2855
+train,ep133,L4,withdrawal,2417,1,0,0,0,0,0,0,,
+train,ep133,L4,over_gauze,2485,1,4,1,0,1,4,2,2495,2471 2479
+train,ep133,L4,stand_release,2862,1,0,0,0,0,0,2,,2847 2855
+train,ep133,L16,withdrawal,2417,1,0,0,0,0,0,0,,
+train,ep133,L16,over_gauze,2485,1,4,4,2,2,4,2,2487 2495 2503 2511,2471 2479
+train,ep133,L16,stand_release,2862,1,0,0,0,0,0,2,,2847 2855
+train,ep133,D32,withdrawal,2417,1,0,0,0,0,0,0,,
+train,ep133,D32,over_gauze,2485,1,4,4,2,2,4,2,2487 2495 2503 2511,2471 2479
+train,ep133,D32,stand_release,2862,1,0,0,0,0,0,2,,2847 2855
+train,ep133,F4d3,withdrawal,2417,1,0,0,0,0,0,0,,
+train,ep133,F4d3,over_gauze,2485,1,1,0,0,0,4,2,,2471 2479
+train,ep133,F4d3,stand_release,2862,1,0,0,0,0,0,2,,2847 2855
+train,ep133,F4d6,withdrawal,2417,1,0,0,0,0,0,0,,
+train,ep133,F4d6,over_gauze,2485,1,3,1,1,0,4,2,2503,2471 2479
+train,ep133,F4d6,stand_release,2862,1,0,0,0,0,0,2,,2847 2855
+train,ep091,R4,withdrawal,2758,1,0,0,0,0,0,0,,
+train,ep091,R4,over_gauze,2861,1,1,1,0,1,4,2,2863,2847 2855
+train,ep091,R4,stand_release,3300,1,0,0,0,0,0,2,,3287 3295
+train,ep091,L4,withdrawal,2758,1,0,0,0,0,0,0,,
+train,ep091,L4,over_gauze,2861,1,4,1,0,1,4,2,2871,2847 2855
+train,ep091,L4,stand_release,3300,1,0,0,0,0,0,2,,3287 3295
+train,ep091,L16,withdrawal,2758,1,0,0,0,0,0,0,,
+train,ep091,L16,over_gauze,2861,1,4,4,2,2,4,2,2863 2871 2879 2887,2847 2855
+train,ep091,L16,stand_release,3300,1,0,0,0,0,0,2,,3287 3295
+train,ep091,D32,withdrawal,2758,1,0,0,0,0,0,0,,
+train,ep091,D32,over_gauze,2861,1,4,4,2,2,4,2,2863 2871 2879 2887,2847 2855
+train,ep091,D32,stand_release,3300,1,0,0,0,0,0,2,,3287 3295
+train,ep091,F4d3,withdrawal,2758,1,0,0,0,0,0,0,,
+train,ep091,F4d3,over_gauze,2861,1,1,0,0,0,4,2,,2847 2855
+train,ep091,F4d3,stand_release,3300,1,0,0,0,0,0,2,,3287 3295
+train,ep091,F4d6,withdrawal,2758,1,0,0,0,0,0,0,,
+train,ep091,F4d6,over_gauze,2861,1,3,1,1,0,4,2,2879,2847 2855
+train,ep091,F4d6,stand_release,3300,1,0,0,0,0,0,2,,3287 3295
+train,ep187,R4,withdrawal,2069,1,0,0,0,0,0,0,,
+train,ep187,R4,over_gauze,2218,1,1,0,0,0,4,2,,2207 2215
+train,ep187,R4,stand_release,2598,1,0,0,0,0,0,2,,2583 2591
+train,ep187,L4,withdrawal,2069,1,0,0,0,0,0,0,,
+train,ep187,L4,over_gauze,2218,1,4,0,0,0,4,2,,2207 2215
+train,ep187,L4,stand_release,2598,1,0,0,0,0,0,2,,2583 2591
+train,ep187,L16,withdrawal,2069,1,0,0,0,0,0,0,,
+train,ep187,L16,over_gauze,2218,1,4,0,0,0,4,2,,2207 2215
+train,ep187,L16,stand_release,2598,1,0,0,0,0,0,2,,2583 2591
+train,ep187,D32,withdrawal,2069,1,0,0,0,0,0,0,,
+train,ep187,D32,over_gauze,2218,1,4,4,2,2,4,2,2223 2231 2239 2247,2207 2215
+train,ep187,D32,stand_release,2598,1,0,0,0,0,0,2,,2583 2591
+train,ep187,F4d3,withdrawal,2069,1,0,0,0,0,0,0,,
+train,ep187,F4d3,over_gauze,2218,1,1,0,0,0,4,2,,2207 2215
+train,ep187,F4d3,stand_release,2598,1,0,0,0,0,0,2,,2583 2591
+train,ep187,F4d6,withdrawal,2069,1,0,0,0,0,0,0,,
+train,ep187,F4d6,over_gauze,2218,1,2,0,0,0,4,2,,2207 2215
+train,ep187,F4d6,stand_release,2598,1,0,0,0,0,0,2,,2583 2591
+train,ep130,R4,withdrawal,2538,1,0,0,0,0,0,0,,
+train,ep130,R4,over_gauze,2647,1,1,1,0,1,4,2,2647,2631 2639
+train,ep130,R4,stand_release,3029,1,0,0,0,0,0,2,,3015 3023
+train,ep130,L4,withdrawal,2538,1,0,0,0,0,0,0,,
+train,ep130,L4,over_gauze,2647,1,4,1,0,1,4,2,2647,2631 2639
+train,ep130,L4,stand_release,3029,1,0,0,0,0,0,2,,3015 3023
+train,ep130,L16,withdrawal,2538,1,0,0,0,0,0,0,,
+train,ep130,L16,over_gauze,2647,1,4,4,2,2,4,2,2647 2655 2663 2671,2631 2639
+train,ep130,L16,stand_release,3029,1,0,0,0,0,0,2,,3015 3023
+train,ep130,D32,withdrawal,2538,1,0,0,0,0,0,0,,
+train,ep130,D32,over_gauze,2647,1,4,4,2,2,4,2,2647 2655 2663 2671,2631 2639
+train,ep130,D32,stand_release,3029,1,0,0,0,0,0,2,,3015 3023
+train,ep130,F4d3,withdrawal,2538,1,0,0,0,0,0,0,,
+train,ep130,F4d3,over_gauze,2647,1,2,1,0,1,4,2,2647,2631 2639
+train,ep130,F4d3,stand_release,3029,1,0,0,0,0,0,2,,3015 3023
+train,ep130,F4d6,withdrawal,2538,1,0,0,0,0,0,0,,
+train,ep130,F4d6,over_gauze,2647,1,3,1,0,1,4,2,2647,2631 2639
+train,ep130,F4d6,stand_release,3029,1,0,0,0,0,0,2,,3015 3023
+train,ep131,R4,withdrawal,2218,1,0,0,0,0,0,0,,
+train,ep131,R4,over_gauze,2289,1,1,1,1,0,4,2,2295,2279 2287
+train,ep131,R4,stand_release,2676,1,0,0,0,0,0,2,,2663 2671
+train,ep131,L4,withdrawal,2218,1,0,0,0,0,0,0,,
+train,ep131,L4,over_gauze,2289,1,4,1,1,0,4,2,2319,2279 2287
+train,ep131,L4,stand_release,2676,1,0,0,0,0,0,2,,2663 2671
+train,ep131,L16,withdrawal,2218,1,0,0,0,0,0,0,,
+train,ep131,L16,over_gauze,2289,1,4,4,2,2,4,2,2295 2303 2311 2319,2279 2287
+train,ep131,L16,stand_release,2676,1,0,0,0,0,0,2,,2663 2671
+train,ep131,D32,withdrawal,2218,1,0,0,0,0,0,0,,
+train,ep131,D32,over_gauze,2289,1,4,4,2,2,4,2,2295 2303 2311 2319,2279 2287
+train,ep131,D32,stand_release,2676,1,0,0,0,0,0,2,,2663 2671
+train,ep131,F4d3,withdrawal,2218,1,0,0,0,0,0,0,,
+train,ep131,F4d3,over_gauze,2289,1,1,1,1,0,4,2,2295,2279 2287
+train,ep131,F4d3,stand_release,2676,1,0,0,0,0,0,2,,2663 2671
+train,ep131,F4d6,withdrawal,2218,1,0,0,0,0,0,0,,
+train,ep131,F4d6,over_gauze,2289,1,2,1,0,1,4,2,2295,2279 2287
+train,ep131,F4d6,stand_release,2676,1,0,0,0,0,0,2,,2663 2671
+train,ep124,R4,withdrawal,2290,1,0,0,0,0,0,0,,
+train,ep124,R4,over_gauze,2362,1,1,0,0,0,4,2,,2351 2359
+train,ep124,R4,stand_release,2795,1,0,0,0,0,0,1,,2783
+train,ep124,L4,withdrawal,2290,1,0,0,0,0,0,0,,
+train,ep124,L4,over_gauze,2362,1,4,0,0,0,4,2,,2351 2359
+train,ep124,L4,stand_release,2795,1,0,0,0,0,0,1,,2783
+train,ep124,L16,withdrawal,2290,1,0,0,0,0,0,0,,
+train,ep124,L16,over_gauze,2362,1,4,0,0,0,4,2,,2351 2359
+train,ep124,L16,stand_release,2795,1,0,0,0,0,0,1,,2783
+train,ep124,D32,withdrawal,2290,1,0,0,0,0,0,0,,
+train,ep124,D32,over_gauze,2362,1,4,4,2,2,4,2,2367 2375 2383 2391,2351 2359
+train,ep124,D32,stand_release,2795,1,0,0,0,0,0,1,,2783
+train,ep124,F4d3,withdrawal,2290,1,0,0,0,0,0,0,,
+train,ep124,F4d3,over_gauze,2362,1,1,0,0,0,4,2,,2351 2359
+train,ep124,F4d3,stand_release,2795,1,0,0,0,0,0,1,,2783
+train,ep124,F4d6,withdrawal,2290,1,0,0,0,0,0,0,,
+train,ep124,F4d6,over_gauze,2362,1,2,0,0,0,4,2,,2351 2359
+train,ep124,F4d6,stand_release,2795,1,0,0,0,0,0,1,,2783
+train,ep135,R4,withdrawal,2244,1,0,0,0,0,0,0,,
+train,ep135,R4,over_gauze,2337,1,1,1,1,0,4,2,2343,2327 2335
+train,ep135,R4,stand_release,2898,1,0,0,0,0,0,1,,2887
+train,ep135,L4,withdrawal,2244,1,0,0,0,0,0,0,,
+train,ep135,L4,over_gauze,2337,1,4,1,1,0,4,2,2367,2327 2335
+train,ep135,L4,stand_release,2898,1,0,0,0,0,0,1,,2887
+train,ep135,L16,withdrawal,2244,1,0,0,0,0,0,0,,
+train,ep135,L16,over_gauze,2337,1,4,4,2,2,4,2,2343 2351 2359 2367,2327 2335
+train,ep135,L16,stand_release,2898,1,0,0,0,0,0,1,,2887
+train,ep135,D32,withdrawal,2244,1,0,0,0,0,0,0,,
+train,ep135,D32,over_gauze,2337,1,4,4,2,2,4,2,2343 2351 2359 2367,2327 2335
+train,ep135,D32,stand_release,2898,1,0,0,0,0,0,1,,2887
+train,ep135,F4d3,withdrawal,2244,1,0,0,0,0,0,0,,
+train,ep135,F4d3,over_gauze,2337,1,1,1,1,0,4,2,2343,2327 2335
+train,ep135,F4d3,stand_release,2898,1,0,0,0,0,0,1,,2887
+train,ep135,F4d6,withdrawal,2244,1,0,0,0,0,0,0,,
+train,ep135,F4d6,over_gauze,2337,1,2,1,0,1,4,2,2343,2327 2335
+train,ep135,F4d6,stand_release,2898,1,0,0,0,0,0,1,,2887
+train,ep148,R4,withdrawal,2264,1,0,0,0,0,1,0,,
+train,ep148,R4,over_gauze,2478,1,1,0,0,0,4,2,,2463 2471
+train,ep148,R4,stand_release,2986,1,0,0,0,0,0,1,,2975
+train,ep148,L4,withdrawal,2264,1,0,0,0,0,1,0,,
+train,ep148,L4,over_gauze,2478,1,4,0,0,0,4,2,,2463 2471
+train,ep148,L4,stand_release,2986,1,0,0,0,0,0,1,,2975
+train,ep148,L16,withdrawal,2264,1,0,0,0,0,1,0,,
+train,ep148,L16,over_gauze,2478,1,4,0,0,0,4,2,,2463 2471
+train,ep148,L16,stand_release,2986,1,0,0,0,0,0,1,,2975
+train,ep148,D32,withdrawal,2264,1,1,1,1,0,1,0,2295,
+train,ep148,D32,over_gauze,2478,1,4,4,2,2,4,2,2479 2487 2495 2503,2463 2471
+train,ep148,D32,stand_release,2986,1,0,0,0,0,0,1,,2975
+train,ep148,F4d3,withdrawal,2264,1,0,0,0,0,1,0,,
+train,ep148,F4d3,over_gauze,2478,1,2,1,1,0,4,2,2487,2463 2471
+train,ep148,F4d3,stand_release,2986,1,0,0,0,0,0,1,,2975
+train,ep148,F4d6,withdrawal,2264,1,0,0,0,0,1,0,,
+train,ep148,F4d6,over_gauze,2478,1,3,0,0,0,4,2,,2463 2471
+train,ep148,F4d6,stand_release,2986,1,0,0,0,0,0,1,,2975
+train,ep010,R4,withdrawal,3228,1,0,0,0,0,0,0,,
+train,ep010,R4,over_gauze,3432,1,0,0,0,0,4,2,,3423 3431
+train,ep010,R4,stand_release,3931,1,0,0,0,0,0,1,,3919
+train,ep010,L4,withdrawal,3228,1,0,0,0,0,0,0,,
+train,ep010,L4,over_gauze,3432,1,3,0,0,0,4,2,,3423 3431
+train,ep010,L4,stand_release,3931,1,0,0,0,0,0,1,,3919
+train,ep010,L16,withdrawal,3228,1,0,0,0,0,0,0,,
+train,ep010,L16,over_gauze,3432,1,3,0,0,0,4,2,,3423 3431
+train,ep010,L16,stand_release,3931,1,0,0,0,0,0,1,,3919
+train,ep010,D32,withdrawal,3228,1,0,0,0,0,0,0,,
+train,ep010,D32,over_gauze,3432,1,4,4,2,2,4,2,3439 3447 3455 3463,3423 3431
+train,ep010,D32,stand_release,3931,1,0,0,0,0,0,1,,3919
+train,ep010,F4d3,withdrawal,3228,1,0,0,0,0,0,0,,
+train,ep010,F4d3,over_gauze,3432,1,1,0,0,0,4,2,,3423 3431
+train,ep010,F4d3,stand_release,3931,1,0,0,0,0,0,1,,3919
+train,ep010,F4d6,withdrawal,3228,1,0,0,0,0,0,0,,
+train,ep010,F4d6,over_gauze,3432,1,2,0,0,0,4,2,,3423 3431
+train,ep010,F4d6,stand_release,3931,1,0,0,0,0,0,1,,3919
+train,ep171,R4,withdrawal,2153,1,0,0,0,0,0,0,,
+train,ep171,R4,over_gauze,2287,1,1,1,0,1,4,2,2287,2271 2279
+train,ep171,R4,stand_release,2756,1,0,0,0,0,0,2,,2743 2751
+train,ep171,L4,withdrawal,2153,1,0,0,0,0,0,0,,
+train,ep171,L4,over_gauze,2287,1,4,1,0,1,4,2,2287,2271 2279
+train,ep171,L4,stand_release,2756,1,0,0,0,0,0,2,,2743 2751
+train,ep171,L16,withdrawal,2153,1,0,0,0,0,0,0,,
+train,ep171,L16,over_gauze,2287,1,4,4,2,2,4,2,2287 2295 2303 2311,2271 2279
+train,ep171,L16,stand_release,2756,1,0,0,0,0,0,2,,2743 2751
+train,ep171,D32,withdrawal,2153,1,0,0,0,0,0,0,,
+train,ep171,D32,over_gauze,2287,1,4,4,2,2,4,2,2287 2295 2303 2311,2271 2279
+train,ep171,D32,stand_release,2756,1,0,0,0,0,0,2,,2743 2751
+train,ep171,F4d3,withdrawal,2153,1,0,0,0,0,0,0,,
+train,ep171,F4d3,over_gauze,2287,1,2,1,0,1,4,2,2287,2271 2279
+train,ep171,F4d3,stand_release,2756,1,0,0,0,0,0,2,,2743 2751
+train,ep171,F4d6,withdrawal,2153,1,0,0,0,0,0,0,,
+train,ep171,F4d6,over_gauze,2287,1,3,1,0,1,4,2,2287,2271 2279
+train,ep171,F4d6,stand_release,2756,1,0,0,0,0,0,2,,2743 2751
+train,ep165,R4,withdrawal,2025,1,0,0,0,0,0,0,,
+train,ep165,R4,over_gauze,2152,1,0,0,0,0,4,2,,2143 2151
+train,ep165,R4,stand_release,2748,1,0,0,0,0,0,2,,2735 2743
+train,ep165,L4,withdrawal,2025,1,0,0,0,0,0,0,,
+train,ep165,L4,over_gauze,2152,1,3,0,0,0,4,2,,2143 2151
+train,ep165,L4,stand_release,2748,1,0,0,0,0,0,2,,2735 2743
+train,ep165,L16,withdrawal,2025,1,0,0,0,0,0,0,,
+train,ep165,L16,over_gauze,2152,1,3,0,0,0,4,2,,2143 2151
+train,ep165,L16,stand_release,2748,1,0,0,0,0,0,2,,2735 2743
+train,ep165,D32,withdrawal,2025,1,0,0,0,0,0,0,,
+train,ep165,D32,over_gauze,2152,1,4,4,2,2,4,2,2159 2167 2175 2183,2143 2151
+train,ep165,D32,stand_release,2748,1,0,0,0,0,0,2,,2735 2743
+train,ep165,F4d3,withdrawal,2025,1,0,0,0,0,0,0,,
+train,ep165,F4d3,over_gauze,2152,1,1,0,0,0,4,2,,2143 2151
+train,ep165,F4d3,stand_release,2748,1,0,0,0,0,0,2,,2735 2743
+train,ep165,F4d6,withdrawal,2025,1,0,0,0,0,0,0,,
+train,ep165,F4d6,over_gauze,2152,1,2,0,0,0,4,2,,2143 2151
+train,ep165,F4d6,stand_release,2748,1,0,0,0,0,0,2,,2735 2743
+train,ep094,R4,withdrawal,2760,1,0,0,0,0,1,0,,
+train,ep094,R4,over_gauze,2871,1,1,1,0,1,4,2,2871,2855 2863
+train,ep094,R4,stand_release,3156,1,0,0,0,0,0,2,,3143 3151
+train,ep094,L4,withdrawal,2760,1,0,0,0,0,1,0,,
+train,ep094,L4,over_gauze,2871,1,4,1,0,1,4,2,2871,2855 2863
+train,ep094,L4,stand_release,3156,1,0,0,0,0,0,2,,3143 3151
+train,ep094,L16,withdrawal,2760,1,0,0,0,0,1,0,,
+train,ep094,L16,over_gauze,2871,1,4,4,2,2,4,2,2871 2879 2887 2895,2855 2863
+train,ep094,L16,stand_release,3156,1,0,0,0,0,0,2,,3143 3151
+train,ep094,D32,withdrawal,2760,1,1,1,1,0,1,0,2791,
+train,ep094,D32,over_gauze,2871,1,4,4,2,2,4,2,2871 2879 2887 2895,2855 2863
+train,ep094,D32,stand_release,3156,1,0,0,0,0,0,2,,3143 3151
+train,ep094,F4d3,withdrawal,2760,1,0,0,0,0,1,0,,
+train,ep094,F4d3,over_gauze,2871,1,2,1,0,1,4,2,2871,2855 2863
+train,ep094,F4d3,stand_release,3156,1,0,0,0,0,0,2,,3143 3151
+train,ep094,F4d6,withdrawal,2760,1,0,0,0,0,1,0,,
+train,ep094,F4d6,over_gauze,2871,1,3,1,0,1,4,2,2871,2855 2863
+train,ep094,F4d6,stand_release,3156,1,0,0,0,0,0,2,,3143 3151
+train,ep013,R4,withdrawal,3692,1,0,0,0,0,0,0,,
+train,ep013,R4,over_gauze,3837,1,1,1,0,1,4,2,3839,3823 3831
+train,ep013,R4,stand_release,4321,1,0,0,0,0,0,1,,4311
+train,ep013,L4,withdrawal,3692,1,0,0,0,0,0,0,,
+train,ep013,L4,over_gauze,3837,1,4,1,0,1,4,2,3847,3823 3831
+train,ep013,L4,stand_release,4321,1,0,0,0,0,0,1,,4311
+train,ep013,L16,withdrawal,3692,1,0,0,0,0,0,0,,
+train,ep013,L16,over_gauze,3837,1,4,4,2,2,4,2,3839 3847 3855 3863,3823 3831
+train,ep013,L16,stand_release,4321,1,0,0,0,0,0,1,,4311
+train,ep013,D32,withdrawal,3692,1,0,0,0,0,0,0,,
+train,ep013,D32,over_gauze,3837,1,4,4,2,2,4,2,3839 3847 3855 3863,3823 3831
+train,ep013,D32,stand_release,4321,1,0,0,0,0,0,1,,4311
+train,ep013,F4d3,withdrawal,3692,1,0,0,0,0,0,0,,
+train,ep013,F4d3,over_gauze,3837,1,1,0,0,0,4,2,,3823 3831
+train,ep013,F4d3,stand_release,4321,1,0,0,0,0,0,1,,4311
+train,ep013,F4d6,withdrawal,3692,1,0,0,0,0,0,0,,
+train,ep013,F4d6,over_gauze,3837,1,3,1,1,0,4,2,3855,3823 3831
+train,ep013,F4d6,stand_release,4321,1,0,0,0,0,0,1,,4311
+train,ep117,R4,withdrawal,3171,1,0,0,0,0,0,0,,
+train,ep117,R4,over_gauze,3317,1,1,1,0,1,4,2,3319,3303 3311
+train,ep117,R4,stand_release,3776,1,0,0,0,0,0,1,,3767
+train,ep117,L4,withdrawal,3171,1,0,0,0,0,0,0,,
+train,ep117,L4,over_gauze,3317,1,4,1,0,1,4,2,3327,3303 3311
+train,ep117,L4,stand_release,3776,1,0,0,0,0,0,1,,3767
+train,ep117,L16,withdrawal,3171,1,0,0,0,0,0,0,,
+train,ep117,L16,over_gauze,3317,1,4,4,2,2,4,2,3319 3327 3335 3343,3303 3311
+train,ep117,L16,stand_release,3776,1,0,0,0,0,0,1,,3767
+train,ep117,D32,withdrawal,3171,1,0,0,0,0,0,0,,
+train,ep117,D32,over_gauze,3317,1,4,4,2,2,4,2,3319 3327 3335 3343,3303 3311
+train,ep117,D32,stand_release,3776,1,0,0,0,0,0,1,,3767
+train,ep117,F4d3,withdrawal,3171,1,0,0,0,0,0,0,,
+train,ep117,F4d3,over_gauze,3317,1,1,0,0,0,4,2,,3303 3311
+train,ep117,F4d3,stand_release,3776,1,0,0,0,0,0,1,,3767
+train,ep117,F4d6,withdrawal,3171,1,0,0,0,0,0,0,,
+train,ep117,F4d6,over_gauze,3317,1,3,1,1,0,4,2,3335,3303 3311
+train,ep117,F4d6,stand_release,3776,1,0,0,0,0,0,1,,3767
+train,ep035,R4,withdrawal,2960,1,0,0,0,0,1,0,,
+train,ep035,R4,over_gauze,3213,1,1,1,0,1,4,2,3215,3199 3207
+train,ep035,R4,stand_release,3895,1,0,0,0,0,0,2,,3879 3887
+train,ep035,L4,withdrawal,2960,1,0,0,0,0,1,0,,
+train,ep035,L4,over_gauze,3213,1,4,1,0,1,4,2,3223,3199 3207
+train,ep035,L4,stand_release,3895,1,0,0,0,0,0,2,,3879 3887
+train,ep035,L16,withdrawal,2960,1,0,0,0,0,1,0,,
+train,ep035,L16,over_gauze,3213,1,4,4,2,2,4,2,3215 3223 3231 3239,3199 3207
+train,ep035,L16,stand_release,3895,1,0,0,0,0,0,2,,3879 3887
+train,ep035,D32,withdrawal,2960,1,1,1,1,0,1,0,2991,
+train,ep035,D32,over_gauze,3213,1,4,4,2,2,4,2,3215 3223 3231 3239,3199 3207
+train,ep035,D32,stand_release,3895,1,0,0,0,0,0,2,,3879 3887
+train,ep035,F4d3,withdrawal,2960,1,0,0,0,0,1,0,,
+train,ep035,F4d3,over_gauze,3213,1,1,0,0,0,4,2,,3199 3207
+train,ep035,F4d3,stand_release,3895,1,0,0,0,0,0,2,,3879 3887
+train,ep035,F4d6,withdrawal,2960,1,0,0,0,0,1,0,,
+train,ep035,F4d6,over_gauze,3213,1,3,1,1,0,4,2,3231,3199 3207
+train,ep035,F4d6,stand_release,3895,1,0,0,0,0,0,2,,3879 3887
+train,ep154,R4,withdrawal,2192,1,0,0,0,0,1,0,,
+train,ep154,R4,over_gauze,2368,1,0,0,0,0,4,2,,2359 2367
+train,ep154,R4,stand_release,2847,1,0,0,0,0,0,2,,2831 2839
+train,ep154,L4,withdrawal,2192,1,0,0,0,0,1,0,,
+train,ep154,L4,over_gauze,2368,1,3,0,0,0,4,2,,2359 2367
+train,ep154,L4,stand_release,2847,1,0,0,0,0,0,2,,2831 2839
+train,ep154,L16,withdrawal,2192,1,0,0,0,0,1,0,,
+train,ep154,L16,over_gauze,2368,1,3,0,0,0,4,2,,2359 2367
+train,ep154,L16,stand_release,2847,1,0,0,0,0,0,2,,2831 2839
+train,ep154,D32,withdrawal,2192,1,1,1,1,0,1,0,2223,
+train,ep154,D32,over_gauze,2368,1,4,4,2,2,4,2,2375 2383 2391 2399,2359 2367
+train,ep154,D32,stand_release,2847,1,0,0,0,0,0,2,,2831 2839
+train,ep154,F4d3,withdrawal,2192,1,0,0,0,0,1,0,,
+train,ep154,F4d3,over_gauze,2368,1,1,0,0,0,4,2,,2359 2367
+train,ep154,F4d3,stand_release,2847,1,0,0,0,0,0,2,,2831 2839
+train,ep154,F4d6,withdrawal,2192,1,0,0,0,0,1,0,,
+train,ep154,F4d6,over_gauze,2368,1,2,0,0,0,4,2,,2359 2367
+train,ep154,F4d6,stand_release,2847,1,0,0,0,0,0,2,,2831 2839
+train,ep163,R4,withdrawal,2155,1,0,0,0,0,0,0,,
+train,ep163,R4,over_gauze,2306,1,1,0,0,0,4,2,,2295 2303
+train,ep163,R4,stand_release,2693,1,0,0,0,0,0,2,,2679 2687
+train,ep163,L4,withdrawal,2155,1,0,0,0,0,0,0,,
+train,ep163,L4,over_gauze,2306,1,4,0,0,0,4,2,,2295 2303
+train,ep163,L4,stand_release,2693,1,0,0,0,0,0,2,,2679 2687
+train,ep163,L16,withdrawal,2155,1,0,0,0,0,0,0,,
+train,ep163,L16,over_gauze,2306,1,4,0,0,0,4,2,,2295 2303
+train,ep163,L16,stand_release,2693,1,0,0,0,0,0,2,,2679 2687
+train,ep163,D32,withdrawal,2155,1,0,0,0,0,0,0,,
+train,ep163,D32,over_gauze,2306,1,4,4,2,2,4,2,2311 2319 2327 2335,2295 2303
+train,ep163,D32,stand_release,2693,1,0,0,0,0,0,2,,2679 2687
+train,ep163,F4d3,withdrawal,2155,1,0,0,0,0,0,0,,
+train,ep163,F4d3,over_gauze,2306,1,1,0,0,0,4,2,,2295 2303
+train,ep163,F4d3,stand_release,2693,1,0,0,0,0,0,2,,2679 2687
+train,ep163,F4d6,withdrawal,2155,1,0,0,0,0,0,0,,
+train,ep163,F4d6,over_gauze,2306,1,2,0,0,0,4,2,,2295 2303
+train,ep163,F4d6,stand_release,2693,1,0,0,0,0,0,2,,2679 2687
+train,ep203,R4,withdrawal,2307,1,0,0,0,0,0,0,,
+train,ep203,R4,over_gauze,2396,1,1,0,0,0,4,2,,2383 2391
+train,ep203,R4,stand_release,2836,1,0,0,0,0,0,2,,2823 2831
+train,ep203,L4,withdrawal,2307,1,0,0,0,0,0,0,,
+train,ep203,L4,over_gauze,2396,1,4,0,0,0,4,2,,2383 2391
+train,ep203,L4,stand_release,2836,1,0,0,0,0,0,2,,2823 2831
+train,ep203,L16,withdrawal,2307,1,0,0,0,0,0,0,,
+train,ep203,L16,over_gauze,2396,1,4,0,0,0,4,2,,2383 2391
+train,ep203,L16,stand_release,2836,1,0,0,0,0,0,2,,2823 2831
+train,ep203,D32,withdrawal,2307,1,0,0,0,0,0,0,,
+train,ep203,D32,over_gauze,2396,1,4,4,2,2,4,2,2399 2407 2415 2423,2383 2391
+train,ep203,D32,stand_release,2836,1,0,0,0,0,0,2,,2823 2831
+train,ep203,F4d3,withdrawal,2307,1,0,0,0,0,0,0,,
+train,ep203,F4d3,over_gauze,2396,1,1,1,0,1,4,2,2399,2383 2391
+train,ep203,F4d3,stand_release,2836,1,0,0,0,0,0,2,,2823 2831
+train,ep203,F4d6,withdrawal,2307,1,0,0,0,0,0,0,,
+train,ep203,F4d6,over_gauze,2396,1,2,0,0,0,4,2,,2383 2391
+train,ep203,F4d6,stand_release,2836,1,0,0,0,0,0,2,,2823 2831
+train,ep159,R4,withdrawal,2224,1,0,0,0,0,1,0,,
+train,ep159,R4,over_gauze,2338,1,1,0,0,0,4,2,,2327 2335
+train,ep159,R4,stand_release,2812,1,0,0,0,0,0,2,,2799 2807
+train,ep159,L4,withdrawal,2224,1,0,0,0,0,1,0,,
+train,ep159,L4,over_gauze,2338,1,4,0,0,0,4,2,,2327 2335
+train,ep159,L4,stand_release,2812,1,0,0,0,0,0,2,,2799 2807
+train,ep159,L16,withdrawal,2224,1,0,0,0,0,1,0,,
+train,ep159,L16,over_gauze,2338,1,4,0,0,0,4,2,,2327 2335
+train,ep159,L16,stand_release,2812,1,0,0,0,0,0,2,,2799 2807
+train,ep159,D32,withdrawal,2224,1,1,1,1,0,1,0,2255,
+train,ep159,D32,over_gauze,2338,1,4,4,2,2,4,2,2343 2351 2359 2367,2327 2335
+train,ep159,D32,stand_release,2812,1,0,0,0,0,0,2,,2799 2807
+train,ep159,F4d3,withdrawal,2224,1,0,0,0,0,1,0,,
+train,ep159,F4d3,over_gauze,2338,1,1,0,0,0,4,2,,2327 2335
+train,ep159,F4d3,stand_release,2812,1,0,0,0,0,0,2,,2799 2807
+train,ep159,F4d6,withdrawal,2224,1,0,0,0,0,1,0,,
+train,ep159,F4d6,over_gauze,2338,1,2,0,0,0,4,2,,2327 2335
+train,ep159,F4d6,stand_release,2812,1,0,0,0,0,0,2,,2799 2807
+train,ep126,R4,withdrawal,2702,1,0,0,0,0,0,0,,
+train,ep126,R4,over_gauze,2822,1,1,0,0,0,4,2,,2807 2815
+train,ep126,R4,stand_release,3311,1,0,0,0,0,0,2,,3295 3303
+train,ep126,L4,withdrawal,2702,1,0,0,0,0,0,0,,
+train,ep126,L4,over_gauze,2822,1,4,0,0,0,4,2,,2807 2815
+train,ep126,L4,stand_release,3311,1,0,0,0,0,0,2,,3295 3303
+train,ep126,L16,withdrawal,2702,1,0,0,0,0,0,0,,
+train,ep126,L16,over_gauze,2822,1,4,0,0,0,4,2,,2807 2815
+train,ep126,L16,stand_release,3311,1,0,0,0,0,0,2,,3295 3303
+train,ep126,D32,withdrawal,2702,1,0,0,0,0,0,0,,
+train,ep126,D32,over_gauze,2822,1,4,4,2,2,4,2,2823 2831 2839 2847,2807 2815
+train,ep126,D32,stand_release,3311,1,0,0,0,0,0,2,,3295 3303
+train,ep126,F4d3,withdrawal,2702,1,0,0,0,0,0,0,,
+train,ep126,F4d3,over_gauze,2822,1,2,1,1,0,4,2,2831,2807 2815
+train,ep126,F4d3,stand_release,3311,1,0,0,0,0,0,2,,3295 3303
+train,ep126,F4d6,withdrawal,2702,1,0,0,0,0,0,0,,
+train,ep126,F4d6,over_gauze,2822,1,3,0,0,0,4,2,,2807 2815
+train,ep126,F4d6,stand_release,3311,1,0,0,0,0,0,2,,3295 3303
+train,ep098,R4,withdrawal,2762,1,0,0,0,0,0,0,,
+train,ep098,R4,over_gauze,2870,1,1,0,0,0,4,2,,2855 2863
+train,ep098,R4,stand_release,3340,1,0,0,0,0,0,2,,3327 3335
+train,ep098,L4,withdrawal,2762,1,0,0,0,0,0,0,,
+train,ep098,L4,over_gauze,2870,1,4,0,0,0,4,2,,2855 2863
+train,ep098,L4,stand_release,3340,1,0,0,0,0,0,2,,3327 3335
+train,ep098,L16,withdrawal,2762,1,0,0,0,0,0,0,,
+train,ep098,L16,over_gauze,2870,1,4,0,0,0,4,2,,2855 2863
+train,ep098,L16,stand_release,3340,1,0,0,0,0,0,2,,3327 3335
+train,ep098,D32,withdrawal,2762,1,0,0,0,0,0,0,,
+train,ep098,D32,over_gauze,2870,1,4,4,2,2,4,2,2871 2879 2887 2895,2855 2863
+train,ep098,D32,stand_release,3340,1,0,0,0,0,0,2,,3327 3335
+train,ep098,F4d3,withdrawal,2762,1,0,0,0,0,0,0,,
+train,ep098,F4d3,over_gauze,2870,1,2,1,1,0,4,2,2879,2855 2863
+train,ep098,F4d3,stand_release,3340,1,0,0,0,0,0,2,,3327 3335
+train,ep098,F4d6,withdrawal,2762,1,0,0,0,0,0,0,,
+train,ep098,F4d6,over_gauze,2870,1,3,0,0,0,4,2,,2855 2863
+train,ep098,F4d6,stand_release,3340,1,0,0,0,0,0,2,,3327 3335
+train,ep080,R4,withdrawal,2922,1,0,0,0,0,0,0,,
+train,ep080,R4,over_gauze,3098,1,1,0,0,0,4,2,,3087 3095
+train,ep080,R4,stand_release,3727,1,0,0,0,0,0,2,,3711 3719
+train,ep080,L4,withdrawal,2922,1,0,0,0,0,0,0,,
+train,ep080,L4,over_gauze,3098,1,4,0,0,0,4,2,,3087 3095
+train,ep080,L4,stand_release,3727,1,0,0,0,0,0,2,,3711 3719
+train,ep080,L16,withdrawal,2922,1,0,0,0,0,0,0,,
+train,ep080,L16,over_gauze,3098,1,4,0,0,0,4,2,,3087 3095
+train,ep080,L16,stand_release,3727,1,0,0,0,0,0,2,,3711 3719
+train,ep080,D32,withdrawal,2922,1,0,0,0,0,0,0,,
+train,ep080,D32,over_gauze,3098,1,4,4,2,2,4,2,3103 3111 3119 3127,3087 3095
+train,ep080,D32,stand_release,3727,1,0,0,0,0,0,2,,3711 3719
+train,ep080,F4d3,withdrawal,2922,1,0,0,0,0,0,0,,
+train,ep080,F4d3,over_gauze,3098,1,1,0,0,0,4,2,,3087 3095
+train,ep080,F4d3,stand_release,3727,1,0,0,0,0,0,2,,3711 3719
+train,ep080,F4d6,withdrawal,2922,1,0,0,0,0,0,0,,
+train,ep080,F4d6,over_gauze,3098,1,2,0,0,0,4,2,,3087 3095
+train,ep080,F4d6,stand_release,3727,1,0,0,0,0,0,2,,3711 3719
+train,ep123,R4,withdrawal,2111,1,0,0,0,0,0,0,,
+train,ep123,R4,over_gauze,2195,1,1,1,1,0,4,2,2199,2183 2191
+train,ep123,R4,stand_release,2526,1,0,0,0,0,0,2,,2511 2519
+train,ep123,L4,withdrawal,2111,1,0,0,0,0,0,0,,
+train,ep123,L4,over_gauze,2195,1,4,1,1,0,4,2,2215,2183 2191
+train,ep123,L4,stand_release,2526,1,0,0,0,0,0,2,,2511 2519
+train,ep123,L16,withdrawal,2111,1,0,0,0,0,0,0,,
+train,ep123,L16,over_gauze,2195,1,4,4,2,2,4,2,2199 2207 2215 2223,2183 2191
+train,ep123,L16,stand_release,2526,1,0,0,0,0,0,2,,2511 2519
+train,ep123,D32,withdrawal,2111,1,0,0,0,0,0,0,,
+train,ep123,D32,over_gauze,2195,1,4,4,2,2,4,2,2199 2207 2215 2223,2183 2191
+train,ep123,D32,stand_release,2526,1,0,0,0,0,0,2,,2511 2519
+train,ep123,F4d3,withdrawal,2111,1,0,0,0,0,0,0,,
+train,ep123,F4d3,over_gauze,2195,1,1,0,0,0,4,2,,2183 2191
+train,ep123,F4d3,stand_release,2526,1,0,0,0,0,0,2,,2511 2519
+train,ep123,F4d6,withdrawal,2111,1,0,0,0,0,0,0,,
+train,ep123,F4d6,over_gauze,2195,1,2,1,1,0,4,2,2207,2183 2191
+train,ep123,F4d6,stand_release,2526,1,0,0,0,0,0,2,,2511 2519
+train,ep147,R4,withdrawal,2814,1,0,0,0,0,0,0,,
+train,ep147,R4,over_gauze,2930,1,1,0,0,0,4,2,,2919 2927
+train,ep147,R4,stand_release,3369,1,0,0,0,0,0,1,,3359
+train,ep147,L4,withdrawal,2814,1,0,0,0,0,0,0,,
+train,ep147,L4,over_gauze,2930,1,4,0,0,0,4,2,,2919 2927
+train,ep147,L4,stand_release,3369,1,0,0,0,0,0,1,,3359
+train,ep147,L16,withdrawal,2814,1,0,0,0,0,0,0,,
+train,ep147,L16,over_gauze,2930,1,4,0,0,0,4,2,,2919 2927
+train,ep147,L16,stand_release,3369,1,0,0,0,0,0,1,,3359
+train,ep147,D32,withdrawal,2814,1,0,0,0,0,0,0,,
+train,ep147,D32,over_gauze,2930,1,4,4,2,2,4,2,2935 2943 2951 2959,2919 2927
+train,ep147,D32,stand_release,3369,1,0,0,0,0,0,1,,3359
+train,ep147,F4d3,withdrawal,2814,1,0,0,0,0,0,0,,
+train,ep147,F4d3,over_gauze,2930,1,1,0,0,0,4,2,,2919 2927
+train,ep147,F4d3,stand_release,3369,1,0,0,0,0,0,1,,3359
+train,ep147,F4d6,withdrawal,2814,1,0,0,0,0,0,0,,
+train,ep147,F4d6,over_gauze,2930,1,2,0,0,0,4,2,,2919 2927
+train,ep147,F4d6,stand_release,3369,1,0,0,0,0,0,1,,3359
+train,ep042,R4,withdrawal,3966,1,0,0,0,0,0,0,,
+train,ep042,R4,over_gauze,4164,1,1,0,0,0,4,2,,4151 4159
+train,ep042,R4,stand_release,4744,1,0,0,0,0,0,1,,4735
+train,ep042,L4,withdrawal,3966,1,0,0,0,0,0,0,,
+train,ep042,L4,over_gauze,4164,1,4,0,0,0,4,2,,4151 4159
+train,ep042,L4,stand_release,4744,1,0,0,0,0,0,1,,4735
+train,ep042,L16,withdrawal,3966,1,0,0,0,0,0,0,,
+train,ep042,L16,over_gauze,4164,1,4,0,0,0,4,2,,4151 4159
+train,ep042,L16,stand_release,4744,1,0,0,0,0,0,1,,4735
+train,ep042,D32,withdrawal,3966,1,0,0,0,0,0,0,,
+train,ep042,D32,over_gauze,4164,1,4,4,2,2,4,2,4167 4175 4183 4191,4151 4159
+train,ep042,D32,stand_release,4744,1,0,0,0,0,0,1,,4735
+train,ep042,F4d3,withdrawal,3966,1,0,0,0,0,0,0,,
+train,ep042,F4d3,over_gauze,4164,1,1,1,0,1,4,2,4167,4151 4159
+train,ep042,F4d3,stand_release,4744,1,0,0,0,0,0,1,,4735
+train,ep042,F4d6,withdrawal,3966,1,0,0,0,0,0,0,,
+train,ep042,F4d6,over_gauze,4164,1,2,0,0,0,4,2,,4151 4159
+train,ep042,F4d6,stand_release,4744,1,0,0,0,0,0,1,,4735
+train,ep189,R4,withdrawal,2343,1,0,0,0,0,0,0,,
+train,ep189,R4,over_gauze,2514,1,1,0,0,0,4,2,,2503 2511
+train,ep189,R4,stand_release,3035,1,0,0,0,0,0,1,,3023
+train,ep189,L4,withdrawal,2343,1,0,0,0,0,0,0,,
+train,ep189,L4,over_gauze,2514,1,4,0,0,0,4,2,,2503 2511
+train,ep189,L4,stand_release,3035,1,0,0,0,0,0,1,,3023
+train,ep189,L16,withdrawal,2343,1,0,0,0,0,0,0,,
+train,ep189,L16,over_gauze,2514,1,4,0,0,0,4,2,,2503 2511
+train,ep189,L16,stand_release,3035,1,0,0,0,0,0,1,,3023
+train,ep189,D32,withdrawal,2343,1,0,0,0,0,0,0,,
+train,ep189,D32,over_gauze,2514,1,4,4,2,2,4,2,2519 2527 2535 2543,2503 2511
+train,ep189,D32,stand_release,3035,1,0,0,0,0,0,1,,3023
+train,ep189,F4d3,withdrawal,2343,1,0,0,0,0,0,0,,
+train,ep189,F4d3,over_gauze,2514,1,1,0,0,0,4,2,,2503 2511
+train,ep189,F4d3,stand_release,3035,1,0,0,0,0,0,1,,3023
+train,ep189,F4d6,withdrawal,2343,1,0,0,0,0,0,0,,
+train,ep189,F4d6,over_gauze,2514,1,2,0,0,0,4,2,,2503 2511
+train,ep189,F4d6,stand_release,3035,1,0,0,0,0,0,1,,3023
+train,ep142,R4,withdrawal,2358,1,0,0,0,0,0,0,,
+train,ep142,R4,over_gauze,2429,1,1,1,0,1,4,2,2431,2415 2423
+train,ep142,R4,stand_release,2866,1,0,0,0,0,0,1,,2855
+train,ep142,L4,withdrawal,2358,1,0,0,0,0,0,0,,
+train,ep142,L4,over_gauze,2429,1,4,1,0,1,4,2,2439,2415 2423
+train,ep142,L4,stand_release,2866,1,0,0,0,0,0,1,,2855
+train,ep142,L16,withdrawal,2358,1,0,0,0,0,0,0,,
+train,ep142,L16,over_gauze,2429,1,4,4,2,2,4,2,2431 2439 2447 2455,2415 2423
+train,ep142,L16,stand_release,2866,1,0,0,0,0,0,1,,2855
+train,ep142,D32,withdrawal,2358,1,0,0,0,0,0,0,,
+train,ep142,D32,over_gauze,2429,1,4,4,2,2,4,2,2431 2439 2447 2455,2415 2423
+train,ep142,D32,stand_release,2866,1,0,0,0,0,0,1,,2855
+train,ep142,F4d3,withdrawal,2358,1,0,0,0,0,0,0,,
+train,ep142,F4d3,over_gauze,2429,1,1,0,0,0,4,2,,2415 2423
+train,ep142,F4d3,stand_release,2866,1,0,0,0,0,0,1,,2855
+train,ep142,F4d6,withdrawal,2358,1,0,0,0,0,0,0,,
+train,ep142,F4d6,over_gauze,2429,1,3,1,1,0,4,2,2447,2415 2423
+train,ep142,F4d6,stand_release,2866,1,0,0,0,0,0,1,,2855
+train,ep084,R4,withdrawal,2805,1,0,0,0,0,0,0,,
+train,ep084,R4,over_gauze,2918,1,1,0,0,0,4,2,,2903 2911
+train,ep084,R4,stand_release,3479,1,0,0,0,0,0,2,,3463 3471
+train,ep084,L4,withdrawal,2805,1,0,0,0,0,0,0,,
+train,ep084,L4,over_gauze,2918,1,4,0,0,0,4,2,,2903 2911
+train,ep084,L4,stand_release,3479,1,0,0,0,0,0,2,,3463 3471
+train,ep084,L16,withdrawal,2805,1,0,0,0,0,0,0,,
+train,ep084,L16,over_gauze,2918,1,4,0,0,0,4,2,,2903 2911
+train,ep084,L16,stand_release,3479,1,0,0,0,0,0,2,,3463 3471
+train,ep084,D32,withdrawal,2805,1,0,0,0,0,0,0,,
+train,ep084,D32,over_gauze,2918,1,4,4,2,2,4,2,2919 2927 2935 2943,2903 2911
+train,ep084,D32,stand_release,3479,1,0,0,0,0,0,2,,3463 3471
+train,ep084,F4d3,withdrawal,2805,1,0,0,0,0,0,0,,
+train,ep084,F4d3,over_gauze,2918,1,2,1,1,0,4,2,2927,2903 2911
+train,ep084,F4d3,stand_release,3479,1,0,0,0,0,0,2,,3463 3471
+train,ep084,F4d6,withdrawal,2805,1,0,0,0,0,0,0,,
+train,ep084,F4d6,over_gauze,2918,1,3,0,0,0,4,2,,2903 2911
+train,ep084,F4d6,stand_release,3479,1,0,0,0,0,0,2,,3463 3471
+train,ep053,R4,withdrawal,2935,1,0,0,0,0,0,0,,
+train,ep053,R4,over_gauze,3114,1,1,0,0,0,4,2,,3103 3111
+train,ep053,R4,stand_release,4487,1,0,0,0,0,0,2,,4471 4479
+train,ep053,L4,withdrawal,2935,1,0,0,0,0,0,0,,
+train,ep053,L4,over_gauze,3114,1,4,0,0,0,4,2,,3103 3111
+train,ep053,L4,stand_release,4487,1,0,0,0,0,0,2,,4471 4479
+train,ep053,L16,withdrawal,2935,1,0,0,0,0,0,0,,
+train,ep053,L16,over_gauze,3114,1,4,0,0,0,4,2,,3103 3111
+train,ep053,L16,stand_release,4487,1,0,0,0,0,0,2,,4471 4479
+train,ep053,D32,withdrawal,2935,1,0,0,0,0,0,0,,
+train,ep053,D32,over_gauze,3114,1,4,4,2,2,4,2,3119 3127 3135 3143,3103 3111
+train,ep053,D32,stand_release,4487,1,0,0,0,0,0,2,,4471 4479
+train,ep053,F4d3,withdrawal,2935,1,0,0,0,0,0,0,,
+train,ep053,F4d3,over_gauze,3114,1,1,0,0,0,4,2,,3103 3111
+train,ep053,F4d3,stand_release,4487,1,0,0,0,0,0,2,,4471 4479
+train,ep053,F4d6,withdrawal,2935,1,0,0,0,0,0,0,,
+train,ep053,F4d6,over_gauze,3114,1,2,0,0,0,4,2,,3103 3111
+train,ep053,F4d6,stand_release,4487,1,0,0,0,0,0,2,,4471 4479
+train,ep116,R4,withdrawal,2756,1,0,0,0,0,0,0,,
+train,ep116,R4,over_gauze,2865,1,1,1,1,0,4,2,2871,2855 2863
+train,ep116,R4,stand_release,3408,1,0,0,0,0,0,1,,3399
+train,ep116,L4,withdrawal,2756,1,0,0,0,0,0,0,,
+train,ep116,L4,over_gauze,2865,1,4,1,1,0,4,2,2895,2855 2863
+train,ep116,L4,stand_release,3408,1,0,0,0,0,0,1,,3399
+train,ep116,L16,withdrawal,2756,1,0,0,0,0,0,0,,
+train,ep116,L16,over_gauze,2865,1,4,4,2,2,4,2,2871 2879 2887 2895,2855 2863
+train,ep116,L16,stand_release,3408,1,0,0,0,0,0,1,,3399
+train,ep116,D32,withdrawal,2756,1,0,0,0,0,0,0,,
+train,ep116,D32,over_gauze,2865,1,4,4,2,2,4,2,2871 2879 2887 2895,2855 2863
+train,ep116,D32,stand_release,3408,1,0,0,0,0,0,1,,3399
+train,ep116,F4d3,withdrawal,2756,1,0,0,0,0,0,0,,
+train,ep116,F4d3,over_gauze,2865,1,1,1,1,0,4,2,2871,2855 2863
+train,ep116,F4d3,stand_release,3408,1,0,0,0,0,0,1,,3399
+train,ep116,F4d6,withdrawal,2756,1,0,0,0,0,0,0,,
+train,ep116,F4d6,over_gauze,2865,1,2,1,0,1,4,2,2871,2855 2863
+train,ep116,F4d6,stand_release,3408,1,0,0,0,0,0,1,,3399
+train,ep050,R4,withdrawal,3354,1,0,0,0,0,0,0,,
+train,ep050,R4,over_gauze,3556,1,1,0,0,0,4,2,,3543 3551
+train,ep050,R4,stand_release,4282,1,0,0,0,0,0,1,,4271
+train,ep050,L4,withdrawal,3354,1,0,0,0,0,0,0,,
+train,ep050,L4,over_gauze,3556,1,4,0,0,0,4,2,,3543 3551
+train,ep050,L4,stand_release,4282,1,0,0,0,0,0,1,,4271
+train,ep050,L16,withdrawal,3354,1,0,0,0,0,0,0,,
+train,ep050,L16,over_gauze,3556,1,4,0,0,0,4,2,,3543 3551
+train,ep050,L16,stand_release,4282,1,0,0,0,0,0,1,,4271
+train,ep050,D32,withdrawal,3354,1,0,0,0,0,0,0,,
+train,ep050,D32,over_gauze,3556,1,4,4,2,2,4,2,3559 3567 3575 3583,3543 3551
+train,ep050,D32,stand_release,4282,1,0,0,0,0,0,1,,4271
+train,ep050,F4d3,withdrawal,3354,1,0,0,0,0,0,0,,
+train,ep050,F4d3,over_gauze,3556,1,1,1,0,1,4,2,3559,3543 3551
+train,ep050,F4d3,stand_release,4282,1,0,0,0,0,0,1,,4271
+train,ep050,F4d6,withdrawal,3354,1,0,0,0,0,0,0,,
+train,ep050,F4d6,over_gauze,3556,1,2,0,0,0,4,2,,3543 3551
+train,ep050,F4d6,stand_release,4282,1,0,0,0,0,0,1,,4271
+train,ep110,R4,withdrawal,2995,1,0,0,0,0,0,0,,
+train,ep110,R4,over_gauze,3103,1,1,1,0,1,4,2,3103,3087 3095
+train,ep110,R4,stand_release,3494,1,0,0,0,0,0,2,,3479 3487
+train,ep110,L4,withdrawal,2995,1,0,0,0,0,0,0,,
+train,ep110,L4,over_gauze,3103,1,4,1,0,1,4,2,3103,3087 3095
+train,ep110,L4,stand_release,3494,1,0,0,0,0,0,2,,3479 3487
+train,ep110,L16,withdrawal,2995,1,0,0,0,0,0,0,,
+train,ep110,L16,over_gauze,3103,1,4,4,2,2,4,2,3103 3111 3119 3127,3087 3095
+train,ep110,L16,stand_release,3494,1,0,0,0,0,0,2,,3479 3487
+train,ep110,D32,withdrawal,2995,1,0,0,0,0,0,0,,
+train,ep110,D32,over_gauze,3103,1,4,4,2,2,4,2,3103 3111 3119 3127,3087 3095
+train,ep110,D32,stand_release,3494,1,0,0,0,0,0,2,,3479 3487
+train,ep110,F4d3,withdrawal,2995,1,0,0,0,0,0,0,,
+train,ep110,F4d3,over_gauze,3103,1,2,1,0,1,4,2,3103,3087 3095
+train,ep110,F4d3,stand_release,3494,1,0,0,0,0,0,2,,3479 3487
+train,ep110,F4d6,withdrawal,2995,1,0,0,0,0,0,0,,
+train,ep110,F4d6,over_gauze,3103,1,3,1,0,1,4,2,3103,3087 3095
+train,ep110,F4d6,stand_release,3494,1,0,0,0,0,0,2,,3479 3487
+train,ep185,R4,withdrawal,1917,1,0,0,0,0,0,0,,
+train,ep185,R4,over_gauze,2059,1,1,1,1,0,4,2,2063,2047 2055
+train,ep185,R4,stand_release,2402,1,0,0,0,0,0,1,,2391
+train,ep185,L4,withdrawal,1917,1,0,0,0,0,0,0,,
+train,ep185,L4,over_gauze,2059,1,4,1,1,0,4,2,2079,2047 2055
+train,ep185,L4,stand_release,2402,1,0,0,0,0,0,1,,2391
+train,ep185,L16,withdrawal,1917,1,0,0,0,0,0,0,,
+train,ep185,L16,over_gauze,2059,1,4,4,2,2,4,2,2063 2071 2079 2087,2047 2055
+train,ep185,L16,stand_release,2402,1,0,0,0,0,0,1,,2391
+train,ep185,D32,withdrawal,1917,1,0,0,0,0,0,0,,
+train,ep185,D32,over_gauze,2059,1,4,4,2,2,4,2,2063 2071 2079 2087,2047 2055
+train,ep185,D32,stand_release,2402,1,0,0,0,0,0,1,,2391
+train,ep185,F4d3,withdrawal,1917,1,0,0,0,0,0,0,,
+train,ep185,F4d3,over_gauze,2059,1,1,0,0,0,4,2,,2047 2055
+train,ep185,F4d3,stand_release,2402,1,0,0,0,0,0,1,,2391
+train,ep185,F4d6,withdrawal,1917,1,0,0,0,0,0,0,,
+train,ep185,F4d6,over_gauze,2059,1,2,1,1,0,4,2,2071,2047 2055
+train,ep185,F4d6,stand_release,2402,1,0,0,0,0,0,1,,2391
+train,ep009,R4,withdrawal,3408,1,0,0,0,0,1,0,,
+train,ep009,R4,over_gauze,3549,1,1,1,0,1,4,2,3551,3535 3543
+train,ep009,R4,stand_release,3910,1,0,0,0,0,0,2,,3895 3903
+train,ep009,L4,withdrawal,3408,1,0,0,0,0,1,0,,
+train,ep009,L4,over_gauze,3549,1,4,1,0,1,4,2,3559,3535 3543
+train,ep009,L4,stand_release,3910,1,0,0,0,0,0,2,,3895 3903
+train,ep009,L16,withdrawal,3408,1,0,0,0,0,1,0,,
+train,ep009,L16,over_gauze,3549,1,4,4,2,2,4,2,3551 3559 3567 3575,3535 3543
+train,ep009,L16,stand_release,3910,1,0,0,0,0,0,2,,3895 3903
+train,ep009,D32,withdrawal,3408,1,1,1,1,0,1,0,3439,
+train,ep009,D32,over_gauze,3549,1,4,4,2,2,4,2,3551 3559 3567 3575,3535 3543
+train,ep009,D32,stand_release,3910,1,0,0,0,0,0,2,,3895 3903
+train,ep009,F4d3,withdrawal,3408,1,0,0,0,0,1,0,,
+train,ep009,F4d3,over_gauze,3549,1,1,0,0,0,4,2,,3535 3543
+train,ep009,F4d3,stand_release,3910,1,0,0,0,0,0,2,,3895 3903
+train,ep009,F4d6,withdrawal,3408,1,0,0,0,0,1,0,,
+train,ep009,F4d6,over_gauze,3549,1,3,1,1,0,4,2,3567,3535 3543
+train,ep009,F4d6,stand_release,3910,1,0,0,0,0,0,2,,3895 3903
+train,ep028,R4,withdrawal,2801,1,0,0,0,0,0,0,,
+train,ep028,R4,over_gauze,3029,1,1,1,0,1,4,2,3031,3015 3023
+train,ep028,R4,stand_release,3914,1,0,0,0,0,0,1,,3903
+train,ep028,L4,withdrawal,2801,1,0,0,0,0,0,0,,
+train,ep028,L4,over_gauze,3029,1,4,1,0,1,4,2,3039,3015 3023
+train,ep028,L4,stand_release,3914,1,0,0,0,0,0,1,,3903
+train,ep028,L16,withdrawal,2801,1,0,0,0,0,0,0,,
+train,ep028,L16,over_gauze,3029,1,4,4,2,2,4,2,3031 3039 3047 3055,3015 3023
+train,ep028,L16,stand_release,3914,1,0,0,0,0,0,1,,3903
+train,ep028,D32,withdrawal,2801,1,0,0,0,0,0,0,,
+train,ep028,D32,over_gauze,3029,1,4,4,2,2,4,2,3031 3039 3047 3055,3015 3023
+train,ep028,D32,stand_release,3914,1,0,0,0,0,0,1,,3903
+train,ep028,F4d3,withdrawal,2801,1,0,0,0,0,0,0,,
+train,ep028,F4d3,over_gauze,3029,1,1,0,0,0,4,2,,3015 3023
+train,ep028,F4d3,stand_release,3914,1,0,0,0,0,0,1,,3903
+train,ep028,F4d6,withdrawal,2801,1,0,0,0,0,0,0,,
+train,ep028,F4d6,over_gauze,3029,1,3,1,1,0,4,2,3047,3015 3023
+train,ep028,F4d6,stand_release,3914,1,0,0,0,0,0,1,,3903
+train,ep206,R4,withdrawal,2285,1,0,0,0,0,0,0,,
+train,ep206,R4,over_gauze,2451,1,1,1,1,0,4,2,2455,2439 2447
+train,ep206,R4,stand_release,2950,1,0,0,0,0,0,2,,2935 2943
+train,ep206,L4,withdrawal,2285,1,0,0,0,0,0,0,,
+train,ep206,L4,over_gauze,2451,1,4,1,1,0,4,2,2471,2439 2447
+train,ep206,L4,stand_release,2950,1,0,0,0,0,0,2,,2935 2943
+train,ep206,L16,withdrawal,2285,1,0,0,0,0,0,0,,
+train,ep206,L16,over_gauze,2451,1,4,4,2,2,4,2,2455 2463 2471 2479,2439 2447
+train,ep206,L16,stand_release,2950,1,0,0,0,0,0,2,,2935 2943
+train,ep206,D32,withdrawal,2285,1,0,0,0,0,0,0,,
+train,ep206,D32,over_gauze,2451,1,4,4,2,2,4,2,2455 2463 2471 2479,2439 2447
+train,ep206,D32,stand_release,2950,1,0,0,0,0,0,2,,2935 2943
+train,ep206,F4d3,withdrawal,2285,1,0,0,0,0,0,0,,
+train,ep206,F4d3,over_gauze,2451,1,1,0,0,0,4,2,,2439 2447
+train,ep206,F4d3,stand_release,2950,1,0,0,0,0,0,2,,2935 2943
+train,ep206,F4d6,withdrawal,2285,1,0,0,0,0,0,0,,
+train,ep206,F4d6,over_gauze,2451,1,2,1,1,0,4,2,2463,2439 2447
+train,ep206,F4d6,stand_release,2950,1,0,0,0,0,0,2,,2935 2943
+train,ep087,R4,withdrawal,2172,1,0,0,0,0,0,0,,
+train,ep087,R4,over_gauze,2266,1,1,0,0,0,4,2,,2255 2263
+train,ep087,R4,stand_release,2659,1,0,0,0,0,0,1,,2647
+train,ep087,L4,withdrawal,2172,1,0,0,0,0,0,0,,
+train,ep087,L4,over_gauze,2266,1,4,0,0,0,4,2,,2255 2263
+train,ep087,L4,stand_release,2659,1,0,0,0,0,0,1,,2647
+train,ep087,L16,withdrawal,2172,1,0,0,0,0,0,0,,
+train,ep087,L16,over_gauze,2266,1,4,0,0,0,4,2,,2255 2263
+train,ep087,L16,stand_release,2659,1,0,0,0,0,0,1,,2647
+train,ep087,D32,withdrawal,2172,1,0,0,0,0,0,0,,
+train,ep087,D32,over_gauze,2266,1,4,4,2,2,4,2,2271 2279 2287 2295,2255 2263
+train,ep087,D32,stand_release,2659,1,0,0,0,0,0,1,,2647
+train,ep087,F4d3,withdrawal,2172,1,0,0,0,0,0,0,,
+train,ep087,F4d3,over_gauze,2266,1,1,0,0,0,4,2,,2255 2263
+train,ep087,F4d3,stand_release,2659,1,0,0,0,0,0,1,,2647
+train,ep087,F4d6,withdrawal,2172,1,0,0,0,0,0,0,,
+train,ep087,F4d6,over_gauze,2266,1,2,0,0,0,4,2,,2255 2263
+train,ep087,F4d6,stand_release,2659,1,0,0,0,0,0,1,,2647
+train,ep018,R4,withdrawal,3334,1,0,0,0,0,0,0,,
+train,ep018,R4,over_gauze,3486,1,1,0,0,0,4,2,,3471 3479
+train,ep018,R4,stand_release,4064,1,0,0,0,0,0,1,,4055
+train,ep018,L4,withdrawal,3334,1,0,0,0,0,0,0,,
+train,ep018,L4,over_gauze,3486,1,4,0,0,0,4,2,,3471 3479
+train,ep018,L4,stand_release,4064,1,0,0,0,0,0,1,,4055
+train,ep018,L16,withdrawal,3334,1,0,0,0,0,0,0,,
+train,ep018,L16,over_gauze,3486,1,4,0,0,0,4,2,,3471 3479
+train,ep018,L16,stand_release,4064,1,0,0,0,0,0,1,,4055
+train,ep018,D32,withdrawal,3334,1,0,0,0,0,0,0,,
+train,ep018,D32,over_gauze,3486,1,4,4,2,2,4,2,3487 3495 3503 3511,3471 3479
+train,ep018,D32,stand_release,4064,1,0,0,0,0,0,1,,4055
+train,ep018,F4d3,withdrawal,3334,1,0,0,0,0,0,0,,
+train,ep018,F4d3,over_gauze,3486,1,2,1,1,0,4,2,3495,3471 3479
+train,ep018,F4d3,stand_release,4064,1,0,0,0,0,0,1,,4055
+train,ep018,F4d6,withdrawal,3334,1,0,0,0,0,0,0,,
+train,ep018,F4d6,over_gauze,3486,1,3,0,0,0,4,2,,3471 3479
+train,ep018,F4d6,stand_release,4064,1,0,0,0,0,0,1,,4055
+train,ep209,R4,withdrawal,2363,1,0,0,0,0,0,0,,
+train,ep209,R4,over_gauze,2442,1,1,0,0,0,4,2,,2431 2439
+train,ep209,R4,stand_release,2891,1,0,0,0,0,0,1,,2879
+train,ep209,L4,withdrawal,2363,1,0,0,0,0,0,0,,
+train,ep209,L4,over_gauze,2442,1,4,0,0,0,4,2,,2431 2439
+train,ep209,L4,stand_release,2891,1,0,0,0,0,0,1,,2879
+train,ep209,L16,withdrawal,2363,1,0,0,0,0,0,0,,
+train,ep209,L16,over_gauze,2442,1,4,0,0,0,4,2,,2431 2439
+train,ep209,L16,stand_release,2891,1,0,0,0,0,0,1,,2879
+train,ep209,D32,withdrawal,2363,1,0,0,0,0,0,0,,
+train,ep209,D32,over_gauze,2442,1,4,4,2,2,4,2,2447 2455 2463 2471,2431 2439
+train,ep209,D32,stand_release,2891,1,0,0,0,0,0,1,,2879
+train,ep209,F4d3,withdrawal,2363,1,0,0,0,0,0,0,,
+train,ep209,F4d3,over_gauze,2442,1,1,0,0,0,4,2,,2431 2439
+train,ep209,F4d3,stand_release,2891,1,0,0,0,0,0,1,,2879
+train,ep209,F4d6,withdrawal,2363,1,0,0,0,0,0,0,,
+train,ep209,F4d6,over_gauze,2442,1,2,0,0,0,4,2,,2431 2439
+train,ep209,F4d6,stand_release,2891,1,0,0,0,0,0,1,,2879
+train,ep141,R4,withdrawal,2393,1,0,0,0,0,0,0,,
+train,ep141,R4,over_gauze,2524,1,1,0,0,0,4,2,,2511 2519
+train,ep141,R4,stand_release,2957,1,0,0,0,0,0,2,,2943 2951
+train,ep141,L4,withdrawal,2393,1,0,0,0,0,0,0,,
+train,ep141,L4,over_gauze,2524,1,4,0,0,0,4,2,,2511 2519
+train,ep141,L4,stand_release,2957,1,0,0,0,0,0,2,,2943 2951
+train,ep141,L16,withdrawal,2393,1,0,0,0,0,0,0,,
+train,ep141,L16,over_gauze,2524,1,4,0,0,0,4,2,,2511 2519
+train,ep141,L16,stand_release,2957,1,0,0,0,0,0,2,,2943 2951
+train,ep141,D32,withdrawal,2393,1,0,0,0,0,0,0,,
+train,ep141,D32,over_gauze,2524,1,4,4,2,2,4,2,2527 2535 2543 2551,2511 2519
+train,ep141,D32,stand_release,2957,1,0,0,0,0,0,2,,2943 2951
+train,ep141,F4d3,withdrawal,2393,1,0,0,0,0,0,0,,
+train,ep141,F4d3,over_gauze,2524,1,1,1,0,1,4,2,2527,2511 2519
+train,ep141,F4d3,stand_release,2957,1,0,0,0,0,0,2,,2943 2951
+train,ep141,F4d6,withdrawal,2393,1,0,0,0,0,0,0,,
+train,ep141,F4d6,over_gauze,2524,1,2,0,0,0,4,2,,2511 2519
+train,ep141,F4d6,stand_release,2957,1,0,0,0,0,0,2,,2943 2951
+train,ep152,R4,withdrawal,2258,1,0,0,0,0,0,0,,
+train,ep152,R4,over_gauze,2430,1,1,0,0,0,4,2,,2415 2423
+train,ep152,R4,stand_release,2859,1,0,0,0,0,0,1,,2847
+train,ep152,L4,withdrawal,2258,1,0,0,0,0,0,0,,
+train,ep152,L4,over_gauze,2430,1,4,0,0,0,4,2,,2415 2423
+train,ep152,L4,stand_release,2859,1,0,0,0,0,0,1,,2847
+train,ep152,L16,withdrawal,2258,1,0,0,0,0,0,0,,
+train,ep152,L16,over_gauze,2430,1,4,0,0,0,4,2,,2415 2423
+train,ep152,L16,stand_release,2859,1,0,0,0,0,0,1,,2847
+train,ep152,D32,withdrawal,2258,1,0,0,0,0,0,0,,
+train,ep152,D32,over_gauze,2430,1,4,4,2,2,4,2,2431 2439 2447 2455,2415 2423
+train,ep152,D32,stand_release,2859,1,0,0,0,0,0,1,,2847
+train,ep152,F4d3,withdrawal,2258,1,0,0,0,0,0,0,,
+train,ep152,F4d3,over_gauze,2430,1,2,1,1,0,4,2,2439,2415 2423
+train,ep152,F4d3,stand_release,2859,1,0,0,0,0,0,1,,2847
+train,ep152,F4d6,withdrawal,2258,1,0,0,0,0,0,0,,
+train,ep152,F4d6,over_gauze,2430,1,3,0,0,0,4,2,,2415 2423
+train,ep152,F4d6,stand_release,2859,1,0,0,0,0,0,1,,2847
+train,ep106,R4,withdrawal,2946,1,0,0,0,0,0,0,,
+train,ep106,R4,over_gauze,3061,1,1,1,0,1,4,2,3063,3047 3055
+train,ep106,R4,stand_release,3408,1,0,0,0,0,0,1,,3399
+train,ep106,L4,withdrawal,2946,1,0,0,0,0,0,0,,
+train,ep106,L4,over_gauze,3061,1,4,1,0,1,4,2,3071,3047 3055
+train,ep106,L4,stand_release,3408,1,0,0,0,0,0,1,,3399
+train,ep106,L16,withdrawal,2946,1,0,0,0,0,0,0,,
+train,ep106,L16,over_gauze,3061,1,4,4,2,2,4,2,3063 3071 3079 3087,3047 3055
+train,ep106,L16,stand_release,3408,1,0,0,0,0,0,1,,3399
+train,ep106,D32,withdrawal,2946,1,0,0,0,0,0,0,,
+train,ep106,D32,over_gauze,3061,1,4,4,2,2,4,2,3063 3071 3079 3087,3047 3055
+train,ep106,D32,stand_release,3408,1,0,0,0,0,0,1,,3399
+train,ep106,F4d3,withdrawal,2946,1,0,0,0,0,0,0,,
+train,ep106,F4d3,over_gauze,3061,1,1,0,0,0,4,2,,3047 3055
+train,ep106,F4d3,stand_release,3408,1,0,0,0,0,0,1,,3399
+train,ep106,F4d6,withdrawal,2946,1,0,0,0,0,0,0,,
+train,ep106,F4d6,over_gauze,3061,1,3,1,1,0,4,2,3079,3047 3055
+train,ep106,F4d6,stand_release,3408,1,0,0,0,0,0,1,,3399
+train,ep016,R4,withdrawal,3764,1,0,0,0,0,0,0,,
+train,ep016,R4,over_gauze,3978,1,1,0,0,0,4,2,,3967 3975
+train,ep016,R4,stand_release,4529,1,0,0,0,0,0,1,,4519
+train,ep016,L4,withdrawal,3764,1,0,0,0,0,0,0,,
+train,ep016,L4,over_gauze,3978,1,4,0,0,0,4,2,,3967 3975
+train,ep016,L4,stand_release,4529,1,0,0,0,0,0,1,,4519
+train,ep016,L16,withdrawal,3764,1,0,0,0,0,0,0,,
+train,ep016,L16,over_gauze,3978,1,4,0,0,0,4,2,,3967 3975
+train,ep016,L16,stand_release,4529,1,0,0,0,0,0,1,,4519
+train,ep016,D32,withdrawal,3764,1,0,0,0,0,0,0,,
+train,ep016,D32,over_gauze,3978,1,4,4,2,2,4,2,3983 3991 3999 4007,3967 3975
+train,ep016,D32,stand_release,4529,1,0,0,0,0,0,1,,4519
+train,ep016,F4d3,withdrawal,3764,1,0,0,0,0,0,0,,
+train,ep016,F4d3,over_gauze,3978,1,1,0,0,0,4,2,,3967 3975
+train,ep016,F4d3,stand_release,4529,1,0,0,0,0,0,1,,4519
+train,ep016,F4d6,withdrawal,3764,1,0,0,0,0,0,0,,
+train,ep016,F4d6,over_gauze,3978,1,2,0,0,0,4,2,,3967 3975
+train,ep016,F4d6,stand_release,4529,1,0,0,0,0,0,1,,4519
+train,ep047,R4,withdrawal,2984,1,0,0,0,0,1,0,,
+train,ep047,R4,over_gauze,3197,1,1,1,0,1,4,2,3199,3183 3191
+train,ep047,R4,stand_release,3800,1,0,0,0,0,0,1,,3791
+train,ep047,L4,withdrawal,2984,1,0,0,0,0,1,0,,
+train,ep047,L4,over_gauze,3197,1,4,1,0,1,4,2,3207,3183 3191
+train,ep047,L4,stand_release,3800,1,0,0,0,0,0,1,,3791
+train,ep047,L16,withdrawal,2984,1,0,0,0,0,1,0,,
+train,ep047,L16,over_gauze,3197,1,4,4,2,2,4,2,3199 3207 3215 3223,3183 3191
+train,ep047,L16,stand_release,3800,1,0,0,0,0,0,1,,3791
+train,ep047,D32,withdrawal,2984,1,1,1,1,0,1,0,3015,
+train,ep047,D32,over_gauze,3197,1,4,4,2,2,4,2,3199 3207 3215 3223,3183 3191
+train,ep047,D32,stand_release,3800,1,0,0,0,0,0,1,,3791
+train,ep047,F4d3,withdrawal,2984,1,0,0,0,0,1,0,,
+train,ep047,F4d3,over_gauze,3197,1,1,0,0,0,4,2,,3183 3191
+train,ep047,F4d3,stand_release,3800,1,0,0,0,0,0,1,,3791
+train,ep047,F4d6,withdrawal,2984,1,0,0,0,0,1,0,,
+train,ep047,F4d6,over_gauze,3197,1,3,1,1,0,4,2,3215,3183 3191
+train,ep047,F4d6,stand_release,3800,1,0,0,0,0,0,1,,3791
+train,ep043,R4,withdrawal,3191,1,0,0,0,0,0,0,,
+train,ep043,R4,over_gauze,3377,1,1,1,1,0,4,2,3383,3367 3375
+train,ep043,R4,stand_release,4287,1,0,0,0,0,0,2,,4271 4279
+train,ep043,L4,withdrawal,3191,1,0,0,0,0,0,0,,
+train,ep043,L4,over_gauze,3377,1,4,1,1,0,4,2,3407,3367 3375
+train,ep043,L4,stand_release,4287,1,0,0,0,0,0,2,,4271 4279
+train,ep043,L16,withdrawal,3191,1,0,0,0,0,0,0,,
+train,ep043,L16,over_gauze,3377,1,4,4,2,2,4,2,3383 3391 3399 3407,3367 3375
+train,ep043,L16,stand_release,4287,1,0,0,0,0,0,2,,4271 4279
+train,ep043,D32,withdrawal,3191,1,0,0,0,0,0,0,,
+train,ep043,D32,over_gauze,3377,1,4,4,2,2,4,2,3383 3391 3399 3407,3367 3375
+train,ep043,D32,stand_release,4287,1,0,0,0,0,0,2,,4271 4279
+train,ep043,F4d3,withdrawal,3191,1,0,0,0,0,0,0,,
+train,ep043,F4d3,over_gauze,3377,1,1,1,1,0,4,2,3383,3367 3375
+train,ep043,F4d3,stand_release,4287,1,0,0,0,0,0,2,,4271 4279
+train,ep043,F4d6,withdrawal,3191,1,0,0,0,0,0,0,,
+train,ep043,F4d6,over_gauze,3377,1,2,1,0,1,4,2,3383,3367 3375
+train,ep043,F4d6,stand_release,4287,1,0,0,0,0,0,2,,4271 4279
+train,ep157,R4,withdrawal,2229,1,0,0,0,0,0,0,,
+train,ep157,R4,over_gauze,2373,1,1,1,0,1,4,2,2375,2359 2367
+train,ep157,R4,stand_release,2772,1,0,0,0,0,0,2,,2759 2767
+train,ep157,L4,withdrawal,2229,1,0,0,0,0,0,0,,
+train,ep157,L4,over_gauze,2373,1,4,1,0,1,4,2,2383,2359 2367
+train,ep157,L4,stand_release,2772,1,0,0,0,0,0,2,,2759 2767
+train,ep157,L16,withdrawal,2229,1,0,0,0,0,0,0,,
+train,ep157,L16,over_gauze,2373,1,4,4,2,2,4,2,2375 2383 2391 2399,2359 2367
+train,ep157,L16,stand_release,2772,1,0,0,0,0,0,2,,2759 2767
+train,ep157,D32,withdrawal,2229,1,0,0,0,0,0,0,,
+train,ep157,D32,over_gauze,2373,1,4,4,2,2,4,2,2375 2383 2391 2399,2359 2367
+train,ep157,D32,stand_release,2772,1,0,0,0,0,0,2,,2759 2767
+train,ep157,F4d3,withdrawal,2229,1,0,0,0,0,0,0,,
+train,ep157,F4d3,over_gauze,2373,1,1,0,0,0,4,2,,2359 2367
+train,ep157,F4d3,stand_release,2772,1,0,0,0,0,0,2,,2759 2767
+train,ep157,F4d6,withdrawal,2229,1,0,0,0,0,0,0,,
+train,ep157,F4d6,over_gauze,2373,1,3,1,1,0,4,2,2391,2359 2367
+train,ep157,F4d6,stand_release,2772,1,0,0,0,0,0,2,,2759 2767
+train,ep008,R4,withdrawal,3582,1,0,0,0,0,0,0,,
+train,ep008,R4,over_gauze,3705,1,1,1,1,0,4,2,3711,3695 3703
+train,ep008,R4,stand_release,4268,1,0,0,0,0,0,2,,4255 4263
+train,ep008,L4,withdrawal,3582,1,0,0,0,0,0,0,,
+train,ep008,L4,over_gauze,3705,1,4,1,1,0,4,2,3735,3695 3703
+train,ep008,L4,stand_release,4268,1,0,0,0,0,0,2,,4255 4263
+train,ep008,L16,withdrawal,3582,1,0,0,0,0,0,0,,
+train,ep008,L16,over_gauze,3705,1,4,4,2,2,4,2,3711 3719 3727 3735,3695 3703
+train,ep008,L16,stand_release,4268,1,0,0,0,0,0,2,,4255 4263
+train,ep008,D32,withdrawal,3582,1,0,0,0,0,0,0,,
+train,ep008,D32,over_gauze,3705,1,4,4,2,2,4,2,3711 3719 3727 3735,3695 3703
+train,ep008,D32,stand_release,4268,1,0,0,0,0,0,2,,4255 4263
+train,ep008,F4d3,withdrawal,3582,1,0,0,0,0,0,0,,
+train,ep008,F4d3,over_gauze,3705,1,1,1,1,0,4,2,3711,3695 3703
+train,ep008,F4d3,stand_release,4268,1,0,0,0,0,0,2,,4255 4263
+train,ep008,F4d6,withdrawal,3582,1,0,0,0,0,0,0,,
+train,ep008,F4d6,over_gauze,3705,1,2,1,0,1,4,2,3711,3695 3703
+train,ep008,F4d6,stand_release,4268,1,0,0,0,0,0,2,,4255 4263
+train,ep151,R4,withdrawal,1937,1,0,0,0,0,0,0,,
+train,ep151,R4,over_gauze,2075,1,1,1,1,0,4,2,2079,2063 2071
+train,ep151,R4,stand_release,2355,1,0,0,0,0,0,1,,2343
+train,ep151,L4,withdrawal,1937,1,0,0,0,0,0,0,,
+train,ep151,L4,over_gauze,2075,1,4,1,1,0,4,2,2095,2063 2071
+train,ep151,L4,stand_release,2355,1,0,0,0,0,0,1,,2343
+train,ep151,L16,withdrawal,1937,1,0,0,0,0,0,0,,
+train,ep151,L16,over_gauze,2075,1,4,4,2,2,4,2,2079 2087 2095 2103,2063 2071
+train,ep151,L16,stand_release,2355,1,0,0,0,0,0,1,,2343
+train,ep151,D32,withdrawal,1937,1,0,0,0,0,0,0,,
+train,ep151,D32,over_gauze,2075,1,4,4,2,2,4,2,2079 2087 2095 2103,2063 2071
+train,ep151,D32,stand_release,2355,1,0,0,0,0,0,1,,2343
+train,ep151,F4d3,withdrawal,1937,1,0,0,0,0,0,0,,
+train,ep151,F4d3,over_gauze,2075,1,1,0,0,0,4,2,,2063 2071
+train,ep151,F4d3,stand_release,2355,1,0,0,0,0,0,1,,2343
+train,ep151,F4d6,withdrawal,1937,1,0,0,0,0,0,0,,
+train,ep151,F4d6,over_gauze,2075,1,2,1,1,0,4,2,2087,2063 2071
+train,ep151,F4d6,stand_release,2355,1,0,0,0,0,0,1,,2343
+train,ep064,R4,withdrawal,2365,1,0,0,0,0,0,0,,
+train,ep064,R4,over_gauze,2519,1,1,1,0,1,4,2,2519,2503 2511
+train,ep064,R4,stand_release,3227,1,0,0,0,0,0,1,,3215
+train,ep064,L4,withdrawal,2365,1,0,0,0,0,0,0,,
+train,ep064,L4,over_gauze,2519,1,4,1,0,1,4,2,2519,2503 2511
+train,ep064,L4,stand_release,3227,1,0,0,0,0,0,1,,3215
+train,ep064,L16,withdrawal,2365,1,0,0,0,0,0,0,,
+train,ep064,L16,over_gauze,2519,1,4,4,2,2,4,2,2519 2527 2535 2543,2503 2511
+train,ep064,L16,stand_release,3227,1,0,0,0,0,0,1,,3215
+train,ep064,D32,withdrawal,2365,1,0,0,0,0,0,0,,
+train,ep064,D32,over_gauze,2519,1,4,4,2,2,4,2,2519 2527 2535 2543,2503 2511
+train,ep064,D32,stand_release,3227,1,0,0,0,0,0,1,,3215
+train,ep064,F4d3,withdrawal,2365,1,0,0,0,0,0,0,,
+train,ep064,F4d3,over_gauze,2519,1,2,1,0,1,4,2,2519,2503 2511
+train,ep064,F4d3,stand_release,3227,1,0,0,0,0,0,1,,3215
+train,ep064,F4d6,withdrawal,2365,1,0,0,0,0,0,0,,
+train,ep064,F4d6,over_gauze,2519,1,3,1,0,1,4,2,2519,2503 2511
+train,ep064,F4d6,stand_release,3227,1,0,0,0,0,0,1,,3215
+train,ep199,R4,withdrawal,2548,1,0,0,0,0,0,0,,
+train,ep199,R4,over_gauze,2645,1,1,1,0,1,4,2,2647,2631 2639
+train,ep199,R4,stand_release,3539,1,0,0,0,0,0,1,,3527
+train,ep199,L4,withdrawal,2548,1,0,0,0,0,0,0,,
+train,ep199,L4,over_gauze,2645,1,4,1,0,1,4,2,2655,2631 2639
+train,ep199,L4,stand_release,3539,1,0,0,0,0,0,1,,3527
+train,ep199,L16,withdrawal,2548,1,0,0,0,0,0,0,,
+train,ep199,L16,over_gauze,2645,1,4,4,2,2,4,2,2647 2655 2663 2671,2631 2639
+train,ep199,L16,stand_release,3539,1,0,0,0,0,0,1,,3527
+train,ep199,D32,withdrawal,2548,1,0,0,0,0,0,0,,
+train,ep199,D32,over_gauze,2645,1,4,4,2,2,4,2,2647 2655 2663 2671,2631 2639
+train,ep199,D32,stand_release,3539,1,0,0,0,0,0,1,,3527
+train,ep199,F4d3,withdrawal,2548,1,0,0,0,0,0,0,,
+train,ep199,F4d3,over_gauze,2645,1,1,0,0,0,4,2,,2631 2639
+train,ep199,F4d3,stand_release,3539,1,0,0,0,0,0,1,,3527
+train,ep199,F4d6,withdrawal,2548,1,0,0,0,0,0,0,,
+train,ep199,F4d6,over_gauze,2645,1,3,1,1,0,4,2,2663,2631 2639
+train,ep199,F4d6,stand_release,3539,1,0,0,0,0,0,1,,3527
+train,ep082,R4,withdrawal,3040,1,0,0,0,0,1,0,,
+train,ep082,R4,over_gauze,3188,1,1,0,0,0,4,2,,3175 3183
+train,ep082,R4,stand_release,3635,1,0,0,0,0,0,1,,3623
+train,ep082,L4,withdrawal,3040,1,0,0,0,0,1,0,,
+train,ep082,L4,over_gauze,3188,1,4,0,0,0,4,2,,3175 3183
+train,ep082,L4,stand_release,3635,1,0,0,0,0,0,1,,3623
+train,ep082,L16,withdrawal,3040,1,0,0,0,0,1,0,,
+train,ep082,L16,over_gauze,3188,1,4,0,0,0,4,2,,3175 3183
+train,ep082,L16,stand_release,3635,1,0,0,0,0,0,1,,3623
+train,ep082,D32,withdrawal,3040,1,1,1,1,0,1,0,3071,
+train,ep082,D32,over_gauze,3188,1,4,4,2,2,4,2,3191 3199 3207 3215,3175 3183
+train,ep082,D32,stand_release,3635,1,0,0,0,0,0,1,,3623
+train,ep082,F4d3,withdrawal,3040,1,0,0,0,0,1,0,,
+train,ep082,F4d3,over_gauze,3188,1,1,1,0,1,4,2,3191,3175 3183
+train,ep082,F4d3,stand_release,3635,1,0,0,0,0,0,1,,3623
+train,ep082,F4d6,withdrawal,3040,1,0,0,0,0,1,0,,
+train,ep082,F4d6,over_gauze,3188,1,2,0,0,0,4,2,,3175 3183
+train,ep082,F4d6,stand_release,3635,1,0,0,0,0,0,1,,3623
+train,ep030,R4,withdrawal,2710,1,0,0,0,0,0,0,,
+train,ep030,R4,over_gauze,2887,1,1,1,0,1,4,2,2887,2871 2879
+train,ep030,R4,stand_release,3696,1,0,0,0,0,0,1,,3687
+train,ep030,L4,withdrawal,2710,1,0,0,0,0,0,0,,
+train,ep030,L4,over_gauze,2887,1,4,1,0,1,4,2,2887,2871 2879
+train,ep030,L4,stand_release,3696,1,0,0,0,0,0,1,,3687
+train,ep030,L16,withdrawal,2710,1,0,0,0,0,0,0,,
+train,ep030,L16,over_gauze,2887,1,4,4,2,2,4,2,2887 2895 2903 2911,2871 2879
+train,ep030,L16,stand_release,3696,1,0,0,0,0,0,1,,3687
+train,ep030,D32,withdrawal,2710,1,0,0,0,0,0,0,,
+train,ep030,D32,over_gauze,2887,1,4,4,2,2,4,2,2887 2895 2903 2911,2871 2879
+train,ep030,D32,stand_release,3696,1,0,0,0,0,0,1,,3687
+train,ep030,F4d3,withdrawal,2710,1,0,0,0,0,0,0,,
+train,ep030,F4d3,over_gauze,2887,1,2,1,0,1,4,2,2887,2871 2879
+train,ep030,F4d3,stand_release,3696,1,0,0,0,0,0,1,,3687
+train,ep030,F4d6,withdrawal,2710,1,0,0,0,0,0,0,,
+train,ep030,F4d6,over_gauze,2887,1,3,1,0,1,4,2,2887,2871 2879
+train,ep030,F4d6,stand_release,3696,1,0,0,0,0,0,1,,3687
+train,ep105,R4,withdrawal,2223,1,0,0,0,0,0,0,,
+train,ep105,R4,over_gauze,2317,1,1,1,0,1,4,2,2319,2303 2311
+train,ep105,R4,stand_release,2705,1,0,0,0,0,0,1,,2695
+train,ep105,L4,withdrawal,2223,1,0,0,0,0,0,0,,
+train,ep105,L4,over_gauze,2317,1,4,1,0,1,4,2,2327,2303 2311
+train,ep105,L4,stand_release,2705,1,0,0,0,0,0,1,,2695
+train,ep105,L16,withdrawal,2223,1,0,0,0,0,0,0,,
+train,ep105,L16,over_gauze,2317,1,4,4,2,2,4,2,2319 2327 2335 2343,2303 2311
+train,ep105,L16,stand_release,2705,1,0,0,0,0,0,1,,2695
+train,ep105,D32,withdrawal,2223,1,0,0,0,0,0,0,,
+train,ep105,D32,over_gauze,2317,1,4,4,2,2,4,2,2319 2327 2335 2343,2303 2311
+train,ep105,D32,stand_release,2705,1,0,0,0,0,0,1,,2695
+train,ep105,F4d3,withdrawal,2223,1,0,0,0,0,0,0,,
+train,ep105,F4d3,over_gauze,2317,1,1,0,0,0,4,2,,2303 2311
+train,ep105,F4d3,stand_release,2705,1,0,0,0,0,0,1,,2695
+train,ep105,F4d6,withdrawal,2223,1,0,0,0,0,0,0,,
+train,ep105,F4d6,over_gauze,2317,1,3,1,1,0,4,2,2335,2303 2311
+train,ep105,F4d6,stand_release,2705,1,0,0,0,0,0,1,,2695
+train,ep150,R4,withdrawal,2359,1,0,0,0,0,0,0,,
+train,ep150,R4,over_gauze,2514,1,1,0,0,0,4,2,,2503 2511
+train,ep150,R4,stand_release,2912,1,0,0,0,0,0,1,,2903
+train,ep150,L4,withdrawal,2359,1,0,0,0,0,0,0,,
+train,ep150,L4,over_gauze,2514,1,4,0,0,0,4,2,,2503 2511
+train,ep150,L4,stand_release,2912,1,0,0,0,0,0,1,,2903
+train,ep150,L16,withdrawal,2359,1,0,0,0,0,0,0,,
+train,ep150,L16,over_gauze,2514,1,4,0,0,0,4,2,,2503 2511
+train,ep150,L16,stand_release,2912,1,0,0,0,0,0,1,,2903
+train,ep150,D32,withdrawal,2359,1,0,0,0,0,0,0,,
+train,ep150,D32,over_gauze,2514,1,4,4,2,2,4,2,2519 2527 2535 2543,2503 2511
+train,ep150,D32,stand_release,2912,1,0,0,0,0,0,1,,2903
+train,ep150,F4d3,withdrawal,2359,1,0,0,0,0,0,0,,
+train,ep150,F4d3,over_gauze,2514,1,1,0,0,0,4,2,,2503 2511
+train,ep150,F4d3,stand_release,2912,1,0,0,0,0,0,1,,2903
+train,ep150,F4d6,withdrawal,2359,1,0,0,0,0,0,0,,
+train,ep150,F4d6,over_gauze,2514,1,2,0,0,0,4,2,,2503 2511
+train,ep150,F4d6,stand_release,2912,1,0,0,0,0,0,1,,2903
+train,ep109,R4,withdrawal,2738,1,0,0,0,0,0,0,,
+train,ep109,R4,over_gauze,2856,1,0,0,0,0,4,2,,2847 2855
+train,ep109,R4,stand_release,3217,1,0,0,0,0,0,1,,3207
+train,ep109,L4,withdrawal,2738,1,0,0,0,0,0,0,,
+train,ep109,L4,over_gauze,2856,1,3,0,0,0,4,2,,2847 2855
+train,ep109,L4,stand_release,3217,1,0,0,0,0,0,1,,3207
+train,ep109,L16,withdrawal,2738,1,0,0,0,0,0,0,,
+train,ep109,L16,over_gauze,2856,1,3,0,0,0,4,2,,2847 2855
+train,ep109,L16,stand_release,3217,1,0,0,0,0,0,1,,3207
+train,ep109,D32,withdrawal,2738,1,0,0,0,0,0,0,,
+train,ep109,D32,over_gauze,2856,1,4,4,2,2,4,2,2863 2871 2879 2887,2847 2855
+train,ep109,D32,stand_release,3217,1,0,0,0,0,0,1,,3207
+train,ep109,F4d3,withdrawal,2738,1,0,0,0,0,0,0,,
+train,ep109,F4d3,over_gauze,2856,1,1,0,0,0,4,2,,2847 2855
+train,ep109,F4d3,stand_release,3217,1,0,0,0,0,0,1,,3207
+train,ep109,F4d6,withdrawal,2738,1,0,0,0,0,0,0,,
+train,ep109,F4d6,over_gauze,2856,1,2,0,0,0,4,2,,2847 2855
+train,ep109,F4d6,stand_release,3217,1,0,0,0,0,0,1,,3207
+train,ep212,R4,withdrawal,2309,1,0,0,0,0,0,0,,
+train,ep212,R4,over_gauze,2410,1,1,0,0,0,4,2,,2399 2407
+train,ep212,R4,stand_release,2966,1,0,0,0,0,0,2,,2951 2959
+train,ep212,L4,withdrawal,2309,1,0,0,0,0,0,0,,
+train,ep212,L4,over_gauze,2410,1,4,0,0,0,4,2,,2399 2407
+train,ep212,L4,stand_release,2966,1,0,0,0,0,0,2,,2951 2959
+train,ep212,L16,withdrawal,2309,1,0,0,0,0,0,0,,
+train,ep212,L16,over_gauze,2410,1,4,0,0,0,4,2,,2399 2407
+train,ep212,L16,stand_release,2966,1,0,0,0,0,0,2,,2951 2959
+train,ep212,D32,withdrawal,2309,1,0,0,0,0,0,0,,
+train,ep212,D32,over_gauze,2410,1,4,4,2,2,4,2,2415 2423 2431 2439,2399 2407
+train,ep212,D32,stand_release,2966,1,0,0,0,0,0,2,,2951 2959
+train,ep212,F4d3,withdrawal,2309,1,0,0,0,0,0,0,,
+train,ep212,F4d3,over_gauze,2410,1,1,0,0,0,4,2,,2399 2407
+train,ep212,F4d3,stand_release,2966,1,0,0,0,0,0,2,,2951 2959
+train,ep212,F4d6,withdrawal,2309,1,0,0,0,0,0,0,,
+train,ep212,F4d6,over_gauze,2410,1,2,0,0,0,4,2,,2399 2407
+train,ep212,F4d6,stand_release,2966,1,0,0,0,0,0,2,,2951 2959
+train,ep044,R4,withdrawal,3749,1,0,0,0,0,0,0,,
+train,ep044,R4,over_gauze,3970,1,1,0,0,0,4,2,,3959 3967
+train,ep044,R4,stand_release,4661,1,0,0,0,0,0,2,,4647 4655
+train,ep044,L4,withdrawal,3749,1,0,0,0,0,0,0,,
+train,ep044,L4,over_gauze,3970,1,4,0,0,0,4,2,,3959 3967
+train,ep044,L4,stand_release,4661,1,0,0,0,0,0,2,,4647 4655
+train,ep044,L16,withdrawal,3749,1,0,0,0,0,0,0,,
+train,ep044,L16,over_gauze,3970,1,4,0,0,0,4,2,,3959 3967
+train,ep044,L16,stand_release,4661,1,0,0,0,0,0,2,,4647 4655
+train,ep044,D32,withdrawal,3749,1,0,0,0,0,0,0,,
+train,ep044,D32,over_gauze,3970,1,4,4,2,2,4,2,3975 3983 3991 3999,3959 3967
+train,ep044,D32,stand_release,4661,1,0,0,0,0,0,2,,4647 4655
+train,ep044,F4d3,withdrawal,3749,1,0,0,0,0,0,0,,
+train,ep044,F4d3,over_gauze,3970,1,1,0,0,0,4,2,,3959 3967
+train,ep044,F4d3,stand_release,4661,1,0,0,0,0,0,2,,4647 4655
+train,ep044,F4d6,withdrawal,3749,1,0,0,0,0,0,0,,
+train,ep044,F4d6,over_gauze,3970,1,2,0,0,0,4,2,,3959 3967
+train,ep044,F4d6,stand_release,4661,1,0,0,0,0,0,2,,4647 4655
+train,ep194,R4,withdrawal,2189,1,0,0,0,0,0,0,,
+train,ep194,R4,over_gauze,2343,1,1,1,0,1,4,2,2343,2327 2335
+train,ep194,R4,stand_release,2869,1,0,0,0,0,0,2,,2855 2863
+train,ep194,L4,withdrawal,2189,1,0,0,0,0,0,0,,
+train,ep194,L4,over_gauze,2343,1,4,1,0,1,4,2,2343,2327 2335
+train,ep194,L4,stand_release,2869,1,0,0,0,0,0,2,,2855 2863
+train,ep194,L16,withdrawal,2189,1,0,0,0,0,0,0,,
+train,ep194,L16,over_gauze,2343,1,4,4,2,2,4,2,2343 2351 2359 2367,2327 2335
+train,ep194,L16,stand_release,2869,1,0,0,0,0,0,2,,2855 2863
+train,ep194,D32,withdrawal,2189,1,0,0,0,0,0,0,,
+train,ep194,D32,over_gauze,2343,1,4,4,2,2,4,2,2343 2351 2359 2367,2327 2335
+train,ep194,D32,stand_release,2869,1,0,0,0,0,0,2,,2855 2863
+train,ep194,F4d3,withdrawal,2189,1,0,0,0,0,0,0,,
+train,ep194,F4d3,over_gauze,2343,1,2,1,0,1,4,2,2343,2327 2335
+train,ep194,F4d3,stand_release,2869,1,0,0,0,0,0,2,,2855 2863
+train,ep194,F4d6,withdrawal,2189,1,0,0,0,0,0,0,,
+train,ep194,F4d6,over_gauze,2343,1,3,1,0,1,4,2,2343,2327 2335
+train,ep194,F4d6,stand_release,2869,1,0,0,0,0,0,2,,2855 2863
+train,ep001,R4,withdrawal,2714,1,0,0,0,0,0,0,,
+train,ep001,R4,over_gauze,2823,1,1,1,0,1,4,2,2823,2807 2815
+train,ep001,R4,stand_release,3378,1,0,0,0,0,0,1,,3367
+train,ep001,L4,withdrawal,2714,1,0,0,0,0,0,0,,
+train,ep001,L4,over_gauze,2823,1,4,1,0,1,4,2,2823,2807 2815
+train,ep001,L4,stand_release,3378,1,0,0,0,0,0,1,,3367
+train,ep001,L16,withdrawal,2714,1,0,0,0,0,0,0,,
+train,ep001,L16,over_gauze,2823,1,4,4,2,2,4,2,2823 2831 2839 2847,2807 2815
+train,ep001,L16,stand_release,3378,1,0,0,0,0,0,1,,3367
+train,ep001,D32,withdrawal,2714,1,0,0,0,0,0,0,,
+train,ep001,D32,over_gauze,2823,1,4,4,2,2,4,2,2823 2831 2839 2847,2807 2815
+train,ep001,D32,stand_release,3378,1,0,0,0,0,0,1,,3367
+train,ep001,F4d3,withdrawal,2714,1,0,0,0,0,0,0,,
+train,ep001,F4d3,over_gauze,2823,1,2,1,0,1,4,2,2823,2807 2815
+train,ep001,F4d3,stand_release,3378,1,0,0,0,0,0,1,,3367
+train,ep001,F4d6,withdrawal,2714,1,0,0,0,0,0,0,,
+train,ep001,F4d6,over_gauze,2823,1,3,1,0,1,4,2,2823,2807 2815
+train,ep001,F4d6,stand_release,3378,1,0,0,0,0,0,1,,3367
+train,ep162,R4,withdrawal,2007,1,0,0,0,0,0,0,,
+train,ep162,R4,over_gauze,2119,1,1,1,0,1,4,2,2119,2103 2111
+train,ep162,R4,stand_release,2612,1,0,0,0,0,0,2,,2599 2607
+train,ep162,L4,withdrawal,2007,1,0,0,0,0,0,0,,
+train,ep162,L4,over_gauze,2119,1,4,1,0,1,4,2,2119,2103 2111
+train,ep162,L4,stand_release,2612,1,0,0,0,0,0,2,,2599 2607
+train,ep162,L16,withdrawal,2007,1,0,0,0,0,0,0,,
+train,ep162,L16,over_gauze,2119,1,4,4,2,2,4,2,2119 2127 2135 2143,2103 2111
+train,ep162,L16,stand_release,2612,1,0,0,0,0,0,2,,2599 2607
+train,ep162,D32,withdrawal,2007,1,0,0,0,0,0,0,,
+train,ep162,D32,over_gauze,2119,1,4,4,2,2,4,2,2119 2127 2135 2143,2103 2111
+train,ep162,D32,stand_release,2612,1,0,0,0,0,0,2,,2599 2607
+train,ep162,F4d3,withdrawal,2007,1,0,0,0,0,0,0,,
+train,ep162,F4d3,over_gauze,2119,1,2,1,0,1,4,2,2119,2103 2111
+train,ep162,F4d3,stand_release,2612,1,0,0,0,0,0,2,,2599 2607
+train,ep162,F4d6,withdrawal,2007,1,0,0,0,0,0,0,,
+train,ep162,F4d6,over_gauze,2119,1,3,1,0,1,4,2,2119,2103 2111
+train,ep162,F4d6,stand_release,2612,1,0,0,0,0,0,2,,2599 2607
+train,ep002,R4,withdrawal,3432,1,0,0,0,0,1,0,,
+train,ep002,R4,over_gauze,3549,1,1,1,0,1,4,2,3551,3535 3543
+train,ep002,R4,stand_release,3996,1,0,0,0,0,0,2,,3983 3991
+train,ep002,L4,withdrawal,3432,1,0,0,0,0,1,0,,
+train,ep002,L4,over_gauze,3549,1,4,1,0,1,4,2,3559,3535 3543
+train,ep002,L4,stand_release,3996,1,0,0,0,0,0,2,,3983 3991
+train,ep002,L16,withdrawal,3432,1,0,0,0,0,1,0,,
+train,ep002,L16,over_gauze,3549,1,4,4,2,2,4,2,3551 3559 3567 3575,3535 3543
+train,ep002,L16,stand_release,3996,1,0,0,0,0,0,2,,3983 3991
+train,ep002,D32,withdrawal,3432,1,1,1,1,0,1,0,3463,
+train,ep002,D32,over_gauze,3549,1,4,4,2,2,4,2,3551 3559 3567 3575,3535 3543
+train,ep002,D32,stand_release,3996,1,0,0,0,0,0,2,,3983 3991
+train,ep002,F4d3,withdrawal,3432,1,0,0,0,0,1,0,,
+train,ep002,F4d3,over_gauze,3549,1,1,0,0,0,4,2,,3535 3543
+train,ep002,F4d3,stand_release,3996,1,0,0,0,0,0,2,,3983 3991
+train,ep002,F4d6,withdrawal,3432,1,0,0,0,0,1,0,,
+train,ep002,F4d6,over_gauze,3549,1,3,1,1,0,4,2,3567,3535 3543
+train,ep002,F4d6,stand_release,3996,1,0,0,0,0,0,2,,3983 3991
+train,ep211,R4,withdrawal,2081,1,0,0,0,0,0,0,,
+train,ep211,R4,over_gauze,2205,1,1,1,0,1,4,2,2207,2191 2199
+train,ep211,R4,stand_release,2763,1,0,0,0,0,0,1,,2751
+train,ep211,L4,withdrawal,2081,1,0,0,0,0,0,0,,
+train,ep211,L4,over_gauze,2205,1,4,1,0,1,4,2,2215,2191 2199
+train,ep211,L4,stand_release,2763,1,0,0,0,0,0,1,,2751
+train,ep211,L16,withdrawal,2081,1,0,0,0,0,0,0,,
+train,ep211,L16,over_gauze,2205,1,4,4,2,2,4,2,2207 2215 2223 2231,2191 2199
+train,ep211,L16,stand_release,2763,1,0,0,0,0,0,1,,2751
+train,ep211,D32,withdrawal,2081,1,0,0,0,0,0,0,,
+train,ep211,D32,over_gauze,2205,1,4,4,2,2,4,2,2207 2215 2223 2231,2191 2199
+train,ep211,D32,stand_release,2763,1,0,0,0,0,0,1,,2751
+train,ep211,F4d3,withdrawal,2081,1,0,0,0,0,0,0,,
+train,ep211,F4d3,over_gauze,2205,1,1,0,0,0,4,2,,2191 2199
+train,ep211,F4d3,stand_release,2763,1,0,0,0,0,0,1,,2751
+train,ep211,F4d6,withdrawal,2081,1,0,0,0,0,0,0,,
+train,ep211,F4d6,over_gauze,2205,1,3,1,1,0,4,2,2223,2191 2199
+train,ep211,F4d6,stand_release,2763,1,0,0,0,0,0,1,,2751
+train,ep214,R4,withdrawal,2201,1,0,0,0,0,0,0,,
+train,ep214,R4,over_gauze,2308,1,1,0,0,0,4,2,,2295 2303
+train,ep214,R4,stand_release,2793,1,0,0,0,0,0,1,,2783
+train,ep214,L4,withdrawal,2201,1,0,0,0,0,0,0,,
+train,ep214,L4,over_gauze,2308,1,4,0,0,0,4,2,,2295 2303
+train,ep214,L4,stand_release,2793,1,0,0,0,0,0,1,,2783
+train,ep214,L16,withdrawal,2201,1,0,0,0,0,0,0,,
+train,ep214,L16,over_gauze,2308,1,4,0,0,0,4,2,,2295 2303
+train,ep214,L16,stand_release,2793,1,0,0,0,0,0,1,,2783
+train,ep214,D32,withdrawal,2201,1,0,0,0,0,0,0,,
+train,ep214,D32,over_gauze,2308,1,4,4,2,2,4,2,2311 2319 2327 2335,2295 2303
+train,ep214,D32,stand_release,2793,1,0,0,0,0,0,1,,2783
+train,ep214,F4d3,withdrawal,2201,1,0,0,0,0,0,0,,
+train,ep214,F4d3,over_gauze,2308,1,1,1,0,1,4,2,2311,2295 2303
+train,ep214,F4d3,stand_release,2793,1,0,0,0,0,0,1,,2783
+train,ep214,F4d6,withdrawal,2201,1,0,0,0,0,0,0,,
+train,ep214,F4d6,over_gauze,2308,1,2,0,0,0,4,2,,2295 2303
+train,ep214,F4d6,stand_release,2793,1,0,0,0,0,0,1,,2783
+train,ep177,R4,withdrawal,1953,1,0,0,0,0,0,0,,
+train,ep177,R4,over_gauze,2063,1,1,1,0,1,4,2,2063,2047 2055
+train,ep177,R4,stand_release,2439,1,0,0,0,0,0,2,,2423 2431
+train,ep177,L4,withdrawal,1953,1,0,0,0,0,0,0,,
+train,ep177,L4,over_gauze,2063,1,4,1,0,1,4,2,2063,2047 2055
+train,ep177,L4,stand_release,2439,1,0,0,0,0,0,2,,2423 2431
+train,ep177,L16,withdrawal,1953,1,0,0,0,0,0,0,,
+train,ep177,L16,over_gauze,2063,1,4,4,2,2,4,2,2063 2071 2079 2087,2047 2055
+train,ep177,L16,stand_release,2439,1,0,0,0,0,0,2,,2423 2431
+train,ep177,D32,withdrawal,1953,1,0,0,0,0,0,0,,
+train,ep177,D32,over_gauze,2063,1,4,4,2,2,4,2,2063 2071 2079 2087,2047 2055
+train,ep177,D32,stand_release,2439,1,0,0,0,0,0,2,,2423 2431
+train,ep177,F4d3,withdrawal,1953,1,0,0,0,0,0,0,,
+train,ep177,F4d3,over_gauze,2063,1,2,1,0,1,4,2,2063,2047 2055
+train,ep177,F4d3,stand_release,2439,1,0,0,0,0,0,2,,2423 2431
+train,ep177,F4d6,withdrawal,1953,1,0,0,0,0,0,0,,
+train,ep177,F4d6,over_gauze,2063,1,3,1,0,1,4,2,2063,2047 2055
+train,ep177,F4d6,stand_release,2439,1,0,0,0,0,0,2,,2423 2431
+train,ep112,R4,withdrawal,1594,1,0,0,0,0,0,0,,
+train,ep112,R4,over_gauze,1711,1,1,1,0,1,4,2,1711,1695 1703
+train,ep112,R4,stand_release,2232,1,0,0,0,0,0,1,,2223
+train,ep112,L4,withdrawal,1594,1,0,0,0,0,0,0,,
+train,ep112,L4,over_gauze,1711,1,4,1,0,1,4,2,1711,1695 1703
+train,ep112,L4,stand_release,2232,1,0,0,0,0,0,1,,2223
+train,ep112,L16,withdrawal,1594,1,0,0,0,0,0,0,,
+train,ep112,L16,over_gauze,1711,1,4,4,2,2,4,2,1711 1719 1727 1735,1695 1703
+train,ep112,L16,stand_release,2232,1,0,0,0,0,0,1,,2223
+train,ep112,D32,withdrawal,1594,1,0,0,0,0,0,0,,
+train,ep112,D32,over_gauze,1711,1,4,4,2,2,4,2,1711 1719 1727 1735,1695 1703
+train,ep112,D32,stand_release,2232,1,0,0,0,0,0,1,,2223
+train,ep112,F4d3,withdrawal,1594,1,0,0,0,0,0,0,,
+train,ep112,F4d3,over_gauze,1711,1,2,1,0,1,4,2,1711,1695 1703
+train,ep112,F4d3,stand_release,2232,1,0,0,0,0,0,1,,2223
+train,ep112,F4d6,withdrawal,1594,1,0,0,0,0,0,0,,
+train,ep112,F4d6,over_gauze,1711,1,3,1,0,1,4,2,1711,1695 1703
+train,ep112,F4d6,stand_release,2232,1,0,0,0,0,0,1,,2223
+train,ep011,R4,withdrawal,2931,1,0,0,0,0,0,0,,
+train,ep011,R4,over_gauze,3018,1,1,0,0,0,4,2,,3007 3015
+train,ep011,R4,stand_release,3416,1,0,0,0,0,0,1,,3407
+train,ep011,L4,withdrawal,2931,1,0,0,0,0,0,0,,
+train,ep011,L4,over_gauze,3018,1,4,0,0,0,4,2,,3007 3015
+train,ep011,L4,stand_release,3416,1,0,0,0,0,0,1,,3407
+train,ep011,L16,withdrawal,2931,1,0,0,0,0,0,0,,
+train,ep011,L16,over_gauze,3018,1,4,0,0,0,4,2,,3007 3015
+train,ep011,L16,stand_release,3416,1,0,0,0,0,0,1,,3407
+train,ep011,D32,withdrawal,2931,1,0,0,0,0,0,0,,
+train,ep011,D32,over_gauze,3018,1,4,4,2,2,4,2,3023 3031 3039 3047,3007 3015
+train,ep011,D32,stand_release,3416,1,0,0,0,0,0,1,,3407
+train,ep011,F4d3,withdrawal,2931,1,0,0,0,0,0,0,,
+train,ep011,F4d3,over_gauze,3018,1,1,0,0,0,4,2,,3007 3015
+train,ep011,F4d3,stand_release,3416,1,0,0,0,0,0,1,,3407
+train,ep011,F4d6,withdrawal,2931,1,0,0,0,0,0,0,,
+train,ep011,F4d6,over_gauze,3018,1,2,0,0,0,4,2,,3007 3015
+train,ep011,F4d6,stand_release,3416,1,0,0,0,0,0,1,,3407
+train,ep122,R4,withdrawal,2677,1,0,0,0,0,0,0,,
+train,ep122,R4,over_gauze,2775,1,1,1,0,1,4,2,2775,2759 2767
+train,ep122,R4,stand_release,3155,1,0,0,0,0,0,1,,3143
+train,ep122,L4,withdrawal,2677,1,0,0,0,0,0,0,,
+train,ep122,L4,over_gauze,2775,1,4,1,0,1,4,2,2775,2759 2767
+train,ep122,L4,stand_release,3155,1,0,0,0,0,0,1,,3143
+train,ep122,L16,withdrawal,2677,1,0,0,0,0,0,0,,
+train,ep122,L16,over_gauze,2775,1,4,4,2,2,4,2,2775 2783 2791 2799,2759 2767
+train,ep122,L16,stand_release,3155,1,0,0,0,0,0,1,,3143
+train,ep122,D32,withdrawal,2677,1,0,0,0,0,0,0,,
+train,ep122,D32,over_gauze,2775,1,4,4,2,2,4,2,2775 2783 2791 2799,2759 2767
+train,ep122,D32,stand_release,3155,1,0,0,0,0,0,1,,3143
+train,ep122,F4d3,withdrawal,2677,1,0,0,0,0,0,0,,
+train,ep122,F4d3,over_gauze,2775,1,2,1,0,1,4,2,2775,2759 2767
+train,ep122,F4d3,stand_release,3155,1,0,0,0,0,0,1,,3143
+train,ep122,F4d6,withdrawal,2677,1,0,0,0,0,0,0,,
+train,ep122,F4d6,over_gauze,2775,1,3,1,0,1,4,2,2775,2759 2767
+train,ep122,F4d6,stand_release,3155,1,0,0,0,0,0,1,,3143
+train,ep103,R4,withdrawal,2644,1,0,0,0,0,0,0,,
+train,ep103,R4,over_gauze,2764,1,1,0,0,0,4,2,,2751 2759
+train,ep103,R4,stand_release,3219,1,0,0,0,0,0,1,,3207
+train,ep103,L4,withdrawal,2644,1,0,0,0,0,0,0,,
+train,ep103,L4,over_gauze,2764,1,4,0,0,0,4,2,,2751 2759
+train,ep103,L4,stand_release,3219,1,0,0,0,0,0,1,,3207
+train,ep103,L16,withdrawal,2644,1,0,0,0,0,0,0,,
+train,ep103,L16,over_gauze,2764,1,4,0,0,0,4,2,,2751 2759
+train,ep103,L16,stand_release,3219,1,0,0,0,0,0,1,,3207
+train,ep103,D32,withdrawal,2644,1,0,0,0,0,0,0,,
+train,ep103,D32,over_gauze,2764,1,4,4,2,2,4,2,2767 2775 2783 2791,2751 2759
+train,ep103,D32,stand_release,3219,1,0,0,0,0,0,1,,3207
+train,ep103,F4d3,withdrawal,2644,1,0,0,0,0,0,0,,
+train,ep103,F4d3,over_gauze,2764,1,1,1,0,1,4,2,2767,2751 2759
+train,ep103,F4d3,stand_release,3219,1,0,0,0,0,0,1,,3207
+train,ep103,F4d6,withdrawal,2644,1,0,0,0,0,0,0,,
+train,ep103,F4d6,over_gauze,2764,1,2,0,0,0,4,2,,2751 2759
+train,ep103,F4d6,stand_release,3219,1,0,0,0,0,0,1,,3207
+train,ep048,R4,withdrawal,3297,1,0,0,0,0,0,0,,
+train,ep048,R4,over_gauze,3501,1,1,1,0,1,4,2,3503,3487 3495
+train,ep048,R4,stand_release,4183,1,0,0,0,0,0,2,,4167 4175
+train,ep048,L4,withdrawal,3297,1,0,0,0,0,0,0,,
+train,ep048,L4,over_gauze,3501,1,4,1,0,1,4,2,3511,3487 3495
+train,ep048,L4,stand_release,4183,1,0,0,0,0,0,2,,4167 4175
+train,ep048,L16,withdrawal,3297,1,0,0,0,0,0,0,,
+train,ep048,L16,over_gauze,3501,1,4,4,2,2,4,2,3503 3511 3519 3527,3487 3495
+train,ep048,L16,stand_release,4183,1,0,0,0,0,0,2,,4167 4175
+train,ep048,D32,withdrawal,3297,1,0,0,0,0,0,0,,
+train,ep048,D32,over_gauze,3501,1,4,4,2,2,4,2,3503 3511 3519 3527,3487 3495
+train,ep048,D32,stand_release,4183,1,0,0,0,0,0,2,,4167 4175
+train,ep048,F4d3,withdrawal,3297,1,0,0,0,0,0,0,,
+train,ep048,F4d3,over_gauze,3501,1,1,0,0,0,4,2,,3487 3495
+train,ep048,F4d3,stand_release,4183,1,0,0,0,0,0,2,,4167 4175
+train,ep048,F4d6,withdrawal,3297,1,0,0,0,0,0,0,,
+train,ep048,F4d6,over_gauze,3501,1,3,1,1,0,4,2,3519,3487 3495
+train,ep048,F4d6,stand_release,4183,1,0,0,0,0,0,2,,4167 4175
+train,ep037,R4,withdrawal,2816,1,0,0,0,0,1,0,,
+train,ep037,R4,over_gauze,2931,1,1,1,1,0,4,2,2935,2919 2927
+train,ep037,R4,stand_release,3418,1,0,0,0,0,0,1,,3407
+train,ep037,L4,withdrawal,2816,1,0,0,0,0,1,0,,
+train,ep037,L4,over_gauze,2931,1,4,1,1,0,4,2,2951,2919 2927
+train,ep037,L4,stand_release,3418,1,0,0,0,0,0,1,,3407
+train,ep037,L16,withdrawal,2816,1,0,0,0,0,1,0,,
+train,ep037,L16,over_gauze,2931,1,4,4,2,2,4,2,2935 2943 2951 2959,2919 2927
+train,ep037,L16,stand_release,3418,1,0,0,0,0,0,1,,3407
+train,ep037,D32,withdrawal,2816,1,1,1,1,0,1,0,2847,
+train,ep037,D32,over_gauze,2931,1,4,4,2,2,4,2,2935 2943 2951 2959,2919 2927
+train,ep037,D32,stand_release,3418,1,0,0,0,0,0,1,,3407
+train,ep037,F4d3,withdrawal,2816,1,0,0,0,0,1,0,,
+train,ep037,F4d3,over_gauze,2931,1,1,0,0,0,4,2,,2919 2927
+train,ep037,F4d3,stand_release,3418,1,0,0,0,0,0,1,,3407
+train,ep037,F4d6,withdrawal,2816,1,0,0,0,0,1,0,,
+train,ep037,F4d6,over_gauze,2931,1,2,1,1,0,4,2,2943,2919 2927
+train,ep037,F4d6,stand_release,3418,1,0,0,0,0,0,1,,3407
+train,ep175,R4,withdrawal,2916,1,0,0,0,0,0,0,,
+train,ep175,R4,over_gauze,3062,1,1,0,0,0,4,2,,3047 3055
+train,ep175,R4,stand_release,3475,1,0,0,0,0,0,1,,3463
+train,ep175,L4,withdrawal,2916,1,0,0,0,0,0,0,,
+train,ep175,L4,over_gauze,3062,1,4,0,0,0,4,2,,3047 3055
+train,ep175,L4,stand_release,3475,1,0,0,0,0,0,1,,3463
+train,ep175,L16,withdrawal,2916,1,0,0,0,0,0,0,,
+train,ep175,L16,over_gauze,3062,1,4,0,0,0,4,2,,3047 3055
+train,ep175,L16,stand_release,3475,1,0,0,0,0,0,1,,3463
+train,ep175,D32,withdrawal,2916,1,0,0,0,0,0,0,,
+train,ep175,D32,over_gauze,3062,1,4,4,2,2,4,2,3063 3071 3079 3087,3047 3055
+train,ep175,D32,stand_release,3475,1,0,0,0,0,0,1,,3463
+train,ep175,F4d3,withdrawal,2916,1,0,0,0,0,0,0,,
+train,ep175,F4d3,over_gauze,3062,1,2,1,1,0,4,2,3071,3047 3055
+train,ep175,F4d3,stand_release,3475,1,0,0,0,0,0,1,,3463
+train,ep175,F4d6,withdrawal,2916,1,0,0,0,0,0,0,,
+train,ep175,F4d6,over_gauze,3062,1,3,0,0,0,4,2,,3047 3055
+train,ep175,F4d6,stand_release,3475,1,0,0,0,0,0,1,,3463
+train,ep015,R4,withdrawal,2878,1,0,0,0,0,0,0,,
+train,ep015,R4,over_gauze,3102,1,1,0,0,0,4,2,,3087 3095
+train,ep015,R4,stand_release,3972,1,0,0,0,0,0,2,,3959 3967
+train,ep015,L4,withdrawal,2878,1,0,0,0,0,0,0,,
+train,ep015,L4,over_gauze,3102,1,4,0,0,0,4,2,,3087 3095
+train,ep015,L4,stand_release,3972,1,0,0,0,0,0,2,,3959 3967
+train,ep015,L16,withdrawal,2878,1,0,0,0,0,0,0,,
+train,ep015,L16,over_gauze,3102,1,4,0,0,0,4,2,,3087 3095
+train,ep015,L16,stand_release,3972,1,0,0,0,0,0,2,,3959 3967
+train,ep015,D32,withdrawal,2878,1,0,0,0,0,0,0,,
+train,ep015,D32,over_gauze,3102,1,4,4,2,2,4,2,3103 3111 3119 3127,3087 3095
+train,ep015,D32,stand_release,3972,1,0,0,0,0,0,2,,3959 3967
+train,ep015,F4d3,withdrawal,2878,1,0,0,0,0,0,0,,
+train,ep015,F4d3,over_gauze,3102,1,2,1,1,0,4,2,3111,3087 3095
+train,ep015,F4d3,stand_release,3972,1,0,0,0,0,0,2,,3959 3967
+train,ep015,F4d6,withdrawal,2878,1,0,0,0,0,0,0,,
+train,ep015,F4d6,over_gauze,3102,1,3,0,0,0,4,2,,3087 3095
+train,ep015,F4d6,stand_release,3972,1,0,0,0,0,0,2,,3959 3967
+train,ep088,R4,withdrawal,1914,1,0,0,0,0,0,0,,
+train,ep088,R4,over_gauze,2020,1,1,0,0,0,4,2,,2007 2015
+train,ep088,R4,stand_release,2487,1,0,0,0,0,0,2,,2471 2479
+train,ep088,L4,withdrawal,1914,1,0,0,0,0,0,0,,
+train,ep088,L4,over_gauze,2020,1,4,0,0,0,4,2,,2007 2015
+train,ep088,L4,stand_release,2487,1,0,0,0,0,0,2,,2471 2479
+train,ep088,L16,withdrawal,1914,1,0,0,0,0,0,0,,
+train,ep088,L16,over_gauze,2020,1,4,0,0,0,4,2,,2007 2015
+train,ep088,L16,stand_release,2487,1,0,0,0,0,0,2,,2471 2479
+train,ep088,D32,withdrawal,1914,1,0,0,0,0,0,0,,
+train,ep088,D32,over_gauze,2020,1,4,4,2,2,4,2,2023 2031 2039 2047,2007 2015
+train,ep088,D32,stand_release,2487,1,0,0,0,0,0,2,,2471 2479
+train,ep088,F4d3,withdrawal,1914,1,0,0,0,0,0,0,,
+train,ep088,F4d3,over_gauze,2020,1,1,1,0,1,4,2,2023,2007 2015
+train,ep088,F4d3,stand_release,2487,1,0,0,0,0,0,2,,2471 2479
+train,ep088,F4d6,withdrawal,1914,1,0,0,0,0,0,0,,
+train,ep088,F4d6,over_gauze,2020,1,2,0,0,0,4,2,,2007 2015
+train,ep088,F4d6,stand_release,2487,1,0,0,0,0,0,2,,2471 2479
+train,ep192,R4,withdrawal,2343,1,0,0,0,0,0,0,,
+train,ep192,R4,over_gauze,2476,1,1,0,0,0,4,2,,2463 2471
+train,ep192,R4,stand_release,2996,1,0,0,0,0,0,2,,2983 2991
+train,ep192,L4,withdrawal,2343,1,0,0,0,0,0,0,,
+train,ep192,L4,over_gauze,2476,1,4,0,0,0,4,2,,2463 2471
+train,ep192,L4,stand_release,2996,1,0,0,0,0,0,2,,2983 2991
+train,ep192,L16,withdrawal,2343,1,0,0,0,0,0,0,,
+train,ep192,L16,over_gauze,2476,1,4,0,0,0,4,2,,2463 2471
+train,ep192,L16,stand_release,2996,1,0,0,0,0,0,2,,2983 2991
+train,ep192,D32,withdrawal,2343,1,0,0,0,0,0,0,,
+train,ep192,D32,over_gauze,2476,1,4,4,2,2,4,2,2479 2487 2495 2503,2463 2471
+train,ep192,D32,stand_release,2996,1,0,0,0,0,0,2,,2983 2991
+train,ep192,F4d3,withdrawal,2343,1,0,0,0,0,0,0,,
+train,ep192,F4d3,over_gauze,2476,1,1,1,0,1,4,2,2479,2463 2471
+train,ep192,F4d3,stand_release,2996,1,0,0,0,0,0,2,,2983 2991
+train,ep192,F4d6,withdrawal,2343,1,0,0,0,0,0,0,,
+train,ep192,F4d6,over_gauze,2476,1,2,0,0,0,4,2,,2463 2471
+train,ep192,F4d6,stand_release,2996,1,0,0,0,0,0,2,,2983 2991
+train,ep139,R4,withdrawal,2165,1,0,0,0,0,0,0,,
+train,ep139,R4,over_gauze,2279,1,1,1,0,1,4,2,2279,2263 2271
+train,ep139,R4,stand_release,2698,1,0,0,0,0,0,1,,2687
+train,ep139,L4,withdrawal,2165,1,0,0,0,0,0,0,,
+train,ep139,L4,over_gauze,2279,1,4,1,0,1,4,2,2279,2263 2271
+train,ep139,L4,stand_release,2698,1,0,0,0,0,0,1,,2687
+train,ep139,L16,withdrawal,2165,1,0,0,0,0,0,0,,
+train,ep139,L16,over_gauze,2279,1,4,4,2,2,4,2,2279 2287 2295 2303,2263 2271
+train,ep139,L16,stand_release,2698,1,0,0,0,0,0,1,,2687
+train,ep139,D32,withdrawal,2165,1,0,0,0,0,0,0,,
+train,ep139,D32,over_gauze,2279,1,4,4,2,2,4,2,2279 2287 2295 2303,2263 2271
+train,ep139,D32,stand_release,2698,1,0,0,0,0,0,1,,2687
+train,ep139,F4d3,withdrawal,2165,1,0,0,0,0,0,0,,
+train,ep139,F4d3,over_gauze,2279,1,2,1,0,1,4,2,2279,2263 2271
+train,ep139,F4d3,stand_release,2698,1,0,0,0,0,0,1,,2687
+train,ep139,F4d6,withdrawal,2165,1,0,0,0,0,0,0,,
+train,ep139,F4d6,over_gauze,2279,1,3,1,0,1,4,2,2279,2263 2271
+train,ep139,F4d6,stand_release,2698,1,0,0,0,0,0,1,,2687
+train,ep138,R4,withdrawal,2702,1,0,0,0,0,0,0,,
+train,ep138,R4,over_gauze,2819,1,1,1,1,0,4,2,2823,2807 2815
+train,ep138,R4,stand_release,3137,1,0,0,0,0,0,1,,3127
+train,ep138,L4,withdrawal,2702,1,0,0,0,0,0,0,,
+train,ep138,L4,over_gauze,2819,1,4,1,1,0,4,2,2839,2807 2815
+train,ep138,L4,stand_release,3137,1,0,0,0,0,0,1,,3127
+train,ep138,L16,withdrawal,2702,1,0,0,0,0,0,0,,
+train,ep138,L16,over_gauze,2819,1,4,4,2,2,4,2,2823 2831 2839 2847,2807 2815
+train,ep138,L16,stand_release,3137,1,0,0,0,0,0,1,,3127
+train,ep138,D32,withdrawal,2702,1,0,0,0,0,0,0,,
+train,ep138,D32,over_gauze,2819,1,4,4,2,2,4,2,2823 2831 2839 2847,2807 2815
+train,ep138,D32,stand_release,3137,1,0,0,0,0,0,1,,3127
+train,ep138,F4d3,withdrawal,2702,1,0,0,0,0,0,0,,
+train,ep138,F4d3,over_gauze,2819,1,1,0,0,0,4,2,,2807 2815
+train,ep138,F4d3,stand_release,3137,1,0,0,0,0,0,1,,3127
+train,ep138,F4d6,withdrawal,2702,1,0,0,0,0,0,0,,
+train,ep138,F4d6,over_gauze,2819,1,2,1,1,0,4,2,2831,2807 2815
+train,ep138,F4d6,stand_release,3137,1,0,0,0,0,0,1,,3127
+train,ep132,R4,withdrawal,2466,1,0,0,0,0,0,0,,
+train,ep132,R4,over_gauze,2574,1,1,0,0,0,4,2,,2559 2567
+train,ep132,R4,stand_release,3061,1,0,0,0,0,0,2,,3047 3055
+train,ep132,L4,withdrawal,2466,1,0,0,0,0,0,0,,
+train,ep132,L4,over_gauze,2574,1,4,0,0,0,4,2,,2559 2567
+train,ep132,L4,stand_release,3061,1,0,0,0,0,0,2,,3047 3055
+train,ep132,L16,withdrawal,2466,1,0,0,0,0,0,0,,
+train,ep132,L16,over_gauze,2574,1,4,0,0,0,4,2,,2559 2567
+train,ep132,L16,stand_release,3061,1,0,0,0,0,0,2,,3047 3055
+train,ep132,D32,withdrawal,2466,1,0,0,0,0,0,0,,
+train,ep132,D32,over_gauze,2574,1,4,4,2,2,4,2,2575 2583 2591 2599,2559 2567
+train,ep132,D32,stand_release,3061,1,0,0,0,0,0,2,,3047 3055
+train,ep132,F4d3,withdrawal,2466,1,0,0,0,0,0,0,,
+train,ep132,F4d3,over_gauze,2574,1,2,1,1,0,4,2,2583,2559 2567
+train,ep132,F4d3,stand_release,3061,1,0,0,0,0,0,2,,3047 3055
+train,ep132,F4d6,withdrawal,2466,1,0,0,0,0,0,0,,
+train,ep132,F4d6,over_gauze,2574,1,3,0,0,0,4,2,,2559 2567
+train,ep132,F4d6,stand_release,3061,1,0,0,0,0,0,2,,3047 3055
+train,ep038,R4,withdrawal,2892,1,0,0,0,0,0,0,,
+train,ep038,R4,over_gauze,3098,1,1,0,0,0,4,2,,3087 3095
+train,ep038,R4,stand_release,3773,1,0,0,0,0,0,2,,3759 3767
+train,ep038,L4,withdrawal,2892,1,0,0,0,0,0,0,,
+train,ep038,L4,over_gauze,3098,1,4,0,0,0,4,2,,3087 3095
+train,ep038,L4,stand_release,3773,1,0,0,0,0,0,2,,3759 3767
+train,ep038,L16,withdrawal,2892,1,0,0,0,0,0,0,,
+train,ep038,L16,over_gauze,3098,1,4,0,0,0,4,2,,3087 3095
+train,ep038,L16,stand_release,3773,1,0,0,0,0,0,2,,3759 3767
+train,ep038,D32,withdrawal,2892,1,0,0,0,0,0,0,,
+train,ep038,D32,over_gauze,3098,1,4,4,2,2,4,2,3103 3111 3119 3127,3087 3095
+train,ep038,D32,stand_release,3773,1,0,0,0,0,0,2,,3759 3767
+train,ep038,F4d3,withdrawal,2892,1,0,0,0,0,0,0,,
+train,ep038,F4d3,over_gauze,3098,1,1,0,0,0,4,2,,3087 3095
+train,ep038,F4d3,stand_release,3773,1,0,0,0,0,0,2,,3759 3767
+train,ep038,F4d6,withdrawal,2892,1,0,0,0,0,0,0,,
+train,ep038,F4d6,over_gauze,3098,1,2,0,0,0,4,2,,3087 3095
+train,ep038,F4d6,stand_release,3773,1,0,0,0,0,0,2,,3759 3767
+train,ep055,R4,withdrawal,2638,1,0,0,0,0,0,0,,
+train,ep055,R4,over_gauze,2827,1,1,1,1,0,4,2,2831,2815 2823
+train,ep055,R4,stand_release,3430,1,0,0,0,0,0,2,,3415 3423
+train,ep055,L4,withdrawal,2638,1,0,0,0,0,0,0,,
+train,ep055,L4,over_gauze,2827,1,4,1,1,0,4,2,2847,2815 2823
+train,ep055,L4,stand_release,3430,1,0,0,0,0,0,2,,3415 3423
+train,ep055,L16,withdrawal,2638,1,0,0,0,0,0,0,,
+train,ep055,L16,over_gauze,2827,1,4,4,2,2,4,2,2831 2839 2847 2855,2815 2823
+train,ep055,L16,stand_release,3430,1,0,0,0,0,0,2,,3415 3423
+train,ep055,D32,withdrawal,2638,1,0,0,0,0,0,0,,
+train,ep055,D32,over_gauze,2827,1,4,4,2,2,4,2,2831 2839 2847 2855,2815 2823
+train,ep055,D32,stand_release,3430,1,0,0,0,0,0,2,,3415 3423
+train,ep055,F4d3,withdrawal,2638,1,0,0,0,0,0,0,,
+train,ep055,F4d3,over_gauze,2827,1,1,0,0,0,4,2,,2815 2823
+train,ep055,F4d3,stand_release,3430,1,0,0,0,0,0,2,,3415 3423
+train,ep055,F4d6,withdrawal,2638,1,0,0,0,0,0,0,,
+train,ep055,F4d6,over_gauze,2827,1,2,1,1,0,4,2,2839,2815 2823
+train,ep055,F4d6,stand_release,3430,1,0,0,0,0,0,2,,3415 3423
+train,ep020,R4,withdrawal,3048,1,0,0,0,0,1,0,,
+train,ep020,R4,over_gauze,3259,1,1,1,1,0,4,2,3263,3247 3255
+train,ep020,R4,stand_release,3819,1,0,0,0,0,0,1,,3807
+train,ep020,L4,withdrawal,3048,1,0,0,0,0,1,0,,
+train,ep020,L4,over_gauze,3259,1,4,1,1,0,4,2,3279,3247 3255
+train,ep020,L4,stand_release,3819,1,0,0,0,0,0,1,,3807
+train,ep020,L16,withdrawal,3048,1,0,0,0,0,1,0,,
+train,ep020,L16,over_gauze,3259,1,4,4,2,2,4,2,3263 3271 3279 3287,3247 3255
+train,ep020,L16,stand_release,3819,1,0,0,0,0,0,1,,3807
+train,ep020,D32,withdrawal,3048,1,1,1,1,0,1,0,3079,
+train,ep020,D32,over_gauze,3259,1,4,4,2,2,4,2,3263 3271 3279 3287,3247 3255
+train,ep020,D32,stand_release,3819,1,0,0,0,0,0,1,,3807
+train,ep020,F4d3,withdrawal,3048,1,0,0,0,0,1,0,,
+train,ep020,F4d3,over_gauze,3259,1,1,0,0,0,4,2,,3247 3255
+train,ep020,F4d3,stand_release,3819,1,0,0,0,0,0,1,,3807
+train,ep020,F4d6,withdrawal,3048,1,0,0,0,0,1,0,,
+train,ep020,F4d6,over_gauze,3259,1,2,1,1,0,4,2,3271,3247 3255
+train,ep020,F4d6,stand_release,3819,1,0,0,0,0,0,1,,3807
+train,ep034,R4,withdrawal,3273,1,0,0,0,0,0,0,,
+train,ep034,R4,over_gauze,3512,1,0,0,0,0,4,2,,3503 3511
+train,ep034,R4,stand_release,4111,1,0,0,0,0,0,2,,4095 4103
+train,ep034,L4,withdrawal,3273,1,0,0,0,0,0,0,,
+train,ep034,L4,over_gauze,3512,1,3,0,0,0,4,2,,3503 3511
+train,ep034,L4,stand_release,4111,1,0,0,0,0,0,2,,4095 4103
+train,ep034,L16,withdrawal,3273,1,0,0,0,0,0,0,,
+train,ep034,L16,over_gauze,3512,1,3,0,0,0,4,2,,3503 3511
+train,ep034,L16,stand_release,4111,1,0,0,0,0,0,2,,4095 4103
+train,ep034,D32,withdrawal,3273,1,0,0,0,0,0,0,,
+train,ep034,D32,over_gauze,3512,1,4,4,2,2,4,2,3519 3527 3535 3543,3503 3511
+train,ep034,D32,stand_release,4111,1,0,0,0,0,0,2,,4095 4103
+train,ep034,F4d3,withdrawal,3273,1,0,0,0,0,0,0,,
+train,ep034,F4d3,over_gauze,3512,1,1,0,0,0,4,2,,3503 3511
+train,ep034,F4d3,stand_release,4111,1,0,0,0,0,0,2,,4095 4103
+train,ep034,F4d6,withdrawal,3273,1,0,0,0,0,0,0,,
+train,ep034,F4d6,over_gauze,3512,1,2,0,0,0,4,2,,3503 3511
+train,ep034,F4d6,stand_release,4111,1,0,0,0,0,0,2,,4095 4103
+train,ep027,R4,withdrawal,3076,1,0,0,0,0,0,0,,
+train,ep027,R4,over_gauze,3303,1,1,1,0,1,4,2,3303,3287 3295
+train,ep027,R4,stand_release,4111,1,0,0,0,0,0,2,,4095 4103
+train,ep027,L4,withdrawal,3076,1,0,0,0,0,0,0,,
+train,ep027,L4,over_gauze,3303,1,4,1,0,1,4,2,3303,3287 3295
+train,ep027,L4,stand_release,4111,1,0,0,0,0,0,2,,4095 4103
+train,ep027,L16,withdrawal,3076,1,0,0,0,0,0,0,,
+train,ep027,L16,over_gauze,3303,1,4,4,2,2,4,2,3303 3311 3319 3327,3287 3295
+train,ep027,L16,stand_release,4111,1,0,0,0,0,0,2,,4095 4103
+train,ep027,D32,withdrawal,3076,1,0,0,0,0,0,0,,
+train,ep027,D32,over_gauze,3303,1,4,4,2,2,4,2,3303 3311 3319 3327,3287 3295
+train,ep027,D32,stand_release,4111,1,0,0,0,0,0,2,,4095 4103
+train,ep027,F4d3,withdrawal,3076,1,0,0,0,0,0,0,,
+train,ep027,F4d3,over_gauze,3303,1,2,1,0,1,4,2,3303,3287 3295
+train,ep027,F4d3,stand_release,4111,1,0,0,0,0,0,2,,4095 4103
+train,ep027,F4d6,withdrawal,3076,1,0,0,0,0,0,0,,
+train,ep027,F4d6,over_gauze,3303,1,3,1,0,1,4,2,3303,3287 3295
+train,ep027,F4d6,stand_release,4111,1,0,0,0,0,0,2,,4095 4103
+train,ep114,R4,withdrawal,2771,1,0,0,0,0,0,0,,
+train,ep114,R4,over_gauze,2893,1,1,1,0,1,4,2,2895,2879 2887
+train,ep114,R4,stand_release,3462,1,0,0,0,0,0,2,,3447 3455
+train,ep114,L4,withdrawal,2771,1,0,0,0,0,0,0,,
+train,ep114,L4,over_gauze,2893,1,4,1,0,1,4,2,2903,2879 2887
+train,ep114,L4,stand_release,3462,1,0,0,0,0,0,2,,3447 3455
+train,ep114,L16,withdrawal,2771,1,0,0,0,0,0,0,,
+train,ep114,L16,over_gauze,2893,1,4,4,2,2,4,2,2895 2903 2911 2919,2879 2887
+train,ep114,L16,stand_release,3462,1,0,0,0,0,0,2,,3447 3455
+train,ep114,D32,withdrawal,2771,1,0,0,0,0,0,0,,
+train,ep114,D32,over_gauze,2893,1,4,4,2,2,4,2,2895 2903 2911 2919,2879 2887
+train,ep114,D32,stand_release,3462,1,0,0,0,0,0,2,,3447 3455
+train,ep114,F4d3,withdrawal,2771,1,0,0,0,0,0,0,,
+train,ep114,F4d3,over_gauze,2893,1,1,0,0,0,4,2,,2879 2887
+train,ep114,F4d3,stand_release,3462,1,0,0,0,0,0,2,,3447 3455
+train,ep114,F4d6,withdrawal,2771,1,0,0,0,0,0,0,,
+train,ep114,F4d6,over_gauze,2893,1,3,1,1,0,4,2,2911,2879 2887
+train,ep114,F4d6,stand_release,3462,1,0,0,0,0,0,2,,3447 3455
+train,ep057,R4,withdrawal,3219,1,0,0,0,0,0,0,,
+train,ep057,R4,over_gauze,3402,1,1,0,0,0,4,2,,3391 3399
+train,ep057,R4,stand_release,4022,1,0,0,0,0,0,2,,4007 4015
+train,ep057,L4,withdrawal,3219,1,0,0,0,0,0,0,,
+train,ep057,L4,over_gauze,3402,1,4,0,0,0,4,2,,3391 3399
+train,ep057,L4,stand_release,4022,1,0,0,0,0,0,2,,4007 4015
+train,ep057,L16,withdrawal,3219,1,0,0,0,0,0,0,,
+train,ep057,L16,over_gauze,3402,1,4,0,0,0,4,2,,3391 3399
+train,ep057,L16,stand_release,4022,1,0,0,0,0,0,2,,4007 4015
+train,ep057,D32,withdrawal,3219,1,0,0,0,0,0,0,,
+train,ep057,D32,over_gauze,3402,1,4,4,2,2,4,2,3407 3415 3423 3431,3391 3399
+train,ep057,D32,stand_release,4022,1,0,0,0,0,0,2,,4007 4015
+train,ep057,F4d3,withdrawal,3219,1,0,0,0,0,0,0,,
+train,ep057,F4d3,over_gauze,3402,1,1,0,0,0,4,2,,3391 3399
+train,ep057,F4d3,stand_release,4022,1,0,0,0,0,0,2,,4007 4015
+train,ep057,F4d6,withdrawal,3219,1,0,0,0,0,0,0,,
+train,ep057,F4d6,over_gauze,3402,1,2,0,0,0,4,2,,3391 3399
+train,ep057,F4d6,stand_release,4022,1,0,0,0,0,0,2,,4007 4015
+train,ep136,R4,withdrawal,2116,1,0,0,0,0,0,0,,
+train,ep136,R4,over_gauze,2237,1,1,1,0,1,4,2,2239,2223 2231
+train,ep136,R4,stand_release,2679,1,0,0,0,0,0,2,,2663 2671
+train,ep136,L4,withdrawal,2116,1,0,0,0,0,0,0,,
+train,ep136,L4,over_gauze,2237,1,4,1,0,1,4,2,2247,2223 2231
+train,ep136,L4,stand_release,2679,1,0,0,0,0,0,2,,2663 2671
+train,ep136,L16,withdrawal,2116,1,0,0,0,0,0,0,,
+train,ep136,L16,over_gauze,2237,1,4,4,2,2,4,2,2239 2247 2255 2263,2223 2231
+train,ep136,L16,stand_release,2679,1,0,0,0,0,0,2,,2663 2671
+train,ep136,D32,withdrawal,2116,1,0,0,0,0,0,0,,
+train,ep136,D32,over_gauze,2237,1,4,4,2,2,4,2,2239 2247 2255 2263,2223 2231
+train,ep136,D32,stand_release,2679,1,0,0,0,0,0,2,,2663 2671
+train,ep136,F4d3,withdrawal,2116,1,0,0,0,0,0,0,,
+train,ep136,F4d3,over_gauze,2237,1,1,0,0,0,4,2,,2223 2231
+train,ep136,F4d3,stand_release,2679,1,0,0,0,0,0,2,,2663 2671
+train,ep136,F4d6,withdrawal,2116,1,0,0,0,0,0,0,,
+train,ep136,F4d6,over_gauze,2237,1,3,1,1,0,4,2,2255,2223 2231
+train,ep136,F4d6,stand_release,2679,1,0,0,0,0,0,2,,2663 2671
+train,ep040,R4,withdrawal,2661,1,0,0,0,0,0,0,,
+train,ep040,R4,over_gauze,2818,1,1,0,0,0,4,2,,2807 2815
+train,ep040,R4,stand_release,3399,1,0,0,0,0,0,2,,3383 3391
+train,ep040,L4,withdrawal,2661,1,0,0,0,0,0,0,,
+train,ep040,L4,over_gauze,2818,1,4,0,0,0,4,2,,2807 2815
+train,ep040,L4,stand_release,3399,1,0,0,0,0,0,2,,3383 3391
+train,ep040,L16,withdrawal,2661,1,0,0,0,0,0,0,,
+train,ep040,L16,over_gauze,2818,1,4,0,0,0,4,2,,2807 2815
+train,ep040,L16,stand_release,3399,1,0,0,0,0,0,2,,3383 3391
+train,ep040,D32,withdrawal,2661,1,0,0,0,0,0,0,,
+train,ep040,D32,over_gauze,2818,1,4,4,2,2,4,2,2823 2831 2839 2847,2807 2815
+train,ep040,D32,stand_release,3399,1,0,0,0,0,0,2,,3383 3391
+train,ep040,F4d3,withdrawal,2661,1,0,0,0,0,0,0,,
+train,ep040,F4d3,over_gauze,2818,1,1,0,0,0,4,2,,2807 2815
+train,ep040,F4d3,stand_release,3399,1,0,0,0,0,0,2,,3383 3391
+train,ep040,F4d6,withdrawal,2661,1,0,0,0,0,0,0,,
+train,ep040,F4d6,over_gauze,2818,1,2,0,0,0,4,2,,2807 2815
+train,ep040,F4d6,stand_release,3399,1,0,0,0,0,0,2,,3383 3391
+train,ep144,R4,withdrawal,2386,1,0,0,0,0,0,0,,
+train,ep144,R4,over_gauze,2467,1,1,1,1,0,4,2,2471,2455 2463
+train,ep144,R4,stand_release,2898,1,0,0,0,0,0,1,,2887
+train,ep144,L4,withdrawal,2386,1,0,0,0,0,0,0,,
+train,ep144,L4,over_gauze,2467,1,4,1,1,0,4,2,2487,2455 2463
+train,ep144,L4,stand_release,2898,1,0,0,0,0,0,1,,2887
+train,ep144,L16,withdrawal,2386,1,0,0,0,0,0,0,,
+train,ep144,L16,over_gauze,2467,1,4,4,2,2,4,2,2471 2479 2487 2495,2455 2463
+train,ep144,L16,stand_release,2898,1,0,0,0,0,0,1,,2887
+train,ep144,D32,withdrawal,2386,1,0,0,0,0,0,0,,
+train,ep144,D32,over_gauze,2467,1,4,4,2,2,4,2,2471 2479 2487 2495,2455 2463
+train,ep144,D32,stand_release,2898,1,0,0,0,0,0,1,,2887
+train,ep144,F4d3,withdrawal,2386,1,0,0,0,0,0,0,,
+train,ep144,F4d3,over_gauze,2467,1,1,0,0,0,4,2,,2455 2463
+train,ep144,F4d3,stand_release,2898,1,0,0,0,0,0,1,,2887
+train,ep144,F4d6,withdrawal,2386,1,0,0,0,0,0,0,,
+train,ep144,F4d6,over_gauze,2467,1,2,1,1,0,4,2,2479,2455 2463
+train,ep144,F4d6,stand_release,2898,1,0,0,0,0,0,1,,2887
+train,ep190,R4,withdrawal,2180,1,0,0,0,0,0,0,,
+train,ep190,R4,over_gauze,2374,1,1,0,0,0,4,2,,2359 2367
+train,ep190,R4,stand_release,2916,1,0,0,0,0,0,2,,2903 2911
+train,ep190,L4,withdrawal,2180,1,0,0,0,0,0,0,,
+train,ep190,L4,over_gauze,2374,1,4,0,0,0,4,2,,2359 2367
+train,ep190,L4,stand_release,2916,1,0,0,0,0,0,2,,2903 2911
+train,ep190,L16,withdrawal,2180,1,0,0,0,0,0,0,,
+train,ep190,L16,over_gauze,2374,1,4,0,0,0,4,2,,2359 2367
+train,ep190,L16,stand_release,2916,1,0,0,0,0,0,2,,2903 2911
+train,ep190,D32,withdrawal,2180,1,0,0,0,0,0,0,,
+train,ep190,D32,over_gauze,2374,1,4,4,2,2,4,2,2375 2383 2391 2399,2359 2367
+train,ep190,D32,stand_release,2916,1,0,0,0,0,0,2,,2903 2911
+train,ep190,F4d3,withdrawal,2180,1,0,0,0,0,0,0,,
+train,ep190,F4d3,over_gauze,2374,1,2,1,1,0,4,2,2383,2359 2367
+train,ep190,F4d3,stand_release,2916,1,0,0,0,0,0,2,,2903 2911
+train,ep190,F4d6,withdrawal,2180,1,0,0,0,0,0,0,,
+train,ep190,F4d6,over_gauze,2374,1,3,0,0,0,4,2,,2359 2367
+train,ep190,F4d6,stand_release,2916,1,0,0,0,0,0,2,,2903 2911
+train,ep019,R4,withdrawal,2666,1,0,0,0,0,0,0,,
+train,ep019,R4,over_gauze,2905,1,1,1,1,0,4,2,2911,2895 2903
+train,ep019,R4,stand_release,3527,1,0,0,0,0,0,2,,3511 3519
+train,ep019,L4,withdrawal,2666,1,0,0,0,0,0,0,,
+train,ep019,L4,over_gauze,2905,1,4,1,1,0,4,2,2935,2895 2903
+train,ep019,L4,stand_release,3527,1,0,0,0,0,0,2,,3511 3519
+train,ep019,L16,withdrawal,2666,1,0,0,0,0,0,0,,
+train,ep019,L16,over_gauze,2905,1,4,4,2,2,4,2,2911 2919 2927 2935,2895 2903
+train,ep019,L16,stand_release,3527,1,0,0,0,0,0,2,,3511 3519
+train,ep019,D32,withdrawal,2666,1,0,0,0,0,0,0,,
+train,ep019,D32,over_gauze,2905,1,4,4,2,2,4,2,2911 2919 2927 2935,2895 2903
+train,ep019,D32,stand_release,3527,1,0,0,0,0,0,2,,3511 3519
+train,ep019,F4d3,withdrawal,2666,1,0,0,0,0,0,0,,
+train,ep019,F4d3,over_gauze,2905,1,1,1,1,0,4,2,2911,2895 2903
+train,ep019,F4d3,stand_release,3527,1,0,0,0,0,0,2,,3511 3519
+train,ep019,F4d6,withdrawal,2666,1,0,0,0,0,0,0,,
+train,ep019,F4d6,over_gauze,2905,1,2,1,0,1,4,2,2911,2895 2903
+train,ep019,F4d6,stand_release,3527,1,0,0,0,0,0,2,,3511 3519
+train,ep161,R4,withdrawal,2144,1,0,0,0,0,1,0,,
+train,ep161,R4,over_gauze,2287,1,1,1,0,1,4,2,2287,2271 2279
+train,ep161,R4,stand_release,2859,1,0,0,0,0,0,1,,2847
+train,ep161,L4,withdrawal,2144,1,0,0,0,0,1,0,,
+train,ep161,L4,over_gauze,2287,1,4,1,0,1,4,2,2287,2271 2279
+train,ep161,L4,stand_release,2859,1,0,0,0,0,0,1,,2847
+train,ep161,L16,withdrawal,2144,1,0,0,0,0,1,0,,
+train,ep161,L16,over_gauze,2287,1,4,4,2,2,4,2,2287 2295 2303 2311,2271 2279
+train,ep161,L16,stand_release,2859,1,0,0,0,0,0,1,,2847
+train,ep161,D32,withdrawal,2144,1,1,1,1,0,1,0,2175,
+train,ep161,D32,over_gauze,2287,1,4,4,2,2,4,2,2287 2295 2303 2311,2271 2279
+train,ep161,D32,stand_release,2859,1,0,0,0,0,0,1,,2847
+train,ep161,F4d3,withdrawal,2144,1,0,0,0,0,1,0,,
+train,ep161,F4d3,over_gauze,2287,1,2,1,0,1,4,2,2287,2271 2279
+train,ep161,F4d3,stand_release,2859,1,0,0,0,0,0,1,,2847
+train,ep161,F4d6,withdrawal,2144,1,0,0,0,0,1,0,,
+train,ep161,F4d6,over_gauze,2287,1,3,1,0,1,4,2,2287,2271 2279
+train,ep161,F4d6,stand_release,2859,1,0,0,0,0,0,1,,2847
+train,ep108,R4,withdrawal,2252,1,0,0,0,0,0,0,,
+train,ep108,R4,over_gauze,2365,1,1,1,0,1,4,2,2367,2351 2359
+train,ep108,R4,stand_release,2753,1,0,0,0,0,0,1,,2743
+train,ep108,L4,withdrawal,2252,1,0,0,0,0,0,0,,
+train,ep108,L4,over_gauze,2365,1,4,1,0,1,4,2,2375,2351 2359
+train,ep108,L4,stand_release,2753,1,0,0,0,0,0,1,,2743
+train,ep108,L16,withdrawal,2252,1,0,0,0,0,0,0,,
+train,ep108,L16,over_gauze,2365,1,4,4,2,2,4,2,2367 2375 2383 2391,2351 2359
+train,ep108,L16,stand_release,2753,1,0,0,0,0,0,1,,2743
+train,ep108,D32,withdrawal,2252,1,0,0,0,0,0,0,,
+train,ep108,D32,over_gauze,2365,1,4,4,2,2,4,2,2367 2375 2383 2391,2351 2359
+train,ep108,D32,stand_release,2753,1,0,0,0,0,0,1,,2743
+train,ep108,F4d3,withdrawal,2252,1,0,0,0,0,0,0,,
+train,ep108,F4d3,over_gauze,2365,1,1,0,0,0,4,2,,2351 2359
+train,ep108,F4d3,stand_release,2753,1,0,0,0,0,0,1,,2743
+train,ep108,F4d6,withdrawal,2252,1,0,0,0,0,0,0,,
+train,ep108,F4d6,over_gauze,2365,1,3,1,1,0,4,2,2383,2351 2359
+train,ep108,F4d6,stand_release,2753,1,0,0,0,0,0,1,,2743
+train,ep155,R4,withdrawal,2143,1,0,0,0,0,0,0,,
+train,ep155,R4,over_gauze,2306,1,1,0,0,0,4,2,,2295 2303
+train,ep155,R4,stand_release,2814,1,0,0,0,0,0,2,,2799 2807
+train,ep155,L4,withdrawal,2143,1,0,0,0,0,0,0,,
+train,ep155,L4,over_gauze,2306,1,4,0,0,0,4,2,,2295 2303
+train,ep155,L4,stand_release,2814,1,0,0,0,0,0,2,,2799 2807
+train,ep155,L16,withdrawal,2143,1,0,0,0,0,0,0,,
+train,ep155,L16,over_gauze,2306,1,4,0,0,0,4,2,,2295 2303
+train,ep155,L16,stand_release,2814,1,0,0,0,0,0,2,,2799 2807
+train,ep155,D32,withdrawal,2143,1,0,0,0,0,0,0,,
+train,ep155,D32,over_gauze,2306,1,4,4,2,2,4,2,2311 2319 2327 2335,2295 2303
+train,ep155,D32,stand_release,2814,1,0,0,0,0,0,2,,2799 2807
+train,ep155,F4d3,withdrawal,2143,1,0,0,0,0,0,0,,
+train,ep155,F4d3,over_gauze,2306,1,1,0,0,0,4,2,,2295 2303
+train,ep155,F4d3,stand_release,2814,1,0,0,0,0,0,2,,2799 2807
+train,ep155,F4d6,withdrawal,2143,1,0,0,0,0,0,0,,
+train,ep155,F4d6,over_gauze,2306,1,2,0,0,0,4,2,,2295 2303
+train,ep155,F4d6,stand_release,2814,1,0,0,0,0,0,2,,2799 2807
+train,ep004,R4,withdrawal,2821,1,0,0,0,0,0,0,,
+train,ep004,R4,over_gauze,2961,1,1,1,1,0,4,2,2967,2951 2959
+train,ep004,R4,stand_release,3426,1,0,0,0,0,0,1,,3415
+train,ep004,L4,withdrawal,2821,1,0,0,0,0,0,0,,
+train,ep004,L4,over_gauze,2961,1,4,1,1,0,4,2,2991,2951 2959
+train,ep004,L4,stand_release,3426,1,0,0,0,0,0,1,,3415
+train,ep004,L16,withdrawal,2821,1,0,0,0,0,0,0,,
+train,ep004,L16,over_gauze,2961,1,4,4,2,2,4,2,2967 2975 2983 2991,2951 2959
+train,ep004,L16,stand_release,3426,1,0,0,0,0,0,1,,3415
+train,ep004,D32,withdrawal,2821,1,0,0,0,0,0,0,,
+train,ep004,D32,over_gauze,2961,1,4,4,2,2,4,2,2967 2975 2983 2991,2951 2959
+train,ep004,D32,stand_release,3426,1,0,0,0,0,0,1,,3415
+train,ep004,F4d3,withdrawal,2821,1,0,0,0,0,0,0,,
+train,ep004,F4d3,over_gauze,2961,1,1,1,1,0,4,2,2967,2951 2959
+train,ep004,F4d3,stand_release,3426,1,0,0,0,0,0,1,,3415
+train,ep004,F4d6,withdrawal,2821,1,0,0,0,0,0,0,,
+train,ep004,F4d6,over_gauze,2961,1,2,1,0,1,4,2,2967,2951 2959
+train,ep004,F4d6,stand_release,3426,1,0,0,0,0,0,1,,3415
+train,ep181,R4,withdrawal,1883,1,0,0,0,0,0,0,,
+train,ep181,R4,over_gauze,1991,1,1,1,0,1,4,2,1991,1975 1983
+train,ep181,R4,stand_release,2276,1,0,0,0,0,0,2,,2263 2271
+train,ep181,L4,withdrawal,1883,1,0,0,0,0,0,0,,
+train,ep181,L4,over_gauze,1991,1,4,1,0,1,4,2,1991,1975 1983
+train,ep181,L4,stand_release,2276,1,0,0,0,0,0,2,,2263 2271
+train,ep181,L16,withdrawal,1883,1,0,0,0,0,0,0,,
+train,ep181,L16,over_gauze,1991,1,4,4,2,2,4,2,1991 1999 2007 2015,1975 1983
+train,ep181,L16,stand_release,2276,1,0,0,0,0,0,2,,2263 2271
+train,ep181,D32,withdrawal,1883,1,0,0,0,0,0,0,,
+train,ep181,D32,over_gauze,1991,1,4,4,2,2,4,2,1991 1999 2007 2015,1975 1983
+train,ep181,D32,stand_release,2276,1,0,0,0,0,0,2,,2263 2271
+train,ep181,F4d3,withdrawal,1883,1,0,0,0,0,0,0,,
+train,ep181,F4d3,over_gauze,1991,1,2,1,0,1,4,2,1991,1975 1983
+train,ep181,F4d3,stand_release,2276,1,0,0,0,0,0,2,,2263 2271
+train,ep181,F4d6,withdrawal,1883,1,0,0,0,0,0,0,,
+train,ep181,F4d6,over_gauze,1991,1,3,1,0,1,4,2,1991,1975 1983
+train,ep181,F4d6,stand_release,2276,1,0,0,0,0,0,2,,2263 2271
+train,ep081,R4,withdrawal,1915,1,0,0,0,0,0,0,,
+train,ep081,R4,over_gauze,2089,1,1,1,1,0,4,2,2095,2079 2087
+train,ep081,R4,stand_release,2639,1,0,0,0,0,0,2,,2623 2631
+train,ep081,L4,withdrawal,1915,1,0,0,0,0,0,0,,
+train,ep081,L4,over_gauze,2089,1,4,1,1,0,4,2,2119,2079 2087
+train,ep081,L4,stand_release,2639,1,0,0,0,0,0,2,,2623 2631
+train,ep081,L16,withdrawal,1915,1,0,0,0,0,0,0,,
+train,ep081,L16,over_gauze,2089,1,4,4,2,2,4,2,2095 2103 2111 2119,2079 2087
+train,ep081,L16,stand_release,2639,1,0,0,0,0,0,2,,2623 2631
+train,ep081,D32,withdrawal,1915,1,0,0,0,0,0,0,,
+train,ep081,D32,over_gauze,2089,1,4,4,2,2,4,2,2095 2103 2111 2119,2079 2087
+train,ep081,D32,stand_release,2639,1,0,0,0,0,0,2,,2623 2631
+train,ep081,F4d3,withdrawal,1915,1,0,0,0,0,0,0,,
+train,ep081,F4d3,over_gauze,2089,1,1,1,1,0,4,2,2095,2079 2087
+train,ep081,F4d3,stand_release,2639,1,0,0,0,0,0,2,,2623 2631
+train,ep081,F4d6,withdrawal,1915,1,0,0,0,0,0,0,,
+train,ep081,F4d6,over_gauze,2089,1,2,1,0,1,4,2,2095,2079 2087
+train,ep081,F4d6,stand_release,2639,1,0,0,0,0,0,2,,2623 2631
+train,ep079,R4,withdrawal,2662,1,0,0,0,0,0,0,,
+train,ep079,R4,over_gauze,2840,1,0,0,0,0,4,2,,2831 2839
+train,ep079,R4,stand_release,3523,1,0,0,0,0,0,1,,3511
+train,ep079,L4,withdrawal,2662,1,0,0,0,0,0,0,,
+train,ep079,L4,over_gauze,2840,1,3,0,0,0,4,2,,2831 2839
+train,ep079,L4,stand_release,3523,1,0,0,0,0,0,1,,3511
+train,ep079,L16,withdrawal,2662,1,0,0,0,0,0,0,,
+train,ep079,L16,over_gauze,2840,1,3,0,0,0,4,2,,2831 2839
+train,ep079,L16,stand_release,3523,1,0,0,0,0,0,1,,3511
+train,ep079,D32,withdrawal,2662,1,0,0,0,0,0,0,,
+train,ep079,D32,over_gauze,2840,1,4,4,2,2,4,2,2847 2855 2863 2871,2831 2839
+train,ep079,D32,stand_release,3523,1,0,0,0,0,0,1,,3511
+train,ep079,F4d3,withdrawal,2662,1,0,0,0,0,0,0,,
+train,ep079,F4d3,over_gauze,2840,1,1,0,0,0,4,2,,2831 2839
+train,ep079,F4d3,stand_release,3523,1,0,0,0,0,0,1,,3511
+train,ep079,F4d6,withdrawal,2662,1,0,0,0,0,0,0,,
+train,ep079,F4d6,over_gauze,2840,1,2,0,0,0,4,2,,2831 2839
+train,ep079,F4d6,stand_release,3523,1,0,0,0,0,0,1,,3511
+train,ep145,R4,withdrawal,3207,1,0,0,0,0,0,0,,
+train,ep145,R4,over_gauze,3400,1,0,0,0,0,4,2,,3391 3399
+train,ep145,R4,stand_release,3820,1,0,0,0,0,0,2,,3807 3815
+train,ep145,L4,withdrawal,3207,1,0,0,0,0,0,0,,
+train,ep145,L4,over_gauze,3400,1,3,0,0,0,4,2,,3391 3399
+train,ep145,L4,stand_release,3820,1,0,0,0,0,0,2,,3807 3815
+train,ep145,L16,withdrawal,3207,1,0,0,0,0,0,0,,
+train,ep145,L16,over_gauze,3400,1,3,0,0,0,4,2,,3391 3399
+train,ep145,L16,stand_release,3820,1,0,0,0,0,0,2,,3807 3815
+train,ep145,D32,withdrawal,3207,1,0,0,0,0,0,0,,
+train,ep145,D32,over_gauze,3400,1,4,4,2,2,4,2,3407 3415 3423 3431,3391 3399
+train,ep145,D32,stand_release,3820,1,0,0,0,0,0,2,,3807 3815
+train,ep145,F4d3,withdrawal,3207,1,0,0,0,0,0,0,,
+train,ep145,F4d3,over_gauze,3400,1,1,0,0,0,4,2,,3391 3399
+train,ep145,F4d3,stand_release,3820,1,0,0,0,0,0,2,,3807 3815
+train,ep145,F4d6,withdrawal,3207,1,0,0,0,0,0,0,,
+train,ep145,F4d6,over_gauze,3400,1,2,0,0,0,4,2,,3391 3399
+train,ep145,F4d6,stand_release,3820,1,0,0,0,0,0,2,,3807 3815
+train,ep085,R4,withdrawal,2657,1,0,0,0,0,0,0,,
+train,ep085,R4,over_gauze,2865,1,1,1,1,0,4,2,2871,2855 2863
+train,ep085,R4,stand_release,3684,1,0,0,0,0,0,2,,3671 3679
+train,ep085,L4,withdrawal,2657,1,0,0,0,0,0,0,,
+train,ep085,L4,over_gauze,2865,1,4,1,1,0,4,2,2895,2855 2863
+train,ep085,L4,stand_release,3684,1,0,0,0,0,0,2,,3671 3679
+train,ep085,L16,withdrawal,2657,1,0,0,0,0,0,0,,
+train,ep085,L16,over_gauze,2865,1,4,4,2,2,4,2,2871 2879 2887 2895,2855 2863
+train,ep085,L16,stand_release,3684,1,0,0,0,0,0,2,,3671 3679
+train,ep085,D32,withdrawal,2657,1,0,0,0,0,0,0,,
+train,ep085,D32,over_gauze,2865,1,4,4,2,2,4,2,2871 2879 2887 2895,2855 2863
+train,ep085,D32,stand_release,3684,1,0,0,0,0,0,2,,3671 3679
+train,ep085,F4d3,withdrawal,2657,1,0,0,0,0,0,0,,
+train,ep085,F4d3,over_gauze,2865,1,1,1,1,0,4,2,2871,2855 2863
+train,ep085,F4d3,stand_release,3684,1,0,0,0,0,0,2,,3671 3679
+train,ep085,F4d6,withdrawal,2657,1,0,0,0,0,0,0,,
+train,ep085,F4d6,over_gauze,2865,1,2,1,0,1,4,2,2871,2855 2863
+train,ep085,F4d6,stand_release,3684,1,0,0,0,0,0,2,,3671 3679
+train,ep003,R4,withdrawal,3092,1,0,0,0,0,0,0,,
+train,ep003,R4,over_gauze,3236,1,1,0,0,0,4,2,,3223 3231
+train,ep003,R4,stand_release,3832,1,0,0,0,0,0,1,,3823
+train,ep003,L4,withdrawal,3092,1,0,0,0,0,0,0,,
+train,ep003,L4,over_gauze,3236,1,4,0,0,0,4,2,,3223 3231
+train,ep003,L4,stand_release,3832,1,0,0,0,0,0,1,,3823
+train,ep003,L16,withdrawal,3092,1,0,0,0,0,0,0,,
+train,ep003,L16,over_gauze,3236,1,4,0,0,0,4,2,,3223 3231
+train,ep003,L16,stand_release,3832,1,0,0,0,0,0,1,,3823
+train,ep003,D32,withdrawal,3092,1,0,0,0,0,0,0,,
+train,ep003,D32,over_gauze,3236,1,4,4,2,2,4,2,3239 3247 3255 3263,3223 3231
+train,ep003,D32,stand_release,3832,1,0,0,0,0,0,1,,3823
+train,ep003,F4d3,withdrawal,3092,1,0,0,0,0,0,0,,
+train,ep003,F4d3,over_gauze,3236,1,1,1,0,1,4,2,3239,3223 3231
+train,ep003,F4d3,stand_release,3832,1,0,0,0,0,0,1,,3823
+train,ep003,F4d6,withdrawal,3092,1,0,0,0,0,0,0,,
+train,ep003,F4d6,over_gauze,3236,1,2,0,0,0,4,2,,3223 3231
+train,ep003,F4d6,stand_release,3832,1,0,0,0,0,0,1,,3823
+train,ep174,R4,withdrawal,2271,1,0,0,0,0,0,0,,
+train,ep174,R4,over_gauze,2410,1,1,0,0,0,4,2,,2399 2407
+train,ep174,R4,stand_release,2758,1,0,0,0,0,0,2,,2743 2751
+train,ep174,L4,withdrawal,2271,1,0,0,0,0,0,0,,
+train,ep174,L4,over_gauze,2410,1,4,0,0,0,4,2,,2399 2407
+train,ep174,L4,stand_release,2758,1,0,0,0,0,0,2,,2743 2751
+train,ep174,L16,withdrawal,2271,1,0,0,0,0,0,0,,
+train,ep174,L16,over_gauze,2410,1,4,0,0,0,4,2,,2399 2407
+train,ep174,L16,stand_release,2758,1,0,0,0,0,0,2,,2743 2751
+train,ep174,D32,withdrawal,2271,1,0,0,0,0,0,0,,
+train,ep174,D32,over_gauze,2410,1,4,4,2,2,4,2,2415 2423 2431 2439,2399 2407
+train,ep174,D32,stand_release,2758,1,0,0,0,0,0,2,,2743 2751
+train,ep174,F4d3,withdrawal,2271,1,0,0,0,0,0,0,,
+train,ep174,F4d3,over_gauze,2410,1,1,0,0,0,4,2,,2399 2407
+train,ep174,F4d3,stand_release,2758,1,0,0,0,0,0,2,,2743 2751
+train,ep174,F4d6,withdrawal,2271,1,0,0,0,0,0,0,,
+train,ep174,F4d6,over_gauze,2410,1,2,0,0,0,4,2,,2399 2407
+train,ep174,F4d6,stand_release,2758,1,0,0,0,0,0,2,,2743 2751
+train,ep143,R4,withdrawal,2891,1,0,0,0,0,0,0,,
+train,ep143,R4,over_gauze,2996,1,1,0,0,0,4,2,,2983 2991
+train,ep143,R4,stand_release,3366,1,0,0,0,0,0,2,,3351 3359
+train,ep143,L4,withdrawal,2891,1,0,0,0,0,0,0,,
+train,ep143,L4,over_gauze,2996,1,4,0,0,0,4,2,,2983 2991
+train,ep143,L4,stand_release,3366,1,0,0,0,0,0,2,,3351 3359
+train,ep143,L16,withdrawal,2891,1,0,0,0,0,0,0,,
+train,ep143,L16,over_gauze,2996,1,4,0,0,0,4,2,,2983 2991
+train,ep143,L16,stand_release,3366,1,0,0,0,0,0,2,,3351 3359
+train,ep143,D32,withdrawal,2891,1,0,0,0,0,0,0,,
+train,ep143,D32,over_gauze,2996,1,4,4,2,2,4,2,2999 3007 3015 3023,2983 2991
+train,ep143,D32,stand_release,3366,1,0,0,0,0,0,2,,3351 3359
+train,ep143,F4d3,withdrawal,2891,1,0,0,0,0,0,0,,
+train,ep143,F4d3,over_gauze,2996,1,1,1,0,1,4,2,2999,2983 2991
+train,ep143,F4d3,stand_release,3366,1,0,0,0,0,0,2,,3351 3359
+train,ep143,F4d6,withdrawal,2891,1,0,0,0,0,0,0,,
+train,ep143,F4d6,over_gauze,2996,1,2,0,0,0,4,2,,2983 2991
+train,ep143,F4d6,stand_release,3366,1,0,0,0,0,0,2,,3351 3359
+train,ep066,R4,withdrawal,3327,1,0,0,0,0,0,0,,
+train,ep066,R4,over_gauze,3490,1,1,0,0,0,4,2,,3479 3487
+train,ep066,R4,stand_release,4346,1,0,0,0,0,0,1,,4335
+train,ep066,L4,withdrawal,3327,1,0,0,0,0,0,0,,
+train,ep066,L4,over_gauze,3490,1,4,0,0,0,4,2,,3479 3487
+train,ep066,L4,stand_release,4346,1,0,0,0,0,0,1,,4335
+train,ep066,L16,withdrawal,3327,1,0,0,0,0,0,0,,
+train,ep066,L16,over_gauze,3490,1,4,0,0,0,4,2,,3479 3487
+train,ep066,L16,stand_release,4346,1,0,0,0,0,0,1,,4335
+train,ep066,D32,withdrawal,3327,1,0,0,0,0,0,0,,
+train,ep066,D32,over_gauze,3490,1,4,4,2,2,4,2,3495 3503 3511 3519,3479 3487
+train,ep066,D32,stand_release,4346,1,0,0,0,0,0,1,,4335
+train,ep066,F4d3,withdrawal,3327,1,0,0,0,0,0,0,,
+train,ep066,F4d3,over_gauze,3490,1,1,0,0,0,4,2,,3479 3487
+train,ep066,F4d3,stand_release,4346,1,0,0,0,0,0,1,,4335
+train,ep066,F4d6,withdrawal,3327,1,0,0,0,0,0,0,,
+train,ep066,F4d6,over_gauze,3490,1,2,0,0,0,4,2,,3479 3487
+train,ep066,F4d6,stand_release,4346,1,0,0,0,0,0,1,,4335
+train,ep158,R4,withdrawal,1879,1,0,0,0,0,0,0,,
+train,ep158,R4,over_gauze,2026,1,1,0,0,0,4,2,,2015 2023
+train,ep158,R4,stand_release,2447,1,0,0,0,0,0,2,,2431 2439
+train,ep158,L4,withdrawal,1879,1,0,0,0,0,0,0,,
+train,ep158,L4,over_gauze,2026,1,4,0,0,0,4,2,,2015 2023
+train,ep158,L4,stand_release,2447,1,0,0,0,0,0,2,,2431 2439
+train,ep158,L16,withdrawal,1879,1,0,0,0,0,0,0,,
+train,ep158,L16,over_gauze,2026,1,4,0,0,0,4,2,,2015 2023
+train,ep158,L16,stand_release,2447,1,0,0,0,0,0,2,,2431 2439
+train,ep158,D32,withdrawal,1879,1,0,0,0,0,0,0,,
+train,ep158,D32,over_gauze,2026,1,4,4,2,2,4,2,2031 2039 2047 2055,2015 2023
+train,ep158,D32,stand_release,2447,1,0,0,0,0,0,2,,2431 2439
+train,ep158,F4d3,withdrawal,1879,1,0,0,0,0,0,0,,
+train,ep158,F4d3,over_gauze,2026,1,1,0,0,0,4,2,,2015 2023
+train,ep158,F4d3,stand_release,2447,1,0,0,0,0,0,2,,2431 2439
+train,ep158,F4d6,withdrawal,1879,1,0,0,0,0,0,0,,
+train,ep158,F4d6,over_gauze,2026,1,2,0,0,0,4,2,,2015 2023
+train,ep158,F4d6,stand_release,2447,1,0,0,0,0,0,2,,2431 2439
+train,ep107,R4,withdrawal,2385,1,0,0,0,0,0,0,,
+train,ep107,R4,over_gauze,2509,1,1,1,0,1,4,2,2511,2495 2503
+train,ep107,R4,stand_release,2943,1,0,0,0,0,0,2,,2927 2935
+train,ep107,L4,withdrawal,2385,1,0,0,0,0,0,0,,
+train,ep107,L4,over_gauze,2509,1,4,1,0,1,4,2,2519,2495 2503
+train,ep107,L4,stand_release,2943,1,0,0,0,0,0,2,,2927 2935
+train,ep107,L16,withdrawal,2385,1,0,0,0,0,0,0,,
+train,ep107,L16,over_gauze,2509,1,4,4,2,2,4,2,2511 2519 2527 2535,2495 2503
+train,ep107,L16,stand_release,2943,1,0,0,0,0,0,2,,2927 2935
+train,ep107,D32,withdrawal,2385,1,0,0,0,0,0,0,,
+train,ep107,D32,over_gauze,2509,1,4,4,2,2,4,2,2511 2519 2527 2535,2495 2503
+train,ep107,D32,stand_release,2943,1,0,0,0,0,0,2,,2927 2935
+train,ep107,F4d3,withdrawal,2385,1,0,0,0,0,0,0,,
+train,ep107,F4d3,over_gauze,2509,1,1,0,0,0,4,2,,2495 2503
+train,ep107,F4d3,stand_release,2943,1,0,0,0,0,0,2,,2927 2935
+train,ep107,F4d6,withdrawal,2385,1,0,0,0,0,0,0,,
+train,ep107,F4d6,over_gauze,2509,1,3,1,1,0,4,2,2527,2495 2503
+train,ep107,F4d6,stand_release,2943,1,0,0,0,0,0,2,,2927 2935
+train,ep200,R4,withdrawal,2407,1,0,0,0,0,0,0,,
+train,ep200,R4,over_gauze,2570,1,1,0,0,0,4,2,,2559 2567
+train,ep200,R4,stand_release,2978,1,0,0,0,0,0,1,,2967
+train,ep200,L4,withdrawal,2407,1,0,0,0,0,0,0,,
+train,ep200,L4,over_gauze,2570,1,4,0,0,0,4,2,,2559 2567
+train,ep200,L4,stand_release,2978,1,0,0,0,0,0,1,,2967
+train,ep200,L16,withdrawal,2407,1,0,0,0,0,0,0,,
+train,ep200,L16,over_gauze,2570,1,4,0,0,0,4,2,,2559 2567
+train,ep200,L16,stand_release,2978,1,0,0,0,0,0,1,,2967
+train,ep200,D32,withdrawal,2407,1,0,0,0,0,0,0,,
+train,ep200,D32,over_gauze,2570,1,4,4,2,2,4,2,2575 2583 2591 2599,2559 2567
+train,ep200,D32,stand_release,2978,1,0,0,0,0,0,1,,2967
+train,ep200,F4d3,withdrawal,2407,1,0,0,0,0,0,0,,
+train,ep200,F4d3,over_gauze,2570,1,1,0,0,0,4,2,,2559 2567
+train,ep200,F4d3,stand_release,2978,1,0,0,0,0,0,1,,2967
+train,ep200,F4d6,withdrawal,2407,1,0,0,0,0,0,0,,
+train,ep200,F4d6,over_gauze,2570,1,2,0,0,0,4,2,,2559 2567
+train,ep200,F4d6,stand_release,2978,1,0,0,0,0,0,1,,2967
+train,ep156,R4,withdrawal,2227,1,0,0,0,0,0,0,,
+train,ep156,R4,over_gauze,2385,1,1,1,1,0,4,2,2391,2375 2383
+train,ep156,R4,stand_release,2734,1,0,0,0,0,0,2,,2719 2727
+train,ep156,L4,withdrawal,2227,1,0,0,0,0,0,0,,
+train,ep156,L4,over_gauze,2385,1,4,1,1,0,4,2,2415,2375 2383
+train,ep156,L4,stand_release,2734,1,0,0,0,0,0,2,,2719 2727
+train,ep156,L16,withdrawal,2227,1,0,0,0,0,0,0,,
+train,ep156,L16,over_gauze,2385,1,4,4,2,2,4,2,2391 2399 2407 2415,2375 2383
+train,ep156,L16,stand_release,2734,1,0,0,0,0,0,2,,2719 2727
+train,ep156,D32,withdrawal,2227,1,0,0,0,0,0,0,,
+train,ep156,D32,over_gauze,2385,1,4,4,2,2,4,2,2391 2399 2407 2415,2375 2383
+train,ep156,D32,stand_release,2734,1,0,0,0,0,0,2,,2719 2727
+train,ep156,F4d3,withdrawal,2227,1,0,0,0,0,0,0,,
+train,ep156,F4d3,over_gauze,2385,1,1,1,1,0,4,2,2391,2375 2383
+train,ep156,F4d3,stand_release,2734,1,0,0,0,0,0,2,,2719 2727
+train,ep156,F4d6,withdrawal,2227,1,0,0,0,0,0,0,,
+train,ep156,F4d6,over_gauze,2385,1,2,1,0,1,4,2,2391,2375 2383
+train,ep156,F4d6,stand_release,2734,1,0,0,0,0,0,2,,2719 2727
+train,ep146,R4,withdrawal,2692,1,0,0,0,0,0,0,,
+train,ep146,R4,over_gauze,2846,1,1,0,0,0,4,2,,2831 2839
+train,ep146,R4,stand_release,3328,1,0,0,0,0,0,1,,3319
+train,ep146,L4,withdrawal,2692,1,0,0,0,0,0,0,,
+train,ep146,L4,over_gauze,2846,1,4,0,0,0,4,2,,2831 2839
+train,ep146,L4,stand_release,3328,1,0,0,0,0,0,1,,3319
+train,ep146,L16,withdrawal,2692,1,0,0,0,0,0,0,,
+train,ep146,L16,over_gauze,2846,1,4,0,0,0,4,2,,2831 2839
+train,ep146,L16,stand_release,3328,1,0,0,0,0,0,1,,3319
+train,ep146,D32,withdrawal,2692,1,0,0,0,0,0,0,,
+train,ep146,D32,over_gauze,2846,1,4,4,2,2,4,2,2847 2855 2863 2871,2831 2839
+train,ep146,D32,stand_release,3328,1,0,0,0,0,0,1,,3319
+train,ep146,F4d3,withdrawal,2692,1,0,0,0,0,0,0,,
+train,ep146,F4d3,over_gauze,2846,1,2,1,1,0,4,2,2855,2831 2839
+train,ep146,F4d3,stand_release,3328,1,0,0,0,0,0,1,,3319
+train,ep146,F4d6,withdrawal,2692,1,0,0,0,0,0,0,,
+train,ep146,F4d6,over_gauze,2846,1,3,0,0,0,4,2,,2831 2839
+train,ep146,F4d6,stand_release,3328,1,0,0,0,0,0,1,,3319
+train,ep134,R4,withdrawal,3048,1,0,0,0,0,1,0,,
+train,ep134,R4,over_gauze,3152,1,0,0,0,0,4,2,,3143 3151
+train,ep134,R4,stand_release,3588,1,0,0,0,0,0,2,,3575 3583
+train,ep134,L4,withdrawal,3048,1,0,0,0,0,1,0,,
+train,ep134,L4,over_gauze,3152,1,3,0,0,0,4,2,,3143 3151
+train,ep134,L4,stand_release,3588,1,0,0,0,0,0,2,,3575 3583
+train,ep134,L16,withdrawal,3048,1,0,0,0,0,1,0,,
+train,ep134,L16,over_gauze,3152,1,3,0,0,0,4,2,,3143 3151
+train,ep134,L16,stand_release,3588,1,0,0,0,0,0,2,,3575 3583
+train,ep134,D32,withdrawal,3048,1,1,1,1,0,1,0,3079,
+train,ep134,D32,over_gauze,3152,1,4,4,2,2,4,2,3159 3167 3175 3183,3143 3151
+train,ep134,D32,stand_release,3588,1,0,0,0,0,0,2,,3575 3583
+train,ep134,F4d3,withdrawal,3048,1,0,0,0,0,1,0,,
+train,ep134,F4d3,over_gauze,3152,1,1,0,0,0,4,2,,3143 3151
+train,ep134,F4d3,stand_release,3588,1,0,0,0,0,0,2,,3575 3583
+train,ep134,F4d6,withdrawal,3048,1,0,0,0,0,1,0,,
+train,ep134,F4d6,over_gauze,3152,1,2,0,0,0,4,2,,3143 3151
+train,ep134,F4d6,stand_release,3588,1,0,0,0,0,0,2,,3575 3583
+train,ep067,R4,withdrawal,2833,1,0,0,0,0,0,0,,
+train,ep067,R4,over_gauze,2993,1,1,1,1,0,4,2,2999,2983 2991
+train,ep067,R4,stand_release,3504,1,0,0,0,0,0,1,,3495
+train,ep067,L4,withdrawal,2833,1,0,0,0,0,0,0,,
+train,ep067,L4,over_gauze,2993,1,4,1,1,0,4,2,3023,2983 2991
+train,ep067,L4,stand_release,3504,1,0,0,0,0,0,1,,3495
+train,ep067,L16,withdrawal,2833,1,0,0,0,0,0,0,,
+train,ep067,L16,over_gauze,2993,1,4,4,2,2,4,2,2999 3007 3015 3023,2983 2991
+train,ep067,L16,stand_release,3504,1,0,0,0,0,0,1,,3495
+train,ep067,D32,withdrawal,2833,1,0,0,0,0,0,0,,
+train,ep067,D32,over_gauze,2993,1,4,4,2,2,4,2,2999 3007 3015 3023,2983 2991
+train,ep067,D32,stand_release,3504,1,0,0,0,0,0,1,,3495
+train,ep067,F4d3,withdrawal,2833,1,0,0,0,0,0,0,,
+train,ep067,F4d3,over_gauze,2993,1,1,1,1,0,4,2,2999,2983 2991
+train,ep067,F4d3,stand_release,3504,1,0,0,0,0,0,1,,3495
+train,ep067,F4d6,withdrawal,2833,1,0,0,0,0,0,0,,
+train,ep067,F4d6,over_gauze,2993,1,2,1,0,1,4,2,2999,2983 2991
+train,ep067,F4d6,stand_release,3504,1,0,0,0,0,0,1,,3495
+train,ep164,R4,withdrawal,2223,1,0,0,0,0,0,0,,
+train,ep164,R4,over_gauze,2410,1,1,0,0,0,4,2,,2399 2407
+train,ep164,R4,stand_release,2961,1,0,0,0,0,0,1,,2951
+train,ep164,L4,withdrawal,2223,1,0,0,0,0,0,0,,
+train,ep164,L4,over_gauze,2410,1,4,0,0,0,4,2,,2399 2407
+train,ep164,L4,stand_release,2961,1,0,0,0,0,0,1,,2951
+train,ep164,L16,withdrawal,2223,1,0,0,0,0,0,0,,
+train,ep164,L16,over_gauze,2410,1,4,0,0,0,4,2,,2399 2407
+train,ep164,L16,stand_release,2961,1,0,0,0,0,0,1,,2951
+train,ep164,D32,withdrawal,2223,1,0,0,0,0,0,0,,
+train,ep164,D32,over_gauze,2410,1,4,4,2,2,4,2,2415 2423 2431 2439,2399 2407
+train,ep164,D32,stand_release,2961,1,0,0,0,0,0,1,,2951
+train,ep164,F4d3,withdrawal,2223,1,0,0,0,0,0,0,,
+train,ep164,F4d3,over_gauze,2410,1,1,0,0,0,4,2,,2399 2407
+train,ep164,F4d3,stand_release,2961,1,0,0,0,0,0,1,,2951
+train,ep164,F4d6,withdrawal,2223,1,0,0,0,0,0,0,,
+train,ep164,F4d6,over_gauze,2410,1,2,0,0,0,4,2,,2399 2407
+train,ep164,F4d6,stand_release,2961,1,0,0,0,0,0,1,,2951
+train,ep210,R4,withdrawal,2247,1,0,0,0,0,0,0,,
+train,ep210,R4,over_gauze,2359,1,1,1,0,1,4,2,2359,2343 2351
+train,ep210,R4,stand_release,2862,1,0,0,0,0,0,2,,2847 2855
+train,ep210,L4,withdrawal,2247,1,0,0,0,0,0,0,,
+train,ep210,L4,over_gauze,2359,1,4,1,0,1,4,2,2359,2343 2351
+train,ep210,L4,stand_release,2862,1,0,0,0,0,0,2,,2847 2855
+train,ep210,L16,withdrawal,2247,1,0,0,0,0,0,0,,
+train,ep210,L16,over_gauze,2359,1,4,4,2,2,4,2,2359 2367 2375 2383,2343 2351
+train,ep210,L16,stand_release,2862,1,0,0,0,0,0,2,,2847 2855
+train,ep210,D32,withdrawal,2247,1,0,0,0,0,0,0,,
+train,ep210,D32,over_gauze,2359,1,4,4,2,2,4,2,2359 2367 2375 2383,2343 2351
+train,ep210,D32,stand_release,2862,1,0,0,0,0,0,2,,2847 2855
+train,ep210,F4d3,withdrawal,2247,1,0,0,0,0,0,0,,
+train,ep210,F4d3,over_gauze,2359,1,2,1,0,1,4,2,2359,2343 2351
+train,ep210,F4d3,stand_release,2862,1,0,0,0,0,0,2,,2847 2855
+train,ep210,F4d6,withdrawal,2247,1,0,0,0,0,0,0,,
+train,ep210,F4d6,over_gauze,2359,1,3,1,0,1,4,2,2359,2343 2351
+train,ep210,F4d6,stand_release,2862,1,0,0,0,0,0,2,,2847 2855
+train,ep021,R4,withdrawal,3057,1,0,0,0,0,0,0,,
+train,ep021,R4,over_gauze,3856,1,0,0,0,0,4,2,,3847 3855
+train,ep021,R4,stand_release,4106,1,0,0,0,0,0,1,,4095
+train,ep021,L4,withdrawal,3057,1,0,0,0,0,0,0,,
+train,ep021,L4,over_gauze,3856,1,3,0,0,0,4,2,,3847 3855
+train,ep021,L4,stand_release,4106,1,0,0,0,0,0,1,,4095
+train,ep021,L16,withdrawal,3057,1,0,0,0,0,0,0,,
+train,ep021,L16,over_gauze,3856,1,3,0,0,0,4,2,,3847 3855
+train,ep021,L16,stand_release,4106,1,0,0,0,0,0,1,,4095
+train,ep021,D32,withdrawal,3057,1,0,0,0,0,0,0,,
+train,ep021,D32,over_gauze,3856,1,4,4,2,2,4,2,3863 3871 3879 3887,3847 3855
+train,ep021,D32,stand_release,4106,1,0,0,0,0,0,1,,4095
+train,ep021,F4d3,withdrawal,3057,1,0,0,0,0,0,0,,
+train,ep021,F4d3,over_gauze,3856,1,1,0,0,0,4,2,,3847 3855
+train,ep021,F4d3,stand_release,4106,1,0,0,0,0,0,1,,4095
+train,ep021,F4d6,withdrawal,3057,1,0,0,0,0,0,0,,
+train,ep021,F4d6,over_gauze,3856,1,2,0,0,0,4,2,,3847 3855
+train,ep021,F4d6,stand_release,4106,1,0,0,0,0,0,1,,4095
+train,ep179,R4,withdrawal,1922,1,0,0,0,0,0,0,,
+train,ep179,R4,over_gauze,2041,1,1,1,1,0,4,2,2047,2031 2039
+train,ep179,R4,stand_release,2482,1,0,0,0,0,0,1,,2471
+train,ep179,L4,withdrawal,1922,1,0,0,0,0,0,0,,
+train,ep179,L4,over_gauze,2041,1,4,1,1,0,4,2,2071,2031 2039
+train,ep179,L4,stand_release,2482,1,0,0,0,0,0,1,,2471
+train,ep179,L16,withdrawal,1922,1,0,0,0,0,0,0,,
+train,ep179,L16,over_gauze,2041,1,4,4,2,2,4,2,2047 2055 2063 2071,2031 2039
+train,ep179,L16,stand_release,2482,1,0,0,0,0,0,1,,2471
+train,ep179,D32,withdrawal,1922,1,0,0,0,0,0,0,,
+train,ep179,D32,over_gauze,2041,1,4,4,2,2,4,2,2047 2055 2063 2071,2031 2039
+train,ep179,D32,stand_release,2482,1,0,0,0,0,0,1,,2471
+train,ep179,F4d3,withdrawal,1922,1,0,0,0,0,0,0,,
+train,ep179,F4d3,over_gauze,2041,1,1,1,1,0,4,2,2047,2031 2039
+train,ep179,F4d3,stand_release,2482,1,0,0,0,0,0,1,,2471
+train,ep179,F4d6,withdrawal,1922,1,0,0,0,0,0,0,,
+train,ep179,F4d6,over_gauze,2041,1,2,1,0,1,4,2,2047,2031 2039
+train,ep179,F4d6,stand_release,2482,1,0,0,0,0,0,1,,2471
+train,ep128,R4,withdrawal,2715,1,0,0,0,0,0,0,,
+train,ep128,R4,over_gauze,2818,1,1,0,0,0,4,2,,2807 2815
+train,ep128,R4,stand_release,3267,1,0,0,0,0,0,1,,3255
+train,ep128,L4,withdrawal,2715,1,0,0,0,0,0,0,,
+train,ep128,L4,over_gauze,2818,1,4,0,0,0,4,2,,2807 2815
+train,ep128,L4,stand_release,3267,1,0,0,0,0,0,1,,3255
+train,ep128,L16,withdrawal,2715,1,0,0,0,0,0,0,,
+train,ep128,L16,over_gauze,2818,1,4,0,0,0,4,2,,2807 2815
+train,ep128,L16,stand_release,3267,1,0,0,0,0,0,1,,3255
+train,ep128,D32,withdrawal,2715,1,0,0,0,0,0,0,,
+train,ep128,D32,over_gauze,2818,1,4,4,2,2,4,2,2823 2831 2839 2847,2807 2815
+train,ep128,D32,stand_release,3267,1,0,0,0,0,0,1,,3255
+train,ep128,F4d3,withdrawal,2715,1,0,0,0,0,0,0,,
+train,ep128,F4d3,over_gauze,2818,1,1,0,0,0,4,2,,2807 2815
+train,ep128,F4d3,stand_release,3267,1,0,0,0,0,0,1,,3255
+train,ep128,F4d6,withdrawal,2715,1,0,0,0,0,0,0,,
+train,ep128,F4d6,over_gauze,2818,1,2,0,0,0,4,2,,2807 2815
+train,ep128,F4d6,stand_release,3267,1,0,0,0,0,0,1,,3255
+train,ep062,R4,withdrawal,3600,1,0,0,0,0,1,0,,
+train,ep062,R4,over_gauze,3714,1,1,0,0,0,4,2,,3703 3711
+train,ep062,R4,stand_release,4317,1,0,0,0,0,0,2,,4303 4311
+train,ep062,L4,withdrawal,3600,1,0,0,0,0,1,0,,
+train,ep062,L4,over_gauze,3714,1,4,0,0,0,4,2,,3703 3711
+train,ep062,L4,stand_release,4317,1,0,0,0,0,0,2,,4303 4311
+train,ep062,L16,withdrawal,3600,1,0,0,0,0,1,0,,
+train,ep062,L16,over_gauze,3714,1,4,0,0,0,4,2,,3703 3711
+train,ep062,L16,stand_release,4317,1,0,0,0,0,0,2,,4303 4311
+train,ep062,D32,withdrawal,3600,1,1,1,1,0,1,0,3631,
+train,ep062,D32,over_gauze,3714,1,4,4,2,2,4,2,3719 3727 3735 3743,3703 3711
+train,ep062,D32,stand_release,4317,1,0,0,0,0,0,2,,4303 4311
+train,ep062,F4d3,withdrawal,3600,1,0,0,0,0,1,0,,
+train,ep062,F4d3,over_gauze,3714,1,1,0,0,0,4,2,,3703 3711
+train,ep062,F4d3,stand_release,4317,1,0,0,0,0,0,2,,4303 4311
+train,ep062,F4d6,withdrawal,3600,1,0,0,0,0,1,0,,
+train,ep062,F4d6,over_gauze,3714,1,2,0,0,0,4,2,,3703 3711
+train,ep062,F4d6,stand_release,4317,1,0,0,0,0,0,2,,4303 4311
+train,ep045,R4,withdrawal,3316,1,0,0,0,0,0,0,,
+train,ep045,R4,over_gauze,3485,1,1,1,0,1,4,2,3487,3471 3479
+train,ep045,R4,stand_release,4076,1,0,0,0,0,0,2,,4063 4071
+train,ep045,L4,withdrawal,3316,1,0,0,0,0,0,0,,
+train,ep045,L4,over_gauze,3485,1,4,1,0,1,4,2,3495,3471 3479
+train,ep045,L4,stand_release,4076,1,0,0,0,0,0,2,,4063 4071
+train,ep045,L16,withdrawal,3316,1,0,0,0,0,0,0,,
+train,ep045,L16,over_gauze,3485,1,4,4,2,2,4,2,3487 3495 3503 3511,3471 3479
+train,ep045,L16,stand_release,4076,1,0,0,0,0,0,2,,4063 4071
+train,ep045,D32,withdrawal,3316,1,0,0,0,0,0,0,,
+train,ep045,D32,over_gauze,3485,1,4,4,2,2,4,2,3487 3495 3503 3511,3471 3479
+train,ep045,D32,stand_release,4076,1,0,0,0,0,0,2,,4063 4071
+train,ep045,F4d3,withdrawal,3316,1,0,0,0,0,0,0,,
+train,ep045,F4d3,over_gauze,3485,1,1,0,0,0,4,2,,3471 3479
+train,ep045,F4d3,stand_release,4076,1,0,0,0,0,0,2,,4063 4071
+train,ep045,F4d6,withdrawal,3316,1,0,0,0,0,0,0,,
+train,ep045,F4d6,over_gauze,3485,1,3,1,1,0,4,2,3503,3471 3479
+train,ep045,F4d6,stand_release,4076,1,0,0,0,0,0,2,,4063 4071
+train,ep086,R4,withdrawal,2819,1,0,0,0,0,0,0,,
+train,ep086,R4,over_gauze,2945,1,1,1,1,0,4,2,2951,2935 2943
+train,ep086,R4,stand_release,3421,1,0,0,0,0,0,2,,3407 3415
+train,ep086,L4,withdrawal,2819,1,0,0,0,0,0,0,,
+train,ep086,L4,over_gauze,2945,1,4,1,1,0,4,2,2975,2935 2943
+train,ep086,L4,stand_release,3421,1,0,0,0,0,0,2,,3407 3415
+train,ep086,L16,withdrawal,2819,1,0,0,0,0,0,0,,
+train,ep086,L16,over_gauze,2945,1,4,4,2,2,4,2,2951 2959 2967 2975,2935 2943
+train,ep086,L16,stand_release,3421,1,0,0,0,0,0,2,,3407 3415
+train,ep086,D32,withdrawal,2819,1,0,0,0,0,0,0,,
+train,ep086,D32,over_gauze,2945,1,4,4,2,2,4,2,2951 2959 2967 2975,2935 2943
+train,ep086,D32,stand_release,3421,1,0,0,0,0,0,2,,3407 3415
+train,ep086,F4d3,withdrawal,2819,1,0,0,0,0,0,0,,
+train,ep086,F4d3,over_gauze,2945,1,1,1,1,0,4,2,2951,2935 2943
+train,ep086,F4d3,stand_release,3421,1,0,0,0,0,0,2,,3407 3415
+train,ep086,F4d6,withdrawal,2819,1,0,0,0,0,0,0,,
+train,ep086,F4d6,over_gauze,2945,1,2,1,0,1,4,2,2951,2935 2943
+train,ep086,F4d6,stand_release,3421,1,0,0,0,0,0,2,,3407 3415
+train,ep063,R4,withdrawal,3877,1,0,0,0,0,0,0,,
+train,ep063,R4,over_gauze,4114,1,1,0,0,0,4,2,,4103 4111
+train,ep063,R4,stand_release,4709,1,0,0,0,0,0,2,,4695 4703
+train,ep063,L4,withdrawal,3877,1,0,0,0,0,0,0,,
+train,ep063,L4,over_gauze,4114,1,4,0,0,0,4,2,,4103 4111
+train,ep063,L4,stand_release,4709,1,0,0,0,0,0,2,,4695 4703
+train,ep063,L16,withdrawal,3877,1,0,0,0,0,0,0,,
+train,ep063,L16,over_gauze,4114,1,4,0,0,0,4,2,,4103 4111
+train,ep063,L16,stand_release,4709,1,0,0,0,0,0,2,,4695 4703
+train,ep063,D32,withdrawal,3877,1,0,0,0,0,0,0,,
+train,ep063,D32,over_gauze,4114,1,4,4,2,2,4,2,4119 4127 4135 4143,4103 4111
+train,ep063,D32,stand_release,4709,1,0,0,0,0,0,2,,4695 4703
+train,ep063,F4d3,withdrawal,3877,1,0,0,0,0,0,0,,
+train,ep063,F4d3,over_gauze,4114,1,1,0,0,0,4,2,,4103 4111
+train,ep063,F4d3,stand_release,4709,1,0,0,0,0,0,2,,4695 4703
+train,ep063,F4d6,withdrawal,3877,1,0,0,0,0,0,0,,
+train,ep063,F4d6,over_gauze,4114,1,2,0,0,0,4,2,,4103 4111
+train,ep063,F4d6,stand_release,4709,1,0,0,0,0,0,2,,4695 4703
+train,ep051,R4,withdrawal,3295,1,0,0,0,0,0,0,,
+train,ep051,R4,over_gauze,3603,1,1,1,1,0,4,2,3607,3591 3599
+train,ep051,R4,stand_release,4312,1,0,0,0,0,0,1,,4303
+train,ep051,L4,withdrawal,3295,1,0,0,0,0,0,0,,
+train,ep051,L4,over_gauze,3603,1,4,1,1,0,4,2,3623,3591 3599
+train,ep051,L4,stand_release,4312,1,0,0,0,0,0,1,,4303
+train,ep051,L16,withdrawal,3295,1,0,0,0,0,0,0,,
+train,ep051,L16,over_gauze,3603,1,4,4,2,2,4,2,3607 3615 3623 3631,3591 3599
+train,ep051,L16,stand_release,4312,1,0,0,0,0,0,1,,4303
+train,ep051,D32,withdrawal,3295,1,0,0,0,0,0,0,,
+train,ep051,D32,over_gauze,3603,1,4,4,2,2,4,2,3607 3615 3623 3631,3591 3599
+train,ep051,D32,stand_release,4312,1,0,0,0,0,0,1,,4303
+train,ep051,F4d3,withdrawal,3295,1,0,0,0,0,0,0,,
+train,ep051,F4d3,over_gauze,3603,1,1,0,0,0,4,2,,3591 3599
+train,ep051,F4d3,stand_release,4312,1,0,0,0,0,0,1,,4303
+train,ep051,F4d6,withdrawal,3295,1,0,0,0,0,0,0,,
+train,ep051,F4d6,over_gauze,3603,1,2,1,1,0,4,2,3615,3591 3599
+train,ep051,F4d6,stand_release,4312,1,0,0,0,0,0,1,,4303
+train,ep101,R4,withdrawal,2320,1,0,0,0,0,1,0,,
+train,ep101,R4,over_gauze,2391,1,1,1,0,1,4,2,2391,2375 2383
+train,ep101,R4,stand_release,2854,1,0,0,0,0,0,2,,2839 2847
+train,ep101,L4,withdrawal,2320,1,0,0,0,0,1,0,,
+train,ep101,L4,over_gauze,2391,1,4,1,0,1,4,2,2391,2375 2383
+train,ep101,L4,stand_release,2854,1,0,0,0,0,0,2,,2839 2847
+train,ep101,L16,withdrawal,2320,1,0,0,0,0,1,0,,
+train,ep101,L16,over_gauze,2391,1,4,4,2,2,4,2,2391 2399 2407 2415,2375 2383
+train,ep101,L16,stand_release,2854,1,0,0,0,0,0,2,,2839 2847
+train,ep101,D32,withdrawal,2320,1,1,1,1,0,1,0,2351,
+train,ep101,D32,over_gauze,2391,1,4,4,2,2,4,2,2391 2399 2407 2415,2375 2383
+train,ep101,D32,stand_release,2854,1,0,0,0,0,0,2,,2839 2847
+train,ep101,F4d3,withdrawal,2320,1,0,0,0,0,1,0,,
+train,ep101,F4d3,over_gauze,2391,1,2,1,0,1,4,2,2391,2375 2383
+train,ep101,F4d3,stand_release,2854,1,0,0,0,0,0,2,,2839 2847
+train,ep101,F4d6,withdrawal,2320,1,0,0,0,0,1,0,,
+train,ep101,F4d6,over_gauze,2391,1,3,1,0,1,4,2,2391,2375 2383
+train,ep101,F4d6,stand_release,2854,1,0,0,0,0,0,2,,2839 2847
+train,ep049,R4,withdrawal,2804,1,0,0,0,0,0,0,,
+train,ep049,R4,over_gauze,2972,1,1,0,0,0,4,2,,2959 2967
+train,ep049,R4,stand_release,3659,1,0,0,0,0,0,1,,3647
+train,ep049,L4,withdrawal,2804,1,0,0,0,0,0,0,,
+train,ep049,L4,over_gauze,2972,1,4,0,0,0,4,2,,2959 2967
+train,ep049,L4,stand_release,3659,1,0,0,0,0,0,1,,3647
+train,ep049,L16,withdrawal,2804,1,0,0,0,0,0,0,,
+train,ep049,L16,over_gauze,2972,1,4,0,0,0,4,2,,2959 2967
+train,ep049,L16,stand_release,3659,1,0,0,0,0,0,1,,3647
+train,ep049,D32,withdrawal,2804,1,0,0,0,0,0,0,,
+train,ep049,D32,over_gauze,2972,1,4,4,2,2,4,2,2975 2983 2991 2999,2959 2967
+train,ep049,D32,stand_release,3659,1,0,0,0,0,0,1,,3647
+train,ep049,F4d3,withdrawal,2804,1,0,0,0,0,0,0,,
+train,ep049,F4d3,over_gauze,2972,1,1,1,0,1,4,2,2975,2959 2967
+train,ep049,F4d3,stand_release,3659,1,0,0,0,0,0,1,,3647
+train,ep049,F4d6,withdrawal,2804,1,0,0,0,0,0,0,,
+train,ep049,F4d6,over_gauze,2972,1,2,0,0,0,4,2,,2959 2967
+train,ep049,F4d6,stand_release,3659,1,0,0,0,0,0,1,,3647
+train,ep188,R4,withdrawal,2902,1,0,0,0,0,0,0,,
+train,ep188,R4,over_gauze,3054,1,1,0,0,0,4,2,,3039 3047
+train,ep188,R4,stand_release,3804,1,0,0,0,0,0,2,,3791 3799
+train,ep188,L4,withdrawal,2902,1,0,0,0,0,0,0,,
+train,ep188,L4,over_gauze,3054,1,4,0,0,0,4,2,,3039 3047
+train,ep188,L4,stand_release,3804,1,0,0,0,0,0,2,,3791 3799
+train,ep188,L16,withdrawal,2902,1,0,0,0,0,0,0,,
+train,ep188,L16,over_gauze,3054,1,4,0,0,0,4,2,,3039 3047
+train,ep188,L16,stand_release,3804,1,0,0,0,0,0,2,,3791 3799
+train,ep188,D32,withdrawal,2902,1,0,0,0,0,0,0,,
+train,ep188,D32,over_gauze,3054,1,4,4,2,2,4,2,3055 3063 3071 3079,3039 3047
+train,ep188,D32,stand_release,3804,1,0,0,0,0,0,2,,3791 3799
+train,ep188,F4d3,withdrawal,2902,1,0,0,0,0,0,0,,
+train,ep188,F4d3,over_gauze,3054,1,2,1,1,0,4,2,3063,3039 3047
+train,ep188,F4d3,stand_release,3804,1,0,0,0,0,0,2,,3791 3799
+train,ep188,F4d6,withdrawal,2902,1,0,0,0,0,0,0,,
+train,ep188,F4d6,over_gauze,3054,1,3,0,0,0,4,2,,3039 3047
+train,ep188,F4d6,stand_release,3804,1,0,0,0,0,0,2,,3791 3799
+train,ep213,R4,withdrawal,2434,1,0,0,0,0,0,0,,
+train,ep213,R4,over_gauze,2514,1,1,0,0,0,4,2,,2503 2511
+train,ep213,R4,stand_release,3085,1,0,0,0,0,0,2,,3071 3079
+train,ep213,L4,withdrawal,2434,1,0,0,0,0,0,0,,
+train,ep213,L4,over_gauze,2514,1,4,0,0,0,4,2,,2503 2511
+train,ep213,L4,stand_release,3085,1,0,0,0,0,0,2,,3071 3079
+train,ep213,L16,withdrawal,2434,1,0,0,0,0,0,0,,
+train,ep213,L16,over_gauze,2514,1,4,0,0,0,4,2,,2503 2511
+train,ep213,L16,stand_release,3085,1,0,0,0,0,0,2,,3071 3079
+train,ep213,D32,withdrawal,2434,1,0,0,0,0,0,0,,
+train,ep213,D32,over_gauze,2514,1,4,4,2,2,4,2,2519 2527 2535 2543,2503 2511
+train,ep213,D32,stand_release,3085,1,0,0,0,0,0,2,,3071 3079
+train,ep213,F4d3,withdrawal,2434,1,0,0,0,0,0,0,,
+train,ep213,F4d3,over_gauze,2514,1,1,0,0,0,4,2,,2503 2511
+train,ep213,F4d3,stand_release,3085,1,0,0,0,0,0,2,,3071 3079
+train,ep213,F4d6,withdrawal,2434,1,0,0,0,0,0,0,,
+train,ep213,F4d6,over_gauze,2514,1,2,0,0,0,4,2,,2503 2511
+train,ep213,F4d6,stand_release,3085,1,0,0,0,0,0,2,,3071 3079
+train,ep168,R4,withdrawal,2072,1,0,0,0,0,1,0,,
+train,ep168,R4,over_gauze,2207,1,1,1,0,1,4,2,2207,2191 2199
+train,ep168,R4,stand_release,2564,1,0,0,0,0,0,2,,2551 2559
+train,ep168,L4,withdrawal,2072,1,0,0,0,0,1,0,,
+train,ep168,L4,over_gauze,2207,1,4,1,0,1,4,2,2207,2191 2199
+train,ep168,L4,stand_release,2564,1,0,0,0,0,0,2,,2551 2559
+train,ep168,L16,withdrawal,2072,1,0,0,0,0,1,0,,
+train,ep168,L16,over_gauze,2207,1,4,4,2,2,4,2,2207 2215 2223 2231,2191 2199
+train,ep168,L16,stand_release,2564,1,0,0,0,0,0,2,,2551 2559
+train,ep168,D32,withdrawal,2072,1,1,1,1,0,1,0,2103,
+train,ep168,D32,over_gauze,2207,1,4,4,2,2,4,2,2207 2215 2223 2231,2191 2199
+train,ep168,D32,stand_release,2564,1,0,0,0,0,0,2,,2551 2559
+train,ep168,F4d3,withdrawal,2072,1,0,0,0,0,1,0,,
+train,ep168,F4d3,over_gauze,2207,1,2,1,0,1,4,2,2207,2191 2199
+train,ep168,F4d3,stand_release,2564,1,0,0,0,0,0,2,,2551 2559
+train,ep168,F4d6,withdrawal,2072,1,0,0,0,0,1,0,,
+train,ep168,F4d6,over_gauze,2207,1,3,1,0,1,4,2,2207,2191 2199
+train,ep168,F4d6,stand_release,2564,1,0,0,0,0,0,2,,2551 2559
+train,ep096,R4,withdrawal,2795,1,0,0,0,0,0,0,,
+train,ep096,R4,over_gauze,2891,1,1,1,1,0,4,2,2895,2879 2887
+train,ep096,R4,stand_release,3251,1,0,0,0,0,0,1,,3239
+train,ep096,L4,withdrawal,2795,1,0,0,0,0,0,0,,
+train,ep096,L4,over_gauze,2891,1,4,1,1,0,4,2,2911,2879 2887
+train,ep096,L4,stand_release,3251,1,0,0,0,0,0,1,,3239
+train,ep096,L16,withdrawal,2795,1,0,0,0,0,0,0,,
+train,ep096,L16,over_gauze,2891,1,4,4,2,2,4,2,2895 2903 2911 2919,2879 2887
+train,ep096,L16,stand_release,3251,1,0,0,0,0,0,1,,3239
+train,ep096,D32,withdrawal,2795,1,0,0,0,0,0,0,,
+train,ep096,D32,over_gauze,2891,1,4,4,2,2,4,2,2895 2903 2911 2919,2879 2887
+train,ep096,D32,stand_release,3251,1,0,0,0,0,0,1,,3239
+train,ep096,F4d3,withdrawal,2795,1,0,0,0,0,0,0,,
+train,ep096,F4d3,over_gauze,2891,1,1,0,0,0,4,2,,2879 2887
+train,ep096,F4d3,stand_release,3251,1,0,0,0,0,0,1,,3239
+train,ep096,F4d6,withdrawal,2795,1,0,0,0,0,0,0,,
+train,ep096,F4d6,over_gauze,2891,1,2,1,1,0,4,2,2903,2879 2887
+train,ep096,F4d6,stand_release,3251,1,0,0,0,0,0,1,,3239
+train,ep197,R4,withdrawal,2762,1,0,0,0,0,0,0,,
+train,ep197,R4,over_gauze,2881,1,1,1,1,0,4,2,2887,2871 2879
+train,ep197,R4,stand_release,3394,1,0,0,0,0,0,1,,3383
+train,ep197,L4,withdrawal,2762,1,0,0,0,0,0,0,,
+train,ep197,L4,over_gauze,2881,1,4,1,1,0,4,2,2911,2871 2879
+train,ep197,L4,stand_release,3394,1,0,0,0,0,0,1,,3383
+train,ep197,L16,withdrawal,2762,1,0,0,0,0,0,0,,
+train,ep197,L16,over_gauze,2881,1,4,4,2,2,4,2,2887 2895 2903 2911,2871 2879
+train,ep197,L16,stand_release,3394,1,0,0,0,0,0,1,,3383
+train,ep197,D32,withdrawal,2762,1,0,0,0,0,0,0,,
+train,ep197,D32,over_gauze,2881,1,4,4,2,2,4,2,2887 2895 2903 2911,2871 2879
+train,ep197,D32,stand_release,3394,1,0,0,0,0,0,1,,3383
+train,ep197,F4d3,withdrawal,2762,1,0,0,0,0,0,0,,
+train,ep197,F4d3,over_gauze,2881,1,1,1,1,0,4,2,2887,2871 2879
+train,ep197,F4d3,stand_release,3394,1,0,0,0,0,0,1,,3383
+train,ep197,F4d6,withdrawal,2762,1,0,0,0,0,0,0,,
+train,ep197,F4d6,over_gauze,2881,1,2,1,0,1,4,2,2887,2871 2879
+train,ep197,F4d6,stand_release,3394,1,0,0,0,0,0,1,,3383
+train,ep061,R4,withdrawal,3421,1,0,0,0,0,0,0,,
+train,ep061,R4,over_gauze,3524,1,1,0,0,0,4,2,,3511 3519
+train,ep061,R4,stand_release,4063,1,0,0,0,0,0,2,,4047 4055
+train,ep061,L4,withdrawal,3421,1,0,0,0,0,0,0,,
+train,ep061,L4,over_gauze,3524,1,4,0,0,0,4,2,,3511 3519
+train,ep061,L4,stand_release,4063,1,0,0,0,0,0,2,,4047 4055
+train,ep061,L16,withdrawal,3421,1,0,0,0,0,0,0,,
+train,ep061,L16,over_gauze,3524,1,4,0,0,0,4,2,,3511 3519
+train,ep061,L16,stand_release,4063,1,0,0,0,0,0,2,,4047 4055
+train,ep061,D32,withdrawal,3421,1,0,0,0,0,0,0,,
+train,ep061,D32,over_gauze,3524,1,4,4,2,2,4,2,3527 3535 3543 3551,3511 3519
+train,ep061,D32,stand_release,4063,1,0,0,0,0,0,2,,4047 4055
+train,ep061,F4d3,withdrawal,3421,1,0,0,0,0,0,0,,
+train,ep061,F4d3,over_gauze,3524,1,1,1,0,1,4,2,3527,3511 3519
+train,ep061,F4d3,stand_release,4063,1,0,0,0,0,0,2,,4047 4055
+train,ep061,F4d6,withdrawal,3421,1,0,0,0,0,0,0,,
+train,ep061,F4d6,over_gauze,3524,1,2,0,0,0,4,2,,3511 3519
+train,ep061,F4d6,stand_release,4063,1,0,0,0,0,0,2,,4047 4055
+train,ep012,R4,withdrawal,3426,1,0,0,0,0,0,0,,
+train,ep012,R4,over_gauze,3532,1,1,0,0,0,4,2,,3519 3527
+train,ep012,R4,stand_release,4103,1,0,0,0,0,0,2,,4087 4095
+train,ep012,L4,withdrawal,3426,1,0,0,0,0,0,0,,
+train,ep012,L4,over_gauze,3532,1,4,0,0,0,4,2,,3519 3527
+train,ep012,L4,stand_release,4103,1,0,0,0,0,0,2,,4087 4095
+train,ep012,L16,withdrawal,3426,1,0,0,0,0,0,0,,
+train,ep012,L16,over_gauze,3532,1,4,0,0,0,4,2,,3519 3527
+train,ep012,L16,stand_release,4103,1,0,0,0,0,0,2,,4087 4095
+train,ep012,D32,withdrawal,3426,1,0,0,0,0,0,0,,
+train,ep012,D32,over_gauze,3532,1,4,4,2,2,4,2,3535 3543 3551 3559,3519 3527
+train,ep012,D32,stand_release,4103,1,0,0,0,0,0,2,,4087 4095
+train,ep012,F4d3,withdrawal,3426,1,0,0,0,0,0,0,,
+train,ep012,F4d3,over_gauze,3532,1,1,1,0,1,4,2,3535,3519 3527
+train,ep012,F4d3,stand_release,4103,1,0,0,0,0,0,2,,4087 4095
+train,ep012,F4d6,withdrawal,3426,1,0,0,0,0,0,0,,
+train,ep012,F4d6,over_gauze,3532,1,2,0,0,0,4,2,,3519 3527
+train,ep012,F4d6,stand_release,4103,1,0,0,0,0,0,2,,4087 4095
+train,ep032,R4,withdrawal,3406,1,0,0,0,0,0,0,,
+train,ep032,R4,over_gauze,4457,1,1,1,1,0,4,2,4463,4447 4455
+train,ep032,R4,stand_release,4716,1,0,0,0,0,0,2,,4703 4711
+train,ep032,L4,withdrawal,3406,1,0,0,0,0,0,0,,
+train,ep032,L4,over_gauze,4457,1,4,1,1,0,4,2,4487,4447 4455
+train,ep032,L4,stand_release,4716,1,0,0,0,0,0,2,,4703 4711
+train,ep032,L16,withdrawal,3406,1,0,0,0,0,0,0,,
+train,ep032,L16,over_gauze,4457,1,4,4,2,2,4,2,4463 4471 4479 4487,4447 4455
+train,ep032,L16,stand_release,4716,1,0,0,0,0,0,2,,4703 4711
+train,ep032,D32,withdrawal,3406,1,0,0,0,0,0,0,,
+train,ep032,D32,over_gauze,4457,1,4,4,2,2,4,2,4463 4471 4479 4487,4447 4455
+train,ep032,D32,stand_release,4716,1,0,0,0,0,0,2,,4703 4711
+train,ep032,F4d3,withdrawal,3406,1,0,0,0,0,0,0,,
+train,ep032,F4d3,over_gauze,4457,1,1,1,1,0,4,2,4463,4447 4455
+train,ep032,F4d3,stand_release,4716,1,0,0,0,0,0,2,,4703 4711
+train,ep032,F4d6,withdrawal,3406,1,0,0,0,0,0,0,,
+train,ep032,F4d6,over_gauze,4457,1,2,1,0,1,4,2,4463,4447 4455
+train,ep032,F4d6,stand_release,4716,1,0,0,0,0,0,2,,4703 4711
+train,ep056,R4,withdrawal,3618,1,0,0,0,0,0,0,,
+train,ep056,R4,over_gauze,3822,1,1,0,0,0,4,2,,3807 3815
+train,ep056,R4,stand_release,4453,1,0,0,0,0,0,2,,4439 4447
+train,ep056,L4,withdrawal,3618,1,0,0,0,0,0,0,,
+train,ep056,L4,over_gauze,3822,1,4,0,0,0,4,2,,3807 3815
+train,ep056,L4,stand_release,4453,1,0,0,0,0,0,2,,4439 4447
+train,ep056,L16,withdrawal,3618,1,0,0,0,0,0,0,,
+train,ep056,L16,over_gauze,3822,1,4,0,0,0,4,2,,3807 3815
+train,ep056,L16,stand_release,4453,1,0,0,0,0,0,2,,4439 4447
+train,ep056,D32,withdrawal,3618,1,0,0,0,0,0,0,,
+train,ep056,D32,over_gauze,3822,1,4,4,2,2,4,2,3823 3831 3839 3847,3807 3815
+train,ep056,D32,stand_release,4453,1,0,0,0,0,0,2,,4439 4447
+train,ep056,F4d3,withdrawal,3618,1,0,0,0,0,0,0,,
+train,ep056,F4d3,over_gauze,3822,1,2,1,1,0,4,2,3831,3807 3815
+train,ep056,F4d3,stand_release,4453,1,0,0,0,0,0,2,,4439 4447
+train,ep056,F4d6,withdrawal,3618,1,0,0,0,0,0,0,,
+train,ep056,F4d6,over_gauze,3822,1,3,0,0,0,4,2,,3807 3815
+train,ep056,F4d6,stand_release,4453,1,0,0,0,0,0,2,,4439 4447
+train,ep046,R4,withdrawal,3294,1,0,0,0,0,0,0,,
+train,ep046,R4,over_gauze,3461,1,1,1,0,1,4,2,3463,3447 3455
+train,ep046,R4,stand_release,4100,1,0,0,0,0,0,2,,4087 4095
+train,ep046,L4,withdrawal,3294,1,0,0,0,0,0,0,,
+train,ep046,L4,over_gauze,3461,1,4,1,0,1,4,2,3471,3447 3455
+train,ep046,L4,stand_release,4100,1,0,0,0,0,0,2,,4087 4095
+train,ep046,L16,withdrawal,3294,1,0,0,0,0,0,0,,
+train,ep046,L16,over_gauze,3461,1,4,4,2,2,4,2,3463 3471 3479 3487,3447 3455
+train,ep046,L16,stand_release,4100,1,0,0,0,0,0,2,,4087 4095
+train,ep046,D32,withdrawal,3294,1,0,0,0,0,0,0,,
+train,ep046,D32,over_gauze,3461,1,4,4,2,2,4,2,3463 3471 3479 3487,3447 3455
+train,ep046,D32,stand_release,4100,1,0,0,0,0,0,2,,4087 4095
+train,ep046,F4d3,withdrawal,3294,1,0,0,0,0,0,0,,
+train,ep046,F4d3,over_gauze,3461,1,1,0,0,0,4,2,,3447 3455
+train,ep046,F4d3,stand_release,4100,1,0,0,0,0,0,2,,4087 4095
+train,ep046,F4d6,withdrawal,3294,1,0,0,0,0,0,0,,
+train,ep046,F4d6,over_gauze,3461,1,3,1,1,0,4,2,3479,3447 3455
+train,ep046,F4d6,stand_release,4100,1,0,0,0,0,0,2,,4087 4095
+train,ep014,R4,withdrawal,2832,1,0,0,0,0,1,0,,
+train,ep014,R4,over_gauze,2976,1,0,0,0,0,4,2,,2967 2975
+train,ep014,R4,stand_release,3598,1,0,0,0,0,0,2,,3583 3591
+train,ep014,L4,withdrawal,2832,1,0,0,0,0,1,0,,
+train,ep014,L4,over_gauze,2976,1,3,0,0,0,4,2,,2967 2975
+train,ep014,L4,stand_release,3598,1,0,0,0,0,0,2,,3583 3591
+train,ep014,L16,withdrawal,2832,1,0,0,0,0,1,0,,
+train,ep014,L16,over_gauze,2976,1,3,0,0,0,4,2,,2967 2975
+train,ep014,L16,stand_release,3598,1,0,0,0,0,0,2,,3583 3591
+train,ep014,D32,withdrawal,2832,1,1,1,1,0,1,0,2863,
+train,ep014,D32,over_gauze,2976,1,4,4,2,2,4,2,2983 2991 2999 3007,2967 2975
+train,ep014,D32,stand_release,3598,1,0,0,0,0,0,2,,3583 3591
+train,ep014,F4d3,withdrawal,2832,1,0,0,0,0,1,0,,
+train,ep014,F4d3,over_gauze,2976,1,1,0,0,0,4,2,,2967 2975
+train,ep014,F4d3,stand_release,3598,1,0,0,0,0,0,2,,3583 3591
+train,ep014,F4d6,withdrawal,2832,1,0,0,0,0,1,0,,
+train,ep014,F4d6,over_gauze,2976,1,2,0,0,0,4,2,,2967 2975
+train,ep014,F4d6,stand_release,3598,1,0,0,0,0,0,2,,3583 3591
+train,ep073,R4,withdrawal,2358,1,0,0,0,0,0,0,,
+train,ep073,R4,over_gauze,2506,1,1,0,0,0,4,2,,2495 2503
+train,ep073,R4,stand_release,2899,1,0,0,0,0,0,1,,2887
+train,ep073,L4,withdrawal,2358,1,0,0,0,0,0,0,,
+train,ep073,L4,over_gauze,2506,1,4,0,0,0,4,2,,2495 2503
+train,ep073,L4,stand_release,2899,1,0,0,0,0,0,1,,2887
+train,ep073,L16,withdrawal,2358,1,0,0,0,0,0,0,,
+train,ep073,L16,over_gauze,2506,1,4,0,0,0,4,2,,2495 2503
+train,ep073,L16,stand_release,2899,1,0,0,0,0,0,1,,2887
+train,ep073,D32,withdrawal,2358,1,0,0,0,0,0,0,,
+train,ep073,D32,over_gauze,2506,1,4,4,2,2,4,2,2511 2519 2527 2535,2495 2503
+train,ep073,D32,stand_release,2899,1,0,0,0,0,0,1,,2887
+train,ep073,F4d3,withdrawal,2358,1,0,0,0,0,0,0,,
+train,ep073,F4d3,over_gauze,2506,1,1,0,0,0,4,2,,2495 2503
+train,ep073,F4d3,stand_release,2899,1,0,0,0,0,0,1,,2887
+train,ep073,F4d6,withdrawal,2358,1,0,0,0,0,0,0,,
+train,ep073,F4d6,over_gauze,2506,1,2,0,0,0,4,2,,2495 2503
+train,ep073,F4d6,stand_release,2899,1,0,0,0,0,0,1,,2887
+train,ep166,R4,withdrawal,2237,1,0,0,0,0,0,0,,
+train,ep166,R4,over_gauze,2337,1,1,1,1,0,4,2,2343,2327 2335
+train,ep166,R4,stand_release,2819,1,0,0,0,0,0,1,,2807
+train,ep166,L4,withdrawal,2237,1,0,0,0,0,0,0,,
+train,ep166,L4,over_gauze,2337,1,4,1,1,0,4,2,2367,2327 2335
+train,ep166,L4,stand_release,2819,1,0,0,0,0,0,1,,2807
+train,ep166,L16,withdrawal,2237,1,0,0,0,0,0,0,,
+train,ep166,L16,over_gauze,2337,1,4,4,2,2,4,2,2343 2351 2359 2367,2327 2335
+train,ep166,L16,stand_release,2819,1,0,0,0,0,0,1,,2807
+train,ep166,D32,withdrawal,2237,1,0,0,0,0,0,0,,
+train,ep166,D32,over_gauze,2337,1,4,4,2,2,4,2,2343 2351 2359 2367,2327 2335
+train,ep166,D32,stand_release,2819,1,0,0,0,0,0,1,,2807
+train,ep166,F4d3,withdrawal,2237,1,0,0,0,0,0,0,,
+train,ep166,F4d3,over_gauze,2337,1,1,1,1,0,4,2,2343,2327 2335
+train,ep166,F4d3,stand_release,2819,1,0,0,0,0,0,1,,2807
+train,ep166,F4d6,withdrawal,2237,1,0,0,0,0,0,0,,
+train,ep166,F4d6,over_gauze,2337,1,2,1,0,1,4,2,2343,2327 2335
+train,ep166,F4d6,stand_release,2819,1,0,0,0,0,0,1,,2807
+train,ep201,R4,withdrawal,2606,1,0,0,0,0,0,0,,
+train,ep201,R4,over_gauze,2728,1,0,0,0,0,4,2,,2719 2727
+train,ep201,R4,stand_release,3446,1,0,0,0,0,0,2,,3431 3439
+train,ep201,L4,withdrawal,2606,1,0,0,0,0,0,0,,
+train,ep201,L4,over_gauze,2728,1,3,0,0,0,4,2,,2719 2727
+train,ep201,L4,stand_release,3446,1,0,0,0,0,0,2,,3431 3439
+train,ep201,L16,withdrawal,2606,1,0,0,0,0,0,0,,
+train,ep201,L16,over_gauze,2728,1,3,0,0,0,4,2,,2719 2727
+train,ep201,L16,stand_release,3446,1,0,0,0,0,0,2,,3431 3439
+train,ep201,D32,withdrawal,2606,1,0,0,0,0,0,0,,
+train,ep201,D32,over_gauze,2728,1,4,4,2,2,4,2,2735 2743 2751 2759,2719 2727
+train,ep201,D32,stand_release,3446,1,0,0,0,0,0,2,,3431 3439
+train,ep201,F4d3,withdrawal,2606,1,0,0,0,0,0,0,,
+train,ep201,F4d3,over_gauze,2728,1,1,0,0,0,4,2,,2719 2727
+train,ep201,F4d3,stand_release,3446,1,0,0,0,0,0,2,,3431 3439
+train,ep201,F4d6,withdrawal,2606,1,0,0,0,0,0,0,,
+train,ep201,F4d6,over_gauze,2728,1,2,0,0,0,4,2,,2719 2727
+train,ep201,F4d6,stand_release,3446,1,0,0,0,0,0,2,,3431 3439
+train,ep216,R4,withdrawal,2129,1,0,0,0,0,0,0,,
+train,ep216,R4,over_gauze,2244,1,1,0,0,0,4,2,,2231 2239
+train,ep216,R4,stand_release,3009,1,0,0,0,0,0,1,,2999
+train,ep216,L4,withdrawal,2129,1,0,0,0,0,0,0,,
+train,ep216,L4,over_gauze,2244,1,4,0,0,0,4,2,,2231 2239
+train,ep216,L4,stand_release,3009,1,0,0,0,0,0,1,,2999
+train,ep216,L16,withdrawal,2129,1,0,0,0,0,0,0,,
+train,ep216,L16,over_gauze,2244,1,4,0,0,0,4,2,,2231 2239
+train,ep216,L16,stand_release,3009,1,0,0,0,0,0,1,,2999
+train,ep216,D32,withdrawal,2129,1,0,0,0,0,0,0,,
+train,ep216,D32,over_gauze,2244,1,4,4,2,2,4,2,2247 2255 2263 2271,2231 2239
+train,ep216,D32,stand_release,3009,1,0,0,0,0,0,1,,2999
+train,ep216,F4d3,withdrawal,2129,1,0,0,0,0,0,0,,
+train,ep216,F4d3,over_gauze,2244,1,1,1,0,1,4,2,2247,2231 2239
+train,ep216,F4d3,stand_release,3009,1,0,0,0,0,0,1,,2999
+train,ep216,F4d6,withdrawal,2129,1,0,0,0,0,0,0,,
+train,ep216,F4d6,over_gauze,2244,1,2,0,0,0,4,2,,2231 2239
+train,ep216,F4d6,stand_release,3009,1,0,0,0,0,0,1,,2999
+train,ep115,R4,withdrawal,3818,1,0,0,0,0,0,0,,
+train,ep115,R4,over_gauze,3990,1,1,0,0,0,4,2,,3975 3983
+train,ep115,R4,stand_release,4557,1,0,0,0,0,0,2,,4543 4551
+train,ep115,L4,withdrawal,3818,1,0,0,0,0,0,0,,
+train,ep115,L4,over_gauze,3990,1,4,0,0,0,4,2,,3975 3983
+train,ep115,L4,stand_release,4557,1,0,0,0,0,0,2,,4543 4551
+train,ep115,L16,withdrawal,3818,1,0,0,0,0,0,0,,
+train,ep115,L16,over_gauze,3990,1,4,0,0,0,4,2,,3975 3983
+train,ep115,L16,stand_release,4557,1,0,0,0,0,0,2,,4543 4551
+train,ep115,D32,withdrawal,3818,1,0,0,0,0,0,0,,
+train,ep115,D32,over_gauze,3990,1,4,4,2,2,4,2,3991 3999 4007 4015,3975 3983
+train,ep115,D32,stand_release,4557,1,0,0,0,0,0,2,,4543 4551
+train,ep115,F4d3,withdrawal,3818,1,0,0,0,0,0,0,,
+train,ep115,F4d3,over_gauze,3990,1,2,1,1,0,4,2,3999,3975 3983
+train,ep115,F4d3,stand_release,4557,1,0,0,0,0,0,2,,4543 4551
+train,ep115,F4d6,withdrawal,3818,1,0,0,0,0,0,0,,
+train,ep115,F4d6,over_gauze,3990,1,3,0,0,0,4,2,,3975 3983
+train,ep115,F4d6,stand_release,4557,1,0,0,0,0,0,2,,4543 4551
+train,ep031,R4,withdrawal,3313,1,0,0,0,0,0,0,,
+train,ep031,R4,over_gauze,3478,1,1,0,0,0,4,2,,3463 3471
+train,ep031,R4,stand_release,4345,1,0,0,0,0,0,1,,4335
+train,ep031,L4,withdrawal,3313,1,0,0,0,0,0,0,,
+train,ep031,L4,over_gauze,3478,1,4,0,0,0,4,2,,3463 3471
+train,ep031,L4,stand_release,4345,1,0,0,0,0,0,1,,4335
+train,ep031,L16,withdrawal,3313,1,0,0,0,0,0,0,,
+train,ep031,L16,over_gauze,3478,1,4,0,0,0,4,2,,3463 3471
+train,ep031,L16,stand_release,4345,1,0,0,0,0,0,1,,4335
+train,ep031,D32,withdrawal,3313,1,0,0,0,0,0,0,,
+train,ep031,D32,over_gauze,3478,1,4,4,2,2,4,2,3479 3487 3495 3503,3463 3471
+train,ep031,D32,stand_release,4345,1,0,0,0,0,0,1,,4335
+train,ep031,F4d3,withdrawal,3313,1,0,0,0,0,0,0,,
+train,ep031,F4d3,over_gauze,3478,1,2,1,1,0,4,2,3487,3463 3471
+train,ep031,F4d3,stand_release,4345,1,0,0,0,0,0,1,,4335
+train,ep031,F4d6,withdrawal,3313,1,0,0,0,0,0,0,,
+train,ep031,F4d6,over_gauze,3478,1,3,0,0,0,4,2,,3463 3471
+train,ep031,F4d6,stand_release,4345,1,0,0,0,0,0,1,,4335
+train,ep202,R4,withdrawal,2102,1,0,0,0,0,0,0,,
+train,ep202,R4,over_gauze,2231,1,1,1,0,1,4,2,2231,2215 2223
+train,ep202,R4,stand_release,2767,1,0,0,0,0,0,2,,2751 2759
+train,ep202,L4,withdrawal,2102,1,0,0,0,0,0,0,,
+train,ep202,L4,over_gauze,2231,1,4,1,0,1,4,2,2231,2215 2223
+train,ep202,L4,stand_release,2767,1,0,0,0,0,0,2,,2751 2759
+train,ep202,L16,withdrawal,2102,1,0,0,0,0,0,0,,
+train,ep202,L16,over_gauze,2231,1,4,4,2,2,4,2,2231 2239 2247 2255,2215 2223
+train,ep202,L16,stand_release,2767,1,0,0,0,0,0,2,,2751 2759
+train,ep202,D32,withdrawal,2102,1,0,0,0,0,0,0,,
+train,ep202,D32,over_gauze,2231,1,4,4,2,2,4,2,2231 2239 2247 2255,2215 2223
+train,ep202,D32,stand_release,2767,1,0,0,0,0,0,2,,2751 2759
+train,ep202,F4d3,withdrawal,2102,1,0,0,0,0,0,0,,
+train,ep202,F4d3,over_gauze,2231,1,2,1,0,1,4,2,2231,2215 2223
+train,ep202,F4d3,stand_release,2767,1,0,0,0,0,0,2,,2751 2759
+train,ep202,F4d6,withdrawal,2102,1,0,0,0,0,0,0,,
+train,ep202,F4d6,over_gauze,2231,1,3,1,0,1,4,2,2231,2215 2223
+train,ep202,F4d6,stand_release,2767,1,0,0,0,0,0,2,,2751 2759
+train,ep104,R4,withdrawal,3193,1,0,0,0,0,0,0,,
+train,ep104,R4,over_gauze,3328,1,0,0,0,0,4,2,,3319 3327
+train,ep104,R4,stand_release,3724,1,0,0,0,0,0,2,,3711 3719
+train,ep104,L4,withdrawal,3193,1,0,0,0,0,0,0,,
+train,ep104,L4,over_gauze,3328,1,3,0,0,0,4,2,,3319 3327
+train,ep104,L4,stand_release,3724,1,0,0,0,0,0,2,,3711 3719
+train,ep104,L16,withdrawal,3193,1,0,0,0,0,0,0,,
+train,ep104,L16,over_gauze,3328,1,3,0,0,0,4,2,,3319 3327
+train,ep104,L16,stand_release,3724,1,0,0,0,0,0,2,,3711 3719
+train,ep104,D32,withdrawal,3193,1,0,0,0,0,0,0,,
+train,ep104,D32,over_gauze,3328,1,4,4,2,2,4,2,3335 3343 3351 3359,3319 3327
+train,ep104,D32,stand_release,3724,1,0,0,0,0,0,2,,3711 3719
+train,ep104,F4d3,withdrawal,3193,1,0,0,0,0,0,0,,
+train,ep104,F4d3,over_gauze,3328,1,1,0,0,0,4,2,,3319 3327
+train,ep104,F4d3,stand_release,3724,1,0,0,0,0,0,2,,3711 3719
+train,ep104,F4d6,withdrawal,3193,1,0,0,0,0,0,0,,
+train,ep104,F4d6,over_gauze,3328,1,2,0,0,0,4,2,,3319 3327
+train,ep104,F4d6,stand_release,3724,1,0,0,0,0,0,2,,3711 3719
+train,ep176,R4,withdrawal,2587,1,0,0,0,0,0,0,,
+train,ep176,R4,over_gauze,2670,1,1,0,0,0,4,2,,2655 2663
+train,ep176,R4,stand_release,2930,1,0,0,0,0,0,1,,2919
+train,ep176,L4,withdrawal,2587,1,0,0,0,0,0,0,,
+train,ep176,L4,over_gauze,2670,1,4,0,0,0,4,2,,2655 2663
+train,ep176,L4,stand_release,2930,1,0,0,0,0,0,1,,2919
+train,ep176,L16,withdrawal,2587,1,0,0,0,0,0,0,,
+train,ep176,L16,over_gauze,2670,1,4,0,0,0,4,2,,2655 2663
+train,ep176,L16,stand_release,2930,1,0,0,0,0,0,1,,2919
+train,ep176,D32,withdrawal,2587,1,0,0,0,0,0,0,,
+train,ep176,D32,over_gauze,2670,1,4,4,2,2,4,2,2671 2679 2687 2695,2655 2663
+train,ep176,D32,stand_release,2930,1,0,0,0,0,0,1,,2919
+train,ep176,F4d3,withdrawal,2587,1,0,0,0,0,0,0,,
+train,ep176,F4d3,over_gauze,2670,1,2,1,1,0,4,2,2679,2655 2663
+train,ep176,F4d3,stand_release,2930,1,0,0,0,0,0,1,,2919
+train,ep176,F4d6,withdrawal,2587,1,0,0,0,0,0,0,,
+train,ep176,F4d6,over_gauze,2670,1,3,0,0,0,4,2,,2655 2663
+train,ep176,F4d6,stand_release,2930,1,0,0,0,0,0,1,,2919
+train,ep077,R4,withdrawal,3129,1,0,0,0,0,0,0,,
+train,ep077,R4,over_gauze,3199,1,1,1,0,1,4,2,3199,3183 3191
+train,ep077,R4,stand_release,3669,1,0,0,0,0,0,2,,3655 3663
+train,ep077,L4,withdrawal,3129,1,0,0,0,0,0,0,,
+train,ep077,L4,over_gauze,3199,1,4,1,0,1,4,2,3199,3183 3191
+train,ep077,L4,stand_release,3669,1,0,0,0,0,0,2,,3655 3663
+train,ep077,L16,withdrawal,3129,1,0,0,0,0,0,0,,
+train,ep077,L16,over_gauze,3199,1,4,4,2,2,4,2,3199 3207 3215 3223,3183 3191
+train,ep077,L16,stand_release,3669,1,0,0,0,0,0,2,,3655 3663
+train,ep077,D32,withdrawal,3129,1,0,0,0,0,0,0,,
+train,ep077,D32,over_gauze,3199,1,4,4,2,2,4,2,3199 3207 3215 3223,3183 3191
+train,ep077,D32,stand_release,3669,1,0,0,0,0,0,2,,3655 3663
+train,ep077,F4d3,withdrawal,3129,1,0,0,0,0,0,0,,
+train,ep077,F4d3,over_gauze,3199,1,2,1,0,1,4,2,3199,3183 3191
+train,ep077,F4d3,stand_release,3669,1,0,0,0,0,0,2,,3655 3663
+train,ep077,F4d6,withdrawal,3129,1,0,0,0,0,0,0,,
+train,ep077,F4d6,over_gauze,3199,1,3,1,0,1,4,2,3199,3183 3191
+train,ep077,F4d6,stand_release,3669,1,0,0,0,0,0,2,,3655 3663
+train,ep076,R4,withdrawal,3433,1,0,0,0,0,0,0,,
+train,ep076,R4,over_gauze,3572,1,1,0,0,0,4,2,,3559 3567
+train,ep076,R4,stand_release,4407,1,0,0,0,0,0,2,,4391 4399
+train,ep076,L4,withdrawal,3433,1,0,0,0,0,0,0,,
+train,ep076,L4,over_gauze,3572,1,4,0,0,0,4,2,,3559 3567
+train,ep076,L4,stand_release,4407,1,0,0,0,0,0,2,,4391 4399
+train,ep076,L16,withdrawal,3433,1,0,0,0,0,0,0,,
+train,ep076,L16,over_gauze,3572,1,4,0,0,0,4,2,,3559 3567
+train,ep076,L16,stand_release,4407,1,0,0,0,0,0,2,,4391 4399
+train,ep076,D32,withdrawal,3433,1,0,0,0,0,0,0,,
+train,ep076,D32,over_gauze,3572,1,4,4,2,2,4,2,3575 3583 3591 3599,3559 3567
+train,ep076,D32,stand_release,4407,1,0,0,0,0,0,2,,4391 4399
+train,ep076,F4d3,withdrawal,3433,1,0,0,0,0,0,0,,
+train,ep076,F4d3,over_gauze,3572,1,1,1,0,1,4,2,3575,3559 3567
+train,ep076,F4d3,stand_release,4407,1,0,0,0,0,0,2,,4391 4399
+train,ep076,F4d6,withdrawal,3433,1,0,0,0,0,0,0,,
+train,ep076,F4d6,over_gauze,3572,1,2,0,0,0,4,2,,3559 3567
+train,ep076,F4d6,stand_release,4407,1,0,0,0,0,0,2,,4391 4399
+train,ep007,R4,withdrawal,3867,1,0,0,0,0,0,0,,
+train,ep007,R4,over_gauze,4060,1,1,0,0,0,4,2,,4047 4055
+train,ep007,R4,stand_release,4521,1,0,0,0,0,0,1,,4511
+train,ep007,L4,withdrawal,3867,1,0,0,0,0,0,0,,
+train,ep007,L4,over_gauze,4060,1,4,0,0,0,4,2,,4047 4055
+train,ep007,L4,stand_release,4521,1,0,0,0,0,0,1,,4511
+train,ep007,L16,withdrawal,3867,1,0,0,0,0,0,0,,
+train,ep007,L16,over_gauze,4060,1,4,0,0,0,4,2,,4047 4055
+train,ep007,L16,stand_release,4521,1,0,0,0,0,0,1,,4511
+train,ep007,D32,withdrawal,3867,1,0,0,0,0,0,0,,
+train,ep007,D32,over_gauze,4060,1,4,4,2,2,4,2,4063 4071 4079 4087,4047 4055
+train,ep007,D32,stand_release,4521,1,0,0,0,0,0,1,,4511
+train,ep007,F4d3,withdrawal,3867,1,0,0,0,0,0,0,,
+train,ep007,F4d3,over_gauze,4060,1,1,1,0,1,4,2,4063,4047 4055
+train,ep007,F4d3,stand_release,4521,1,0,0,0,0,0,1,,4511
+train,ep007,F4d6,withdrawal,3867,1,0,0,0,0,0,0,,
+train,ep007,F4d6,over_gauze,4060,1,2,0,0,0,4,2,,4047 4055
+train,ep007,F4d6,stand_release,4521,1,0,0,0,0,0,1,,4511
+train,ep191,R4,withdrawal,2163,1,0,0,0,0,0,0,,
+train,ep191,R4,over_gauze,2281,1,1,1,1,0,4,2,2287,2271 2279
+train,ep191,R4,stand_release,2828,1,0,0,0,0,0,2,,2815 2823
+train,ep191,L4,withdrawal,2163,1,0,0,0,0,0,0,,
+train,ep191,L4,over_gauze,2281,1,4,1,1,0,4,2,2311,2271 2279
+train,ep191,L4,stand_release,2828,1,0,0,0,0,0,2,,2815 2823
+train,ep191,L16,withdrawal,2163,1,0,0,0,0,0,0,,
+train,ep191,L16,over_gauze,2281,1,4,4,2,2,4,2,2287 2295 2303 2311,2271 2279
+train,ep191,L16,stand_release,2828,1,0,0,0,0,0,2,,2815 2823
+train,ep191,D32,withdrawal,2163,1,0,0,0,0,0,0,,
+train,ep191,D32,over_gauze,2281,1,4,4,2,2,4,2,2287 2295 2303 2311,2271 2279
+train,ep191,D32,stand_release,2828,1,0,0,0,0,0,2,,2815 2823
+train,ep191,F4d3,withdrawal,2163,1,0,0,0,0,0,0,,
+train,ep191,F4d3,over_gauze,2281,1,1,1,1,0,4,2,2287,2271 2279
+train,ep191,F4d3,stand_release,2828,1,0,0,0,0,0,2,,2815 2823
+train,ep191,F4d6,withdrawal,2163,1,0,0,0,0,0,0,,
+train,ep191,F4d6,over_gauze,2281,1,2,1,0,1,4,2,2287,2271 2279
+train,ep191,F4d6,stand_release,2828,1,0,0,0,0,0,2,,2815 2823
+train,ep217,R4,withdrawal,2622,1,0,0,0,0,0,0,,
+train,ep217,R4,over_gauze,2719,1,1,1,0,1,4,2,2719,2703 2711
+train,ep217,R4,stand_release,3209,1,0,0,0,0,0,1,,3199
+train,ep217,L4,withdrawal,2622,1,0,0,0,0,0,0,,
+train,ep217,L4,over_gauze,2719,1,4,1,0,1,4,2,2719,2703 2711
+train,ep217,L4,stand_release,3209,1,0,0,0,0,0,1,,3199
+train,ep217,L16,withdrawal,2622,1,0,0,0,0,0,0,,
+train,ep217,L16,over_gauze,2719,1,4,4,2,2,4,2,2719 2727 2735 2743,2703 2711
+train,ep217,L16,stand_release,3209,1,0,0,0,0,0,1,,3199
+train,ep217,D32,withdrawal,2622,1,0,0,0,0,0,0,,
+train,ep217,D32,over_gauze,2719,1,4,4,2,2,4,2,2719 2727 2735 2743,2703 2711
+train,ep217,D32,stand_release,3209,1,0,0,0,0,0,1,,3199
+train,ep217,F4d3,withdrawal,2622,1,0,0,0,0,0,0,,
+train,ep217,F4d3,over_gauze,2719,1,2,1,0,1,4,2,2719,2703 2711
+train,ep217,F4d3,stand_release,3209,1,0,0,0,0,0,1,,3199
+train,ep217,F4d6,withdrawal,2622,1,0,0,0,0,0,0,,
+train,ep217,F4d6,over_gauze,2719,1,3,1,0,1,4,2,2719,2703 2711
+train,ep217,F4d6,stand_release,3209,1,0,0,0,0,0,1,,3199
+train,ep069,R4,withdrawal,2449,1,0,0,0,0,0,0,,
+train,ep069,R4,over_gauze,2594,1,1,0,0,0,4,2,,2583 2591
+train,ep069,R4,stand_release,3088,1,0,0,0,0,0,1,,3079
+train,ep069,L4,withdrawal,2449,1,0,0,0,0,0,0,,
+train,ep069,L4,over_gauze,2594,1,4,0,0,0,4,2,,2583 2591
+train,ep069,L4,stand_release,3088,1,0,0,0,0,0,1,,3079
+train,ep069,L16,withdrawal,2449,1,0,0,0,0,0,0,,
+train,ep069,L16,over_gauze,2594,1,4,0,0,0,4,2,,2583 2591
+train,ep069,L16,stand_release,3088,1,0,0,0,0,0,1,,3079
+train,ep069,D32,withdrawal,2449,1,0,0,0,0,0,0,,
+train,ep069,D32,over_gauze,2594,1,4,4,2,2,4,2,2599 2607 2615 2623,2583 2591
+train,ep069,D32,stand_release,3088,1,0,0,0,0,0,1,,3079
+train,ep069,F4d3,withdrawal,2449,1,0,0,0,0,0,0,,
+train,ep069,F4d3,over_gauze,2594,1,1,0,0,0,4,2,,2583 2591
+train,ep069,F4d3,stand_release,3088,1,0,0,0,0,0,1,,3079
+train,ep069,F4d6,withdrawal,2449,1,0,0,0,0,0,0,,
+train,ep069,F4d6,over_gauze,2594,1,2,0,0,0,4,2,,2583 2591
+train,ep069,F4d6,stand_release,3088,1,0,0,0,0,0,1,,3079
+train,ep113,R4,withdrawal,3308,1,0,0,0,0,0,0,,
+train,ep113,R4,over_gauze,3426,1,1,0,0,0,4,2,,3415 3423
+train,ep113,R4,stand_release,3919,1,0,0,0,0,0,2,,3903 3911
+train,ep113,L4,withdrawal,3308,1,0,0,0,0,0,0,,
+train,ep113,L4,over_gauze,3426,1,4,0,0,0,4,2,,3415 3423
+train,ep113,L4,stand_release,3919,1,0,0,0,0,0,2,,3903 3911
+train,ep113,L16,withdrawal,3308,1,0,0,0,0,0,0,,
+train,ep113,L16,over_gauze,3426,1,4,0,0,0,4,2,,3415 3423
+train,ep113,L16,stand_release,3919,1,0,0,0,0,0,2,,3903 3911
+train,ep113,D32,withdrawal,3308,1,0,0,0,0,0,0,,
+train,ep113,D32,over_gauze,3426,1,4,4,2,2,4,2,3431 3439 3447 3455,3415 3423
+train,ep113,D32,stand_release,3919,1,0,0,0,0,0,2,,3903 3911
+train,ep113,F4d3,withdrawal,3308,1,0,0,0,0,0,0,,
+train,ep113,F4d3,over_gauze,3426,1,1,0,0,0,4,2,,3415 3423
+train,ep113,F4d3,stand_release,3919,1,0,0,0,0,0,2,,3903 3911
+train,ep113,F4d6,withdrawal,3308,1,0,0,0,0,0,0,,
+train,ep113,F4d6,over_gauze,3426,1,2,0,0,0,4,2,,3415 3423
+train,ep113,F4d6,stand_release,3919,1,0,0,0,0,0,2,,3903 3911
+train,ep127,R4,withdrawal,3092,1,0,0,0,0,0,0,,
+train,ep127,R4,over_gauze,3209,1,1,1,1,0,4,2,3215,3199 3207
+train,ep127,R4,stand_release,3843,1,0,0,0,0,0,1,,3831
+train,ep127,L4,withdrawal,3092,1,0,0,0,0,0,0,,
+train,ep127,L4,over_gauze,3209,1,4,1,1,0,4,2,3239,3199 3207
+train,ep127,L4,stand_release,3843,1,0,0,0,0,0,1,,3831
+train,ep127,L16,withdrawal,3092,1,0,0,0,0,0,0,,
+train,ep127,L16,over_gauze,3209,1,4,4,2,2,4,2,3215 3223 3231 3239,3199 3207
+train,ep127,L16,stand_release,3843,1,0,0,0,0,0,1,,3831
+train,ep127,D32,withdrawal,3092,1,0,0,0,0,0,0,,
+train,ep127,D32,over_gauze,3209,1,4,4,2,2,4,2,3215 3223 3231 3239,3199 3207
+train,ep127,D32,stand_release,3843,1,0,0,0,0,0,1,,3831
+train,ep127,F4d3,withdrawal,3092,1,0,0,0,0,0,0,,
+train,ep127,F4d3,over_gauze,3209,1,1,1,1,0,4,2,3215,3199 3207
+train,ep127,F4d3,stand_release,3843,1,0,0,0,0,0,1,,3831
+train,ep127,F4d6,withdrawal,3092,1,0,0,0,0,0,0,,
+train,ep127,F4d6,over_gauze,3209,1,2,1,0,1,4,2,3215,3199 3207
+train,ep127,F4d6,stand_release,3843,1,0,0,0,0,0,1,,3831
+train,ep121,R4,withdrawal,2338,1,0,0,0,0,0,0,,
+train,ep121,R4,over_gauze,2465,1,1,1,1,0,4,2,2471,2455 2463
+train,ep121,R4,stand_release,2835,1,0,0,0,0,0,1,,2823
+train,ep121,L4,withdrawal,2338,1,0,0,0,0,0,0,,
+train,ep121,L4,over_gauze,2465,1,4,1,1,0,4,2,2495,2455 2463
+train,ep121,L4,stand_release,2835,1,0,0,0,0,0,1,,2823
+train,ep121,L16,withdrawal,2338,1,0,0,0,0,0,0,,
+train,ep121,L16,over_gauze,2465,1,4,4,2,2,4,2,2471 2479 2487 2495,2455 2463
+train,ep121,L16,stand_release,2835,1,0,0,0,0,0,1,,2823
+train,ep121,D32,withdrawal,2338,1,0,0,0,0,0,0,,
+train,ep121,D32,over_gauze,2465,1,4,4,2,2,4,2,2471 2479 2487 2495,2455 2463
+train,ep121,D32,stand_release,2835,1,0,0,0,0,0,1,,2823
+train,ep121,F4d3,withdrawal,2338,1,0,0,0,0,0,0,,
+train,ep121,F4d3,over_gauze,2465,1,1,1,1,0,4,2,2471,2455 2463
+train,ep121,F4d3,stand_release,2835,1,0,0,0,0,0,1,,2823
+train,ep121,F4d6,withdrawal,2338,1,0,0,0,0,0,0,,
+train,ep121,F4d6,over_gauze,2465,1,2,1,0,1,4,2,2471,2455 2463
+train,ep121,F4d6,stand_release,2835,1,0,0,0,0,0,1,,2823
+train,ep078,R4,withdrawal,3458,1,0,0,0,0,0,0,,
+train,ep078,R4,over_gauze,3597,1,1,1,0,1,4,2,3599,3583 3591
+train,ep078,R4,stand_release,4205,1,0,0,0,0,0,2,,4191 4199
+train,ep078,L4,withdrawal,3458,1,0,0,0,0,0,0,,
+train,ep078,L4,over_gauze,3597,1,4,1,0,1,4,2,3607,3583 3591
+train,ep078,L4,stand_release,4205,1,0,0,0,0,0,2,,4191 4199
+train,ep078,L16,withdrawal,3458,1,0,0,0,0,0,0,,
+train,ep078,L16,over_gauze,3597,1,4,4,2,2,4,2,3599 3607 3615 3623,3583 3591
+train,ep078,L16,stand_release,4205,1,0,0,0,0,0,2,,4191 4199
+train,ep078,D32,withdrawal,3458,1,0,0,0,0,0,0,,
+train,ep078,D32,over_gauze,3597,1,4,4,2,2,4,2,3599 3607 3615 3623,3583 3591
+train,ep078,D32,stand_release,4205,1,0,0,0,0,0,2,,4191 4199
+train,ep078,F4d3,withdrawal,3458,1,0,0,0,0,0,0,,
+train,ep078,F4d3,over_gauze,3597,1,1,0,0,0,4,2,,3583 3591
+train,ep078,F4d3,stand_release,4205,1,0,0,0,0,0,2,,4191 4199
+train,ep078,F4d6,withdrawal,3458,1,0,0,0,0,0,0,,
+train,ep078,F4d6,over_gauze,3597,1,3,1,1,0,4,2,3615,3583 3591
+train,ep078,F4d6,stand_release,4205,1,0,0,0,0,0,2,,4191 4199
+train,ep120,R4,withdrawal,2513,1,0,0,0,0,0,0,,
+train,ep120,R4,over_gauze,2637,1,1,1,0,1,4,2,2639,2623 2631
+train,ep120,R4,stand_release,2996,1,0,0,0,0,0,2,,2983 2991
+train,ep120,L4,withdrawal,2513,1,0,0,0,0,0,0,,
+train,ep120,L4,over_gauze,2637,1,4,1,0,1,4,2,2647,2623 2631
+train,ep120,L4,stand_release,2996,1,0,0,0,0,0,2,,2983 2991
+train,ep120,L16,withdrawal,2513,1,0,0,0,0,0,0,,
+train,ep120,L16,over_gauze,2637,1,4,4,2,2,4,2,2639 2647 2655 2663,2623 2631
+train,ep120,L16,stand_release,2996,1,0,0,0,0,0,2,,2983 2991
+train,ep120,D32,withdrawal,2513,1,0,0,0,0,0,0,,
+train,ep120,D32,over_gauze,2637,1,4,4,2,2,4,2,2639 2647 2655 2663,2623 2631
+train,ep120,D32,stand_release,2996,1,0,0,0,0,0,2,,2983 2991
+train,ep120,F4d3,withdrawal,2513,1,0,0,0,0,0,0,,
+train,ep120,F4d3,over_gauze,2637,1,1,0,0,0,4,2,,2623 2631
+train,ep120,F4d3,stand_release,2996,1,0,0,0,0,0,2,,2983 2991
+train,ep120,F4d6,withdrawal,2513,1,0,0,0,0,0,0,,
+train,ep120,F4d6,over_gauze,2637,1,3,1,1,0,4,2,2655,2623 2631
+train,ep120,F4d6,stand_release,2996,1,0,0,0,0,0,2,,2983 2991
+train,ep059,R4,withdrawal,3412,1,0,0,0,0,0,0,,
+train,ep059,R4,over_gauze,3558,1,1,0,0,0,4,2,,3543 3551
+train,ep059,R4,stand_release,3944,1,0,0,0,0,0,1,,3935
+train,ep059,L4,withdrawal,3412,1,0,0,0,0,0,0,,
+train,ep059,L4,over_gauze,3558,1,4,0,0,0,4,2,,3543 3551
+train,ep059,L4,stand_release,3944,1,0,0,0,0,0,1,,3935
+train,ep059,L16,withdrawal,3412,1,0,0,0,0,0,0,,
+train,ep059,L16,over_gauze,3558,1,4,0,0,0,4,2,,3543 3551
+train,ep059,L16,stand_release,3944,1,0,0,0,0,0,1,,3935
+train,ep059,D32,withdrawal,3412,1,0,0,0,0,0,0,,
+train,ep059,D32,over_gauze,3558,1,4,4,2,2,4,2,3559 3567 3575 3583,3543 3551
+train,ep059,D32,stand_release,3944,1,0,0,0,0,0,1,,3935
+train,ep059,F4d3,withdrawal,3412,1,0,0,0,0,0,0,,
+train,ep059,F4d3,over_gauze,3558,1,2,1,1,0,4,2,3567,3543 3551
+train,ep059,F4d3,stand_release,3944,1,0,0,0,0,0,1,,3935
+train,ep059,F4d6,withdrawal,3412,1,0,0,0,0,0,0,,
+train,ep059,F4d6,over_gauze,3558,1,3,0,0,0,4,2,,3543 3551
+train,ep059,F4d6,stand_release,3944,1,0,0,0,0,0,1,,3935
+train,ep182,R4,withdrawal,2272,1,0,0,0,0,1,0,,
+train,ep182,R4,over_gauze,2392,1,0,0,0,0,4,2,,2383 2391
+train,ep182,R4,stand_release,2792,1,0,0,0,0,0,1,,2783
+train,ep182,L4,withdrawal,2272,1,0,0,0,0,1,0,,
+train,ep182,L4,over_gauze,2392,1,3,0,0,0,4,2,,2383 2391
+train,ep182,L4,stand_release,2792,1,0,0,0,0,0,1,,2783
+train,ep182,L16,withdrawal,2272,1,0,0,0,0,1,0,,
+train,ep182,L16,over_gauze,2392,1,3,0,0,0,4,2,,2383 2391
+train,ep182,L16,stand_release,2792,1,0,0,0,0,0,1,,2783
+train,ep182,D32,withdrawal,2272,1,1,1,1,0,1,0,2303,
+train,ep182,D32,over_gauze,2392,1,4,4,2,2,4,2,2399 2407 2415 2423,2383 2391
+train,ep182,D32,stand_release,2792,1,0,0,0,0,0,1,,2783
+train,ep182,F4d3,withdrawal,2272,1,0,0,0,0,1,0,,
+train,ep182,F4d3,over_gauze,2392,1,1,0,0,0,4,2,,2383 2391
+train,ep182,F4d3,stand_release,2792,1,0,0,0,0,0,1,,2783
+train,ep182,F4d6,withdrawal,2272,1,0,0,0,0,1,0,,
+train,ep182,F4d6,over_gauze,2392,1,2,0,0,0,4,2,,2383 2391
+train,ep182,F4d6,stand_release,2792,1,0,0,0,0,0,1,,2783
+train,ep029,R4,withdrawal,2967,1,0,0,0,0,0,0,,
+train,ep029,R4,over_gauze,3235,1,1,1,1,0,4,2,3239,3223 3231
+train,ep029,R4,stand_release,3812,1,0,0,0,0,0,2,,3799 3807
+train,ep029,L4,withdrawal,2967,1,0,0,0,0,0,0,,
+train,ep029,L4,over_gauze,3235,1,4,1,1,0,4,2,3255,3223 3231
+train,ep029,L4,stand_release,3812,1,0,0,0,0,0,2,,3799 3807
+train,ep029,L16,withdrawal,2967,1,0,0,0,0,0,0,,
+train,ep029,L16,over_gauze,3235,1,4,4,2,2,4,2,3239 3247 3255 3263,3223 3231
+train,ep029,L16,stand_release,3812,1,0,0,0,0,0,2,,3799 3807
+train,ep029,D32,withdrawal,2967,1,0,0,0,0,0,0,,
+train,ep029,D32,over_gauze,3235,1,4,4,2,2,4,2,3239 3247 3255 3263,3223 3231
+train,ep029,D32,stand_release,3812,1,0,0,0,0,0,2,,3799 3807
+train,ep029,F4d3,withdrawal,2967,1,0,0,0,0,0,0,,
+train,ep029,F4d3,over_gauze,3235,1,1,0,0,0,4,2,,3223 3231
+train,ep029,F4d3,stand_release,3812,1,0,0,0,0,0,2,,3799 3807
+train,ep029,F4d6,withdrawal,2967,1,0,0,0,0,0,0,,
+train,ep029,F4d6,over_gauze,3235,1,2,1,1,0,4,2,3247,3223 3231
+train,ep029,F4d6,stand_release,3812,1,0,0,0,0,0,2,,3799 3807
+train,ep169,R4,withdrawal,2175,1,0,0,0,0,0,0,,
+train,ep169,R4,over_gauze,2313,1,1,1,1,0,4,2,2319,2303 2311
+train,ep169,R4,stand_release,2851,1,0,0,0,0,0,1,,2839
+train,ep169,L4,withdrawal,2175,1,0,0,0,0,0,0,,
+train,ep169,L4,over_gauze,2313,1,4,1,1,0,4,2,2343,2303 2311
+train,ep169,L4,stand_release,2851,1,0,0,0,0,0,1,,2839
+train,ep169,L16,withdrawal,2175,1,0,0,0,0,0,0,,
+train,ep169,L16,over_gauze,2313,1,4,4,2,2,4,2,2319 2327 2335 2343,2303 2311
+train,ep169,L16,stand_release,2851,1,0,0,0,0,0,1,,2839
+train,ep169,D32,withdrawal,2175,1,0,0,0,0,0,0,,
+train,ep169,D32,over_gauze,2313,1,4,4,2,2,4,2,2319 2327 2335 2343,2303 2311
+train,ep169,D32,stand_release,2851,1,0,0,0,0,0,1,,2839
+train,ep169,F4d3,withdrawal,2175,1,0,0,0,0,0,0,,
+train,ep169,F4d3,over_gauze,2313,1,1,1,1,0,4,2,2319,2303 2311
+train,ep169,F4d3,stand_release,2851,1,0,0,0,0,0,1,,2839
+train,ep169,F4d6,withdrawal,2175,1,0,0,0,0,0,0,,
+train,ep169,F4d6,over_gauze,2313,1,2,1,0,1,4,2,2319,2303 2311
+train,ep169,F4d6,stand_release,2851,1,0,0,0,0,0,1,,2839
+train,ep184,R4,withdrawal,2061,1,0,0,0,0,0,0,,
+train,ep184,R4,over_gauze,2170,1,1,0,0,0,4,2,,2159 2167
+train,ep184,R4,stand_release,2550,1,0,0,0,0,0,2,,2535 2543
+train,ep184,L4,withdrawal,2061,1,0,0,0,0,0,0,,
+train,ep184,L4,over_gauze,2170,1,4,0,0,0,4,2,,2159 2167
+train,ep184,L4,stand_release,2550,1,0,0,0,0,0,2,,2535 2543
+train,ep184,L16,withdrawal,2061,1,0,0,0,0,0,0,,
+train,ep184,L16,over_gauze,2170,1,4,0,0,0,4,2,,2159 2167
+train,ep184,L16,stand_release,2550,1,0,0,0,0,0,2,,2535 2543
+train,ep184,D32,withdrawal,2061,1,0,0,0,0,0,0,,
+train,ep184,D32,over_gauze,2170,1,4,4,2,2,4,2,2175 2183 2191 2199,2159 2167
+train,ep184,D32,stand_release,2550,1,0,0,0,0,0,2,,2535 2543
+train,ep184,F4d3,withdrawal,2061,1,0,0,0,0,0,0,,
+train,ep184,F4d3,over_gauze,2170,1,1,0,0,0,4,2,,2159 2167
+train,ep184,F4d3,stand_release,2550,1,0,0,0,0,0,2,,2535 2543
+train,ep184,F4d6,withdrawal,2061,1,0,0,0,0,0,0,,
+train,ep184,F4d6,over_gauze,2170,1,2,0,0,0,4,2,,2159 2167
+train,ep184,F4d6,stand_release,2550,1,0,0,0,0,0,2,,2535 2543
+train,ep033,R4,withdrawal,2459,1,0,0,0,0,0,0,,
+train,ep033,R4,over_gauze,2654,1,1,0,0,0,4,2,,2639 2647
+train,ep033,R4,stand_release,3549,1,0,0,0,0,0,2,,3535 3543
+train,ep033,L4,withdrawal,2459,1,0,0,0,0,0,0,,
+train,ep033,L4,over_gauze,2654,1,4,0,0,0,4,2,,2639 2647
+train,ep033,L4,stand_release,3549,1,0,0,0,0,0,2,,3535 3543
+train,ep033,L16,withdrawal,2459,1,0,0,0,0,0,0,,
+train,ep033,L16,over_gauze,2654,1,4,0,0,0,4,2,,2639 2647
+train,ep033,L16,stand_release,3549,1,0,0,0,0,0,2,,3535 3543
+train,ep033,D32,withdrawal,2459,1,0,0,0,0,0,0,,
+train,ep033,D32,over_gauze,2654,1,4,4,2,2,4,2,2655 2663 2671 2679,2639 2647
+train,ep033,D32,stand_release,3549,1,0,0,0,0,0,2,,3535 3543
+train,ep033,F4d3,withdrawal,2459,1,0,0,0,0,0,0,,
+train,ep033,F4d3,over_gauze,2654,1,2,1,1,0,4,2,2663,2639 2647
+train,ep033,F4d3,stand_release,3549,1,0,0,0,0,0,2,,3535 3543
+train,ep033,F4d6,withdrawal,2459,1,0,0,0,0,0,0,,
+train,ep033,F4d6,over_gauze,2654,1,3,0,0,0,4,2,,2639 2647
+train,ep033,F4d6,stand_release,3549,1,0,0,0,0,0,2,,3535 3543
+train,ep207,R4,withdrawal,2142,1,0,0,0,0,0,0,,
+train,ep207,R4,over_gauze,2305,1,1,1,1,0,4,2,2311,2295 2303
+train,ep207,R4,stand_release,2745,1,0,0,0,0,0,1,,2735
+train,ep207,L4,withdrawal,2142,1,0,0,0,0,0,0,,
+train,ep207,L4,over_gauze,2305,1,4,1,1,0,4,2,2335,2295 2303
+train,ep207,L4,stand_release,2745,1,0,0,0,0,0,1,,2735
+train,ep207,L16,withdrawal,2142,1,0,0,0,0,0,0,,
+train,ep207,L16,over_gauze,2305,1,4,4,2,2,4,2,2311 2319 2327 2335,2295 2303
+train,ep207,L16,stand_release,2745,1,0,0,0,0,0,1,,2735
+train,ep207,D32,withdrawal,2142,1,0,0,0,0,0,0,,
+train,ep207,D32,over_gauze,2305,1,4,4,2,2,4,2,2311 2319 2327 2335,2295 2303
+train,ep207,D32,stand_release,2745,1,0,0,0,0,0,1,,2735
+train,ep207,F4d3,withdrawal,2142,1,0,0,0,0,0,0,,
+train,ep207,F4d3,over_gauze,2305,1,1,1,1,0,4,2,2311,2295 2303
+train,ep207,F4d3,stand_release,2745,1,0,0,0,0,0,1,,2735
+train,ep207,F4d6,withdrawal,2142,1,0,0,0,0,0,0,,
+train,ep207,F4d6,over_gauze,2305,1,2,1,0,1,4,2,2311,2295 2303
+train,ep207,F4d6,stand_release,2745,1,0,0,0,0,0,1,,2735
+train,ep095,R4,withdrawal,1981,1,0,0,0,0,0,0,,
+train,ep095,R4,over_gauze,2075,1,1,1,1,0,4,2,2079,2063 2071
+train,ep095,R4,stand_release,2543,1,0,0,0,0,0,2,,2527 2535
+train,ep095,L4,withdrawal,1981,1,0,0,0,0,0,0,,
+train,ep095,L4,over_gauze,2075,1,4,1,1,0,4,2,2095,2063 2071
+train,ep095,L4,stand_release,2543,1,0,0,0,0,0,2,,2527 2535
+train,ep095,L16,withdrawal,1981,1,0,0,0,0,0,0,,
+train,ep095,L16,over_gauze,2075,1,4,4,2,2,4,2,2079 2087 2095 2103,2063 2071
+train,ep095,L16,stand_release,2543,1,0,0,0,0,0,2,,2527 2535
+train,ep095,D32,withdrawal,1981,1,0,0,0,0,0,0,,
+train,ep095,D32,over_gauze,2075,1,4,4,2,2,4,2,2079 2087 2095 2103,2063 2071
+train,ep095,D32,stand_release,2543,1,0,0,0,0,0,2,,2527 2535
+train,ep095,F4d3,withdrawal,1981,1,0,0,0,0,0,0,,
+train,ep095,F4d3,over_gauze,2075,1,1,0,0,0,4,2,,2063 2071
+train,ep095,F4d3,stand_release,2543,1,0,0,0,0,0,2,,2527 2535
+train,ep095,F4d6,withdrawal,1981,1,0,0,0,0,0,0,,
+train,ep095,F4d6,over_gauze,2075,1,2,1,1,0,4,2,2087,2063 2071
+train,ep095,F4d6,stand_release,2543,1,0,0,0,0,0,2,,2527 2535
+val,ep041,R4,withdrawal,3332,1,0,0,0,0,0,0,,
+val,ep041,R4,over_gauze,3523,1,1,1,1,0,4,2,3527,3511 3519
+val,ep041,R4,stand_release,4201,1,0,0,0,0,0,1,,4191
+val,ep041,L4,withdrawal,3332,1,0,0,0,0,0,0,,
+val,ep041,L4,over_gauze,3523,1,4,1,1,0,4,2,3543,3511 3519
+val,ep041,L4,stand_release,4201,1,0,0,0,0,0,1,,4191
+val,ep041,L16,withdrawal,3332,1,0,0,0,0,0,0,,
+val,ep041,L16,over_gauze,3523,1,4,4,2,2,4,2,3527 3535 3543 3551,3511 3519
+val,ep041,L16,stand_release,4201,1,0,0,0,0,0,1,,4191
+val,ep041,D32,withdrawal,3332,1,0,0,0,0,0,0,,
+val,ep041,D32,over_gauze,3523,1,4,4,2,2,4,2,3527 3535 3543 3551,3511 3519
+val,ep041,D32,stand_release,4201,1,0,0,0,0,0,1,,4191
+val,ep041,F4d3,withdrawal,3332,1,0,0,0,0,0,0,,
+val,ep041,F4d3,over_gauze,3523,1,1,0,0,0,4,2,,3511 3519
+val,ep041,F4d3,stand_release,4201,1,0,0,0,0,0,1,,4191
+val,ep041,F4d6,withdrawal,3332,1,0,0,0,0,0,0,,
+val,ep041,F4d6,over_gauze,3523,1,2,1,1,0,4,2,3535,3511 3519
+val,ep041,F4d6,stand_release,4201,1,0,0,0,0,0,1,,4191
+val,ep075,R4,withdrawal,3119,1,0,0,0,0,0,0,,
+val,ep075,R4,over_gauze,3285,1,1,1,0,1,4,2,3287,3271 3279
+val,ep075,R4,stand_release,3970,1,0,0,0,0,0,1,,3959
+val,ep075,L4,withdrawal,3119,1,0,0,0,0,0,0,,
+val,ep075,L4,over_gauze,3285,1,4,1,0,1,4,2,3295,3271 3279
+val,ep075,L4,stand_release,3970,1,0,0,0,0,0,1,,3959
+val,ep075,L16,withdrawal,3119,1,0,0,0,0,0,0,,
+val,ep075,L16,over_gauze,3285,1,4,4,2,2,4,2,3287 3295 3303 3311,3271 3279
+val,ep075,L16,stand_release,3970,1,0,0,0,0,0,1,,3959
+val,ep075,D32,withdrawal,3119,1,0,0,0,0,0,0,,
+val,ep075,D32,over_gauze,3285,1,4,4,2,2,4,2,3287 3295 3303 3311,3271 3279
+val,ep075,D32,stand_release,3970,1,0,0,0,0,0,1,,3959
+val,ep075,F4d3,withdrawal,3119,1,0,0,0,0,0,0,,
+val,ep075,F4d3,over_gauze,3285,1,1,0,0,0,4,2,,3271 3279
+val,ep075,F4d3,stand_release,3970,1,0,0,0,0,0,1,,3959
+val,ep075,F4d6,withdrawal,3119,1,0,0,0,0,0,0,,
+val,ep075,F4d6,over_gauze,3285,1,3,1,1,0,4,2,3303,3271 3279
+val,ep075,F4d6,stand_release,3970,1,0,0,0,0,0,1,,3959
+val,ep017,R4,withdrawal,3390,1,0,0,0,0,0,0,,
+val,ep017,R4,over_gauze,3537,1,1,1,1,0,4,2,3543,3527 3535
+val,ep017,R4,stand_release,4912,1,0,0,0,0,0,1,,4903
+val,ep017,L4,withdrawal,3390,1,0,0,0,0,0,0,,
+val,ep017,L4,over_gauze,3537,1,4,1,1,0,4,2,3567,3527 3535
+val,ep017,L4,stand_release,4912,1,0,0,0,0,0,1,,4903
+val,ep017,L16,withdrawal,3390,1,0,0,0,0,0,0,,
+val,ep017,L16,over_gauze,3537,1,4,4,2,2,4,2,3543 3551 3559 3567,3527 3535
+val,ep017,L16,stand_release,4912,1,0,0,0,0,0,1,,4903
+val,ep017,D32,withdrawal,3390,1,0,0,0,0,0,0,,
+val,ep017,D32,over_gauze,3537,1,4,4,2,2,4,2,3543 3551 3559 3567,3527 3535
+val,ep017,D32,stand_release,4912,1,0,0,0,0,0,1,,4903
+val,ep017,F4d3,withdrawal,3390,1,0,0,0,0,0,0,,
+val,ep017,F4d3,over_gauze,3537,1,1,1,1,0,4,2,3543,3527 3535
+val,ep017,F4d3,stand_release,4912,1,0,0,0,0,0,1,,4903
+val,ep017,F4d6,withdrawal,3390,1,0,0,0,0,0,0,,
+val,ep017,F4d6,over_gauze,3537,1,2,1,0,1,4,2,3543,3527 3535
+val,ep017,F4d6,stand_release,4912,1,0,0,0,0,0,1,,4903
+val,ep198,R4,withdrawal,2136,1,0,0,0,0,1,0,,
+val,ep198,R4,over_gauze,2230,1,1,0,0,0,4,2,,2215 2223
+val,ep198,R4,stand_release,2725,1,0,0,0,0,0,2,,2711 2719
+val,ep198,L4,withdrawal,2136,1,0,0,0,0,1,0,,
+val,ep198,L4,over_gauze,2230,1,4,0,0,0,4,2,,2215 2223
+val,ep198,L4,stand_release,2725,1,0,0,0,0,0,2,,2711 2719
+val,ep198,L16,withdrawal,2136,1,0,0,0,0,1,0,,
+val,ep198,L16,over_gauze,2230,1,4,0,0,0,4,2,,2215 2223
+val,ep198,L16,stand_release,2725,1,0,0,0,0,0,2,,2711 2719
+val,ep198,D32,withdrawal,2136,1,1,1,1,0,1,0,2167,
+val,ep198,D32,over_gauze,2230,1,4,4,2,2,4,2,2231 2239 2247 2255,2215 2223
+val,ep198,D32,stand_release,2725,1,0,0,0,0,0,2,,2711 2719
+val,ep198,F4d3,withdrawal,2136,1,0,0,0,0,1,0,,
+val,ep198,F4d3,over_gauze,2230,1,2,1,1,0,4,2,2239,2215 2223
+val,ep198,F4d3,stand_release,2725,1,0,0,0,0,0,2,,2711 2719
+val,ep198,F4d6,withdrawal,2136,1,0,0,0,0,1,0,,
+val,ep198,F4d6,over_gauze,2230,1,3,0,0,0,4,2,,2215 2223
+val,ep198,F4d6,stand_release,2725,1,0,0,0,0,0,2,,2711 2719
+val,ep090,R4,withdrawal,2438,1,0,0,0,0,0,0,,
+val,ep090,R4,over_gauze,2589,1,1,1,0,1,4,2,2591,2575 2583
+val,ep090,R4,stand_release,2990,1,0,0,0,0,0,2,,2975 2983
+val,ep090,L4,withdrawal,2438,1,0,0,0,0,0,0,,
+val,ep090,L4,over_gauze,2589,1,4,1,0,1,4,2,2599,2575 2583
+val,ep090,L4,stand_release,2990,1,0,0,0,0,0,2,,2975 2983
+val,ep090,L16,withdrawal,2438,1,0,0,0,0,0,0,,
+val,ep090,L16,over_gauze,2589,1,4,4,2,2,4,2,2591 2599 2607 2615,2575 2583
+val,ep090,L16,stand_release,2990,1,0,0,0,0,0,2,,2975 2983
+val,ep090,D32,withdrawal,2438,1,0,0,0,0,0,0,,
+val,ep090,D32,over_gauze,2589,1,4,4,2,2,4,2,2591 2599 2607 2615,2575 2583
+val,ep090,D32,stand_release,2990,1,0,0,0,0,0,2,,2975 2983
+val,ep090,F4d3,withdrawal,2438,1,0,0,0,0,0,0,,
+val,ep090,F4d3,over_gauze,2589,1,1,0,0,0,4,2,,2575 2583
+val,ep090,F4d3,stand_release,2990,1,0,0,0,0,0,2,,2975 2983
+val,ep090,F4d6,withdrawal,2438,1,0,0,0,0,0,0,,
+val,ep090,F4d6,over_gauze,2589,1,3,1,1,0,4,2,2607,2575 2583
+val,ep090,F4d6,stand_release,2990,1,0,0,0,0,0,2,,2975 2983
+val,ep137,R4,withdrawal,2833,1,0,0,0,0,0,0,,
+val,ep137,R4,over_gauze,2959,1,1,1,0,1,4,2,2959,2943 2951
+val,ep137,R4,stand_release,3343,1,0,0,0,0,0,2,,3327 3335
+val,ep137,L4,withdrawal,2833,1,0,0,0,0,0,0,,
+val,ep137,L4,over_gauze,2959,1,4,1,0,1,4,2,2959,2943 2951
+val,ep137,L4,stand_release,3343,1,0,0,0,0,0,2,,3327 3335
+val,ep137,L16,withdrawal,2833,1,0,0,0,0,0,0,,
+val,ep137,L16,over_gauze,2959,1,4,4,2,2,4,2,2959 2967 2975 2983,2943 2951
+val,ep137,L16,stand_release,3343,1,0,0,0,0,0,2,,3327 3335
+val,ep137,D32,withdrawal,2833,1,0,0,0,0,0,0,,
+val,ep137,D32,over_gauze,2959,1,4,4,2,2,4,2,2959 2967 2975 2983,2943 2951
+val,ep137,D32,stand_release,3343,1,0,0,0,0,0,2,,3327 3335
+val,ep137,F4d3,withdrawal,2833,1,0,0,0,0,0,0,,
+val,ep137,F4d3,over_gauze,2959,1,2,1,0,1,4,2,2959,2943 2951
+val,ep137,F4d3,stand_release,3343,1,0,0,0,0,0,2,,3327 3335
+val,ep137,F4d6,withdrawal,2833,1,0,0,0,0,0,0,,
+val,ep137,F4d6,over_gauze,2959,1,3,1,0,1,4,2,2959,2943 2951
+val,ep137,F4d6,stand_release,3343,1,0,0,0,0,0,2,,3327 3335
+val,ep102,R4,withdrawal,1882,1,0,0,0,0,0,0,,
+val,ep102,R4,over_gauze,1973,1,1,1,0,1,4,2,1975,1959 1967
+val,ep102,R4,stand_release,2262,1,0,0,0,0,0,2,,2247 2255
+val,ep102,L4,withdrawal,1882,1,0,0,0,0,0,0,,
+val,ep102,L4,over_gauze,1973,1,4,1,0,1,4,2,1983,1959 1967
+val,ep102,L4,stand_release,2262,1,0,0,0,0,0,2,,2247 2255
+val,ep102,L16,withdrawal,1882,1,0,0,0,0,0,0,,
+val,ep102,L16,over_gauze,1973,1,4,4,2,2,4,2,1975 1983 1991 1999,1959 1967
+val,ep102,L16,stand_release,2262,1,0,0,0,0,0,2,,2247 2255
+val,ep102,D32,withdrawal,1882,1,0,0,0,0,0,0,,
+val,ep102,D32,over_gauze,1973,1,4,4,2,2,4,2,1975 1983 1991 1999,1959 1967
+val,ep102,D32,stand_release,2262,1,0,0,0,0,0,2,,2247 2255
+val,ep102,F4d3,withdrawal,1882,1,0,0,0,0,0,0,,
+val,ep102,F4d3,over_gauze,1973,1,1,0,0,0,4,2,,1959 1967
+val,ep102,F4d3,stand_release,2262,1,0,0,0,0,0,2,,2247 2255
+val,ep102,F4d6,withdrawal,1882,1,0,0,0,0,0,0,,
+val,ep102,F4d6,over_gauze,1973,1,3,1,1,0,4,2,1991,1959 1967
+val,ep102,F4d6,stand_release,2262,1,0,0,0,0,0,2,,2247 2255
+val,ep097,R4,withdrawal,1941,1,0,0,0,0,0,0,,
+val,ep097,R4,over_gauze,2086,1,1,0,0,0,4,2,,2071 2079
+val,ep097,R4,stand_release,2517,1,0,0,0,0,0,2,,2503 2511
+val,ep097,L4,withdrawal,1941,1,0,0,0,0,0,0,,
+val,ep097,L4,over_gauze,2086,1,4,0,0,0,4,2,,2071 2079
+val,ep097,L4,stand_release,2517,1,0,0,0,0,0,2,,2503 2511
+val,ep097,L16,withdrawal,1941,1,0,0,0,0,0,0,,
+val,ep097,L16,over_gauze,2086,1,4,0,0,0,4,2,,2071 2079
+val,ep097,L16,stand_release,2517,1,0,0,0,0,0,2,,2503 2511
+val,ep097,D32,withdrawal,1941,1,0,0,0,0,0,0,,
+val,ep097,D32,over_gauze,2086,1,4,4,2,2,4,2,2087 2095 2103 2111,2071 2079
+val,ep097,D32,stand_release,2517,1,0,0,0,0,0,2,,2503 2511
+val,ep097,F4d3,withdrawal,1941,1,0,0,0,0,0,0,,
+val,ep097,F4d3,over_gauze,2086,1,2,1,1,0,4,2,2095,2071 2079
+val,ep097,F4d3,stand_release,2517,1,0,0,0,0,0,2,,2503 2511
+val,ep097,F4d6,withdrawal,1941,1,0,0,0,0,0,0,,
+val,ep097,F4d6,over_gauze,2086,1,3,0,0,0,4,2,,2071 2079
+val,ep097,F4d6,stand_release,2517,1,0,0,0,0,0,2,,2503 2511
+val,ep149,R4,withdrawal,2022,1,0,0,0,0,0,0,,
+val,ep149,R4,over_gauze,2129,1,1,1,1,0,4,2,2135,2119 2127
+val,ep149,R4,stand_release,2509,1,0,0,0,0,0,2,,2495 2503
+val,ep149,L4,withdrawal,2022,1,0,0,0,0,0,0,,
+val,ep149,L4,over_gauze,2129,1,4,1,1,0,4,2,2159,2119 2127
+val,ep149,L4,stand_release,2509,1,0,0,0,0,0,2,,2495 2503
+val,ep149,L16,withdrawal,2022,1,0,0,0,0,0,0,,
+val,ep149,L16,over_gauze,2129,1,4,4,2,2,4,2,2135 2143 2151 2159,2119 2127
+val,ep149,L16,stand_release,2509,1,0,0,0,0,0,2,,2495 2503
+val,ep149,D32,withdrawal,2022,1,0,0,0,0,0,0,,
+val,ep149,D32,over_gauze,2129,1,4,4,2,2,4,2,2135 2143 2151 2159,2119 2127
+val,ep149,D32,stand_release,2509,1,0,0,0,0,0,2,,2495 2503
+val,ep149,F4d3,withdrawal,2022,1,0,0,0,0,0,0,,
+val,ep149,F4d3,over_gauze,2129,1,1,1,1,0,4,2,2135,2119 2127
+val,ep149,F4d3,stand_release,2509,1,0,0,0,0,0,2,,2495 2503
+val,ep149,F4d6,withdrawal,2022,1,0,0,0,0,0,0,,
+val,ep149,F4d6,over_gauze,2129,1,2,1,0,1,4,2,2135,2119 2127
+val,ep149,F4d6,stand_release,2509,1,0,0,0,0,0,2,,2495 2503
+val,ep000,R4,withdrawal,3135,1,0,0,0,0,0,0,,
+val,ep000,R4,over_gauze,3307,1,1,1,1,0,4,2,3311,3295 3303
+val,ep000,R4,stand_release,3763,1,0,0,0,0,0,1,,3751
+val,ep000,L4,withdrawal,3135,1,0,0,0,0,0,0,,
+val,ep000,L4,over_gauze,3307,1,4,1,1,0,4,2,3327,3295 3303
+val,ep000,L4,stand_release,3763,1,0,0,0,0,0,1,,3751
+val,ep000,L16,withdrawal,3135,1,0,0,0,0,0,0,,
+val,ep000,L16,over_gauze,3307,1,4,4,2,2,4,2,3311 3319 3327 3335,3295 3303
+val,ep000,L16,stand_release,3763,1,0,0,0,0,0,1,,3751
+val,ep000,D32,withdrawal,3135,1,0,0,0,0,0,0,,
+val,ep000,D32,over_gauze,3307,1,4,4,2,2,4,2,3311 3319 3327 3335,3295 3303
+val,ep000,D32,stand_release,3763,1,0,0,0,0,0,1,,3751
+val,ep000,F4d3,withdrawal,3135,1,0,0,0,0,0,0,,
+val,ep000,F4d3,over_gauze,3307,1,1,0,0,0,4,2,,3295 3303
+val,ep000,F4d3,stand_release,3763,1,0,0,0,0,0,1,,3751
+val,ep000,F4d6,withdrawal,3135,1,0,0,0,0,0,0,,
+val,ep000,F4d6,over_gauze,3307,1,2,1,1,0,4,2,3319,3295 3303
+val,ep000,F4d6,stand_release,3763,1,0,0,0,0,0,1,,3751
+val,ep205,R4,withdrawal,2062,1,0,0,0,0,0,0,,
+val,ep205,R4,over_gauze,2192,1,0,0,0,0,4,2,,2183 2191
+val,ep205,R4,stand_release,2590,1,0,0,0,0,0,2,,2575 2583
+val,ep205,L4,withdrawal,2062,1,0,0,0,0,0,0,,
+val,ep205,L4,over_gauze,2192,1,3,0,0,0,4,2,,2183 2191
+val,ep205,L4,stand_release,2590,1,0,0,0,0,0,2,,2575 2583
+val,ep205,L16,withdrawal,2062,1,0,0,0,0,0,0,,
+val,ep205,L16,over_gauze,2192,1,3,0,0,0,4,2,,2183 2191
+val,ep205,L16,stand_release,2590,1,0,0,0,0,0,2,,2575 2583
+val,ep205,D32,withdrawal,2062,1,0,0,0,0,0,0,,
+val,ep205,D32,over_gauze,2192,1,4,4,2,2,4,2,2199 2207 2215 2223,2183 2191
+val,ep205,D32,stand_release,2590,1,0,0,0,0,0,2,,2575 2583
+val,ep205,F4d3,withdrawal,2062,1,0,0,0,0,0,0,,
+val,ep205,F4d3,over_gauze,2192,1,1,0,0,0,4,2,,2183 2191
+val,ep205,F4d3,stand_release,2590,1,0,0,0,0,0,2,,2575 2583
+val,ep205,F4d6,withdrawal,2062,1,0,0,0,0,0,0,,
+val,ep205,F4d6,over_gauze,2192,1,2,0,0,0,4,2,,2183 2191
+val,ep205,F4d6,stand_release,2590,1,0,0,0,0,0,2,,2575 2583
+val,ep193,R4,withdrawal,3117,1,0,0,0,0,0,0,,
+val,ep193,R4,over_gauze,3232,1,0,0,0,0,4,2,,3223 3231
+val,ep193,R4,stand_release,3798,1,0,0,0,0,0,2,,3783 3791
+val,ep193,L4,withdrawal,3117,1,0,0,0,0,0,0,,
+val,ep193,L4,over_gauze,3232,1,3,0,0,0,4,2,,3223 3231
+val,ep193,L4,stand_release,3798,1,0,0,0,0,0,2,,3783 3791
+val,ep193,L16,withdrawal,3117,1,0,0,0,0,0,0,,
+val,ep193,L16,over_gauze,3232,1,3,0,0,0,4,2,,3223 3231
+val,ep193,L16,stand_release,3798,1,0,0,0,0,0,2,,3783 3791
+val,ep193,D32,withdrawal,3117,1,0,0,0,0,0,0,,
+val,ep193,D32,over_gauze,3232,1,4,4,2,2,4,2,3239 3247 3255 3263,3223 3231
+val,ep193,D32,stand_release,3798,1,0,0,0,0,0,2,,3783 3791
+val,ep193,F4d3,withdrawal,3117,1,0,0,0,0,0,0,,
+val,ep193,F4d3,over_gauze,3232,1,1,0,0,0,4,2,,3223 3231
+val,ep193,F4d3,stand_release,3798,1,0,0,0,0,0,2,,3783 3791
+val,ep193,F4d6,withdrawal,3117,1,0,0,0,0,0,0,,
+val,ep193,F4d6,over_gauze,3232,1,2,0,0,0,4,2,,3223 3231
+val,ep193,F4d6,stand_release,3798,1,0,0,0,0,0,2,,3783 3791
+val,ep071,R4,withdrawal,2768,1,0,0,0,0,1,0,,
+val,ep071,R4,over_gauze,2943,1,1,1,0,1,4,2,2943,2927 2935
+val,ep071,R4,stand_release,3457,1,0,0,0,0,0,1,,3447
+val,ep071,L4,withdrawal,2768,1,0,0,0,0,1,0,,
+val,ep071,L4,over_gauze,2943,1,4,1,0,1,4,2,2943,2927 2935
+val,ep071,L4,stand_release,3457,1,0,0,0,0,0,1,,3447
+val,ep071,L16,withdrawal,2768,1,0,0,0,0,1,0,,
+val,ep071,L16,over_gauze,2943,1,4,4,2,2,4,2,2943 2951 2959 2967,2927 2935
+val,ep071,L16,stand_release,3457,1,0,0,0,0,0,1,,3447
+val,ep071,D32,withdrawal,2768,1,1,1,1,0,1,0,2799,
+val,ep071,D32,over_gauze,2943,1,4,4,2,2,4,2,2943 2951 2959 2967,2927 2935
+val,ep071,D32,stand_release,3457,1,0,0,0,0,0,1,,3447
+val,ep071,F4d3,withdrawal,2768,1,0,0,0,0,1,0,,
+val,ep071,F4d3,over_gauze,2943,1,2,1,0,1,4,2,2943,2927 2935
+val,ep071,F4d3,stand_release,3457,1,0,0,0,0,0,1,,3447
+val,ep071,F4d6,withdrawal,2768,1,0,0,0,0,1,0,,
+val,ep071,F4d6,over_gauze,2943,1,3,1,0,1,4,2,2943,2927 2935
+val,ep071,F4d6,stand_release,3457,1,0,0,0,0,0,1,,3447
+val,ep089,R4,withdrawal,2313,1,0,0,0,0,0,0,,
+val,ep089,R4,over_gauze,2407,1,1,1,0,1,4,2,2407,2391 2399
+val,ep089,R4,stand_release,2818,1,0,0,0,0,0,1,,2807
+val,ep089,L4,withdrawal,2313,1,0,0,0,0,0,0,,
+val,ep089,L4,over_gauze,2407,1,4,1,0,1,4,2,2407,2391 2399
+val,ep089,L4,stand_release,2818,1,0,0,0,0,0,1,,2807
+val,ep089,L16,withdrawal,2313,1,0,0,0,0,0,0,,
+val,ep089,L16,over_gauze,2407,1,4,4,2,2,4,2,2407 2415 2423 2431,2391 2399
+val,ep089,L16,stand_release,2818,1,0,0,0,0,0,1,,2807
+val,ep089,D32,withdrawal,2313,1,0,0,0,0,0,0,,
+val,ep089,D32,over_gauze,2407,1,4,4,2,2,4,2,2407 2415 2423 2431,2391 2399
+val,ep089,D32,stand_release,2818,1,0,0,0,0,0,1,,2807
+val,ep089,F4d3,withdrawal,2313,1,0,0,0,0,0,0,,
+val,ep089,F4d3,over_gauze,2407,1,2,1,0,1,4,2,2407,2391 2399
+val,ep089,F4d3,stand_release,2818,1,0,0,0,0,0,1,,2807
+val,ep089,F4d6,withdrawal,2313,1,0,0,0,0,0,0,,
+val,ep089,F4d6,over_gauze,2407,1,3,1,0,1,4,2,2407,2391 2399
+val,ep089,F4d6,stand_release,2818,1,0,0,0,0,0,1,,2807
+val,ep196,R4,withdrawal,2673,1,0,0,0,0,0,0,,
+val,ep196,R4,over_gauze,2795,1,1,1,1,0,4,2,2799,2783 2791
+val,ep196,R4,stand_release,3299,1,0,0,0,0,0,1,,3287
+val,ep196,L4,withdrawal,2673,1,0,0,0,0,0,0,,
+val,ep196,L4,over_gauze,2795,1,4,1,1,0,4,2,2815,2783 2791
+val,ep196,L4,stand_release,3299,1,0,0,0,0,0,1,,3287
+val,ep196,L16,withdrawal,2673,1,0,0,0,0,0,0,,
+val,ep196,L16,over_gauze,2795,1,4,4,2,2,4,2,2799 2807 2815 2823,2783 2791
+val,ep196,L16,stand_release,3299,1,0,0,0,0,0,1,,3287
+val,ep196,D32,withdrawal,2673,1,0,0,0,0,0,0,,
+val,ep196,D32,over_gauze,2795,1,4,4,2,2,4,2,2799 2807 2815 2823,2783 2791
+val,ep196,D32,stand_release,3299,1,0,0,0,0,0,1,,3287
+val,ep196,F4d3,withdrawal,2673,1,0,0,0,0,0,0,,
+val,ep196,F4d3,over_gauze,2795,1,1,0,0,0,4,2,,2783 2791
+val,ep196,F4d3,stand_release,3299,1,0,0,0,0,0,1,,3287
+val,ep196,F4d6,withdrawal,2673,1,0,0,0,0,0,0,,
+val,ep196,F4d6,over_gauze,2795,1,2,1,1,0,4,2,2807,2783 2791
+val,ep196,F4d6,stand_release,3299,1,0,0,0,0,0,1,,3287
+val,ep172,R4,withdrawal,2414,1,0,0,0,0,0,0,,
+val,ep172,R4,over_gauze,2537,1,1,1,1,0,4,2,2543,2527 2535
+val,ep172,R4,stand_release,2921,1,0,0,0,0,0,1,,2911
+val,ep172,L4,withdrawal,2414,1,0,0,0,0,0,0,,
+val,ep172,L4,over_gauze,2537,1,4,1,1,0,4,2,2567,2527 2535
+val,ep172,L4,stand_release,2921,1,0,0,0,0,0,1,,2911
+val,ep172,L16,withdrawal,2414,1,0,0,0,0,0,0,,
+val,ep172,L16,over_gauze,2537,1,4,4,2,2,4,2,2543 2551 2559 2567,2527 2535
+val,ep172,L16,stand_release,2921,1,0,0,0,0,0,1,,2911
+val,ep172,D32,withdrawal,2414,1,0,0,0,0,0,0,,
+val,ep172,D32,over_gauze,2537,1,4,4,2,2,4,2,2543 2551 2559 2567,2527 2535
+val,ep172,D32,stand_release,2921,1,0,0,0,0,0,1,,2911
+val,ep172,F4d3,withdrawal,2414,1,0,0,0,0,0,0,,
+val,ep172,F4d3,over_gauze,2537,1,1,1,1,0,4,2,2543,2527 2535
+val,ep172,F4d3,stand_release,2921,1,0,0,0,0,0,1,,2911
+val,ep172,F4d6,withdrawal,2414,1,0,0,0,0,0,0,,
+val,ep172,F4d6,over_gauze,2537,1,2,1,0,1,4,2,2543,2527 2535
+val,ep172,F4d6,stand_release,2921,1,0,0,0,0,0,1,,2911
+val,ep208,R4,withdrawal,2741,1,0,0,0,0,0,0,,
+val,ep208,R4,over_gauze,2864,1,0,0,0,0,4,2,,2855 2863
+val,ep208,R4,stand_release,3396,1,0,0,0,0,0,2,,3383 3391
+val,ep208,L4,withdrawal,2741,1,0,0,0,0,0,0,,
+val,ep208,L4,over_gauze,2864,1,3,0,0,0,4,2,,2855 2863
+val,ep208,L4,stand_release,3396,1,0,0,0,0,0,2,,3383 3391
+val,ep208,L16,withdrawal,2741,1,0,0,0,0,0,0,,
+val,ep208,L16,over_gauze,2864,1,3,0,0,0,4,2,,2855 2863
+val,ep208,L16,stand_release,3396,1,0,0,0,0,0,2,,3383 3391
+val,ep208,D32,withdrawal,2741,1,0,0,0,0,0,0,,
+val,ep208,D32,over_gauze,2864,1,4,4,2,2,4,2,2871 2879 2887 2895,2855 2863
+val,ep208,D32,stand_release,3396,1,0,0,0,0,0,2,,3383 3391
+val,ep208,F4d3,withdrawal,2741,1,0,0,0,0,0,0,,
+val,ep208,F4d3,over_gauze,2864,1,1,0,0,0,4,2,,2855 2863
+val,ep208,F4d3,stand_release,3396,1,0,0,0,0,0,2,,3383 3391
+val,ep208,F4d6,withdrawal,2741,1,0,0,0,0,0,0,,
+val,ep208,F4d6,over_gauze,2864,1,2,0,0,0,4,2,,2855 2863
+val,ep208,F4d6,stand_release,3396,1,0,0,0,0,0,2,,3383 3391
+val,ep195,R4,withdrawal,2302,1,0,0,0,0,0,0,,
+val,ep195,R4,over_gauze,2390,1,1,0,0,0,4,2,,2375 2383
+val,ep195,R4,stand_release,2909,1,0,0,0,0,0,2,,2895 2903
+val,ep195,L4,withdrawal,2302,1,0,0,0,0,0,0,,
+val,ep195,L4,over_gauze,2390,1,4,0,0,0,4,2,,2375 2383
+val,ep195,L4,stand_release,2909,1,0,0,0,0,0,2,,2895 2903
+val,ep195,L16,withdrawal,2302,1,0,0,0,0,0,0,,
+val,ep195,L16,over_gauze,2390,1,4,0,0,0,4,2,,2375 2383
+val,ep195,L16,stand_release,2909,1,0,0,0,0,0,2,,2895 2903
+val,ep195,D32,withdrawal,2302,1,0,0,0,0,0,0,,
+val,ep195,D32,over_gauze,2390,1,4,4,2,2,4,2,2391 2399 2407 2415,2375 2383
+val,ep195,D32,stand_release,2909,1,0,0,0,0,0,2,,2895 2903
+val,ep195,F4d3,withdrawal,2302,1,0,0,0,0,0,0,,
+val,ep195,F4d3,over_gauze,2390,1,2,1,1,0,4,2,2399,2375 2383
+val,ep195,F4d3,stand_release,2909,1,0,0,0,0,0,2,,2895 2903
+val,ep195,F4d6,withdrawal,2302,1,0,0,0,0,0,0,,
+val,ep195,F4d6,over_gauze,2390,1,3,0,0,0,4,2,,2375 2383
+val,ep195,F4d6,stand_release,2909,1,0,0,0,0,0,2,,2895 2903
+val,ep111,R4,withdrawal,2528,1,0,0,0,0,1,0,,
+val,ep111,R4,over_gauze,2646,1,1,0,0,0,4,2,,2631 2639
+val,ep111,R4,stand_release,3133,1,0,0,0,0,0,2,,3119 3127
+val,ep111,L4,withdrawal,2528,1,0,0,0,0,1,0,,
+val,ep111,L4,over_gauze,2646,1,4,0,0,0,4,2,,2631 2639
+val,ep111,L4,stand_release,3133,1,0,0,0,0,0,2,,3119 3127
+val,ep111,L16,withdrawal,2528,1,0,0,0,0,1,0,,
+val,ep111,L16,over_gauze,2646,1,4,0,0,0,4,2,,2631 2639
+val,ep111,L16,stand_release,3133,1,0,0,0,0,0,2,,3119 3127
+val,ep111,D32,withdrawal,2528,1,1,1,1,0,1,0,2559,
+val,ep111,D32,over_gauze,2646,1,4,4,2,2,4,2,2647 2655 2663 2671,2631 2639
+val,ep111,D32,stand_release,3133,1,0,0,0,0,0,2,,3119 3127
+val,ep111,F4d3,withdrawal,2528,1,0,0,0,0,1,0,,
+val,ep111,F4d3,over_gauze,2646,1,2,1,1,0,4,2,2655,2631 2639
+val,ep111,F4d3,stand_release,3133,1,0,0,0,0,0,2,,3119 3127
+val,ep111,F4d6,withdrawal,2528,1,0,0,0,0,1,0,,
+val,ep111,F4d6,over_gauze,2646,1,3,0,0,0,4,2,,2631 2639
+val,ep111,F4d6,stand_release,3133,1,0,0,0,0,0,2,,3119 3127
+val,ep068,R4,withdrawal,2626,1,0,0,0,0,0,0,,
+val,ep068,R4,over_gauze,2783,1,1,1,0,1,4,2,2783,2767 2775
+val,ep068,R4,stand_release,3302,1,0,0,0,0,0,2,,3287 3295
+val,ep068,L4,withdrawal,2626,1,0,0,0,0,0,0,,
+val,ep068,L4,over_gauze,2783,1,4,1,0,1,4,2,2783,2767 2775
+val,ep068,L4,stand_release,3302,1,0,0,0,0,0,2,,3287 3295
+val,ep068,L16,withdrawal,2626,1,0,0,0,0,0,0,,
+val,ep068,L16,over_gauze,2783,1,4,4,2,2,4,2,2783 2791 2799 2807,2767 2775
+val,ep068,L16,stand_release,3302,1,0,0,0,0,0,2,,3287 3295
+val,ep068,D32,withdrawal,2626,1,0,0,0,0,0,0,,
+val,ep068,D32,over_gauze,2783,1,4,4,2,2,4,2,2783 2791 2799 2807,2767 2775
+val,ep068,D32,stand_release,3302,1,0,0,0,0,0,2,,3287 3295
+val,ep068,F4d3,withdrawal,2626,1,0,0,0,0,0,0,,
+val,ep068,F4d3,over_gauze,2783,1,2,1,0,1,4,2,2783,2767 2775
+val,ep068,F4d3,stand_release,3302,1,0,0,0,0,0,2,,3287 3295
+val,ep068,F4d6,withdrawal,2626,1,0,0,0,0,0,0,,
+val,ep068,F4d6,over_gauze,2783,1,3,1,0,1,4,2,2783,2767 2775
+val,ep068,F4d6,stand_release,3302,1,0,0,0,0,0,2,,3287 3295
+val,ep065,R4,withdrawal,3510,1,0,0,0,0,0,0,,
+val,ep065,R4,over_gauze,3743,1,1,1,0,1,4,2,3743,3727 3735
+val,ep065,R4,stand_release,4527,1,0,0,0,0,0,2,,4511 4519
+val,ep065,L4,withdrawal,3510,1,0,0,0,0,0,0,,
+val,ep065,L4,over_gauze,3743,1,4,1,0,1,4,2,3743,3727 3735
+val,ep065,L4,stand_release,4527,1,0,0,0,0,0,2,,4511 4519
+val,ep065,L16,withdrawal,3510,1,0,0,0,0,0,0,,
+val,ep065,L16,over_gauze,3743,1,4,4,2,2,4,2,3743 3751 3759 3767,3727 3735
+val,ep065,L16,stand_release,4527,1,0,0,0,0,0,2,,4511 4519
+val,ep065,D32,withdrawal,3510,1,0,0,0,0,0,0,,
+val,ep065,D32,over_gauze,3743,1,4,4,2,2,4,2,3743 3751 3759 3767,3727 3735
+val,ep065,D32,stand_release,4527,1,0,0,0,0,0,2,,4511 4519
+val,ep065,F4d3,withdrawal,3510,1,0,0,0,0,0,0,,
+val,ep065,F4d3,over_gauze,3743,1,2,1,0,1,4,2,3743,3727 3735
+val,ep065,F4d3,stand_release,4527,1,0,0,0,0,0,2,,4511 4519
+val,ep065,F4d6,withdrawal,3510,1,0,0,0,0,0,0,,
+val,ep065,F4d6,over_gauze,3743,1,3,1,0,1,4,2,3743,3727 3735
+val,ep065,F4d6,stand_release,4527,1,0,0,0,0,0,2,,4511 4519
+val,ep160,R4,withdrawal,2298,1,0,0,0,0,0,0,,
+val,ep160,R4,over_gauze,2447,1,1,1,0,1,4,2,2447,2431 2439
+val,ep160,R4,stand_release,2871,1,0,0,0,0,0,2,,2855 2863
+val,ep160,L4,withdrawal,2298,1,0,0,0,0,0,0,,
+val,ep160,L4,over_gauze,2447,1,4,1,0,1,4,2,2447,2431 2439
+val,ep160,L4,stand_release,2871,1,0,0,0,0,0,2,,2855 2863
+val,ep160,L16,withdrawal,2298,1,0,0,0,0,0,0,,
+val,ep160,L16,over_gauze,2447,1,4,4,2,2,4,2,2447 2455 2463 2471,2431 2439
+val,ep160,L16,stand_release,2871,1,0,0,0,0,0,2,,2855 2863
+val,ep160,D32,withdrawal,2298,1,0,0,0,0,0,0,,
+val,ep160,D32,over_gauze,2447,1,4,4,2,2,4,2,2447 2455 2463 2471,2431 2439
+val,ep160,D32,stand_release,2871,1,0,0,0,0,0,2,,2855 2863
+val,ep160,F4d3,withdrawal,2298,1,0,0,0,0,0,0,,
+val,ep160,F4d3,over_gauze,2447,1,2,1,0,1,4,2,2447,2431 2439
+val,ep160,F4d3,stand_release,2871,1,0,0,0,0,0,2,,2855 2863
+val,ep160,F4d6,withdrawal,2298,1,0,0,0,0,0,0,,
+val,ep160,F4d6,over_gauze,2447,1,3,1,0,1,4,2,2447,2431 2439
+val,ep160,F4d6,stand_release,2871,1,0,0,0,0,0,2,,2855 2863

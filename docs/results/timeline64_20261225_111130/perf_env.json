@@ -1,0 +1,105 @@
+{
+  "device": "NVIDIA H200",
+  "capacity_bytes": 150142189568,
+  "capability": [
+    9,
+    0
+  ],
+  "torch": "2.7.0+cu126",
+  "cuda": "12.6",
+  "cudnn": 90501,
+  "python": "3.10.22 | packaged by conda-forge | (main, Oct  6 2026, 23:02:24) [GCC 14.4.0]",
+  "numpy": "1.26.4",
+  "transformers": "4.57.6",
+  "threads": 3,
+  "sdpa": "sdpa",
+  "sdpa_enabled": {
+    "flash": true,
+    "math": true,
+    "mem_efficient": true,
+    "cudnn": true
+  },
+  "matmul_precision": "high",
+  "matmul_tf32": true,
+  "cudnn_tf32": true,
+  "cudnn_benchmark": false,
+  "cudnn_deterministic": false,
+  "encoder": "Worker BF16 autocast, original spatial mean, FP16 spatial storage",
+  "temporal": "identity for T=4, FP32 group mean for T=16/32, FP16 output",
+  "projection": "FP32 + camera/time/space",
+  "tactile": "AE FP32 -> FP16 -> FP32",
+  "fm": "FP32",
+  "jepa": {
+    "config.json": "b551a0a7da28acf386db6bf66d43f4ac841ed4f4d63b3c93cd527f9a24b8a7f1",
+    "model.safetensors": "b0dec8132070562db7bd5ee0ba650d51f76f9b31157c5e87e4c593f98e81155c"
+  },
+  "ae": "8c6c1edc882cae8db890e3fd0951c56669512ed66c8d24c6f64a49540b714cf9",
+  "policy": "8aee23f2339a8bbfa4e291fc807849d858fe77afae8100e17fe054c43caabdd9",
+  "normalized": {
+    "cm": "79c31af199fae9501a2f8f2640cb35bced7c493b3929bbb299a05dee9d0e3e8f",
+    "cs": "f9b8a551b9e67a8abc90842a7ed0ea584b0dc818b55a594cdbcc771a707c274b",
+    "ym": "015e6293eeeabea7f83727f02e7c4dd6add4fbaad500643004e4d7649d231670",
+    "ys": "c01cacdcb8b8df289b86feab61779878cc90c4f0f65f6a6d37f3a6ed040c37df"
+  },
+  "sensor_sha256": "e25ebf1dfa28b910ac4d0803abd9386a8655afb692318c5109d8f81e6c2d7ede",
+  "source_sha256": {
+    "bench_visual64_checks.py": "947f1bb77c3618903fc9b6083fbc761886c9fc0daff737eb9c6b5b8e601e924a",
+    "bench_visual64_common.py": "ed3320b47a00185e78b415e74160f2e1cb1f4191d70d64c34d0d27edd7de87f5",
+    "bench_visual64_model.py": "44624bc35cac499da06cb4cedc53b63b1a4df73282fe128c35fa10016b607dcd",
+    "bench_visual64_pack.py": "00a2e9638edd23308fe9cc9263d9efd53ac0d447dc2a42c87c37c689c418adbd",
+    "bench_visual64_run.py": "681f6c5b87b442f4c2057e912c4c22ab18b44c43852b1bd3da2e2d35179e1ffb"
+  },
+  "worker_sources": {
+    "utils/models/flow_net.py": "5051217037c46d512a9c6552b0a36fd1b57d53857b35289c98f14293eb270d5d",
+    "utils/models/layers.py": "829cbd49940bdbe4c5c44c47c2db720141db5aa92c95dd340399bf7b82e4435a",
+    "policies/dp/models/diffusion/positional_embedding.py": "8952cab68f00e8f46c750ca0bd3a799615c296477175b1aa407e13811e0bf0d1",
+    "scripts/openvitac_readout.py": "f083fe341575211718ad3e1d74b18808399f888f57f4f6e3b70f41f0333f6023",
+    "scripts/train_policy.py": "5b832a3fd11023674aeb41d8c9a1459b47a74458f26a3941d6c44dd2cbacf68b",
+    "tacloop/policy.py": "ebfd0e56034a16db4f6f55c4890a0c090e478a402b293757e1663be6319f0b52",
+    "tacloop/looped_dit.py": "e13a9edcc23af5cb349a4d96d94667a46372b871d91bdc658970839052889260",
+    "tacloop/casr.py": "971b33839d218480aee4a8bf4eab69a4dc5c26d35475c4881ee82e023060fd8b",
+    "tacloop/video_memory.py": "9dd91dabcf793585cd6d1750d0ecc7e3472192ffc28c3f0c3bf9d00016c48daa",
+    "scripts/casr_crossed_data.py": "e332cb3a73e38e301228070712f3531e997da9a127f22ab49fc588978c38a09a",
+    "scripts/train_casr_crossed.py": "4a1824e1dee71f08a7811543a84e72f88d283fe9b6c292a2741f4b5a0eea5bcd",
+    "scripts/eval_openvitac_retrieval.py": "c7e59b4a6b799fbdbfda1fbdb11781c5925f72c7b2ee1248870473c72b62bfd7",
+    "scripts/openvitac_fm.py": "69272b1cb1909cfd0bf027f2f257e277e255494053dfc813ef9df91fe31bf086",
+    "tacloop/splits.py": "6f7b2e7814af70080e821d157981c342ee21d3f33ad93541877124bd2a37d6cc",
+    "scripts/train_tacmind.py": "84db33f61a04d4465887eccfd2c5ba9f477fb3debc1629983a689ef09c7edf20",
+    "scripts/tacmind_features.py": "8812fac465e117874e8f6cd90dc85ad861ea298984593a169a67384ade83d0ad",
+    "scripts/eval_policy.py": "b308550dc5286fb0a0a1ccf983697cb631a04b50cdcda180ddd14a27626f69bc",
+    "scripts/action_diagnostics.py": "18b8de102df47c80c2f958133b9dcad6e700a28afe555a73e3dd4aec46b3c1a4"
+  },
+  "pack_sha256": "3b8e4196aaa099f25188b9c83714fffc1018d13a72905b647ef60f7bbc1cbca4",
+  "revision": "d287429d77c37c2c54c67bb9ab739163e0a6b76f",
+  "driver": "560.35.05",
+  "limit_mW": 700000,
+  "max_sm_mhz": 1980,
+  "controller": "lease01",
+  "single_device": true,
+  "rotations": 4,
+  "request_sequences": 20,
+  "run_id": "timeline64_20261225_111130",
+  "camera_order": [
+    "agentview",
+    "wristview"
+  ],
+  "tactile_order": [
+    "gsmini_left",
+    "gsmini_right"
+  ],
+  "archive": {
+    "cache_v1/recog/07/complete.json": "1126cf9d41b5dcd29b2db87e619215c1c84d035a0e01b9b6438f763f2e40990e",
+    "cache_v1/recog/07/sensor.npz": "e25ebf1dfa28b910ac4d0803abd9386a8655afb692318c5109d8f81e6c2d7ede",
+    "hdf5/recog/07/collection.json": "9c8fc4cf626229d9b66a2ebf982dcca15ee0f9629fc70c960176fc86689d44d8",
+    "hdf5/recog/07/verified.json": "9c6679880b526836c9dc664ad2cea9d24dad810b8bfe0ce7bc02c92dbe0a6387",
+    "policy/caps01/recog/07/query_s0/completed.json": "6b9ffab36aee9853b6f9112dc961d3db6a8f2d08d259041dc72158d3ba5af81b",
+    "policy/caps01/recog/07/query_s0/manifest.json": "ac3a288c47eb4266a69539e052993648568993c71bca0398597ccb2bea1d5835",
+    "policy/caps01/recog/07/query_s0/policy.pt": "8aee23f2339a8bbfa4e291fc807849d858fe77afae8100e17fe054c43caabdd9",
+    "policy/caps01/recog/07/query_s0/val.npz": "694e2d9a6c58575df2b4e2dc0746d0d8a58a4e76cf0351835d0c3eb9f6c84014"
+  },
+  "training": "1bb3ada49fe38804187880f46af6df67bd9fa9da",
+  "shape_check_outside_measurement": true,
+  "poll_seconds": 0.25,
+  "raw_process_details": "local only",
+  "swap_or_cache": false
+}

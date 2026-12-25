@@ -1,0 +1,67 @@
+{
+  "version": "fr3-1",
+  "role": "B",
+  "base_commit": "d762fa1402af68149d91988470d711337334e54f",
+  "frozen_at": "2026-12-25T11:17:13.504379+00:00",
+  "configs_sha256": "5ab33bb5ffecb04f80072a313f4ee3819eed5d2fb995f34ceeae798282d7a8b3",
+  "protocol_sha256": "d579076fa0ad0419738cd821d3c147e197ea6638b6ab51bd9f0c436301a79008",
+  "interface_sha256": "a34f71524099f61b3dcce0c9a2c5dd7d79dc8d388288d45c7c7c4be7f4a1e1ee",
+  "scope": "Original allowed train/val Dispense records only. All absolute frame indices. No cross-boundary payloads or earlier pickup images. Same protocol per split, no configuration ranking. No new model inputs.",
+  "training_pilot": {
+    "ep001": {
+      "n": 676,
+      "early_bilateral_max": 0.5383351445198059,
+      "early_bilateral_p95": 0.5248338580131531,
+      "sha256": "63679ea926e2d4404646d2565f3f267a62161cf7044238bbc476f9c04221b7db"
+    },
+    "ep054": {
+      "n": 655,
+      "early_bilateral_max": 0.670505702495575,
+      "early_bilateral_p95": 0.6067438334226607,
+      "sha256": "a8a88e2c2379ffd8b3e4213ebbf177b69fb12739541b47eac9a97dffd9276905"
+    },
+    "ep108": {
+      "n": 513,
+      "early_bilateral_max": 0.558063268661499,
+      "early_bilateral_p95": 0.5441097021102905,
+      "sha256": "5a3fc107f5e59482a6a6fd167d605cd30def5cf611fb81cc481a5bf537a03e95"
+    },
+    "ep164": {
+      "n": 750,
+      "early_bilateral_max": 0.5741527676582336,
+      "early_bilateral_p95": 0.5697560906410217,
+      "sha256": "29df9f9f506d2f1d4a2ddb6ad588aa15b6cc99fd21ecc4e8d01b9f84478f4c08"
+    },
+    "ep210": {
+      "n": 627,
+      "early_bilateral_max": 0.6626757979393005,
+      "early_bilateral_p95": 0.6022062301635742,
+      "sha256": "712d65cb488d5356e95fd1b061dcb429ca397813702dd8efc9e87eaad0db096e"
+    }
+  },
+  "pilot_interpretation": "Five train examples spanning LT and Long. First 60 in-segment rows are a moving/held early reference for threshold design only. Bilateral lag-8 RMS maxima there <0.7 codes. First three high rows can repeat a single JPEG. No unloaded template or force labels.",
+  "tactile": {
+    "stream": "HDF5 observations/images/tactile_left then tactile_right, corresponding LeRobot JPEG. Exact cache transform by PIL RGB BILINEAR to 128x224, channel 0, then 8x8 mean to 16x28. Values in 0..255 codes. No augmented-difference stream.",
+    "score": "Per side RMS over spatial cells of (frame[i]-frame[i-8]) after removing the spatial median of the difference. Lag fully inside segment, no padding. Sustained bilateral change is BOTH RMS >=1.0 throughout a maximal run of >=3 rows. Require >=2 distinct JPEGs per side within that run and monotone finite source times with no interval >0.100 s from lag reference through confirmation. Log nonconfirming and single-pad runs separately. Sensitivity uses 3 distinct JPEGs per side.",
+    "onset": "First suprathreshold row. Image-change proxy only. Unresolved onset bracket (onset-8,onset]. Timestamp is the recorder row, no proof of exposure or neural readability.",
+    "confirm": "Earliest row at least onset+2 with >=2 distinct per pad in the run. Flag duplicates. Also retain stricter confirmation and uncertainty. Record each maximal bilateral burst separately. Continued movement can produce multiple bursts.",
+    "direction": "Classify by measured open fraction at confirm minus that at onset-8. <=-0.015 squeeze, >=+0.015 loosen, else direction unresolved. Direction is descriptive support, never triggers an event alone.",
+    "entry": "Withdrawal in ongoing handling, already-held context by segment plus separate in-segment two-view entry check. No first-contact observation or pre-withdrawal evidence. No use of stored grasp as a new change."
+  },
+  "action": {
+    "phase": "Local task by measured pose at confirmation only. x>=0.58 m and 0.27<=z<=0.48 m. y<=0.045 m is gauze, y>0.045 m stand. Before stand_release. Allows both squeeze and loosen. Off-zone and undirected changes separately retained. No proof of correct contact, alignment or success.",
+    "grid": "First archived 31+8k >=confirm with [t-31,t+16] inside segment. Require onset-8>=t-31 (reference also in 32 tactile rows). No aligned decision means late/unreadable. Never advance to salvage a result.",
+    "adjustable": "Strict offline proxy for remaining adjustment of the measured local operation, independent of RGB. At t, at least one future absolute gripper command within t+1..t+16 changes from command[t] in the supported direction by >=0.015 opening fraction, within the same uninterrupted workspace phase from confirmation through that command and no later than stand_release. Timestamp must be reliable. Log separate arm target motion. No inference about control prefix, lateral correction, release safety, causal usefulness or successful dispensing.",
+    "adjustable_until": "Last inclusive integer decision frame at or after onset with the above remaining signed change before the end of that local phase, capped at stop-17. Also list last legal grid decision and first subsequent command frame. Check actual t directly since the mask need not be contiguous. Empty if none.",
+    "primary": "First temporally qualified bilateral event with a directed change, task zone, readable legal decision, and action proxy at that first decision, chosen independently of cue visibility, configuration and outcome. One primary row per original trajectory, including explicitly ineligible/unknown fallback rows. All other events retained as supplementary. No configuration comparison on validation."
+  },
+  "visual": {
+    "gauze_position": "Can locate the gauze patch on the board from two nonparallel exposed cloth edges or one corner plus textile extent, distinguishing it from white board, shadow, tape and stain. An isolated brown spot, the black strip, board slots or extrapolated layout alone cannot count.",
+    "gauze_alignment": "Additionally the distal pipette endpoint and its projected relation to the visible cloth region can be judged, e.g. inside/outside, at edge or toward a side. A shaft alone is insufficient. No claim of metric depth or a dispensed drop.",
+    "stand_position": "Can localize the dropper stand from its holder and upright tube or the recognizable socket rim. Another bottle, block or featureless shaft alone is insufficient.",
+    "stand_alignment": "Additionally the socket mouth and distal endpoint are separable enough to locate the endpoint relative to the opening in 2D. Disappearing inside the stand, a shaft alone or surrounding gripper does not certify the tip.",
+    "labels": "Score the identical cue independently in each view at raw and policy size. Missing/ambiguous exposure, borderline visibility and unresolved identification are ?. Clear cropping, complete occlusion or feature below visible resolution is 0. Never copy from a neighboring image or camera. Location is primary, fine alignment a separate stricter result. Unknown cannot count as absent. No phase labels or command magnitudes are visibility evidence."
+  },
+  "review": "Read original dual-camera continuous sequences from t-31 through t inclusive for each eligible event, including repeated frames at their original indices. Inspect raw data and policy bilinear 256x256 for the same cue. Separate position (primary) and projected tip relation (secondary). A decisive camera suffices, two known absences required for current missing. Hard cases or missing data remain ?. Strict history before onset uses the local deformation proxy only. Initial pickup is outside scope. Separate entry check and fallback timeline for each legal segment.",
+  "clock": "Rows, count, nominal timestamps and source_timestamp, match HDF5 meta/timestamps. Inspect all in-segment JPEG identities without full image expansion, count exact repeat and missing rows separately. Flag >50ms irregular spacing and >100ms gaps. Never infer lost exposures solely from recorder timing."
+}

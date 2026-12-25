@@ -1,0 +1,10 @@
+split,role,total,readable_adjustable,n_scenes,image_from_load_min_ms,image_from_load_median_ms,image_from_load_max_ms,read_from_load_min_ms,read_from_load_median_ms,read_from_load_max_ms,read_from_approach_min_ms,read_from_approach_median_ms,read_from_approach_max_ms,remaining_grid_min_ms,remaining_grid_median_ms,remaining_grid_max_ms
+train,all,80,80,80,40,40.0,40,140,190.0,240,950,1025.0,1050,200,200.0,200
+train,align_grasp,25,25,25,40,40.0,40,140,190.0,240,950,1000.0,1050,200,200.0,200
+train,unprobed_alternatives,55,55,55,40,40.0,40,140,190.0,240,950,1050.0,1050,200,200.0,200
+val,all,10,10,10,40,40.0,40,140,215.0,240,950,1025.0,1050,200,200.0,200
+val,align_grasp,5,5,5,40,40.0,40,140,190.0,240,950,1000.0,1050,200,200.0,200
+val,unprobed_alternatives,5,5,5,40,40.0,40,190,240.0,240,1000,1050.0,1050,200,200.0,200
+dev,all,20,3,1,-10,40.0,580,90,140.0,680,350,800.0,950,400,600.0,1000
+dev,align_grasp,9,3,1,-10,40.0,580,90,140.0,680,350,800.0,950,400,600.0,1000
+dev,unprobed_alternatives,11,0,0,,,,,,,,,,,,

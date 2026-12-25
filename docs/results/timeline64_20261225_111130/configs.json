@@ -1,0 +1,182 @@
+{
+  "R4": {
+    "T": 4,
+    "d": 2,
+    "offsets": [
+      -6,
+      -4,
+      -2,
+      0
+    ],
+    "group": 2,
+    "recog": true,
+    "fr3": true,
+    "gpu": true
+  },
+  "L4": {
+    "T": 4,
+    "d": 10,
+    "offsets": [
+      -30,
+      -20,
+      -10,
+      0
+    ],
+    "group": 2,
+    "recog": true,
+    "fr3": true,
+    "gpu": true
+  },
+  "L16": {
+    "T": 16,
+    "d": 2,
+    "offsets": [
+      -30,
+      -28,
+      -26,
+      -24,
+      -22,
+      -20,
+      -18,
+      -16,
+      -14,
+      -12,
+      -10,
+      -8,
+      -6,
+      -4,
+      -2,
+      0
+    ],
+    "group": 8,
+    "recog": true,
+    "fr3": true,
+    "gpu": true
+  },
+  "D32": {
+    "T": 32,
+    "d": 1,
+    "offsets": [
+      -31,
+      -30,
+      -29,
+      -28,
+      -27,
+      -26,
+      -25,
+      -24,
+      -23,
+      -22,
+      -21,
+      -20,
+      -19,
+      -18,
+      -17,
+      -16,
+      -15,
+      -14,
+      -13,
+      -12,
+      -11,
+      -10,
+      -9,
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0
+    ],
+    "group": 16,
+    "recog": true,
+    "fr3": true,
+    "gpu": true
+  },
+  "R4d4": {
+    "T": 4,
+    "d": 4,
+    "offsets": [
+      -12,
+      -8,
+      -4,
+      0
+    ],
+    "group": 2,
+    "recog": true,
+    "fr3": false,
+    "gpu": false
+  },
+  "R4d6": {
+    "T": 4,
+    "d": 6,
+    "offsets": [
+      -18,
+      -12,
+      -6,
+      0
+    ],
+    "group": 2,
+    "recog": true,
+    "fr3": false,
+    "gpu": false
+  },
+  "R4d7": {
+    "T": 4,
+    "d": 7,
+    "offsets": [
+      -21,
+      -14,
+      -7,
+      0
+    ],
+    "group": 2,
+    "recog": true,
+    "fr3": false,
+    "gpu": false
+  },
+  "R4d8": {
+    "T": 4,
+    "d": 8,
+    "offsets": [
+      -24,
+      -16,
+      -8,
+      0
+    ],
+    "group": 2,
+    "recog": true,
+    "fr3": false,
+    "gpu": false
+  },
+  "F4d3": {
+    "T": 4,
+    "d": 3,
+    "offsets": [
+      -9,
+      -6,
+      -3,
+      0
+    ],
+    "group": 2,
+    "recog": false,
+    "fr3": true,
+    "gpu": false
+  },
+  "F4d6": {
+    "T": 4,
+    "d": 6,
+    "offsets": [
+      -18,
+      -12,
+      -6,
+      0
+    ],
+    "group": 2,
+    "recog": false,
+    "fr3": true,
+    "gpu": false
+  }
+}

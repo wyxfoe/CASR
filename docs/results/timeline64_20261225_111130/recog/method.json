@@ -1,0 +1,70 @@
+{
+  "id": "recog.1",
+  "frozen_utc": "2026-12-25T11:18:11.685427+00:00",
+  "protocol_sha256": "d579076fa0ad0419738cd821d3c147e197ea6638b6ab51bd9f0c436301a79008",
+  "schema_sha256": "e2fa1861e7c3fbabda8c43c687f91e4ed0307a872ecf019f233edcb303e9ad82",
+  "pilot": {
+    "train_pixels": [
+      "recog/07/1200000"
+    ],
+    "train_kinematics": "first 6 sorted training records; additional train metadata checks only",
+    "observations": "First trial tactile 0 before first contact, at frame 48 policy MAE left 8.24 right 6.19 gray levels. Under-gripper cap 17x20 vs 19x20 at rest (256 agent). Wrist side candidate partly cropped. Teacher decision starts near +9 frames, finger opening or lift follows. Scene has shared translation and exchangeable slots. No val payload read."
+  },
+  "primary_cue": [
+    "Decide relevance from physical sustained contact identity and past probes only. s0 = far left, s1 = near left, s2 = right at reset in agentview. Unordered by surface. HDF search.slot numbers 0,1,2 correspond to s0,s2,s1, checked against actual contact FK. Track the same slot identity in both cameras.",
+    "Nonhorizontal contact: each still unprobed alternative position_sK is required to compare possible next probes. They do not substitute for one another for a particular spatial cue. Also report conservative any-alternative availability separately. Do not use actual next choice, placement, success, sampled frame or later visibility.",
+    "Horizontal contact: position_sK of the grasped cap for grasp alignment and lift. Bowl is a later transport destination and secondary only. Current problem ends at lift or withdrawal. No primary status for the global layout, frame texture or static bowl. If contact association, prior probe inventory or assignment is ambiguous, mark relevance unknown.",
+    "Earliest event with a new reliably matched tactile image pair and an adjustable request, independent of visibility or outcomes. Retain all events. If none qualifies keep the first as a flagged placeholder (including absent modalities). Keep first physical probe separately."
+  ],
+  "force": {
+    "hz": 100,
+    "units": "N",
+    "positive": "Euclidean gel normal >0 on at least one side of this cap",
+    "dwell_ticks": 5,
+    "merge_gap_lt_ticks": 10,
+    "confirm_offset_ticks": 4,
+    "bilateral": "both gel sides same cap simultaneously for 5 ticks; case logged separately",
+    "clock": "first HDF5 force history ends at contact_time[0,-1]. Preserve source clock and subtract that end for episode ticks. Development force row 1 = ticks 1..5. No use of reset prehistory as a new event."
+  },
+  "tactile": {
+    "steps": 32,
+    "preprocess": "RGB2GRAY then INTER_AREA to 16x28, unnormalized gray levels, left/right",
+    "baseline": "first 12 pre-contact frames per-pad median; unknown if loaded or unstable",
+    "baseline_n": 12,
+    "min_mae": 1.0,
+    "min_pixel_delta": 5,
+    "min_pixels": 24,
+    "dwell_frames": 2,
+    "match": "First rising run per side of at least two frames, onset within one 20 Hz frame of that cap side force history and with matching force by confirmation. A sustained image already present before a new event does not count again. Keep image runs independently. No image substitute by force.",
+    "request": "t on grid 0,4,... at or after BOTH confirmations, tactile pair wholly in causal t-31..t. Also log first raw image-change request. Expert is offline projection with t+15<n. Dev requires executed chunk verification. Vision receives the sensor packet but has no tactile-to-output path."
+  },
+  "adjustable": {
+    "prefix": 4,
+    "approach_mm": 60,
+    "approach_frames": 3,
+    "departure_rise_mm": 15,
+    "departure_frames": 3,
+    "opening_mm": 40,
+    "rule": "From loaded boundary: first target open >40 mm total for 3 commands after closed, or raw TCP rise >=15 mm for 3 commands from loaded height (lift with closed fingers, retreat otherwise). Trace rise back to first motion >1 mm above reference in preceding 10 steps. Check sent path separately. Earliest of these commitments and expert search teacher transition from unresolved to accepted/rejected ends the decision. Bound by next separate event. Never credit observations after prefix generation. Last adjustable request = 4*floor(commit_index/4), inclusive. Report stricter previous-prefix alternative. No evidenced commitment or censored opportunity = unknown."
+  },
+  "position": {
+    "color": "cyan cap connected component in native RGB converted to OpenCV HSV independently at 448 and at policy 256 INTER_AREA. No inpainting or imputation. Use FK and camera projection to associate pixel components, never to assert visible.",
+    "hsv_lo": [
+      87,
+      32,
+      35
+    ],
+    "hsv_hi": [
+      107,
+      200,
+      255
+    ],
+    "diameter_mm": 43,
+    "criterion": "D = projected cap diameter in pixels, 43 mm * fx / depth. In projected neighborhood, require one cap component with width and height >=0.60 D, area >=0.35 D^2, shorter side >=8 policy pixels (14 native), centroid within 0.45 D, cap center within image. A component clipped at image edge without a measured center is ambiguous. Absent at <=0.05 D^2 cyan support, or entirely outside reliable field of view. Other partials, split assignments, unreliable projections or resolution disagreement unknown. Raw support is required to certify policy support.",
+    "transform": "fixed agent optical center relative robot base and wrist mount at joint7 +107mm with -pi/4 hand yaw. Calibrate upright slot centers via first simultaneous three-component image, shared XY offset. Expert rest-plane estimate only. Assignment to contact via nearest slot <=30 mm, margin >=50 mm versus runner-up. No tracking after unverified displacement. Dev uses measured object trajectories for identity."
+  },
+  "layout": "All three distinct slot locations and relative arrangement measurable in the same view. Count binocular sufficiency separately also by slot-wise union, never treat single-view absence as cross-camera loss.",
+  "surface": "Independent secondary. Require sidewall detail on the cap, distinguish presence of at least two interior parallel ridge highlights separated by >=2 pixels with local prominence >=5 gray levels at policy size on a majority of >=5 adjacent central columns. Test native support separately. Report rib evidence and keep exact surface class unknown where crosshatch vs horizontal or smooth cannot be resolved. No class from color, teacher or force. No cap support -> absent, ambiguous sidewall -> unknown.",
+  "missing": "visibility 1 visible, 0 confidently absent, -1 unknown. One positive view sufficient, absence only with two negatives. Missing observations or uncertain identity cannot vote. Preserve all denominators. No validation sampling comparisons.",
+  "blind": "Contiguous native dual-view and dual-finger RGB around every imaged event with opaque IDs, no annotation overlays. 20 Hz pre-action clock. Development cameras are original archival JPEG and tactile PNG, not packet-exact RGB."
+}

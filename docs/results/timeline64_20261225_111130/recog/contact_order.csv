@@ -1,0 +1,111 @@
+split,episode,scene,policy,first_slot,first_cap,probe_count,sequence,first_target_probe,primary_event_id,primary_slot,role,t,has_rgb,has_touch,eligible,verdict,l16_cues,R4_sampled_recovered_frames,L4_sampled_recovered_frames,L16_sampled_recovered_frames,D32_sampled_recovered_frames,later_sustained_probe_at_l16_cue,any_alternative,last_control_proxy
+train,recog/07/1200000,1200000,expert,s0,cap_crosshatch,2,s0 s1,2,recog/07/1200000/e01,s0,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/1201000,1201000,expert,s2,cap_horizontal,1,s2,1,recog/07/1201000/e01,s2,align_grasp,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/1201001,1201001,expert,s1,cap_horizontal,1,s1,1,recog/07/1201001/e01,s1,align_grasp,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/1201002,1201002,expert,s0,cap_smooth,2,s0 s2,2,recog/07/1201002/e01,s0,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/1201003,1201003,expert,s0,cap_smooth,3,s0 s2 s1,3,recog/07/1201003/e01,s0,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/1201005,1201005,expert,s2,cap_crosshatch,2,s2 s1,2,recog/07/1201005/e01,s2,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/1201006,1201006,expert,s0,cap_horizontal,1,s0,1,recog/07/1201006/e01,s0,align_grasp,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/1202002,1202002,expert,s2,cap_horizontal,1,s2,1,recog/07/1202002/e01,s2,align_grasp,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/1203001,1203001,expert,s1,cap_smooth,2,s1 s0,2,recog/07/1203001/e01,s1,unprobed_alternatives,52,1,1,1,assessable,position_s0,0,1,5,11,1,current,lift
+train,recog/07/1204000,1204000,expert,s0,cap_crosshatch,2,s0 s1,2,recog/07/1204000/e01,s0,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20000,20000,expert,s0,cap_crosshatch,2,s0 s2,2,recog/07/20000/e01,s0,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20001,20001,expert,s0,cap_crosshatch,2,s0 s2,2,recog/07/20001/e01,s0,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20002,20002,expert,s1,cap_smooth,2,s1 s2,2,recog/07/20002/e01,s1,unprobed_alternatives,52,1,1,1,assessable,position_s0,0,1,5,11,unobserved,current,lift
+train,recog/07/20005,20005,expert,s1,cap_crosshatch,2,s1 s0,2,recog/07/20005/e01,s1,unprobed_alternatives,52,1,1,1,assessable,position_s0,0,1,5,11,1,current,lift
+train,recog/07/20006,20006,expert,s0,cap_smooth,2,s0 s2,2,recog/07/20006/e01,s0,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20007,20007,expert,s0,cap_smooth,2,s0 s2,2,recog/07/20007/e01,s0,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20009,20009,expert,s1,cap_smooth,2,s1 s0,2,recog/07/20009/e01,s1,unprobed_alternatives,52,1,1,1,assessable,position_s0,0,1,5,11,1,current,lift
+train,recog/07/20010,20010,expert,s1,cap_horizontal,1,s1,1,recog/07/20010/e01,s1,align_grasp,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20013,20013,expert,s2,cap_smooth,3,s2 s1 s0,3,recog/07/20013/e01,s2,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20017,20017,expert,s0,cap_crosshatch,3,s0 s2 s1,3,recog/07/20017/e01,s0,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20018,20018,expert,s2,cap_smooth,3,s2 s1 s0,3,recog/07/20018/e01,s2,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20019,20019,expert,s1,cap_smooth,3,s1 s2 s0,3,recog/07/20019/e01,s1,unprobed_alternatives,52,1,1,1,assessable,position_s0,0,1,5,11,2,current,lift
+train,recog/07/20022,20022,expert,s1,cap_horizontal,1,s1,1,recog/07/20022/e01,s1,align_grasp,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20024,20024,expert,s0,cap_horizontal,1,s0,1,recog/07/20024/e01,s0,align_grasp,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20025,20025,expert,s2,cap_crosshatch,2,s2 s0,2,recog/07/20025/e01,s2,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20027,20027,expert,s0,cap_horizontal,1,s0,1,recog/07/20027/e01,s0,align_grasp,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20033,20033,expert,s0,cap_crosshatch,3,s0 s2 s1,3,recog/07/20033/e01,s0,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20041,20041,expert,s0,cap_horizontal,1,s0,1,recog/07/20041/e01,s0,align_grasp,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20042,20042,expert,s0,cap_smooth,2,s0 s1,2,recog/07/20042/e01,s0,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20043,20043,expert,s0,cap_smooth,3,s0 s1 s2,3,recog/07/20043/e01,s0,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20044,20044,expert,s2,cap_smooth,3,s2 s1 s0,3,recog/07/20044/e01,s2,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20050,20050,expert,s2,cap_horizontal,1,s2,1,recog/07/20050/e01,s2,align_grasp,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20051,20051,expert,s0,cap_horizontal,1,s0,1,recog/07/20051/e01,s0,align_grasp,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20053,20053,expert,s2,cap_smooth,2,s2 s1,2,recog/07/20053/e01,s2,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20054,20054,expert,s1,cap_horizontal,1,s1,1,recog/07/20054/e01,s1,align_grasp,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20055,20055,expert,s0,cap_smooth,3,s0 s2 s1,3,recog/07/20055/e01,s0,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20056,20056,expert,s1,cap_horizontal,1,s1,1,recog/07/20056/e01,s1,align_grasp,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20059,20059,expert,s0,cap_smooth,3,s0 s2 s1,3,recog/07/20059/e01,s0,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20060,20060,expert,s2,cap_smooth,2,s2 s1,2,recog/07/20060/e01,s2,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20061,20061,expert,s0,cap_smooth,3,s0 s2 s1,3,recog/07/20061/e01,s0,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20062,20062,expert,s0,cap_horizontal,1,s0,1,recog/07/20062/e01,s0,align_grasp,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20065,20065,expert,s2,cap_horizontal,1,s2,1,recog/07/20065/e01,s2,align_grasp,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20067,20067,expert,s1,cap_smooth,2,s1 s2,2,recog/07/20067/e01,s1,unprobed_alternatives,52,1,1,1,assessable,position_s0,0,1,5,10,unobserved,current,lift
+train,recog/07/20068,20068,expert,s1,cap_crosshatch,2,s1 s0,2,recog/07/20068/e01,s1,unprobed_alternatives,52,1,1,1,assessable,position_s0,0,1,5,11,1,current,lift
+train,recog/07/20071,20071,expert,s2,cap_crosshatch,2,s2 s0,2,recog/07/20071/e01,s2,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20072,20072,expert,s1,cap_horizontal,1,s1,1,recog/07/20072/e01,s1,align_grasp,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20073,20073,expert,s0,cap_crosshatch,2,s0 s1,2,recog/07/20073/e01,s0,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20075,20075,expert,s2,cap_horizontal,1,s2,1,recog/07/20075/e01,s2,align_grasp,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20076,20076,expert,s0,cap_horizontal,1,s0,1,recog/07/20076/e01,s0,align_grasp,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20077,20077,expert,s0,cap_smooth,2,s0 s1,2,recog/07/20077/e01,s0,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20079,20079,expert,s0,cap_smooth,3,s0 s1 s2,3,recog/07/20079/e01,s0,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20080,20080,expert,s0,cap_crosshatch,2,s0 s1,2,recog/07/20080/e01,s0,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20081,20081,expert,s1,cap_horizontal,1,s1,1,recog/07/20081/e01,s1,align_grasp,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20093,20093,expert,s1,cap_smooth,3,s1 s2 s0,3,recog/07/20093/e01,s1,unprobed_alternatives,52,1,1,1,assessable,position_s0,0,1,5,11,2,current,lift
+train,recog/07/20094,20094,expert,s0,cap_horizontal,1,s0,1,recog/07/20094/e01,s0,align_grasp,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20095,20095,expert,s0,cap_crosshatch,3,s0 s2 s1,3,recog/07/20095/e01,s0,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20096,20096,expert,s0,cap_crosshatch,2,s0 s2,2,recog/07/20096/e01,s0,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20097,20097,expert,s1,cap_crosshatch,3,s1 s0 s2,3,recog/07/20097/e01,s1,unprobed_alternatives,52,1,1,1,assessable,position_s0,0,1,5,11,1,current,lift
+train,recog/07/20098,20098,expert,s0,cap_horizontal,1,s0,1,recog/07/20098/e01,s0,align_grasp,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20099,20099,expert,s0,cap_smooth,2,s0 s2,2,recog/07/20099/e01,s0,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20105,20105,expert,s2,cap_horizontal,1,s2,1,recog/07/20105/e01,s2,align_grasp,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20106,20106,expert,s0,cap_crosshatch,3,s0 s1 s2,3,recog/07/20106/e01,s0,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20109,20109,expert,s1,cap_crosshatch,3,s1 s2 s0,3,recog/07/20109/e01,s1,unprobed_alternatives,52,1,1,1,assessable,position_s0,0,1,5,11,2,current,lift
+train,recog/07/20111,20111,expert,s2,cap_crosshatch,2,s2 s1,2,recog/07/20111/e01,s2,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20114,20114,expert,s1,cap_crosshatch,3,s1 s2 s0,3,recog/07/20114/e01,s1,unprobed_alternatives,52,1,1,1,assessable,position_s0,0,1,5,11,2,current,lift
+train,recog/07/20115,20115,expert,s0,cap_crosshatch,3,s0 s1 s2,3,recog/07/20115/e01,s0,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20116,20116,expert,s0,cap_smooth,2,s0 s1,2,recog/07/20116/e01,s0,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20121,20121,expert,s0,cap_horizontal,1,s0,1,recog/07/20121/e01,s0,align_grasp,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20123,20123,expert,s1,cap_smooth,3,s1 s2 s0,3,recog/07/20123/e01,s1,unprobed_alternatives,52,1,1,1,assessable,position_s0,0,1,5,11,2,current,lift
+train,recog/07/20124,20124,expert,s1,cap_smooth,3,s1 s0 s2,3,recog/07/20124/e01,s1,unprobed_alternatives,52,1,1,1,assessable,position_s0,0,1,5,11,1,current,lift
+train,recog/07/20125,20125,expert,s2,cap_smooth,3,s2 s1 s0,3,recog/07/20125/e01,s2,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20126,20126,expert,s0,cap_crosshatch,2,s0 s1,2,recog/07/20126/e01,s0,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20127,20127,expert,s2,cap_horizontal,1,s2,1,recog/07/20127/e01,s2,align_grasp,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20131,20131,expert,s0,cap_smooth,2,s0 s1,2,recog/07/20131/e01,s0,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20132,20132,expert,s2,cap_crosshatch,3,s2 s0 s1,3,recog/07/20132/e01,s2,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20136,20136,expert,s0,cap_crosshatch,2,s0 s2,2,recog/07/20136/e01,s0,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20137,20137,expert,s0,cap_smooth,2,s0 s2,2,recog/07/20137/e01,s0,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20139,20139,expert,s1,cap_crosshatch,2,s1 s2,2,recog/07/20139/e01,s1,unprobed_alternatives,52,1,1,1,assessable,position_s0,0,1,5,11,unobserved,current,lift
+train,recog/07/20141,20141,expert,s0,cap_smooth,2,s0 s2,2,recog/07/20141/e01,s0,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+train,recog/07/20142,20142,expert,s1,cap_horizontal,1,s1,1,recog/07/20142/e01,s1,align_grasp,52,1,1,1,assessable,,0,0,0,0,,current,lift
+val,recog/07/1201007,1201007,expert,s0,cap_smooth,2,s0 s1,2,recog/07/1201007/e01,s0,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+val,recog/07/1201008,1201008,expert,s2,cap_horizontal,1,s2,1,recog/07/1201008/e01,s2,align_grasp,52,1,1,1,assessable,,0,0,0,0,,current,lift
+val,recog/07/1201009,1201009,expert,s2,cap_crosshatch,3,s2 s1 s0,3,recog/07/1201009/e01,s2,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+val,recog/07/1202000,1202000,expert,s1,cap_horizontal,1,s1,1,recog/07/1202000/e01,s1,align_grasp,52,1,1,1,assessable,,0,0,0,0,,current,lift
+val,recog/07/1203000,1203000,expert,s0,cap_horizontal,1,s0,1,recog/07/1203000/e01,s0,align_grasp,52,1,1,1,assessable,,0,0,0,0,,current,lift
+val,recog/07/20016,20016,expert,s2,cap_smooth,3,s2 s1 s0,3,recog/07/20016/e01,s2,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+val,recog/07/20037,20037,expert,s0,cap_smooth,2,s0 s2,2,recog/07/20037/e01,s0,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+val,recog/07/20107,20107,expert,s0,cap_horizontal,1,s0,1,recog/07/20107/e01,s0,align_grasp,52,1,1,1,assessable,,0,0,0,0,,current,lift
+val,recog/07/20117,20117,expert,s2,cap_horizontal,1,s2,1,recog/07/20117/e01,s2,align_grasp,52,1,1,1,assessable,,0,0,0,0,,current,lift
+val,recog/07/20120,20120,expert,s0,cap_smooth,3,s0 s2 s1,3,recog/07/20120/e01,s0,unprobed_alternatives,52,1,1,1,assessable,,0,0,0,0,,current,lift
+dev,recog/07/vision/9000,9000,vision,s2,cap_horizontal,2,s2 s2,1,recog/07/vision/9000/e01,s2,align_grasp,40,1,1,1,assessable,,0,0,0,0,,current,
+dev,recog/07/vision/9001,9001,vision,s1,cap_horizontal,1,s1,1,recog/07/vision/9001/e01,s1,align_grasp,,0,0,0,unknown_signal,,,,,,,,lift
+dev,recog/07/vision/9002,9002,vision,s1,cap_smooth,1,s1,,recog/07/vision/9002/e01,s1,unprobed_alternatives,,0,0,0,unknown_signal,,,,,,,,lift
+dev,recog/07/vision/9003,9003,vision,s1,cap_crosshatch,2,s1 s0,2,recog/07/vision/9003/e01,s1,unprobed_alternatives,,0,0,0,unknown_signal,,,,,,,,lift
+dev,recog/07/vision/9004,9004,vision,s1,cap_smooth,1,s1,,recog/07/vision/9004/e01,s1,unprobed_alternatives,,0,0,0,unknown_signal,,,,,,,,lift
+dev,recog/07/parallel/9000,9000,parallel,s2,cap_horizontal,2,s2 s1,1,recog/07/parallel/9000/e01,s2,align_grasp,52,1,1,1,assessable,,0,0,0,0,,current,lift
+dev,recog/07/parallel/9001,9001,parallel,s1,cap_horizontal,6,s1 s1 s1 s1 s1 s1,1,recog/07/parallel/9001/e01,s1,align_grasp,,0,0,0,unknown_signal,,,,,,,,lift
+dev,recog/07/parallel/9002,9002,parallel,s1,cap_smooth,3,s1 s0 s0,,recog/07/parallel/9002/e01,s1,unprobed_alternatives,,0,0,0,unknown_signal,,,,,,,,lift
+dev,recog/07/parallel/9003,9003,parallel,s1,cap_crosshatch,2,s1 s2,,recog/07/parallel/9003/e01,s1,unprobed_alternatives,,0,0,0,unknown_signal,,,,,,,,lift
+dev,recog/07/parallel/9004,9004,parallel,s1,cap_smooth,3,s1 s0 s2,3,recog/07/parallel/9004/e01,s1,unprobed_alternatives,,0,0,0,unknown_signal,,,,,,,,lift
+dev,recog/07/query/9000,9000,query,s2,cap_horizontal,2,s2 s2,1,recog/07/query/9000/e01,s2,align_grasp,48,1,1,1,assessable,,0,0,0,0,,current,lift
+dev,recog/07/query/9001,9001,query,s1,cap_horizontal,1,s1,1,recog/07/query/9001/e01,s1,align_grasp,,0,0,0,unknown_signal,,,,,,,,lift
+dev,recog/07/query/9002,9002,query,s1,cap_smooth,1,s1,,recog/07/query/9002/e01,s1,unprobed_alternatives,,0,0,0,unknown_signal,,,,,,,,lift
+dev,recog/07/query/9003,9003,query,s0,cap_horizontal,4,s0 s0 s0 s0,1,recog/07/query/9003/e01,s0,align_grasp,,0,0,0,unknown_signal,,,,,,,,withdraw
+dev,recog/07/query/9004,9004,query,s0,cap_crosshatch,2,s0 s2,2,recog/07/query/9004/e01,s0,unprobed_alternatives,,0,0,0,unknown_signal,,,,,,,,lift
+dev,recog/07/hybrid/9000,9000,hybrid,s2,cap_horizontal,1,s2,1,recog/07/hybrid/9000/e01,s2,align_grasp,,1,1,0,unknown_signal,,,,,,,,lift
+dev,recog/07/hybrid/9001,9001,hybrid,s1,cap_horizontal,3,s1 s1 s1,1,recog/07/hybrid/9001/e01,s1,align_grasp,,0,0,0,unknown_signal,,,,,,,,lift
+dev,recog/07/hybrid/9002,9002,hybrid,s1,cap_smooth,1,s1,,recog/07/hybrid/9002/e01,s1,unprobed_alternatives,,0,0,0,unknown_signal,,,,,,,,lift
+dev,recog/07/hybrid/9003,9003,hybrid,s1,cap_crosshatch,2,s1 s0,2,recog/07/hybrid/9003/e01,s1,unprobed_alternatives,,0,0,0,unknown_signal,,,,,,,,lift
+dev,recog/07/hybrid/9004,9004,hybrid,s1,cap_smooth,3,s1 s1 s1,,recog/07/hybrid/9004/e01,s1,unprobed_alternatives,,0,0,0,unknown_signal,,,,,,,,
