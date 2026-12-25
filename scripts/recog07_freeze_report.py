@@ -172,12 +172,19 @@ def main():
     single.add_argument("--window", choices=tuple(OFFSETS), required=True)
     single.add_argument("--mode", choices=MODES, required=True)
     single.add_argument("--scene", type=int, choices=SCENES, required=True)
+    summary = cmds.add_parser("tables", help="assemble the accepted scores and planned placeholders")
+    summary.add_argument("--run", type=Path, required=True)
+    summary.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     require(os.environ.get("CUDA_VISIBLE_DEVICES") == "", 'set CUDA_VISIBLE_DEVICES=""')
     cv2.setNumThreads(1)
     run = args.run.absolute()
     index, accepted_sha = read_index(run)
-    result = publish_score(run, Key(args.window, args.mode, args.scene), index, accepted_sha)
+    if args.command == "tables":
+        from recog07_freeze_report_tables import publish
+        result = publish(run, args.out.absolute(), index, accepted_sha)
+    else:
+        result = publish_score(run, Key(args.window, args.mode, args.scene), index, accepted_sha)
     print(json.dumps(result, ensure_ascii=False, sort_keys=True))
 
 
