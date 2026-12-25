@@ -1,0 +1,35 @@
+{
+  "script": "a2fc51b95b120b70e82a187c9a7164720b6053af688b5c4d14c4a9ea2b17334e",
+  "source_manifests": {
+    "analysis": "cd870437e817ae4f93310ab800ed2c00cb3a6cf7fd4cdf89104f180f818d3868",
+    "history": "01af9e0385ed8a40f500470a4e328c21e8d14c247c44edd281e9567f9d5c1df2",
+    "sync": "9cfe180e1d9d804380e5709f2b693ecb9cce43bfc61c68ec0687e2efbd6b1b9b",
+    "gates": "8d725922052e260f2a392d4ef29c4fce0b2933354001b35ecbeb33e1e5b035f2",
+    "ranges": "4b1afc39e03b4e447617c8ee8b07de72aed46db736f6e29526c0597cae8d70c1",
+    "figures": "c9dd72bb21745e1a40a5ec6d64e889c91f2ba722a7c1371b3fe99dc60a9b1013",
+    "parallel/verified": "a348884c5c8cefcd0cdb635e4ec8bc2417872784e21cf39cd444404224503995",
+    "query/verified": "9c817cc49cc0409cbbfcf20d1c365928c0915baa4009d05fde3961a893692daa",
+    "hybrid/verified": "805323c3662ccfe4b8e2e618c45e1539198ca81abc48a34396e6128d26888065"
+  },
+  "files": {
+    "data/episodes.csv": "e6dc166346c2f3082ce015e63679411e29dc689b7468fd4ce616fad8cf4960bf",
+    "data/events_8801.csv": "51fb20151ddf565c0848ab9896ba2b480a3974c3d75349e88223f7fb5929f18e",
+    "data/gates.csv": "be52d1d0d578eee1fd9962293eb96b82f6243fe978ca2152fe707d1b71c3ce85",
+    "data/grip_8800.csv": "14d7fa9ac62b8944ece375c8dd312727e1dce93d186addbd6009961d1d671ed5",
+    "data/jobs.csv": "3673d63494ccb0105fb21b5248743caf2691436cc0ed3742af89e499c0417cb1",
+    "data/media.csv": "fd21d2470cbc1189c679335e9f68e622e36190c8a029c592f8fa1f7668036e5c",
+    "data/ninth.csv": "63252f7169622da14681dbf0ed36fef6df5355ffd18191a2b01389daa7739be9",
+    "data/pairs.csv": "d9128caf1c61c9f8d31096f8c06199da55b4ca50de8c167405cbf9e3bd7752b4",
+    "data/range_episodes.csv": "268c0409e40f53a33e8a02ab380ffe8765489186f44f2db9ab01674a8230e1bf",
+    "data/range_requests.csv": "157350d6718d7d6f91c6f4c707b73b0e0e2486d46b6f68add9b75a00459cbe5e",
+    "data/range_training.csv": "d79d01bb2bd31a58a170772ff18dd6a45f1209cbcf11e5e08d34295fadc6ac21",
+    "data/routes.csv": "ebe02905e4be0474224ea67e0818a15c4077fcf125fa85297eb143e9451b5cbb",
+    "data/summary.csv": "930bdd59222543db6fd8ccd63d4a5c965dfd9561bed76368a63aea239d68b0b5",
+    "data/validation.csv": "0679c8a6c302036f583605ee6252ce9a183e87a57e809501248524bc76b1314b",
+    "figures/hybrid_contact.png": "ea0d427d777464cbd7d4be088e4ac8cb822a6738d0cee76b403713d5433deb33",
+    "figures/parallel_turn.png": "040d790c572f42a195291d720da84e290cebb5d71dc6c6e51c3d61759137196b",
+    "figures/query_geometry.png": "2e2f5ea8d46de63baaaacaefa0df88dcd30052b7bc17182e48ba22076b9fd96d",
+    "figures/range_alarms.png": "707495d5fe4795b325efbe93ebd98aea6cd99e1cf8a5f5debce0a727b9d17d9e",
+    "figures/scene_8801.png": "b9d6ed53bbcb94d4eb17e1a7482f5e8946e72c1556f04ae465415a2657d5cc16"
+  }
+}
