@@ -126,7 +126,7 @@ def tradeoff(bench, cover, out):
         v = [float(perf[c][m]) for c in CONFIGS]
         bars=right.bar(x+(j-1)*.235,v,width=.217,color=col,edgecolor="white",
                        linewidth=0,hatch="//" if j==2 else None,label=lab)
-        right.bar_label(bars,fmt="%.1f",fontsize=7.1,padding=2)
+        right.bar_label(bars,fmt="%.1f",fontsize=7.0,padding=(7 if j==2 else 2))
     right.set_ylim(0,122)
     right.set_xticks(x,CONFIGS,weight="bold",color=DARK)
     right.grid(axis="y",color=LINE,lw=.55)
