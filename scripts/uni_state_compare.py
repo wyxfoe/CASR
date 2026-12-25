@@ -4,7 +4,6 @@ from __future__ import annotations
 import argparse
 import csv
 from itertools import combinations
-import json
 from pathlib import Path
 import sys
 
@@ -81,8 +80,13 @@ def motion(z):
     require(n >= 2*EXEC, "cannot grade an incomplete second block")
     second = changes[0]
     peak = max(changes, key=lambda r: r["rewrite_mrad"])
-    alarm = (rewrites > 50) | (jumps > 50) | (mae > 5)
-    stable = recovery(first((jumps > 50) | (mae > 5)), jumps, mae)
+    # Legacy fm_boundary_audit restarts after the first executed jump or tracking fault.
+    # The campaign also considers an earlier rewrite-only alarm as a possible start.
+    execution = (jumps > 50) | (mae > 5)
+    alarm = (rewrites > 50) | execution
+    execution_start, any_start = first(execution), first(alarm)
+    stable = recovery(execution_start, jumps, mae)
+    stable_any = recovery(any_start, jumps, mae)
     later = first(alarm & (ticks > EXEC))
     summary = dict(second_rewrite_mrad=second["rewrite_mrad"],
                    second_rewrite_worst_joint=second["rewrite_axis"],
@@ -96,7 +100,12 @@ def motion(z):
                    boundary_jump_max_mrad=jumps[edge].max(), within_jump_max_mrad=jumps[~edge].max(),
                    max_conversion_mrad=max(r["conversion_mrad"] for r in changes),
                    first_rewrite_gt50_t=first(rewrites > 50), first_jump_gt50_t=first(jumps > 50),
-                   first_mae_gt5_t=first(mae > 5), first_alarm_t=first(alarm),
+                   first_mae_gt5_t=first(mae > 5), first_alarm_t=any_start,
+                   first_execution_alarm_t=execution_start,
+                   rewrite_only_first=int(any_start != execution_start),
+                   recovery_from_any_alarm_t=stable_any, recovery_changed=int(stable != stable_any),
+                   after_any_recovery_alarm_t=None if stable_any is None else
+                   first(alarm & (ticks >= stable_any+EXEC)),
                    later_rewrite_gt50=int((rewrites[2*EXEC:] > 50).sum()),
                    later_first_alarm_t=later, recovery_start_t=stable,
                    after_recovery_alarm_t=None if stable is None else first(alarm & (ticks >= stable+EXEC)),
@@ -203,10 +212,12 @@ def check_independent(path, episodes):
                     "second_block_mae_mrad", "all_mae_mrad", "max_rewrite_mrad",
                     "strict_second", "strict_all", "recovery_start_t"):
             if key in ref:
+                observed = (row["recovery_from_any_alarm_t"] if key == "recovery_start_t"
+                            and row["group"] not in HISTORICAL else row[key])
                 if ref[key] is None:
-                    require(row[key] is None, "unexpected recovery or metric")
+                    require(observed is None, "unexpected recovery or metric")
                 else:
-                    np.testing.assert_allclose(row[key], ref[key], rtol=1e-6, atol=1e-6,
+                    np.testing.assert_allclose(observed, ref[key], rtol=1e-6, atol=1e-6,
                                                err_msg=f'{row["group"]} {row["scene"]} {key}')
         if "hash" in ref:
             require(row["trajectory_sha256"] == ref["hash"], "different trajectory")
@@ -238,7 +249,8 @@ def read_episode(source, group, schema, checkpoint, scene):
 def events(row, positions, steps):
     """No extrapolation beyond the last recorded state. Commands end one sample earlier."""
     labels = [(f"t={t}", t) for t in (8, 16, 24, 48)]
-    labels.extend((key, row[key]) for key in ("first_alarm_t", "max_rewrite_t", "recovery_start_t",
+    labels.extend((key, row[key]) for key in ("first_alarm_t", "first_execution_alarm_t",
+                  "max_rewrite_t", "recovery_start_t", "recovery_from_any_alarm_t",
                   "after_recovery_alarm_t", "nearest_state", "other_pose_first", "first_nonbilateral"))
     labels.append(("terminal", row["steps"]))
     by_tick = {}
@@ -255,7 +267,8 @@ def events(row, positions, steps):
 def aggregate(group, episodes):
     require([r["scene"] for r in episodes] == list(shared.SCENES), "duplicate/missing trials")
     row = dict(group=group, schema=episodes[0]["schema"], n=len(episodes))
-    for key in ("success", "strict_second", "strict_all", "relapse", "any_alarm", "steps", "requests"):
+    for key in ("success", "strict_second", "strict_all", "relapse", "any_alarm", "steps", "requests",
+                "rewrite_only_first", "recovery_changed"):
         row[key] = sum(r[key] for r in episodes)
     for key in ("second_rewrite_mrad", "second_cmd_jump_mrad", "second_block_mae_mrad",
                 "all_mae_mrad", "worst_joint_mae_mrad", "peak_post_step_mae_mrad",
@@ -311,6 +324,12 @@ def compare(original, batch, out, history_only=False):
         rows = [r for r in tables["episodes"] if r["group"] == group]
         tables["groups"].append(aggregate(group, rows))
     tables["ninth"] = [r for r in tables["signed"] if r["t"] == EXEC]
+    columns = ("group", "schema", "scene", "success", "strict_second", "strict_all",
+               "first_rewrite_gt50_t", "first_jump_gt50_t", "first_mae_gt5_t", "first_alarm_t",
+               "first_execution_alarm_t", "rewrite_only_first", "recovery_start_t",
+               "recovery_from_any_alarm_t", "recovery_changed", "after_recovery_alarm_t",
+               "after_any_recovery_alarm_t")
+    tables["recovery"] = [{k: r[k] for k in columns} for r in tables["episodes"]]
     out.mkdir(parents=True, exist_ok=False)
     for k, records in tables.items():
         table(out / (k+".csv"), records)

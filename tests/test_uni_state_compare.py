@@ -99,3 +99,19 @@ def test_timing_is_per_episode_and_duplicates_rejected():
         timing(np.array([1., np.inf]))
     with pytest.raises(ValueError):
         aggregate("b_s2", [dict(scene=8801)]*5)
+
+
+@pytest.mark.parametrize("execution_t,original,from_any", [(None, None, 9), (20, 21, 9), (12, 13, 13)])
+def test_earlier_rewrite_only_preserves_both_recoveries(execution_t, original, from_any):
+    z = trajectory()
+    z["predicted"][0, 8, 0] = .07
+    if execution_t is not None:
+        z["q"][execution_t+1, :7] = .006
+    row = motion(z)[0]
+    assert row["first_alarm_t"] == 8
+    assert row["first_execution_alarm_t"] == execution_t
+    assert row["rewrite_only_first"] == 1
+    assert row["recovery_start_t"] == original
+    assert row["recovery_from_any_alarm_t"] == from_any
+    assert row["recovery_changed"] == int(original != from_any)
+    assert row["strict_second"] == row["strict_all"] == 0
