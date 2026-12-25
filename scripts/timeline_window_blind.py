@@ -41,7 +41,7 @@ def index(run, domain, secondary=False):
         link = {r["blind_id"]:r for r in rows(root/"event_map.csv") if r["blind_id"]}
         for r in rows(root/"blind/sampling.csv"):
             event = link[r["blind_id"]]
-            if r["primary"] == "1" and r["eligible_time"] == "1":
+            if (secondary or r["primary"] == "1") and r["eligible_time"] == "1":
                 require(event["t"] == r["t"] and event["split"] == r["split"], "wrong match")
                 yield dict(r, event_id=event["event_id"], family="caps", episode=event["episode"])
     else:

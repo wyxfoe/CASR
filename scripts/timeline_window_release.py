@@ -169,6 +169,33 @@ def common_stats(a, b):
     return sorted(parts)
 
 
+def curve_records(run, examples):
+    """Export the 32 actual input rows behind each published tactile curve."""
+    signals = {"recog":("tactile","source_s","left_mae","right_mae","gray_mae"),
+               "fr3":("frames","source_timestamp","left_rms","right_rms","centered_lag8_rms")}
+    selected = {(r["task"], r["episode"]) for r in examples}
+    lookup = {}
+    for task, (file, clock, left, right, units) in signals.items():
+        with (run/task/(file+".csv")).open() as f:
+            for row in csv.DictReader(f):
+                ep = row["episode"]
+                if (task,ep) not in selected:
+                    continue
+                key = (task,ep,int(row["frame"]))
+                require(key not in lookup, "duplicate sensor frame")
+                lookup[key] = (clock, row[clock], units, row[left], row[right])
+    for e in examples:
+        task, ep, t = e["task"],e["episode"], int(e["frame"])
+        now = float(lookup[task,ep,t][1])
+        require(len(e["status"])==32,"curve length")
+        for u in range(t-31,t+1):
+            clock, stamp, units, left, right = lookup[task,ep,u]
+            require(left and right and float(stamp)<=now,"invalid tactile interval")
+            yield dict(task=task,episode=ep,event_id=e["event_id"],t=t,frame=u,source_clock=clock,
+                       source_s=stamp,relative_ms=round(1000*(float(stamp)-now),6),
+                       cue=e["cue"],dual_view=e["status"][u-t+31],metric=units,left=left,right=right)
+
+
 def verify_export_files(root):
     files = sorted(p for p in root.rglob("*") if p.is_file() and p.name != "SHA256SUMS")
     for p in files:
@@ -220,12 +247,17 @@ def export(run, dest):
     for src in (run/"recog/checks").glob("*"):
         transfer(src,dest/"recog"/src.name)
     transfer(run/"perf/public/checks.json", dest/"timing_receipts.json")
-    for name in ("full","clock","diagnosis","perf","figures02"):
+    for name in ("full","clock","diagnosis","perf","figures04"):
         for src in (art/name).iterdir():
             if src.name in ("fr3_spans.csv","all_events_windows.csv"):
                 continue
-            folder = {"full":"", "perf":"", "figures02":"figures"}.get(name, name)
+            folder = {"full":"", "perf":"", "figures04":"figures"}.get(name, name)
             transfer(src,dest/folder/src.name)
+    table(dest/"figures/curves.csv", curve_records(run, rows(dest/"figures/examples.csv")))
+    # Preserve original decimals and exact column order for the supplementary events.
+    with (dest/"all_events_windows.csv.gz").open("xb") as raw:
+        with gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as f:
+            f.write((art/"full/all_events_windows.csv").read_bytes())
     export_annotations(run,dest)
     table(dest/"recog/contact_order.csv", contact_order(rows(dest/"events.csv"), rows(dest/"windows.csv"),
                                                         rows(dest/"inventory.csv")))
@@ -370,6 +402,8 @@ def check_coverage(source, scratch):
     run_analysis(opts)
     for name in ("coverage_summary.csv","windows.csv","all_summaries.csv","all_stride_common.csv","confirmation.json"):
         verify(opts.out/name,sha(source/name))
+    require(gzip.decompress((source/"all_events_windows.csv.gz").read_bytes()) ==
+            (opts.out/"all_events_windows.csv").read_bytes(), "secondary events differ")
     verify(opts.out/"all_events_windows.csv",read(source/"checks.json")["local_raw_sha256"][
         "integration/artifacts/full/all_events_windows.csv"])
 

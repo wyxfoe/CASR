@@ -141,7 +141,7 @@ def txt(d,at,word,size=25,color=DARK,align="lm",bold=False):
 
 
 def policy_clip(run, domain, e):
-    source=next(r for r in index(run,domain) if r["event_id"]==e["event_id"])
+    source=next(r for r in index(run,domain,secondary=e["primary"]=="0") if r["event_id"]==e["event_id"])
     raw=frames(run,domain,source,list(range(-31,1)),tactile=True)
     return {view:[actual(i,domain) if view in VIEWS[domain] else i for i in images]
             for view,images in raw.items()}
@@ -197,10 +197,14 @@ def plot_touch(run,task,e,t,width,height):
     return im
 
 
-def timeline(run,cover,task,ep,heading,detail,filename,out):
-    e=next(s for s in rows(run/task/"events.csv") if s["episode"]==ep and s["primary"]=="1")
+def timeline(run,cover,task,ep,heading,detail,filename,out,*,event=None):
+    e=next(s for s in rows(run/task/"events.csv") if s["episode"]==ep
+           and (s["event_id"]==event if event else s["primary"]=="1"))
     t=int(e["t"])
-    group={r["config"]:r for r in rows(cover/"windows.csv") if r["episode"]==ep and r["task"]==task}
+    source="all_events_windows.csv" if event else "windows.csv"
+    group={r["config"]:r for r in rows(cover/source) if r["event_id"]==e["event_id"]
+           and r["episode"]==ep and r["task"]==task and r["level"]=="primary"}
+    require(all(int(w["t"])==t for w in group.values()),"different request")
     require(all(group[c]["common"]=="1" for c in CONFIGS),"unknown timing example")
     cue=e["cue"] if task=="fr3" else ("position_s0" if "position_s0" in e["primary_cues"] else e["primary_cues"].split("|")[0])
     cue_title={"position_s0":"左远盖","position_s1":"左近盖","position_s2":"右盖",
@@ -249,7 +253,7 @@ def timeline(run,cover,task,ep,heading,detail,filename,out):
         txt(d,(x+42,844),label,23)
         x+=size
     txt(d,(45,927),"原输入细节",29,bold=True)
-    txt(d,(45,970),"同一条示范",22,GREY)
+    txt(d,(45,970),"原开发录像" if e["split"]=="dev" else "同一条示范",22,GREY)
     txt(d,(45,1008),"相机 256 × 256",22,GREY)
     txt(d,(45,1045),"下为同帧双指",22,GREY)
     txt(d,(45,1082),"原始触觉缩图",22,GREY)
@@ -281,6 +285,7 @@ def main():
     for k in ("run","coverage","perf","out"):
         p.add_argument("--"+k,type=Path,required=True)
     p.add_argument("--fr3-example")
+    p.add_argument("--additional",action="store_true",help="Show repeated probes separately from primary votes")
     p.add_argument("--recog-only",action="store_true")
     a=p.parse_args()
     out=a.out
@@ -298,6 +303,19 @@ def main():
                       else "两路当前观测都未给出可靠位置。按同一时钟索引四档历史，双侧形变仅为变化代理。")
             entries.append(timeline(a.run,a.coverage,"fr3",a.fr3_example,
                        "FR3 Dispense    /    持续抓持中的局部变化",detail,"fr3_timeline",out))
+    if a.additional:
+        entries.append(timeline(a.run,a.coverage,"recog","recog/07/1201009",
+            "Recog 07    /    验证示范的第二次探查",
+            "先碰右盖，再碰左近盖。尚未探查的左远盖在当前两路中均不可定位。此事件不进入首事件统计。",
+            "recog_repeat",out,event="recog/07/1201009/e02"))
+        entries.append(timeline(a.run,a.coverage,"recog","recog/07/parallel/9000",
+            "Recog 07    /    Parallel 已有开发录像",
+            "同一请求的历史索引复算。原策略只收到 R4，其他三行展示可采画面。第二次探查仅作补充。",
+            "recog_dev",out,event="recog/07/parallel/9000/e02"))
+        entries.append(timeline(a.run,a.coverage,"fr3","ep195",
+            "FR3 Dispense    /    高位相机已能定位纱布",
+            "正面难以判断时，高位相机仍保留位置。四档输入在当前帧就已具备这条线索。",
+            "fr3_current",out))
     table(out/"examples.csv",entries)
 
 
