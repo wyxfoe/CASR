@@ -64,3 +64,12 @@ def test_pad_and_rewrite_not_post_error():
     z["predicted"][0,8,6] = -.019
     r,_ = score(z,"orange")
     assert not r["strict_second"] and r["success"] and not r["joint"]
+
+
+def test_probe_remote_address_is_the_training_host(monkeypatch):
+    import s3_campaign_launch as master
+    monkeypatch.setattr(master.legacy, "BASES", {"model": "/test-h200", "sim": "/test-l20"})
+    master.register_offline_host()
+    w = dict(run="uni_20261225_095514", job="probe_vision0", attempt="01")
+    assert master.legacy.job_remote("probe", w) == "/test-h200/uni_20261225_095514/jobs/probe_vision0/01"
+    assert master.endpoints("probe", "p", "l") == {"probe": "p"}

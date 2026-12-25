@@ -18,9 +18,16 @@ import campaign_launch as legacy
 from campaign_shared import digest
 from campaign_shared_plan import read, sha, write
 from casr_stdio import joined
-from s3_campaign_contract import (JOBS, job_spec, read_job, read_train, require, train_spec,
+from s3_campaign_contract import (JOBS, job_spec, read_train, require, train_spec,
                                   verify_receipt, vision_job)
 from s3_campaign_plan import STAGES, check_protocol, freeze_protocol, pin
+
+
+def register_offline_host():
+    # Called only from this CLI process. The offline peer uses the model filesystem,
+    # with its own role, UUID lock, staging path, receipt, and stdout.
+    require(legacy.BASES.setdefault("probe", legacy.BASES["model"]) == legacy.BASES["model"],
+            "probe host does not share the sealed model inputs")
 
 
 def name(phase, task):
@@ -248,6 +255,8 @@ def main():
     p.add_argument("--lgpu", default="")
     p.add_argument("--accept-nvidia-eula", action="store_true")
     a = p.parse_args()
+    if a.phase == "probe":
+        register_offline_host()
     root = a.root.resolve()
     require(re.fullmatch(r"uni_[0-9]{8}_[0-9]{6}",root.name), "invalid run")
     orch = root/"orchestrator"
