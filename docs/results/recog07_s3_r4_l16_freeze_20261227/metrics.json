@@ -1,0 +1,192 @@
+{
+  "project": "recog07_s3_r4_l16_freeze_20261227",
+  "task": "recog/07",
+  "version": "recog07.metrics.v1",
+  "training_seed": 0,
+  "windows": [
+    "R4",
+    "L16"
+  ],
+  "modes": [
+    "vision",
+    "parallel",
+    "query"
+  ],
+  "scenes": [
+    9000,
+    9001,
+    9002,
+    9003,
+    9004
+  ],
+  "sources": {
+    "base": "163c80260877063f48ffc61901ee8823ab165c4a",
+    "docs/results/timeline64_20261225_111130/recog/method.json": "97c438cbe3dc389fb0d973688b0a9230cb3460f717e8e1ca537da5000da62cb8",
+    "docs/results/timeline64_20261225_111130/recog/probe_actions.csv": "162df178bcf32407eab5cbb44c943074834f1656a0da8f6d2d476c55805cb7d8",
+    "scripts/timeline_recog_collect.py": "3bb0081c18ebcfec799588a89af3caeda67818f49279581c9dadd675bccd38c8",
+    "scripts/timeline_recog_events.py": "ba2a67048a29ce25760d8143ef2725a8b77821e9095b4c9fd05d8d0f7272875b",
+    "scripts/timeline_recog_audit.py": "5aa0b7fdd3696c2b7d5a054d041b926cd85657f69782a391b4e1f1f59b5ed2d2",
+    "scripts/ovtm_audit_caps.py": "0cacd2fd92699f248998f8909fe9aadd56bead78d246a21311458e29f6a638b7",
+    "scripts/ovtm_audit_signals.py": "0533ed4f927ce7b2664d6e1dba3ed3cb9806b32731e84e476083b00d77ed0d63",
+    "runs/bench_dev_20261221/TacMind/benchmark/tasks/success.py": "239e970e6f4a88892a1972fcbcc973e4879746d0f0aaef85d8dec7037fa5153e",
+    "runs/bench_dev_20261221/TacMind/benchmark/learning/evaluation_env.py": "69fd66b79125ad6874b1ba80325c02cbc835573dfdcf7d277199a87a7601c47d",
+    "runs/bench_dev_20261221/TacMind/assets/objects/glazed_rim_porcelain_ramekin/asset.usda": "2dba58484cce3dc0a604239cfd8d15c720e1a7f476cf6d8e9eebd9563d0e4766"
+  },
+  "clock": {
+    "control_hz": 20,
+    "force_hz": 100,
+    "prefix": 4,
+    "horizon": 16,
+    "max_steps": 552,
+    "state": "T 条命令 t=0..T−1，从状态 t 到状态 i=t+1。goals[t] 对应 i。图像和实测状态含 0..T，终态仅作观察。第 i>0 行力含 5i−4..5i，初始化历史不计入。",
+    "request": "动作 t 对应请求 r=4 floor(t/4)，执行后状态 i 对应请求 4 floor((i−1)/4)。力 tick k 的观测边界为 ceil(k/5)。首次可读使用实际存在的 r<T，不把下一请求可读的信息归给旧动作。",
+    "rgb_offsets": {
+      "R4": [
+        -6,
+        -4,
+        -2,
+        0
+      ],
+      "L16": [
+        -30,
+        -28,
+        -26,
+        -24,
+        -22,
+        -20,
+        -18,
+        -16,
+        -14,
+        -12,
+        -10,
+        -8,
+        -6,
+        -4,
+        -2,
+        0
+      ]
+    },
+    "touch_frames": 32,
+    "history": "仅给出 requests.json 实际索引并核对 max(0,r+offset)，双指按 max(0,r−31)..r 左侧重复首帧。缺请求或字节无法确认标未知。记录仿真时刻，不推断曝光时刻。"
+  },
+  "objects": {
+    "order": [
+      "cap_smooth",
+      "cap_horizontal",
+      "cap_crosshatch"
+    ],
+    "target": "cap_horizontal",
+    "destination": "bowl",
+    "units": "轨迹 m, rad, s, N，分析 mm, mrad, s，四元数 wxyz。以 object_names、scene_keys、filters、score.goals 和实测盖体位姿核对身份，禁止按槽位或最终成功反推。"
+  },
+  "probe": {
+    "positive_N": 0,
+    "operator": ">",
+    "dwell_ticks": 5,
+    "merge_gap_lt_ticks": 10,
+    "confirm_offset_ticks": 4,
+    "rule": "同盖每 tick 至少一侧 gel 向量范数>0，连续≥5 tick 算持续段。任意单独不足5 tick的段不成事件。以两段间隔的采样数计，同盖间隔<10 tick强制合并。另记双侧同时≥5 tick 的起点。case 不单独建立探查。",
+    "sequence": "保留原持续段。按起点排序。同盖相邻持续段间隔≥10 tick，仍无明确撤离且未持续探查其他盖时并为一次行为探查。不同盖分开。明确撤离后再次持续探查同盖为新事件。不同盖持续段交叠或观测边界同刻时标记歧义，相关顺序、选择、放弃、再探查和重复判定置未知。各事件从起点边界起到下一事件起点边界之前，尾段含状态 T，连续条件不得跨段。"
+  },
+  "withdrawal": {
+    "tcp_rise_mm": 15,
+    "opening_mm": 40,
+    "dwell_frames": 3,
+    "rule": "从该探查首触边界实测 TCP 高度起算。最后持续段结束后，连续3个状态满足实际 TCP 升高≥15 mm、对应 finger_processed 总开度指令>40 mm、实测总开度>40 mm、该盖该状态5 tick 的 gel 与 case 均无载。以第1个状态为撤离开始、第3个为确认。报告开始状态对应下发命令及请求。闭合上升、短暂丢接触或仅张开不算明确撤离。"
+  },
+  "selection": {
+    "tcp_gap_mm": 60,
+    "rise_mm": 15,
+    "dwell_frames": 3,
+    "lookahead_commands": 10,
+    "closed_mm": 40,
+    "rule": "以首次可确认的带载提拉尝试为选择。探查内从同盖有载（gel 或 case 任一侧该行5 tick有正载）且 TCP 距其根≤60 mm 的实测边界 b 出发，随后最多10条已执行命令中，连续3条下发 TCP 目标高于 b 实测值≥15 mm，从 b 到该三条结束的开度指令均≤40 mm。以首个达标命令为尝试开始。另以已确认的实物提起作为直接选择证据，包括提起前未满足尝试代理时。按这两种证据最早的执行命令排序，实提起从首个达标状态减1。并列或歧义为未知。全轨无证据单列未选。下发 TCP 由 arm_processed 经既有 Panda FK 计算并用实测 ee 验证。"
+  },
+  "lift": {
+    "rise_mm": 15,
+    "tcp_gap_mm": 60,
+    "dwell_frames": 3,
+    "box_half_mm": [
+      21.5,
+      21.5,
+      12
+    ],
+    "rule": "复用 loaded_root15。每盖独立，全轨实测盖根相对状态0升高≥15 mm、TCP到该根≤60 mm 且同一状态行有该盖任一侧 gel 或 case 正载，连续3状态。另列更严 loaded_box_bottom15，根升幅+12Rzz−abs(R世界Z行)·[21.5,21.5,12]≥15 mm，防止将倾斜解释为整体离地。目标提起按根判据。错盖事件限定在该次探查内。"
+  },
+  "placement": {
+    "xy_mm": 18,
+    "floor_tolerance_mm": 3,
+    "bowl_floor_mm": 0.00195,
+    "bowl_rim_mm": 28.16645,
+    "stable_s": 0.5,
+    "stable_intervals": 10,
+    "max_position_drift_mm": 5,
+    "max_orientation_drift_rad": 0.1,
+    "rule": "目标正确提起后，按官方 TaskSuccessMonitor 最终 success 判放置。保留几何、释放、稳定各自首次时刻。逐步复核目标在碗内、两错误盖不在碗内。各盖旋转后边界框中心与碗中心水平距离≤18 mm，底部≥碗底−3 mm、中心≤碗口为在碗内。释放取该状态末 tick 横纹盖双侧 gel 和 case 全零。失效或相对锚漂移超限则清零稳定计时。复算差异单列，不替代官方判定。"
+  },
+  "tactile": {
+    "baseline_frames": 12,
+    "gray_mae_min": 1,
+    "pixel_delta_min": 5,
+    "pixels_min": 24,
+    "dwell_frames": 2,
+    "match_tolerance_frames": 1,
+    "rule": "复用 timeline_recog_events.tactile_series 与 match_image。单指 RGB2GRAY 后 INTER_AREA 至宽16高28。以前12帧逐像素中位图为基准，基准有载、已过线、图像缺失或不稳定时未知。平均绝对差≥1 且至少24像素差≥5，连续2帧。仅取新起点 u，匹配同盖同指在 u±1 的力，不能重复使用此前已存在的形变。取实际 r≥max(u+1,ceil(力确认tick/5))，两图均在 r−31..r。Vision 只报包内可读，标通路关闭。"
+  },
+  "next_motion": {
+    "tcp_gap_mm": 60,
+    "dwell_frames": 3,
+    "rule": "限正确放弃后紧邻的不同盖持续探查。从撤离确认状态发出的命令起至该探查起点前，找首个满足连续3条已下发 TCP 目标距该对象当时实测根≤60 mm、实际 TCP 同期靠近且后续有该盖持续接触的接近段。段内末状态距离小于开始状态，首条命令须使距离减小。只报此可观察的明确接近起点及生成请求和实际索引。后续接触只用于核对对象，未确认方向则未知。"
+  },
+  "continuity": {
+    "source": "analysis/continuity.source.json",
+    "source_sha256": "abcc0f73d1156524990d4ba7b4094736ab237bd5e6c140ecd0f2dd44e5fcb76e",
+    "script": "scripts/recog07_freeze_report_scale.py",
+    "axis_limit_mrad": [
+      37,
+      70,
+      38,
+      62,
+      16,
+      25,
+      52
+    ],
+    "l2_limit_mrad": 94,
+    "period_s": 0.05,
+    "rule": "80 条训练原始动作按记录仿射转 float32 物理关节目标，float64 轨内相邻差乘1000。22053对的各轴绝对值和七维L2最大值分别向上取整。在线 u=arm_processed。首步 u[0]−joints[0,:7]，之后 u[t]−u[t−1]，含全部重规划边界，每步每轴绝对值及L2均≤各自上限才达标。只看实发，不使用未执行尾段、跟踪误差或手指开合判连续。"
+  },
+  "tracking": {
+    "arm": "每场1000 mean(abs(arm_processed[t]−joints[t+1,:7]))，全T步和七关节等权，单位mrad。",
+    "finger": "每场1000 mean(abs(finger_processed[t]−joints[t+1,7:]))，双指等权，单位mm。另报两指各自求和后总开度MAE，mm。",
+    "aggregation": "逐模型分别取可评回合中位数和有效场数。"
+  },
+  "denominators": {
+    "official_task_success": "唯一主指标。成功场数/有效官方场数，另列计划5、有效数与缺失数。以原生 results.json 和验收回执核对。缺图仍保留有效判定。",
+    "target_selection_accuracy": "首次明确选择为横纹盖的场数/首次选择可识别的场数。未选、未知分列。另报首次持续探查对象及其目标率，未探查、未知分列。",
+    "correct_rejection_rate": "明确撤离且本次未错误提起的错盖探查数/可判定错盖持续探查数。完整轨迹中一直未放弃记0。曾提起后放下也记0。",
+    "successful_reexploration": "正确放弃后下一次持续探查为此前未探查对象的次数/可判定的正确放弃次数。之前探查集合含所有先前对象。完整轨迹无后续探查记0。",
+    "repeated_contact_rate": "至少一次明确放弃后的每次后续持续探查中，探查任一此前已明确放弃对象的次数/可判定的此类后续探查数。按事件各计一次。已排除集合按实际明确撤离累积，含目标误弃。无后续不增加分母。",
+    "correct_lift_rate": "曾正确提起目标的场数/提起可判定场数。此前选错不排除后来提对。",
+    "placement_success": "正确提起且随后达到官方稳定放置的场数/正确提起且放置可判定场数。",
+    "continuity": "全程达标场数/完整可评动作轨迹场数。",
+    "missing": "各率分别给出分子、分母、未知，0分母为N/A。未知不得当0。事件无法枚举时另列未知场数，禁止虚构事件数。未执行/中断/无官方结果/记录缺失分开。中断轨迹上的未发生事件不能视作可判定阴性。未进入适用集合单列。整场记录缺失而无法推断条件是否成立时，同样标记资格未知。"
+  },
+  "pairing": {
+    "unit": "百分点",
+    "rule": "按同场景编号配对，记录初始关节和物体位姿差。三策略 L16−R4，两个窗口 Query−Parallel，ΔCASR=(L16−R4)Query−(L16−R4)Parallel。5场均有效才报完整差。另报共同有效场景编号、分母及共同子集差值。逐场列胜、负、同成、同败、缺失。只描述一个训练种子、五个开发场景，跨度、帧数、聚合一起变化。"
+  },
+  "verification": {
+    "arm_atol_rad": 0.000003,
+    "finger_atol_m": 0.000001,
+    "time_atol_s": 1e-10,
+    "fk_atol_um": 10,
+    "fk_atol_urad": 10,
+    "logged_failure_distance_atol_mm": 0.051,
+    "rim_atol_mm": 0.001,
+    "rtol": 0,
+    "rule": "容差仅用于数值复核，不修改官方或行为阈值。原始字节、执行前缀、键、时序索引和哈希必须相同。",
+    "quaternion_norm_atol": 0.00001,
+    "finger_controller_atol": 0.000001,
+    "controller_atol": 0.000006
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "cache_sha256": "2edac1c75cb74924180d52fc1915e3839a387b249bd66ce973f1902aef868941",
+  "checks": {
+    "h200_install.json": "22b8a7bb744a45c4e8cb22b4d9cad2da5eeea00109931f17c88b64fc58c83f68",
+    "joined.json": "d3fccc538c0d1b7b2fe3c02283aeca6a47c487448a741ce7b6533441c27040b2",
+    "l20_install.json": "5b410a39ea76f159292e35c54a22cbf0219a0ee64d156f19f142e2ad5a275b7f",
+    "remote_static/completed.json": "ecee4c221841cfd202be768a14401c1fa516d36903e7c042690ef3f2a36d85fd",
+    "worker01/completed.json": "e59f2bed25bb5313882aed66ddf83adee3be4dc6d503edf469d9d8696861120a"
+  },
+  "fixed": {
+    "metrics.json": "94de7963e12e2d9edfa1be4f9a1db9a82d7420f9be254fb3d78f689196b41604",
+    "protocol.json": "58b250a1ab4778c707122a945c651cce4033e5ba13c6e11aa0892889ef59cc7a",
+    "rollout_plan.csv": "ae36eec2fc8f8a616e242dbdb89055b424f510c1e9f9d20ef765d568d4afde17",
+    "train_plan.csv": "7268c0e322ceb0d89967ed6c11a8e2274a0fcf62a7ffd0b55b456423d6f662e6",
+    "versions.json": "635440d8b68a6cf00136b1b31ecb448eb1f17f1bf3a61bb6ccffff4afef53607"
+  },
+  "git": "5c955150e9d96575e6262e9da30782acb9991f66",
+  "modes": [
+    {
+      "block1_exact": true,
+      "init_sha256": "0272c2b6e6e57f15c2e2de656ee7f007ac2f38d22ce19984e05ddb6567a015fa",
+      "mode": "vision",
+      "output_projection_untouched": true,
+      "tokens": [
+        6,
+        64,
+        512
+      ],
+      "window_checks": [
+        {
+          "contact_t": 52,
+          "direct_residual_rms": 0.0,
+          "query_change_rms": 0.0,
+          "tactile_context_rms": 0.4989561438560486,
+          "window": "R4"
+        },
+        {
+          "contact_t": 52,
+          "direct_residual_rms": 0.0,
+          "query_change_rms": 0.0,
+          "tactile_context_rms": 0.4989561438560486,
+          "window": "L16"
+        }
+      ]
+    },
+    {
+      "block1_exact": true,
+      "init_sha256": "0272c2b6e6e57f15c2e2de656ee7f007ac2f38d22ce19984e05ddb6567a015fa",
+      "mode": "parallel",
+      "output_projection_untouched": true,
+      "tokens": [
+        6,
+        64,
+        512
+      ],
+      "window_checks": [
+        {
+          "contact_t": 52,
+          "direct_residual_rms": 0.4989563822746277,
+          "query_change_rms": 0.0,
+          "tactile_context_rms": 0.4989563822746277,
+          "window": "R4"
+        },
+        {
+          "contact_t": 52,
+          "direct_residual_rms": 0.4989563822746277,
+          "query_change_rms": 0.0,
+          "tactile_context_rms": 0.4989563822746277,
+          "window": "L16"
+        }
+      ]
+    },
+    {
+      "block1_exact": true,
+      "init_sha256": "0272c2b6e6e57f15c2e2de656ee7f007ac2f38d22ce19984e05ddb6567a015fa",
+      "mode": "query",
+      "output_projection_untouched": true,
+      "tokens": [
+        6,
+        64,
+        512
+      ],
+      "window_checks": [
+        {
+          "contact_t": 52,
+          "direct_residual_rms": 0.0,
+          "query_change_rms": 0.4989563822746277,
+          "tactile_context_rms": 0.4989563822746277,
+          "window": "R4"
+        },
+        {
+          "contact_t": 52,
+          "direct_residual_rms": 0.0,
+          "query_change_rms": 0.4989563822746277,
+          "tactile_context_rms": 0.4989563822746277,
+          "window": "L16"
+        }
+      ]
+    }
+  ],
+  "package": "978d3af3a8a1112ad1334a8e9fda88032b2f739357994d944b97f1b8fc8b4e17",
+  "passed": true,
+  "project": "recog07_s3_r4_l16_freeze_20261227",
+  "resets": 0,
+  "tests": "e8b7fd661394d521977ffa1f8e785b69ac808c282cf8ff6b232cb7ba932cbe99",
+  "time": "2026-12-26T00:13:09+08:00",
+  "train_episodes": 80,
+  "train_seed": 0,
+  "updates": 0,
+  "val_episodes": 10,
+  "validation": "native only",
+  "windows": [
+    20933,
+    2318
+  ]
+}

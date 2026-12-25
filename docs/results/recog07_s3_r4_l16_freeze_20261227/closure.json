@@ -1,0 +1,36 @@
+{
+  "project": "recog07_s3_r4_l16_freeze_20261227",
+  "closed": "2026-12-26T01:54:03+08:00",
+  "resets_consumed": 30,
+  "training_started": 6,
+  "hardware": {
+    "H200": {
+      "leases_finished": 21,
+      "locks_free": 8
+    },
+    "L20": {
+      "leases_finished": 37,
+      "locks_free": 1
+    }
+  },
+  "simulation_lock_free": true,
+  "verified_remote_close_markers": [
+    "H200",
+    "L20"
+  ],
+  "no_live_lease_or_link": true,
+  "local_files_sha256": {
+    "control/logs/terminal01.log": "7d84a0746030aa9e8f3ff98d66db639b82072f5da55ca32bfea083b675e520ed",
+    "control/logs/terminal01.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "control/logs/l20_released.log": "9b73660cc5b2003951f1e27b61d744e8d0c9652ef6b87fd5612e6bc2be7e324e",
+    "control/logs/h200_released.log": "891a805a9c6ae7edbf783a5ef3d396d9dee5979ab6eae16aa7ce4bb9ae55e8f3",
+    "control/logs/archive_cache.log": "f409019cbe85bee10a63ab50f262585b9b1f2adc9a2e48233bfcfcf0b3200c1c",
+    "control/logs/budget01.log": "d0650517349fab49a77a3af8aec210a5dfcb639985a314f1f80b6f7240fc3e4b",
+    "control/logs/budget02.log": "f7d033e63d9d29cde704aadb747c9b9a3ae1d4c2b5a67fc4c8d2cae31e148da8",
+    "control/accepted.json": "0c87d5350c41369aac27cbfa3f8a1b9607dce59578848afa3579a0c8a58f08c2",
+    "control/closed.json": "830107d031a2849718362d0af6d65dbd3c717501292cbea9ba085ddd47ed1d43",
+    "control/first_archive.json": "0e43fa9ffeace794c3cc47d73b852f69af1fea05a4205df0a66c2d35e06e5e98",
+    "control/final/acceptance.json": "9c228affc19736e76619598437ff6eea2a21af87d3bd8e1597f548e1deb67327",
+    "control/deployment/R4-query-s0.json": "581da1a55a4e16f4ab6564a741688c8507d703677f7d7e6d26c4bcf631760e10"
+  }
+}

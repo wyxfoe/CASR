@@ -1,5 +1,11 @@
 # CASR — Contact-conditioned Action-guided Spatiotemporal Retrieval
 
+## 2026-12-26 · TacMind Recog 07 实验封板
+
+[中文报告](docs/results/recog07_s3_r4_l16_freeze_20261227/README.md) · [逐场结果](docs/results/recog07_s3_r4_l16_freeze_20261227/per_episode.csv) · [视频与归档](docs/results/recog07_s3_r4_l16_freeze_20261227/REPRODUCE.md) · [测试](docs/results/recog07_s3_r4_l16_freeze_20261227/tests.json)
+
+6 个 S3 模型、30 场官方开发闭环均已完成。R4 → L16 的成功数分别为 Vision 2/5 → 3/5、Parallel 2/5 → 1/5、Query 1/5 → 1/5。长窗效果方向不一致，Query 未在完整成功率上超过 Parallel。仅限 seed 0 和 5 个场景。队列已关闭，不自动扩展。
+
 ## 2026-12-25 · 接触后历史画面能补回什么
 
 [中文研究报告](docs/results/timeline64_20261225_111130/README.md) · [同刻双视角帧带](docs/results/timeline64_20261225_111130/figures/recog_gain.png) · [复算](docs/results/timeline64_20261225_111130/REPRODUCE.md)

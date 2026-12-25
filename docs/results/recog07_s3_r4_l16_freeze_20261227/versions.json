@@ -1,0 +1,44 @@
+{
+  "ae": "8c6c1edc882cae8db890e3fd0951c56669512ed66c8d24c6f64a49540b714cf9",
+  "base": "163c80260877063f48ffc61901ee8823ab165c4a",
+  "cache_encoding": {
+    "scripts/openvitac_fm.py": "69272b1cb1909cfd0bf027f2f257e277e255494053dfc813ef9df91fe31bf086",
+    "scripts/train_policy.py": "5b832a3fd11023674aeb41d8c9a1459b47a74458f26a3941d6c44dd2cbacf68b",
+    "tacloop/datasets/tacmind.py": "0a78de2d295e9500b19eb84c7b625ad85cff65f521c3cc50d4f91f2def4ad9b8",
+    "tacloop/video_memory.py": "9dd91dabcf793585cd6d1750d0ecc7e3472192ffc28c3f0c3bf9d00016c48daa"
+  },
+  "execution": "pinned at preflight.json and checked per grant",
+  "files": {
+    "cache_v1/recog/07/complete.json": "1126cf9d41b5dcd29b2db87e619215c1c84d035a0e01b9b6438f763f2e40990e",
+    "cache_v1/recog/07/sensor.npz": "e25ebf1dfa28b910ac4d0803abd9386a8655afb692318c5109d8f81e6c2d7ede",
+    "hdf5/recog/07/collection.json": "9c8fc4cf626229d9b66a2ebf982dcca15ee0f9629fc70c960176fc86689d44d8",
+    "hdf5/recog/07/verified.json": "9c6679880b526836c9dc664ad2cea9d24dad810b8bfe0ce7bc02c92dbe0a6387"
+  },
+  "isaac": "5.1.0",
+  "jepa": {
+    "config.json": "b551a0a7da28acf386db6bf66d43f4ac841ed4f4d63b3c93cd527f9a24b8a7f1",
+    "model.safetensors": "b0dec8132070562db7bd5ee0ba650d51f76f9b31157c5e87e4c593f98e81155c"
+  },
+  "official_files": {
+    "runs/bench_dev_20261221/TacMind/assets/objects/glazed_rim_porcelain_ramekin/asset.usda": "2dba58484cce3dc0a604239cfd8d15c720e1a7f476cf6d8e9eebd9563d0e4766",
+    "runs/bench_dev_20261221/TacMind/benchmark/learning/evaluation_env.py": "69fd66b79125ad6874b1ba80325c02cbc835573dfdcf7d277199a87a7601c47d",
+    "runs/bench_dev_20261221/TacMind/benchmark/tasks/success.py": "239e970e6f4a88892a1972fcbcc973e4879746d0f0aaef85d8dec7037fa5153e"
+  },
+  "project": "recog07_s3_r4_l16_freeze_20261227",
+  "remote_at_start": "163c80260877063f48ffc61901ee8823ab165c4a",
+  "roles": {
+    "A": "train",
+    "B": "rollout",
+    "C": "analysis",
+    "master": "control"
+  },
+  "tacmind": "c32136505ccd13ff919e7bb9623d27617e1466b2",
+  "worker": {
+    "av": "15.1.0",
+    "cv2": "4.11.0",
+    "h5py": "3.16.0",
+    "numpy": "1.26.4",
+    "torch": "2.7.0+cu126",
+    "transformers": "4.57.6"
+  }
+}

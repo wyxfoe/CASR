@@ -1,5 +1,13 @@
 # CASR 研究交接
 
+## 2026-12-26 · Recog 07 收口，等待审查
+
+**本轮已封板。** [主报告](results/recog07_s3_r4_l16_freeze_20261227/README.md) · [完整性复核](results/recog07_s3_r4_l16_freeze_20261227/acceptance.json) · [复算路径](results/recog07_s3_r4_l16_freeze_20261227/REPRODUCE.md)
+
+- 项目键 `recog07_s3_r4_l16_freeze_20261227`，基准 `163c802`，正式执行代码 `5c95515`，独立传输包 `fc9a4ce`，终审代码 `1723f5a`。6 个模型均完成 8,000 步。30 次复位、30 次官方判定、10 次成功、20 次超时。北京时间 01:54:03 在原账本关闭派发，三端关闭标记相同。不得重开键、补场或追加实验。
+- Vision 从 2/5 到 3/5，Parallel 从 2/5 到 1/5，Query 两窗均为 1/5，分别只在 9003 和 9001 成功。ΔCASR 为 +20 个百分点，来自 Parallel 下降。R4 Query 在 4 场正确提起后仅成功放置 1 场。该组因 L20 部署检查超限使用 H200 推理，其余五组使用 L20，详见[部署记录](results/recog07_s3_r4_l16_freeze_20261227/deployment_checks.csv)。
+- 本地 `runs/recog07_s3_r4_l16_freeze_20261227/` 保留 `control` 账本与日志、`train` 断点、`rollout` 四路无损像素和轨迹、`analysis/videos` 30 份逐场与 5 份比较视频。完整特征在 H200。按[复算说明](results/recog07_s3_r4_l16_freeze_20261227/REPRODUCE.md)只读核验。最终代码前向 7/7，专项 159 项和全库 557 项通过。无新增授权。
+
 ## 已完成 · 2026-12-25 · 双平台时间轴与 64 token 计时
 
 **当前停止，等待研究负责人审查。** [主报告](results/timeline64_20261225_111130/README.md) · [复算](results/timeline64_20261225_111130/REPRODUCE.md) · [数据字典](results/timeline64_20261225_111130/DATA.md) · [验收记录](results/timeline64_20261225_111130/TESTS.md)

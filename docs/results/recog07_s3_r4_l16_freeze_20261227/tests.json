@@ -1,0 +1,70 @@
+{
+  "records": [
+    {
+      "revision": "5c955150e9d96575e6262e9da30782acb9991f66",
+      "command": "python -m pytest -q -o cache_dir=\"$O/cache/pytest\" tests/test_recog07_freeze*.py",
+      "exit": 0,
+      "status": "130 passed in 5.39s",
+      "failed": 0,
+      "skipped": 0,
+      "log": "control/logs/release01.log",
+      "sha256": "e8b7fd661394d521977ffa1f8e785b69ac808c282cf8ff6b232cb7ba932cbe99"
+    },
+    {
+      "revision": "5c955150e9d96575e6262e9da30782acb9991f66",
+      "command": "python scripts/check_forward.py",
+      "exit": 0,
+      "status": "7/7 checks passed",
+      "failed": 0,
+      "skipped": 0,
+      "log": "control/logs/all01.forward.log",
+      "sha256": "f564afc0df66514e4b74dc982de970bc0f3eb6be91b55fdb7f01bb527f6442c2"
+    },
+    {
+      "revision": "5c955150e9d96575e6262e9da30782acb9991f66",
+      "command": "python -m pytest -q tests/",
+      "exit": 0,
+      "status": "528 passed in 26.61s",
+      "failed": 0,
+      "skipped": 0,
+      "log": "control/logs/all01.pytest.log",
+      "sha256": "c2066ae3dde9b814cdbd5cb79bfa6df6dd4f4ea1f199356fb4e94ff441580741"
+    },
+    {
+      "revision": "1723f5abed77ac258bc92654ef9fd35d73c328b0",
+      "command": "python -m pytest -q -o cache_dir=\"$O/cache/pytest\" tests/test_recog07_freeze*.py",
+      "exit": 0,
+      "status": "159 passed in 6.21s",
+      "failed": 0,
+      "skipped": 0,
+      "log": "control/logs/release02.log",
+      "sha256": "5d639b842e8b9c7b37a06ed365e6cc800a4626a2b29dfc15c5b62ccf8e994e89"
+    },
+    {
+      "revision": "1723f5abed77ac258bc92654ef9fd35d73c328b0",
+      "command": "python scripts/check_forward.py",
+      "exit": 0,
+      "status": "7/7 checks passed",
+      "failed": 0,
+      "skipped": 0,
+      "log": "control/logs/all02.forward.log",
+      "sha256": "f564afc0df66514e4b74dc982de970bc0f3eb6be91b55fdb7f01bb527f6442c2"
+    },
+    {
+      "revision": "1723f5abed77ac258bc92654ef9fd35d73c328b0",
+      "command": "python -m pytest -q tests/",
+      "exit": 0,
+      "status": "557 passed in 26.99s",
+      "failed": 0,
+      "skipped": 0,
+      "log": "control/logs/all02.pytest.log",
+      "sha256": "8c306b20b6322744e9d41fb554f850f735439f54540af2f929e6d535ae9e540c"
+    }
+  ],
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "HF_HUB_OFFLINE": "1 (check_forward + suite)",
+    "PYTEST_ADDOPTS": "-o cache_dir=$O/cache/pytest (suite)"
+  },
+  "note": "专项包含在全库中，不能相加。测试不派发训练或环境复位。"
+}

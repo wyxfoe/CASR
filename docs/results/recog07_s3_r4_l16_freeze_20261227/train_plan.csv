@@ -1,0 +1,7 @@
+window,mode,train_seed,scene_seed,task,steps,batch,observations
+R4,vision,0,,recog/07,8000,128,native
+R4,parallel,0,,recog/07,8000,128,native
+R4,query,0,,recog/07,8000,128,native
+L16,vision,0,,recog/07,8000,128,native
+L16,parallel,0,,recog/07,8000,128,native
+L16,query,0,,recog/07,8000,128,native

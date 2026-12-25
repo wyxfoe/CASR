@@ -1,0 +1,19 @@
+{
+  "accepted": 30,
+  "accepted_sha256": "0c87d5350c41369aac27cbfa3f8a1b9607dce59578848afa3579a0c8a58f08c2",
+  "files": {
+    "archive_index.csv": "642f450ea0c235f3b0da59af7c34d900faaa75cccd3682f20be88587840cec77",
+    "deltas.csv": "e1d11f3544b00db6a7fc5427b6e19c0e66fcfe2675dec08a87c8121f956b283f",
+    "object_lifts.csv": "3c36fe2f7d8cc2a5c217a848cbd1e9f56cd3070aa13b4ff5225dd18f7d25cb55",
+    "paired_by_scene.csv": "ce4a41d567f9bee8b0703310dadc50eae4c020b045c11a168d061309115172be",
+    "per_episode.csv": "80cb70494412325f86f5c7afc99f7a36892ca73b022d75fe924b7154f9bf4f48",
+    "requests.csv": "103a796b2ba933b78c165899bbe788acc5ebb1f462e5c79d8b9e01b046329c56",
+    "stage_events.csv": "4a5e51946339557f383d898f7b3f111b837b858a637ddcde1c418af56bd25243",
+    "summary.csv": "a0085787294965066b2d00d0de942f2ba1e7e304355a8331098d4cc4260da052"
+  },
+  "metrics_sha256": "94de7963e12e2d9edfa1be4f9a1db9a82d7420f9be254fb3d78f689196b41604",
+  "planned": 30,
+  "project": "recog07_s3_r4_l16_freeze_20261227",
+  "protocol_sha256": "58b250a1ab4778c707122a945c651cce4033e5ba13c6e11aa0892889ef59cc7a",
+  "valid": 30
+}

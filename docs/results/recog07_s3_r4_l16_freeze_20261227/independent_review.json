@@ -1,0 +1,743 @@
+{
+  "beijing": "2026-12-26T01:56:51+08:00",
+  "checks": {
+    "accepted": 30,
+    "accepted_sha256": "0c87d5350c41369aac27cbfa3f8a1b9607dce59578848afa3579a0c8a58f08c2",
+    "all_event_unknown_counts_zero": true,
+    "archive_complete": 30,
+    "command": "python scripts/recog07_freeze_report.py tables --run \"$R\" --out \"$R/analysis/tables\"",
+    "comparisons": {
+      "L16-R4/parallel": {
+        "both_fail": 3,
+        "both_succeed": 1,
+        "by_scene": [
+          "loss",
+          "both_succeed",
+          "both_fail",
+          "both_fail",
+          "both_fail"
+        ],
+        "delta_pp": -20,
+        "loss": 1,
+        "win": 0
+      },
+      "L16-R4/query": {
+        "both_fail": 3,
+        "both_succeed": 0,
+        "by_scene": [
+          "both_fail",
+          "win",
+          "both_fail",
+          "loss",
+          "both_fail"
+        ],
+        "delta_pp": 0,
+        "loss": 1,
+        "win": 1
+      },
+      "L16-R4/vision": {
+        "both_fail": 2,
+        "both_succeed": 2,
+        "by_scene": [
+          "both_succeed",
+          "win",
+          "both_succeed",
+          "both_fail",
+          "both_fail"
+        ],
+        "delta_pp": 20,
+        "loss": 0,
+        "win": 1
+      },
+      "query-parallel/L16": {
+        "both_fail": 4,
+        "both_succeed": 1,
+        "by_scene": [
+          "both_fail",
+          "both_succeed",
+          "both_fail",
+          "both_fail",
+          "both_fail"
+        ],
+        "delta_pp": 0,
+        "loss": 0,
+        "win": 0
+      },
+      "query-parallel/R4": {
+        "both_fail": 2,
+        "both_succeed": 0,
+        "by_scene": [
+          "loss",
+          "loss",
+          "both_fail",
+          "win",
+          "both_fail"
+        ],
+        "delta_pp": -20,
+        "loss": 2,
+        "win": 1
+      }
+    },
+    "consumed_confirmed": 30,
+    "counters": {
+      "arm_steps": 0,
+      "clipped_steps": 2537,
+      "events": 48,
+      "files": 450,
+      "frames_per_stream": 13276,
+      "gripper_steps": 2537,
+      "objects": 90,
+      "policy time limit": 20,
+      "requests": 3316,
+      "shared task success monitor": 10,
+      "steps": 13246,
+      "success": 10
+    },
+    "cpu_only": true,
+    "delta_CASR_pp": 20,
+    "evidence": [
+      {
+        "events": 1,
+        "key": "R4-vision-s0-9000",
+        "results_sha256": "7454107654c0430b1a69f25f5f6ea3b0c44a3005edba06ebbcbf3969e1981103",
+        "status": "shared task success monitor",
+        "steps": 143,
+        "success": true
+      },
+      {
+        "events": 2,
+        "key": "R4-vision-s0-9001",
+        "results_sha256": "80074bee61da84484b579bd95939e92cd0016815a702f95b4f6641c7cfce6f90",
+        "status": "policy time limit",
+        "steps": 552,
+        "success": false
+      },
+      {
+        "events": 2,
+        "key": "R4-vision-s0-9002",
+        "results_sha256": "7b5f4145fe24db29d85e05bb2b8ad663fa91919daa042c164b7c71e5a7b34d19",
+        "status": "shared task success monitor",
+        "steps": 268,
+        "success": true
+      },
+      {
+        "events": 4,
+        "key": "R4-vision-s0-9003",
+        "results_sha256": "988aa3f8acbec1a8d1993f26cfab3d6d42291332e836acb4db10e3ef4f291a50",
+        "status": "policy time limit",
+        "steps": 552,
+        "success": false
+      },
+      {
+        "events": 1,
+        "key": "R4-vision-s0-9004",
+        "results_sha256": "2af66d80eab5d99b88ae091a77a38a3593d58a5013cff969cce949f385de4ab3",
+        "status": "policy time limit",
+        "steps": 552,
+        "success": false
+      },
+      {
+        "events": 1,
+        "key": "R4-parallel-s0-9000",
+        "results_sha256": "67e16ef5968abea6cefb8d01f0ec3cf5ab1b2ea4f362a251d56543cff34b2c0f",
+        "status": "shared task success monitor",
+        "steps": 222,
+        "success": true
+      },
+      {
+        "events": 1,
+        "key": "R4-parallel-s0-9001",
+        "results_sha256": "1d58bb33a80372870cf3e3bd25588dd88523a8cff1b7f161838e01b76cbe3052",
+        "status": "shared task success monitor",
+        "steps": 144,
+        "success": true
+      },
+      {
+        "events": 1,
+        "key": "R4-parallel-s0-9002",
+        "results_sha256": "c28daab68f0dc9c9419fef1c1e796b1f76faaf8a00cb10e89935aad96a57f4b0",
+        "status": "policy time limit",
+        "steps": 552,
+        "success": false
+      },
+      {
+        "events": 1,
+        "key": "R4-parallel-s0-9003",
+        "results_sha256": "583047ce88fcf486edce354247cc20f7f9cd83442d2cf80d28fc384f9781f7a2",
+        "status": "policy time limit",
+        "steps": 552,
+        "success": false
+      },
+      {
+        "events": 1,
+        "key": "R4-parallel-s0-9004",
+        "results_sha256": "49dcbeed93d35d2814bccf161bc96840670c7f13e4b51bf0307e200dde4ba742",
+        "status": "policy time limit",
+        "steps": 552,
+        "success": false
+      },
+      {
+        "events": 1,
+        "key": "R4-query-s0-9000",
+        "results_sha256": "6aab01a4572f55ce844b7c522d07484d59264602dc5428e400ec0ebd467d28e2",
+        "status": "policy time limit",
+        "steps": 552,
+        "success": false
+      },
+      {
+        "events": 1,
+        "key": "R4-query-s0-9001",
+        "results_sha256": "3133730da6e657b2d2f8769d9f2e54872a73af426e9de35752a5941c98572612",
+        "status": "policy time limit",
+        "steps": 552,
+        "success": false
+      },
+      {
+        "events": 1,
+        "key": "R4-query-s0-9002",
+        "results_sha256": "e891d2394a41a67be39afb53d4757d5a702a0d8d203653c7ccef0c1a65b2c9ce",
+        "status": "policy time limit",
+        "steps": 552,
+        "success": false
+      },
+      {
+        "events": 1,
+        "key": "R4-query-s0-9003",
+        "results_sha256": "d1c078e7c6e9839d6913a73c8c843397d3045e49ee3816f51d22a6f838b2e325",
+        "status": "shared task success monitor",
+        "steps": 153,
+        "success": true
+      },
+      {
+        "events": 1,
+        "key": "R4-query-s0-9004",
+        "results_sha256": "0e6bdebae962bb0a0adcf00facc5ecc155c179c6e8d85cd329d6095693275cf0",
+        "status": "policy time limit",
+        "steps": 552,
+        "success": false
+      },
+      {
+        "events": 3,
+        "key": "L16-vision-s0-9000",
+        "results_sha256": "725bbb220f415484e24d408f73a5fdd7bf9234552b22d3ec85bcc87dfb6b60bf",
+        "status": "shared task success monitor",
+        "steps": 509,
+        "success": true
+      },
+      {
+        "events": 1,
+        "key": "L16-vision-s0-9001",
+        "results_sha256": "1d863b7360f40cd356fd601ec206395a0a92b8323137046d3f31e995a2248d3a",
+        "status": "shared task success monitor",
+        "steps": 142,
+        "success": true
+      },
+      {
+        "events": 3,
+        "key": "L16-vision-s0-9002",
+        "results_sha256": "6f935c8c29ec29d30adb971e17b2daf19e71141858d3bc78be74f0334c9f8f6b",
+        "status": "shared task success monitor",
+        "steps": 345,
+        "success": true
+      },
+      {
+        "events": 3,
+        "key": "L16-vision-s0-9003",
+        "results_sha256": "b74ae88b8e18e875eb0f184ad3d7a05c2edeb76011f6371962b1fb9575a0340b",
+        "status": "policy time limit",
+        "steps": 552,
+        "success": false
+      },
+      {
+        "events": 1,
+        "key": "L16-vision-s0-9004",
+        "results_sha256": "86b885c883f58fe7d8f006512520cb77c1f302eebacad99d3d5983595d8c8512",
+        "status": "policy time limit",
+        "steps": 552,
+        "success": false
+      },
+      {
+        "events": 4,
+        "key": "L16-parallel-s0-9000",
+        "results_sha256": "7fef30afc8153c13b3b7511a07f5dac1275f6219871f04652ae21d19f867d8b4",
+        "status": "policy time limit",
+        "steps": 552,
+        "success": false
+      },
+      {
+        "events": 1,
+        "key": "L16-parallel-s0-9001",
+        "results_sha256": "2ab40fcbb62bb59283153ff3ee972641949b992e908d0d491b6c546a7e0b8e48",
+        "status": "shared task success monitor",
+        "steps": 142,
+        "success": true
+      },
+      {
+        "events": 1,
+        "key": "L16-parallel-s0-9002",
+        "results_sha256": "85a21bdee80d202f689c40dd453e9bab0112e81bdfab56ace23b5d9f8e1c7d64",
+        "status": "policy time limit",
+        "steps": 552,
+        "success": false
+      },
+      {
+        "events": 1,
+        "key": "L16-parallel-s0-9003",
+        "results_sha256": "4a42e81a8311fe8c79dd717fa9238ce053178d455066fc55c530b9668f925444",
+        "status": "policy time limit",
+        "steps": 552,
+        "success": false
+      },
+      {
+        "events": 1,
+        "key": "L16-parallel-s0-9004",
+        "results_sha256": "eb49b3ce53d61151bf6703928cc44d0dc90ab0f6afcc56e406b7c2d9b568da03",
+        "status": "policy time limit",
+        "steps": 552,
+        "success": false
+      },
+      {
+        "events": 2,
+        "key": "L16-query-s0-9000",
+        "results_sha256": "ac53aaa0adb3668d2c585c63ca67925c63f2fd859610d1b6948459bcbcc00d50",
+        "status": "policy time limit",
+        "steps": 552,
+        "success": false
+      },
+      {
+        "events": 1,
+        "key": "L16-query-s0-9001",
+        "results_sha256": "aa82c1fd57fff324e3e651225961656b74f43d54cd8db375acb841935ecc1942",
+        "status": "shared task success monitor",
+        "steps": 138,
+        "success": true
+      },
+      {
+        "events": 1,
+        "key": "L16-query-s0-9002",
+        "results_sha256": "e4f02bbdde7ccf22cbc4ff6777e1f72db1f0287c5738142cc23613d934011821",
+        "status": "policy time limit",
+        "steps": 552,
+        "success": false
+      },
+      {
+        "events": 2,
+        "key": "L16-query-s0-9003",
+        "results_sha256": "0c31104f846cfc4b6b4743316e6f93cb934ec9caa7d0d7372279e2354e72a20c",
+        "status": "policy time limit",
+        "steps": 552,
+        "success": false
+      },
+      {
+        "events": 3,
+        "key": "L16-query-s0-9004",
+        "results_sha256": "8bb17af37146829fe0fed59c9184d58be25f45008507903aeb75c75e4fa4f493",
+        "status": "policy time limit",
+        "steps": 552,
+        "success": false
+      }
+    ],
+    "groups_num_den": {
+      "L16-parallel": {
+        "arm_mae_mrad_median": 4.6190806373427895,
+        "continuous": [
+          0,
+          5
+        ],
+        "correct_lift": [
+          2,
+          5
+        ],
+        "finger_mae_mm_median": 4.402311256104391,
+        "first_probe_target": [
+          1,
+          5
+        ],
+        "no_selection": 0,
+        "official": [
+          1,
+          5
+        ],
+        "opening_mae_mm_median": 8.794752961260118,
+        "placement": [
+          1,
+          2
+        ],
+        "probes": 8,
+        "reexploration": [
+          1,
+          2
+        ],
+        "rejection": [
+          2,
+          5
+        ],
+        "repeated": [
+          2,
+          3
+        ],
+        "scenes": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "selection_target": [
+          2,
+          5
+        ]
+      },
+      "L16-query": {
+        "arm_mae_mrad_median": 5.275741961487476,
+        "continuous": [
+          1,
+          5
+        ],
+        "correct_lift": [
+          3,
+          5
+        ],
+        "finger_mae_mm_median": 2.455991417639819,
+        "first_probe_target": [
+          1,
+          5
+        ],
+        "no_selection": 1,
+        "official": [
+          1,
+          5
+        ],
+        "opening_mae_mm_median": 4.904400229584692,
+        "placement": [
+          1,
+          3
+        ],
+        "probes": 9,
+        "reexploration": [
+          2,
+          3
+        ],
+        "rejection": [
+          3,
+          5
+        ],
+        "repeated": [
+          1,
+          4
+        ],
+        "scenes": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "selection_target": [
+          2,
+          4
+        ]
+      },
+      "L16-vision": {
+        "arm_mae_mrad_median": 4.1788483512340555,
+        "continuous": [
+          2,
+          5
+        ],
+        "correct_lift": [
+          3,
+          5
+        ],
+        "finger_mae_mm_median": 2.7844450933693277,
+        "first_probe_target": [
+          1,
+          5
+        ],
+        "no_selection": 0,
+        "official": [
+          3,
+          5
+        ],
+        "opening_mae_mm_median": 5.562593359591251,
+        "placement": [
+          3,
+          3
+        ],
+        "probes": 11,
+        "reexploration": [
+          3,
+          3
+        ],
+        "rejection": [
+          3,
+          5
+        ],
+        "repeated": [
+          2,
+          6
+        ],
+        "scenes": [
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "selection_target": [
+          3,
+          5
+        ]
+      },
+      "R4-parallel": {
+        "arm_mae_mrad_median": 4.39055543381222,
+        "continuous": [
+          1,
+          5
+        ],
+        "correct_lift": [
+          2,
+          5
+        ],
+        "finger_mae_mm_median": 7.2847192255918545,
+        "first_probe_target": [
+          2,
+          5
+        ],
+        "no_selection": 1,
+        "official": [
+          2,
+          5
+        ],
+        "opening_mae_mm_median": 14.568971984428227,
+        "placement": [
+          2,
+          2
+        ],
+        "probes": 5,
+        "reexploration": [
+          0,
+          0
+        ],
+        "rejection": [
+          0,
+          3
+        ],
+        "repeated": [
+          0,
+          0
+        ],
+        "scenes": [
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "selection_target": [
+          2,
+          4
+        ]
+      },
+      "R4-query": {
+        "arm_mae_mrad_median": 2.911805674830436,
+        "continuous": [
+          3,
+          5
+        ],
+        "correct_lift": [
+          4,
+          5
+        ],
+        "finger_mae_mm_median": 2.258233747121156,
+        "first_probe_target": [
+          4,
+          5
+        ],
+        "no_selection": 0,
+        "official": [
+          1,
+          5
+        ],
+        "opening_mae_mm_median": 4.515680823610192,
+        "placement": [
+          1,
+          4
+        ],
+        "probes": 5,
+        "reexploration": [
+          0,
+          0
+        ],
+        "rejection": [
+          0,
+          1
+        ],
+        "repeated": [
+          0,
+          0
+        ],
+        "scenes": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "selection_target": [
+          4,
+          5
+        ]
+      },
+      "R4-vision": {
+        "arm_mae_mrad_median": 3.919577568080544,
+        "continuous": [
+          2,
+          5
+        ],
+        "correct_lift": [
+          2,
+          5
+        ],
+        "finger_mae_mm_median": 3.9098940664886648,
+        "first_probe_target": [
+          1,
+          5
+        ],
+        "no_selection": 1,
+        "official": [
+          2,
+          5
+        ],
+        "opening_mae_mm_median": 7.819433029127828,
+        "placement": [
+          2,
+          2
+        ],
+        "probes": 10,
+        "reexploration": [
+          2,
+          6
+        ],
+        "rejection": [
+          6,
+          8
+        ],
+        "repeated": [
+          3,
+          5
+        ],
+        "scenes": [
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "selection_target": [
+          2,
+          4
+        ]
+      }
+    },
+    "independent_review": "Recomputed native verdicts from 30 original results.json files, hashes tied to archive index. Reconstructed event numerators, eligibility, lifts, placement, selection, counts and median tracking from immutable episode records. Checked paired outcomes and differences from raw verdicts. No video or trajectory files reopened.",
+    "matched_csv_files": 8,
+    "metrics_sha256": "94de7963e12e2d9edfa1be4f9a1db9a82d7420f9be254fb3d78f689196b41604",
+    "observations": {
+      "different_target_lift_and_bottom_state": [
+        [
+          "R4-query-s0-9004",
+          288,
+          312
+        ]
+      ],
+      "no_new_matched_pair": [
+        "R4-vision-s0-9001/event2",
+        "L16-vision-s0-9000/event3",
+        "L16-vision-s0-9002/event3"
+      ],
+      "no_selection": [
+        "R4-vision-s0-9003",
+        "R4-parallel-s0-9004",
+        "L16-query-s0-9004"
+      ],
+      "target_lift_after_different_selection": [
+        "L16-query-s0-9003"
+      ],
+      "target_lift_without_placement": [
+        "R4-query-s0-9000",
+        "R4-query-s0-9001",
+        "R4-query-s0-9004",
+        "L16-parallel-s0-9000",
+        "L16-query-s0-9000",
+        "L16-query-s0-9003"
+      ]
+    },
+    "official_valid": 30,
+    "planned": 30,
+    "protocol_sha256": "58b250a1ab4778c707122a945c651cce4033e5ba13c6e11aa0892889ef59cc7a",
+    "record_disagreements": [],
+    "recorded_reset_and_initial_joints_and_objects_match": true,
+    "rows_deltas": 6,
+    "rows_paired_by_scene": 25,
+    "rows_summary": 6,
+    "scene_order": [
+      9000,
+      9001,
+      9002,
+      9003,
+      9004
+    ],
+    "scores_verified": 30,
+    "tables_invocations": 1,
+    "tables_rc": 0,
+    "unique_grants": 30,
+    "unobserved_event_episodes": 0
+  },
+  "files": {
+    "episodes/L16-parallel-s0-9000.json": "8f48ca402390419583f5b0bdcb2c0a8c791821edbe0aed776fa25e2ad3978620",
+    "episodes/L16-parallel-s0-9001.json": "6c490dff779fb318666937e470bfa3b91ac27ba2ce34881b3d97a4fda2db2218",
+    "episodes/L16-parallel-s0-9002.json": "196b9ce162b180a9427eca9f180d6a9945cca0d5099981cc162f9b57b6d689c7",
+    "episodes/L16-parallel-s0-9003.json": "24833577dae2adbe9a13c962d7db4127d34abf006d0736662666cb52d07f0263",
+    "episodes/L16-parallel-s0-9004.json": "3c16acd40364690884d606ea697347914ede82fd332556388b07d5bc560bb1d7",
+    "episodes/L16-query-s0-9000.json": "b19d40cdbfceebce45612813d5084265e1fd8f67978f462976cb7da481785e2c",
+    "episodes/L16-query-s0-9001.json": "adff4c5390085af070cb840690f0aa261b508445938699714a4e2f4aacab17e7",
+    "episodes/L16-query-s0-9002.json": "8293d1328c8bdec878d59d7af063282ab6241c4ed4f262380e34590eaa5f0a5d",
+    "episodes/L16-query-s0-9003.json": "9110c289edda114ec0d02be0048b83abfdd5222c0e03bce7985c0dd0c712161a",
+    "episodes/L16-query-s0-9004.json": "9a82b2c33a8458e3d26b8bc2acf1be36e67e41f3ad170c683e27bc427d824434",
+    "episodes/L16-vision-s0-9000.json": "7b298bea1cf9656a0faa9437b2bca38137e416a626536ff73dc4fe19cfc835fa",
+    "episodes/L16-vision-s0-9001.json": "53e995473861958d4183a8307914f8a51d2ac0f86ded9e82dc47b8b0652f970b",
+    "episodes/L16-vision-s0-9002.json": "e48ec1547b1083344fbf7098294a56e903b51cd8aef2301f18d0315dee22fbe1",
+    "episodes/L16-vision-s0-9003.json": "2cc5e6a2ac338ed342c1967b8f3fab221b0fba8ca3c0ee89a24d488c519ba570",
+    "episodes/L16-vision-s0-9004.json": "04b287a82efd5569da553a9927f200e149fcb118a271e221ad16861c3e87e37c",
+    "episodes/R4-parallel-s0-9000.json": "c380bc3b6390697b2f06fb47b6c59326ffeb2c871e8ec6662f224a610c24dbd4",
+    "episodes/R4-parallel-s0-9001.json": "db136cf60d2344e74f57bf5f12821bebf83d86abea98adb0a46ae0b57e5e2666",
+    "episodes/R4-parallel-s0-9002.json": "1e682db66aa2ef6b2595207b5f0eebd826f79a959053001de88d05c25597e32e",
+    "episodes/R4-parallel-s0-9003.json": "c157df540d55a88372f2c4459fa854a63ae2dc8e1540d8eb43109a61631e879a",
+    "episodes/R4-parallel-s0-9004.json": "10b55741fca745f65d66eeacd42eab9bdd0cadbda28923f68ab10f8ed5aac419",
+    "episodes/R4-query-s0-9000.json": "9bd88f57f4db267e7c5cffb199d541630f64b66c13a4d8f79df4e306e550619a",
+    "episodes/R4-query-s0-9001.json": "df19861e745841ed346dfa527d4452c92108b770994f36495b1a506697cbd558",
+    "episodes/R4-query-s0-9002.json": "3220a21f3624e69992b4f827a95d9237d7a69f37e3e856ec260f105ab934ecfa",
+    "episodes/R4-query-s0-9003.json": "f634874e6367eb599209a7c326212d3f84f04b062aed1d8a7b64c0d5c42ef963",
+    "episodes/R4-query-s0-9004.json": "2a2566bb507fa56734e81830b7ec2d85d3cd1d25d4ce3d82427a43efb67f69c6",
+    "episodes/R4-vision-s0-9000.json": "c4b89d8ed4e286573cdb83f32fbacd7605e4c4a71b8541a9fdbd3fe9ca5e4030",
+    "episodes/R4-vision-s0-9001.json": "1096b81d233f5a579951db7d5c4bdabe4202c1a352d0a06d351d042f88cb2f0a",
+    "episodes/R4-vision-s0-9002.json": "7064265dcbff5aa5b2fd410214b2ce533f4bc8dbc1eda6f87ae106d20752ccb2",
+    "episodes/R4-vision-s0-9003.json": "103d8d0699117070f6e29ceb67cd76918b341db6e1e925657e4c1606eba613aa",
+    "episodes/R4-vision-s0-9004.json": "a7e1a29434a928946476631f7abc17e220058dd0690f008e2f589acc72d1dd08",
+    "tables/archive_index.csv": "642f450ea0c235f3b0da59af7c34d900faaa75cccd3682f20be88587840cec77",
+    "tables/checks.json": "bf61b02e23cd1ce28a339112500bf469f37a3523ea20691911354c1af5ac14d4",
+    "tables/deltas.csv": "e1d11f3544b00db6a7fc5427b6e19c0e66fcfe2675dec08a87c8121f956b283f",
+    "tables/object_lifts.csv": "3c36fe2f7d8cc2a5c217a848cbd1e9f56cd3070aa13b4ff5225dd18f7d25cb55",
+    "tables/paired_by_scene.csv": "ce4a41d567f9bee8b0703310dadc50eae4c020b045c11a168d061309115172be",
+    "tables/per_episode.csv": "80cb70494412325f86f5c7afc99f7a36892ca73b022d75fe924b7154f9bf4f48",
+    "tables/requests.csv": "103a796b2ba933b78c165899bbe788acc5ebb1f462e5c79d8b9e01b046329c56",
+    "tables/stage_events.csv": "4a5e51946339557f383d898f7b3f111b837b858a637ddcde1c418af56bd25243",
+    "tables/summary.csv": "a0085787294965066b2d00d0de942f2ba1e7e304355a8331098d4cc4260da052"
+  },
+  "gaps": [],
+  "git": "983ed13fc62f024df802443ff18f4d7a166fde40",
+  "project": "recog07_s3_r4_l16_freeze_20261227",
+  "role": "C",
+  "stage": "final",
+  "version": "1.0.0"
+}

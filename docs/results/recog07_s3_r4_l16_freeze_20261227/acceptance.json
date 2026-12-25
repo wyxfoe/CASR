@@ -1,0 +1,77 @@
+{
+  "files": {
+    "initial_differences.csv": "af092a3f250f76cd911f684574e1bc7989831adb7d76846e32456550033a7711",
+    "models.csv": "256cb9b62632b63c9df841eb857707d4e563dce6334697b060fcb1eaf14626cd",
+    "raw_reconciliation.json": "5887ed7eefd45bc16b9ef356fbe26f5c3debb83e95f424fadd18d62ea0d6e386",
+    "verified_scenes.csv": "321b0be60e73e16224200e821bcc4cf9eb1825527519d52a8eff5fb28a46db02",
+    "videos.csv": "3858890aa8938736a73750bd527d8223a8dabdef01d16befa7559bfb62f145c9"
+  },
+  "ledger_sha256": "0c87d5350c41369aac27cbfa3f8a1b9607dce59578848afa3579a0c8a58f08c2",
+  "models": {
+    "L16-parallel-s0": {
+      "continuous": 0,
+      "median_mae_mrad": 4.6190806373427895,
+      "pct": 20,
+      "planned": 5,
+      "success": 1,
+      "traces": 5,
+      "valid": 5
+    },
+    "L16-query-s0": {
+      "continuous": 1,
+      "median_mae_mrad": 5.275741961487476,
+      "pct": 20,
+      "planned": 5,
+      "success": 1,
+      "traces": 5,
+      "valid": 5
+    },
+    "L16-vision-s0": {
+      "continuous": 2,
+      "median_mae_mrad": 4.1788483512340555,
+      "pct": 60,
+      "planned": 5,
+      "success": 3,
+      "traces": 5,
+      "valid": 5
+    },
+    "R4-parallel-s0": {
+      "continuous": 1,
+      "median_mae_mrad": 4.39055543381222,
+      "pct": 40,
+      "planned": 5,
+      "success": 2,
+      "traces": 5,
+      "valid": 5
+    },
+    "R4-query-s0": {
+      "continuous": 3,
+      "median_mae_mrad": 2.911805674830436,
+      "pct": 20,
+      "planned": 5,
+      "success": 1,
+      "traces": 5,
+      "valid": 5
+    },
+    "R4-vision-s0": {
+      "continuous": 2,
+      "median_mae_mrad": 3.919577568080544,
+      "pct": 40,
+      "planned": 5,
+      "success": 2,
+      "traces": 5,
+      "valid": 5
+    }
+  },
+  "project": "recog07_s3_r4_l16_freeze_20261227",
+  "tables_sha256": "bf61b02e23cd1ce28a339112500bf469f37a3523ea20691911354c1af5ac14d4",
+  "totals": {
+    "frames_per_stream": 13276,
+    "raw_rgb_bytes": 22104858624,
+    "requests": 3316,
+    "steps": 13246,
+    "verified_videos": 35,
+    "video_bytes": 123884195,
+    "video_frames": 16041
+  }
+}

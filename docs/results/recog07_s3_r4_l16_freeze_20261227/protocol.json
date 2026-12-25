@@ -1,0 +1,173 @@
+{
+  "action_dim": 8,
+  "action_offset": 0,
+  "base": "163c80260877063f48ffc61901ee8823ab165c4a",
+  "budget": {
+    "consumption": [
+      "training entry",
+      "official reset entry"
+    ],
+    "first_archive_gate": true,
+    "models": 6,
+    "no_replacement": true,
+    "rollouts": 30
+  },
+  "checks": {
+    "bytes_exact": true,
+    "cross_batch_rel_l2": {
+      "touch": 0.005,
+      "visual": 0.05
+    },
+    "episode": 1201007,
+    "identical_path": "exact",
+    "source": "scripts/tacmind_worker.py native maximum differences. BF16 mixed batch checks supplement exact identical input and same-path verification.",
+    "ticks": [
+      0,
+      4,
+      52
+    ],
+    "validation_worker_max_abs": {
+      "arm_rad": 0.005,
+      "gripper": 0.05
+    }
+  },
+  "condition": "S3 q_t only",
+  "condition_dim": 9,
+  "fps": 20,
+  "frozen_at": "2026-12-25T23:55:05+08:00",
+  "inference": {
+    "blocks": 4,
+    "execution": 4,
+    "horizon": 16,
+    "midpoint": 10,
+    "noise": "train_tacmind.noise(0,task,episode,t)",
+    "normalization": "training windows only, std floor 1e-5",
+    "site": "block1",
+    "velocity_evals": 20
+  },
+  "interface_sha256": "7822869e63619bf9105502ba4156be71d305d6a71e85c6d66471f3e7101b8eae",
+  "max_steps": 552,
+  "metrics_sha256": "94de7963e12e2d9edfa1be4f9a1db9a82d7420f9be254fb3d78f689196b41604",
+  "modes": [
+    "vision",
+    "parallel",
+    "query"
+  ],
+  "payload": [
+    "train",
+    "val"
+  ],
+  "plan_sha256": {
+    "rollout_plan.csv": "ae36eec2fc8f8a616e242dbdb89055b424f510c1e9f9d20ef765d568d4afde17",
+    "train_plan.csv": "7268c0e322ceb0d89967ed6c11a8e2274a0fcf62a7ffd0b55b456423d6f662e6"
+  },
+  "project": "recog07_s3_r4_l16_freeze_20261227",
+  "prompt_sha256": "9a5e421223b25449902a60f6938f7bad7abb1f5681da5c14ba9d9d3a00f46009",
+  "raw_video_seeds": [
+    9000,
+    9001,
+    9002,
+    9003,
+    9004
+  ],
+  "sampling": "first frame left padding, all observations, current through t+15 physical commands",
+  "score": "native official TaskSuccessMonitor, 5 pairs, development only",
+  "seeds": [
+    9000,
+    9001,
+    9002,
+    9003,
+    9004
+  ],
+  "split_sha256": "384229da40904e6cd08b8b94a522a74c64c9c613fd8f99d36467085d8b7483ae",
+  "split_sizes": {
+    "test": 10,
+    "train": 80,
+    "val": 10
+  },
+  "tactile": {
+    "calibration": "80 training episodes",
+    "frozen": true,
+    "history": 32,
+    "no_vq": true,
+    "pads": [
+      "gsmini_left",
+      "gsmini_right"
+    ]
+  },
+  "target": "research/casr-tacmind-pilot",
+  "task": "recog/07",
+  "tokens": {
+    "projected": [
+      64,
+      512
+    ],
+    "touch": [
+      16,
+      512
+    ],
+    "visual": [
+      64,
+      1024
+    ]
+  },
+  "train_windows": 20933,
+  "training": {
+    "autocast": "bfloat16",
+    "batch": 128,
+    "clip_grad": 1,
+    "cosine_floor": 0.05,
+    "draws": 4,
+    "lr": 0.0002,
+    "optimizer": "AdamW",
+    "rng": [
+      1000,
+      2000,
+      3000
+    ],
+    "seed": 0,
+    "steps": 8000,
+    "validation": "native only",
+    "warmup": 250,
+    "weight_decay": 0.01
+  },
+  "val_windows": 2318,
+  "visual": {
+    "backbone": "V-JEPA 2 frozen BF16",
+    "cameras": [
+      "agentview",
+      "wristview"
+    ],
+    "pool": "FP16 spatial tokens. R4 identity. L16 2 groups of 4 contiguous slots FP32 mean, stored FP16.",
+    "space": [
+      4,
+      4
+    ]
+  },
+  "windows": {
+    "L16": [
+      -30,
+      -28,
+      -26,
+      -24,
+      -22,
+      -20,
+      -18,
+      -16,
+      -14,
+      -12,
+      -10,
+      -8,
+      -6,
+      -4,
+      -2,
+      0
+    ],
+    "R4": [
+      -6,
+      -4,
+      -2,
+      0
+    ]
+  }
+}
