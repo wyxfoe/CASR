@@ -1,0 +1,216 @@
+{
+  "base": "20d1dd34bde11e863c7bb6664a0c31a4c82de0c5",
+  "revision": "e48387cb2f969827d881b50abbe1922b5daf61aa",
+  "data": "e1aee7b0c95543b535e0146b2de3ee1bc6ddaabd",
+  "task": "grasp_classify",
+  "official": "d541e5568227ca3b66104d294f63c80acad7c52c",
+  "isaaclab": "3c6e67bb5c7ada942a6d1884ab69338f57596f77",
+  "original_inventory": "0ebdd8e378a762032dbb31e2fb32925c59ab40f6edf3126d6497ac9ea2a17b34",
+  "cache": "9673cbbbafabc269c9bbc09970ce4e2b022d7e5b54ee551c13653206f07c99fc",
+  "cache_revision": "771e0a5dd713a3331f0dfc052a1d1be7124c008e",
+  "train": {
+    "vision": {
+      "revision": "771e0a5dd713a3331f0dfc052a1d1be7124c008e",
+      "steps": 8000,
+      "order": "9bea9bed4bcd1526bf3c736377a5d40ebf546b751edf6ca5285201d0ec781acf",
+      "sha256": {
+        "eval_val.json": "88aa3270a96c11320a59743db84860ef52efaf2886044133a0f568833f331148",
+        "metrics_dim.json": "b4a1af5cf04dc2748d987606f0849a585be130d6be2dc615956fa2800e9d2ffb",
+        "manifest.json": "fe65dd7dc8ba64d363f7da6e26ef9b9464f26272b2e779d4be9ca27ac1d520b2",
+        "policy.pt": "5382814f248568ff069d16586eb78ca80edec5e0bbb2c8c999d1a89474961d0d",
+        "val.npz": "327df2f7c6b12a049fdd90a1e127a0a7a842822ab1067c723d9690eba00d7432",
+        "progress.jsonl": "2f517c3870e6b576d046997866c66e58e7a5be602d0020169ee1d8ee1a62e243"
+      },
+      "stdout": "646e92172edcaeda9b24862ef44d88ecf88a1ba070f82d9bb767692144063670",
+      "config": "7c745ccbe80564cecdf1c62d4a987247e0a3bf81c8536c750db82ba64f0c0805",
+      "job_exit": 0
+    },
+    "parallel": {
+      "revision": "771e0a5dd713a3331f0dfc052a1d1be7124c008e",
+      "steps": 8000,
+      "order": "9bea9bed4bcd1526bf3c736377a5d40ebf546b751edf6ca5285201d0ec781acf",
+      "sha256": {
+        "eval_val.json": "638dbc3698a6c1592ac09e8fc8e2560081e04fe466a272af93c6fb320d5eb40b",
+        "metrics_dim.json": "65e8ded717c536485ab84c2760ca356653086e10a87de4328b444cdcf17fb457",
+        "manifest.json": "bc6fabed54c83fcbe1cc99921552dbe163b68b43a9abf232612a93e05fbf62ae",
+        "policy.pt": "3c1921004648fcc567474b0240e692dd7ec6530e3dc2ae3fb51a6b0003d54a3d",
+        "val.npz": "9342dd14e2ad35d32c583d9583806831e5bf21bcb1205b8a825939fb1b301ddf",
+        "progress.jsonl": "ea31c5d25733bd0db9611abb4cfa98d1a9b7e6c87403a75057efd17e18c63f8d"
+      },
+      "stdout": "02123852fecb4044120b05e801d5746bb87e6f4bc74781ba02e144aec84d9095",
+      "config": "fe6ffad5cc1385d24a4ee386e3398a803ed5922898b4f06cfc78cd53d3048a27",
+      "job_exit": 0
+    },
+    "query": {
+      "revision": "771e0a5dd713a3331f0dfc052a1d1be7124c008e",
+      "steps": 8000,
+      "order": "9bea9bed4bcd1526bf3c736377a5d40ebf546b751edf6ca5285201d0ec781acf",
+      "sha256": {
+        "eval_val.json": "e28883438116673626c8c936e5825148a4cbd8be7e481034fa2a5b53a7d29f35",
+        "metrics_dim.json": "4580e9fd5da743a440d01819864a7c82d470f84b62be2b507d4b10f006188028",
+        "manifest.json": "46ea35d440d8555ef3aee48ad901f00b4a440fdde2edcec410f99e6151705709",
+        "policy.pt": "83689bb8500fb675cbe0524cdbc1713286a0826df55ae079eefa4a1a298d57f4",
+        "val.npz": "36b4d8f792a5bed15be4d8ff11776ae786548512080b0e608ff9631071cd46b2",
+        "progress.jsonl": "c76f2fde1feb193de45145adddefd7b44187ff6d6259d2cff27c5be4b24dae92"
+      },
+      "stdout": "ccd01f439c912b846b692385dc4c02821b75f3b2c3e4d8d4b645f3656945b1d6",
+      "config": "7d9205d1f9b68831be015671d7fcdc962a2942ae1f8bb50ad797368cd89c2765",
+      "job_exit": 0
+    },
+    "hybrid": {
+      "revision": "771e0a5dd713a3331f0dfc052a1d1be7124c008e",
+      "steps": 8000,
+      "order": "9bea9bed4bcd1526bf3c736377a5d40ebf546b751edf6ca5285201d0ec781acf",
+      "sha256": {
+        "eval_val.json": "ed21b68f0bc5bf2cce5ed40f7710e14a5da4a50cbf531fbd2c8acec592a098a1",
+        "metrics_dim.json": "c9c150d3cc1d94627addd2b6398217bc0175484da1435fb8a9128c5975086093",
+        "manifest.json": "76878f139215f456aac1b2cb5ecef7108c82cf7aa20f0ab0c50901ae4fe9aec0",
+        "policy.pt": "654bf88fc605d74a50f314265b5311e1e099094b6741684f0614e944e5922243",
+        "val.npz": "ac59126ee4750e0b82aff0ebfe89693943676ee70a100e40ea8c20b45416664a",
+        "progress.jsonl": "4d9b1a340f892611f979ff0bb5fdd59b6a1827e7234583057f2bbb718f30e6dd"
+      },
+      "stdout": "dcb57e6fcf2b932a818a6cf10e738da457222db6268317db88cd27687aea2366",
+      "config": "a031301616d57e6904dc2cd2f9f9b4ee106077319e57d337a98605834d3c181c",
+      "job_exit": 0
+    }
+  },
+  "rollouts": {
+    "control01": {
+      "archive": "62087739c0fadd1831e3a3a59a929157db39bf06798e5c6630ece8e28cc14ac8",
+      "packages": [
+        "deploy.6oIdk90D.tar",
+        "deploy.GQJN1reA.tar",
+        "deploy.K9FVEdzO.tar",
+        "deploy.MeVAAmTl.tar"
+      ],
+      "transfer": "525d2a18b38a631ebbf1c174f4dfcd840b0013451ddb826a056ab20e40fd23ce",
+      "log": "06479648c64c002bb082f0925ec57a6fa0aeef9f89b8333d55ed6f104675ed06",
+      "command": "b56ab2f1dd9fe880d4a5a17de66fc051adb3fb27361c88bf4c930d8a1686343d",
+      "simulation_exit": 0
+    },
+    "control02": {
+      "archive": "72790bfbd4ab3f379665c196f6c741a243f0ab92269ced0a2efc9ed39a9fa0b8",
+      "packages": [
+        "deploy.CLLVux6V.tar",
+        "deploy.HdD6Lajt.tar"
+      ],
+      "transfer": "d8950f95917557d11ca32799939de48724705811f14fac1217113403769ecee1",
+      "log": "512ca27ff13513df964de10f74ac8ca88c22652fff5baf050ae1e2aef9b847f0",
+      "command": "46543a084acecca5f582aa86efb219aedfc35ce30a9df193477251ea7f84337f",
+      "simulation_exit": 0,
+      "python_exit": 0,
+      "bridge_exit": 0,
+      "launcher_error": null,
+      "log_sha256": "512ca27ff13513df964de10f74ac8ca88c22652fff5baf050ae1e2aef9b847f0",
+      "transfer_receipt_sha256": "d8950f95917557d11ca32799939de48724705811f14fac1217113403769ecee1",
+      "worker_log_sha256": "8ab87ff3275ab1efd5bc637ac7a1dfbac212547c896796af5ffde9d9d080219d",
+      "complete": "abcfad567c5db7849f5c2b9b5699effbc8941fc38599ab6cc518cb7d672dfcd3",
+      "plan": "f785c1b6049daa469947eba510d14cdd4650a742787422a8b7ff998b155a70b2",
+      "episodes": 20,
+      "reused": {
+        "8800_vision": {
+          "source": "control01",
+          "result": "dfa485e7d4c9254cbed5571f770a2b3af52af83c0a077e93c256fef08223e313"
+        },
+        "8800_parallel": {
+          "source": "control01",
+          "result": "e4522299ad7934ab5355ae125c747b7d99419d949102f585c6e821cf31b19068"
+        },
+        "8800_query": {
+          "source": "control01",
+          "result": "8b2d56abb6bdf606f7e54a8c36ea4fb441ac61f3d404a9be081fcecddd78270c"
+        },
+        "8800_hybrid": {
+          "source": "control01",
+          "result": "0c7591157832a9a2521c4788c7d7bf456b963782c711d29a3a89b9a821af4929"
+        },
+        "8801_parallel": {
+          "source": "control01",
+          "result": "309c25e808b78132fcb54b78e4335cf8966955267fb4fcbca57544a50ad01888"
+        },
+        "8801_query": {
+          "source": "control01",
+          "result": "2ab96713cf6672197b86f8ae8c3d946ffcc9d46d1914445d14772f93307d7760"
+        }
+      }
+    },
+    "rgb01": {
+      "archive": "72790bfbd4ab3f379665c196f6c741a243f0ab92269ced0a2efc9ed39a9fa0b8",
+      "packages": [
+        "deploy.CLLVux6V.tar",
+        "deploy.HdD6Lajt.tar"
+      ],
+      "transfer": "e6a09f5738589a9a63fcc73659ca6f5e7ed3b490cde3255f7168411d5aed37e5",
+      "log": "38ecd0601da5a4f932e166fa83b265466cdf515a378048b5e641979aaef75ef1",
+      "command": "bb1fd507cb945a10385a6451695edc22c75b34f1ff7609aa89a360db77f33b76",
+      "simulation_exit": 0,
+      "python_exit": 0,
+      "bridge_exit": 1,
+      "launcher_error": "Historical wrapper rejected CR-prefixed RESULT log lines after successful Python exit.",
+      "log_sha256": "38ecd0601da5a4f932e166fa83b265466cdf515a378048b5e641979aaef75ef1",
+      "transfer_receipt_sha256": "e6a09f5738589a9a63fcc73659ca6f5e7ed3b490cde3255f7168411d5aed37e5",
+      "worker_log_sha256": "f37a13a3223446958cc06e0c77944a4f53cd2d4a95e481b6fa6379751e9e0671",
+      "complete": "bf228234e34d4e2a0d04b7a98cc18dfe063234512705b5209665a82230603d63",
+      "plan": "67f8eb02ce9ca543af93180bb34dfd50f65f428cf1f39a140c8a2321de42dc51",
+      "episodes": 10,
+      "reused": {}
+    },
+    "replay02": {
+      "archive": "62087739c0fadd1831e3a3a59a929157db39bf06798e5c6630ece8e28cc14ac8",
+      "packages": [
+        "deploy.6oIdk90D.tar",
+        "deploy.GQJN1reA.tar",
+        "deploy.K9FVEdzO.tar",
+        "deploy.MeVAAmTl.tar"
+      ],
+      "transfer": "4e790fc1c6d113846ade86035e572e188278d98c847485b23d040e50831e9808",
+      "log": "c4b1d874d2657beb4e0f8713a9e1bebdbfdd6ef8fd2dd118bc687066139e1492",
+      "command": "3238d00cc99a5878166a77af553e01447d72d405e1adbd15505e615d2c142dc2",
+      "simulation_exit": 0
+    },
+    "fm_native01": {
+      "archive": "8b87c6660eb0341d927bbc5b0a8755ad86151a4b37cdbd43e6692be0622288f2",
+      "packages": [
+        "deploy.3xPQMBdE.tar",
+        "deploy.gGniePLR.tar"
+      ],
+      "transfer": "b26ad4b2825632fd4bbb024a546ce271a3e283e268fd779761807249726abe37",
+      "log": "eaad52781ee06bd8d14e5299ce774aa1a96297f5baa26a23026740c8c400886f",
+      "command": "49a326ea7d34cafcbea7fa13dcaf5edcedc50f9f928e213aee637d77aadf5541",
+      "simulation_exit": 0,
+      "revision": "e48387cb2f969827d881b50abbe1922b5daf61aa",
+      "complete": "6407786c2d58926f569b453090ed9bd0fa114c29a33d0b4aa0e8d4d222e6b257",
+      "bridge": "b1d86889517631d05fa82aebffc1138e565659891625ce5f2f4f53107bf12bb5",
+      "inputs": "5937017326307ed164a9074f05683c769eb0d9643d26843dcacfe40b28b43b94",
+      "episodes": 5
+    },
+    "fm_single01": {
+      "archive": "8b87c6660eb0341d927bbc5b0a8755ad86151a4b37cdbd43e6692be0622288f2",
+      "packages": [
+        "deploy.3xPQMBdE.tar",
+        "deploy.gGniePLR.tar"
+      ],
+      "transfer": "2118385ee81e14478aaeb29c1cd1fdd9cf80d96d057f534c983c8a9c7cefc919",
+      "log": "d0f698e1b3f5b82568cf2728fc4b306eaf4cd03622d5cbf04facd3231544d249",
+      "command": "eb1b63c8f38652793ae34b853fa55971c86e265316b1a6244996b0cf5f497c29",
+      "simulation_exit": 0,
+      "revision": "e48387cb2f969827d881b50abbe1922b5daf61aa",
+      "complete": "8cabbf3d663ccd203ef3e580717288dbbab76ba618858681389fa7687ecb9993",
+      "bridge": "6a35b327d9006eefbff072df7840ca7515e30e43c133b890a9e776f72008dc91",
+      "inputs": "a0cdf07bd662723ea0fa2c4a792204026b22f44d9b47612c7c5c886ad5574575",
+      "episodes": 5
+    }
+  },
+  "inputs": "ae271ce54966520da7d49b99c8c3196c113f921d13e5d2ad673b55d3cbea422d",
+  "argv": [
+    "scripts/fm_evidence_manifest.py",
+    "--root",
+    "runs/fm_boundary_20261225",
+    "--out",
+    "runs/fm_boundary_20261225/evidence",
+    "--names",
+    "fm_native01",
+    "fm_single01"
+  ],
+  "script": "9259c236179a8386352ed7464509265434ebf54f29ea723cf5b7799938f786fa"
+}

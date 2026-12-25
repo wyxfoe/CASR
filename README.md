@@ -1,5 +1,13 @@
 # CASR — Contact-conditioned Action-guided Spatiotemporal Retrieval
 
+## 2026-12-25 · FM 第九条指令诊断
+
+[中文结论](docs/results/fm_boundary/README.md) · [逐轴和噪声证据](docs/results/fm_boundary/TRACE.md) · [复算入口](docs/results/fm_boundary/REPRODUCE.md)
+
+UniVTAC Vision 原权重、同五个开发场景，原版无损采集 0/5，首指差分单变量诊断 4/5。
+第二次规划同刻改写中位数从 532.24 降至 5.29 mrad，8801 后续复发。诊断不并入主实验，
+不改变默认模型或其他平台的部署。新增证据在 `runs/fm_boundary_20261225/`。
+
 ## 2026-12-25 · 三基准开发闭环
 
 [结果与录像索引](docs/results/casr_development/README.md) ·

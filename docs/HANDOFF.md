@@ -1,8 +1,14 @@
 # CASR 研究交接
 
-## 当前专项 · 2026-12-25 · FM 重规划
+## 已完成 · 2026-12-25 · FM 重规划
 
-接手先看 [闭环前锁定的选择标准](results/fm_boundary/PREREGISTRATION.md) 和 `runs/fm_boundary_20261225/`。已完成历史轨迹、训练统计、固定权重 JPEG 复算。新增仿真仅限 UniVTAC Vision seed 0 的 8800–8804，禁止重复已完成回合、正式评估和真机。
+[第九条指令报告](results/fm_boundary/README.md) · [复核命令](results/fm_boundary/REPRODUCE.md) · [预案](results/fm_boundary/PREREGISTRATION.md)
+
+- 已复算七任务历史记录。UniVTAC Vision seed 0、8800–8804，`fm_native01` 0/5，
+  `fm_single01` 4/5。早期改写受三个首指差分的放大影响。8801 后续复发，其他平台没有同样的早期证据。
+- 本地 `runs/fm_boundary_20261225/` 保存训练统计、原始无损输入、噪声、逐轴结果、两组校验和 198 页对齐图。
+  仿真原件在 `runs/univtac_20261223/output/{fm_native01,fm_single01}`。两机任务均已结束。
+- 只保留显式诊断入口，原行为不变。停止在这批开发结果，不重复运行、不自动推广或选新模型，不计入下列 226 次开发主表。
 
 ## 最新交接 · 2026-12-25
 

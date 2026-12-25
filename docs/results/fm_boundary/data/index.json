@@ -1,0 +1,42 @@
+{
+  "root": "runs/fm_boundary_20261225",
+  "script": "c3fe8bd3cdcd6e383931360c413c7a50ccd6be585b3056e7eea641158990daa5",
+  "receipts": {
+    "review/manifest.json": "04064fb75e27f9da99f89fae5a8bb190552ff700957ff31ea2c7a8a855a59133",
+    "aligned/pages.csv": "6e3f4130729e070d33bb93366cfa3f88b7682a56d20d32b3ae06d99d4ccb5750",
+    "aligned/first_three_plans.pdf": "bb53604073b2fcfd52f6a159df3a22ebac901698c547c4ae539e9c830155da3c",
+    "evidence/evidence.csv": "ae271ce54966520da7d49b99c8c3196c113f921d13e5d2ad673b55d3cbea422d",
+    "evidence/evidence.json": "7ace0b6e1cd9cee96f81803b5dc19aee81afc356bad6bd1dde4b2d04e3a2f6c6",
+    "projection/manifest.json": "9a16be94216c5710aa51071eb9d14a8d6e113643f33058b2da7bb009d48f779a"
+  },
+  "files": {
+    "comparison.png": "73cd2e5da8f4368e191f8ca08073a3edcab5a157907279fba839bbb9d39df1fb",
+    "conditioning.csv": "f19c1aff8b938a0abcc5569b93ac58a596b6471fc045ce2ad90dff14068c7fb9",
+    "cross.csv": "585eeefdf65592d450b1a8d963df9055a08f9009cd6fe0f89cfe8c469b3dcdb9",
+    "decision.md": "599f0accfb938753d07611faa768dc236115d7da10d3b4e8890dbb432aa2834b",
+    "delayed.csv": "08d14a6d1368c4e739b75c8b6775538db3e0a6e74ac89b332daec7b5bad7ed1c",
+    "evidence.json": "7ace0b6e1cd9cee96f81803b5dc19aee81afc356bad6bd1dde4b2d04e3a2f6c6",
+    "exact_draws.csv": "641abe07266ec8f7c0dd9080c37dfd1bb5eebaef052ddb89b015ff17c8a565fe",
+    "exact_integration.csv": "00236faf2ad7005132df9ace69deaa490aeb6d806c3af19e29576025c56e50c7",
+    "exact_noise.csv": "a881bb764c00cd978387c8f93c68ddd9cfe398addb602be7e5b72b78f2c311ad",
+    "exact_replays.csv": "25aeab4f1ec824ca0b9e67580ec959a22b42a835d395a682747b538fbd1f270f",
+    "finger_sources.csv": "1330ed9d533f0e56532756b2c924e0325b44d0cdcf4c5f236362c3a59781bf50",
+    "fm_channels.csv": "8f9f89d81c76806ada6caca004880bafd9ba5c396c106ae5eeabeb4f22015152",
+    "fm_native01.csv": "a5ba319903e9a25416c69b95d34bd361719fa5be94031f65ee7d5c52d714529e",
+    "fm_native01_reset.csv": "e2423287d1b69db690230235efaf08d4bd556065aa899f9cb1d99354a820e813",
+    "fm_single01.csv": "7dd61f19c04db08a974756593667c9b1e18f351c4d433e71bf9753099b5d43a0",
+    "fm_single01_reset.csv": "ea585636a3339736b865026b5f103c332eb3f47560ebaf6dcd86ab22591992e9",
+    "gaps.csv": "9dda7d0e11b84fb2ae9be162c8683a6f08807c9c5a5869ae87eb1b490dee19c6",
+    "jpeg_draws.csv": "e5c3a8e5480adf5ed6a7f7fe9de555cbed1cb1284be85c744c2570ccad3af722",
+    "jpeg_integration.csv": "ea10f983ab0dea17f03866211c3854403744c86642d43b4800db83d5bd2a68a2",
+    "jpeg_noise.csv": "c31b94f5e40c24f09f715da9b36f0d0191b0caa12596fc9d7932b9d3eed4432c",
+    "jpeg_replays.csv": "5a16260d3cc1de05f18fab2813a67e52b3a91a6def31da03ca1e9040e4ebb3ea",
+    "normalization.csv": "32360513596d4694a7796a0ad537ea341e62c423a9d19dbba82fb708c406ffea",
+    "per_episode.csv": "866cfc15279279160dd366c484d13edc2a71c844dc6b9bdae0c0426c5286a010",
+    "recurrence.csv": "d980bf687f4768c5eea1dab39234acfe5427e4f64fb413b6955295585a1c47db",
+    "reference_checks.csv": "ff9990f2679fcc6507962c028eeb6def0517e35c70bf21fb17867a2497e5d0bf",
+    "reproduction.csv": "71f812e9c513241b659312441c9a305531199f98229685836a7e0abdf300ec04",
+    "signed_early.csv": "1ca47c206f2fdcebbfc7b48582bf1194d7f7cfdd494d17cf1ed5273b747fa650",
+    "vision_pairs.csv": "aed3a57546e11c22b903c3b7b2168b7618e508e39cc826206d8dbfdf908c058c"
+  }
+}

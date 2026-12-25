@@ -104,3 +104,39 @@ def test_observer_does_not_request_a_second_frame_or_send_privileged_state():
     for bad in (dict(key=[1,8800,0]),dict(key=[0,8806,0]),dict(key=[0,8800,8]),dict(item=1)):
         with pytest.raises(ValueError):
             accept({**packet,**bad},None,{})
+
+
+def test_strict_continuity_independent_from_score_and_recurrence():
+    from verify_fm_campaign import qualify
+    good=dict(second_rewrite_mrad=20,second_cmd_jump_mrad=25,second_block_mae_mrad=1,
+              later_rewrite_gt50=0,boundary_jump_max_mrad=50,within_jump_max_mrad=50,
+              peak_post_step_mae_mrad=5,all_mae_mrad=1.1,success=0)
+    assert qualify(good)["strict_all"]==1
+    late={**good,"success":1,"later_rewrite_gt50":1}
+    assert qualify(late)["strict_second"]==1 and qualify(late)["strict_all"]==0
+    assert not qualify({**good,"second_cmd_jump_mrad":25.1})["strict_second"]
+
+
+def test_finger_sources_residual_and_reset_identity():
+    from summarize_fm_boundary import finger_parts
+    rows=[dict(group="archive",policy="vision",scene=8800,t=i,
+               finger_pre_um=6700+2*i,finger_target_um=6705+i,z15=0,z23=0,z31=0) for i in range(9)]
+    results=list(finger_parts(rows))
+    d1,d4,d8=results[-3:]
+    assert d8["actual_motion_um"]==16
+    assert d8["initial_request_minus_reset_um"]==5
+    assert d8["subsequent_command_delta_um"]==7
+    assert d8["residual_change_um"]==4
+    assert d1["residual_change_um"]==1 and d4["residual_change_um"]==4
+    assert d4["initial_request_minus_reset_um"]==0
+
+
+def test_embedding_signed_decomposition_no_norm_addition():
+    from fm_condition_projection import decompose
+    w=np.eye(32)
+    z=np.zeros(32)
+    x=z.copy()
+    x[[1,15]]=[3,4]
+    value=decompose(w,z,x,z)
+    assert value["finger_lag_delta_norm"]==4 and value["remaining_delta_norm"]==3
+    assert value["delta_norm"]==5
