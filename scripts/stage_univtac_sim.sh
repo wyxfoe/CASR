@@ -10,7 +10,7 @@ op="$8"; name="$9"
 [[ "$ssock" =~ ^/[a-zA-Z0-9/_%.~-]+$ && "$hsock" =~ ^/[a-zA-Z0-9/_%.~-]+$ ]]
 case "$op" in
     check|status|stage|import|fetch) ;;
-    smoke|replay|control|rgb) [[ "${10:-}" == --accept-nvidia-eula ]] ;;
+    smoke|replay|control|rgb|fm_native|fm_physical_zero) [[ "${10:-}" == --accept-nvidia-eula ]] ;;
     *) exit 2 ;;
 esac
 cd "$(dirname "$0")/.."
@@ -75,7 +75,7 @@ hash="$(sha256sum "$archive" | cut -d' ' -f1)"
 echo "Deployment archive $hash revision $(git rev-parse HEAD)"
 for peer in sim model; do
     if [[ "$peer" == sim && "$op" == check ]]; then continue; fi
-    if [[ "$peer" == model && "$op" != check && "$op" != control && "$op" != rgb ]]; then continue; fi
+    if [[ "$peer" == model && "$op" != check && "$op" != control && "$op" != rgb && "$op" != fm_* ]]; then continue; fi
     if [[ "$peer" == sim ]]; then
         socket="$ssock"; remote="$sim"; dir="$dst"
     else
@@ -100,7 +100,7 @@ done
 model="cd $hbase && bash unidev01/sources/$hash/scripts/univtac_peer.sh model $op $name $hash"
 client="cd $sbase && bash uni51/sources/$hash/scripts/univtac_peer.sh sim $op $name $hash"
 if [[ "$op" != import && "$op" != check ]]; then client+=" --accept-nvidia-eula"; fi
-if [[ "$op" == control || "$op" == rgb ]]; then
+if [[ "$op" == control || "$op" == rgb || "$op" == fm_* ]]; then
     exec python3 scripts/casr_stdio.py "${conn[@]}" -S "$hsock" "$host" "exec 3<&0 4>&1 1>&2; $model" \
         --peer "${conn[@]}" -S "$ssock" "$sim" "exec 3<&0 4>&1 1>&2; $client"
 elif [[ "$op" == check ]]; then

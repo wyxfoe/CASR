@@ -18,6 +18,10 @@ if [[ "$side" == model ]]; then
     args=()
     [[ "$op" != check ]] || args=(--check)
     echo "H200 model $gpu, archive $hash"
+    if [[ "$op" == fm_native || "$op" == fm_physical_zero ]]; then
+        exec python -u "$src/scripts/fm_boundary_worker.py" --root "$base/unidev01" \
+            --out "$base/unidev01/fm_boundary_20261225/$name" --variant "${op#fm_}" --archive "$hash"
+    fi
     if [[ "$op" == rgb ]]; then
         export TORCH_HOME="$base/cache/torch" PYTHONPATH="$src:$base/pi01/lerobot-src"
         exec "$base/pi01/env/bin/python" -u "$src/scripts/native_rgb_worker.py" \
@@ -75,6 +79,9 @@ replay)
     run=(scripts/replay.py grasp_classify clean51 --seeds 13 83 "${common[@]}" --config-overrides
          "collect_settings.save_root_dir=$unit/replay" "replay_settings.save_root_dir=$out")
     ;;
+fm_native|fm_physical_zero)
+    run=("$src/scripts/eval_fm_boundary.py" --out "$out" --variant "${op#fm_}" "${common[@]}")
+    ;;
 control|rgb)
     run=("$src/scripts/eval_univtac.py" --out "$out" "${common[@]}")
     [[ "$op" != rgb ]] || run+=(--rgb)
@@ -91,7 +98,7 @@ tail -n 15 "$out/sim.log" | cut -c1-300
 case "$op" in
     smoke) grep 'PASS backend=taxim' "$out/sim.log" ;;
     replay) grep -E 'Final Result: [012]/2' "$out/sim.log"|tail -1 ;;
-    control|rgb)
+    control|rgb|fm_native|fm_physical_zero)
         test -s "$out/complete.json"
         # The progress display writes carriage returns immediately before RESULT.
         # Strip those at the log reader only. Never change the simulator output.
