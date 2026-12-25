@@ -99,7 +99,7 @@ def scene_input(folder, job, sc, item, z):
         require(row == item["receipts"][p.name] and row["weights"] == h and
                 sha(p) == row["sha256"], "receipt, checkpoint or input mismatch")
         with np.load(p, allow_pickle=False) as a:
-            np.testing.assert_array_equal(a["key"], [0, sc, t])
+            np.testing.assert_array_equal(a["key"], [MODES.index(job["mode"]), sc, t])
             require(a["job"].tobytes().hex() == digest(job), "wrong input key")
             np.testing.assert_array_equal(a["physical"], z["predicted"][t//8])
             np.testing.assert_array_equal(a["prefix"], a["physical"][:8])
