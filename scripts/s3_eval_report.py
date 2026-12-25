@@ -11,15 +11,30 @@ import tempfile
 
 import numpy as np
 
-from campaign_shared import SCENES
+from campaign_shared import SCENES, digest
 from casr_movie import verify as decode
 from fm_boundary_audit import save_json, table
 from fm_vision_probe import read
-from s3_campaign_contract import MODES, OLD_RUN, read_job, vision_job
-from s3_eval_metrics import episode, group, latency, pairs
+from s3_campaign_contract import LABELS, MODES, OLD_RUN, PAD, read_job, vision_job
+from s3_eval_metrics import chronology, episode, group, latency, pairs
 from s3_eval_verify import audit
 from tacmind_rollout import checksum, require
 from verify_fm_campaign import read_npz
+
+
+def check_plan(run):
+    lock = read(run / "orchestrator/protocol_lock.json")
+    require(lock == {name: checksum(run / name) for name in ("protocol.json", "plan.json")}, "changed protocol")
+    protocol, plan = read(run / "protocol.json"), read(run / "plan.json")
+    require(protocol["plan_digest"] == digest(plan) and protocol["run_id"] == run.name == plan["run_id"]
+            and protocol["reference_job"] == plan["reference"]["job"] == vision_job()
+            and plan["reference"]["read_only"] is True and protocol["scenes"] == list(SCENES)
+            and protocol["classes"] == {str(k): v for k, v in LABELS.items()} and protocol["targets"] == PAD
+            and protocol["gates_mrad"] == dict(second_max=[20, 25, 1], full_mean=1.1,
+                                                 max_rewrite=50, max_jump=50, max_step_mae=5)
+            and [(r["mode"], r["scene"]) for r in plan["new_episodes"]] ==
+            [(m, s) for m in MODES if m != "vision" for s in SCENES], "not the sealed S3 comparison")
+    return lock
 
 
 def paths(evidence, run, mode, verified_root):
@@ -83,6 +98,24 @@ def videos(checked, spec, sources, episodes):
     return rows
 
 
+def video_index(path, rows):
+    lines = ["# S3 单策略录像", "",
+             "每段包含头部、腕部和双指图像，以 60 fps 播放。首帧为预抓持后的状态 0。"
+             "首次完整到垫与官方成功分列。帧数含初态，提前结束后不补帧。"
+             "历史 Vision 沿用原始单路录像。视频与来源的完整哈希见同目录 videos.csv。",
+             "", "|策略|场景|首达垫位与状态|成功|终态|解码帧数|录像|",
+             "|---|---:|---|---|---:|---:|---|"]
+    for r in rows:
+        pad = {"orange": "橙", "green": "绿", "none": "均未达"}[r["first_pad"]]
+        hit = pad if r["first_pad_state"] is None else f'{pad} {r["first_pad_state"]}'
+        mode = r["mode"].title() + ("（历史）" if r["historical"] else "")
+        ok = "是" if r["success"] else "否"
+        lines.append(f'|{mode}|{r["scene"]}|{hit}|{ok}|{r["terminal_state"]}|{r["frames"]}|'
+                     f'[MP4](<{r["path"]}>)|')
+    with path.open("x", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+
+
 def collect(evidence, run, modes, verified_root):
     records, raw, hashes = defaultdict(list), {}, {}
     original = evidence / "runs/univtac_20261223"
@@ -98,8 +131,13 @@ def collect(evidence, run, modes, verified_root):
             press = read_npz(folder / "controller.npz")["press_mm"]
             requests = [p for p in tables["requests"] if p["scene"] == scene]
             result, curve = episode(r, z, press, requests)
-            result.update(config_sha256=spec["config_sha256"], source_sha=spec["source_sha"],
-                          inputs_sha256=checksum(base / "inputs/inputs.json"), video_name=folder.name)
+            receipt = base / "inputs" / f'{spec["job_id"]}_{scene}_{mode}.json'
+            result.update(config_sha256=spec["config_sha256"], git_sha=spec["source_sha"],
+                          source_sha=spec["source_sha"], video_name=receipt.stem+".mp4",
+                          train_git_sha=read(candidate / "manifest.json")["git"], cond_dim=spec["cond_dim"],
+                          seed=spec["train_seed"], step=spec["steps"], input_sha256=checksum(receipt),
+                          inputs_sha256=checksum(base / "inputs/inputs.json"))
+            records["events"].extend(chronology(result, curve))
             raw[mode, scene] = z
             records["projection"].extend(curve)
             scores.append(result)
@@ -134,6 +172,7 @@ def collect(evidence, run, modes, verified_root):
 
 def report(evidence, run, out, verified_root=None, vision_only=False):
     require(not out.exists(), "report destination already exists")
+    lock = check_plan(run)
     modes = ("vision",) if vision_only else MODES
     tables, hashes = collect(evidence.resolve(), run.resolve(), modes,
                              verified_root.resolve() if verified_root else None)
@@ -144,6 +183,7 @@ def report(evidence, run, out, verified_root=None, vision_only=False):
         dest.mkdir()
         for name, rows in tables.items():
             table(dest / (name + ".csv"), rows)
+        video_index(dest / "video_index.md", tables["videos"])
         plot(tables["episodes"], tables["projection"], dest / "projection.png", modes)
         requests = tables["requests"]
         require(len(tables["episodes"]) == 5*len(modes) and len(tables["validation"]) == 3*len(modes)
@@ -154,7 +194,7 @@ def report(evidence, run, out, verified_root=None, vision_only=False):
         files = {p.name: checksum(p) for p in sorted(dest.iterdir())}
         scripts = {p.name: checksum(p) for p in sorted(Path(__file__).parent.glob("s3_eval_*.py"))}
         save_json(dest / "checks.json", dict(run_id=run.name, historical_batch=OLD_RUN, modes=modes,
-                  complete_comparison=modes == MODES, rows={k: len(v) for k, v in tables.items()},
+                  complete_comparison=modes == MODES, protocol_lock=lock, rows={k: len(v) for k, v in tables.items()},
                   network_calls=sum(p["calls"] for p in requests), states=len(tables["projection"]),
                   commands=sum(r["steps"] for r in tables["episodes"]), sources=hashes, files=files, scripts=scripts,
                   git=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=Path(__file__).parent, text=True).strip(),

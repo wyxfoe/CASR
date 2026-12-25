@@ -74,6 +74,10 @@ def latency(requests):
         require(len(values) and np.isfinite(values).all() and (values > 0).all(), "invalid latency")
         row[name + "_p50_ms"], row[name + "_p95_ms"] = np.percentile(values, [50, 95])
         row[name + "_over_window"] = int(np.sum(values > 1000*8/60))
+        slowest = int(np.argmax(values))
+        row[name + "_max_ms"] = values[slowest]
+        row[name + "_max_scene"] = requests[slowest]["scene"]
+        row[name + "_max_t"] = requests[slowest]["t"]
     return row
 
 
@@ -168,6 +172,26 @@ def episode(r, z, press, requests):
     return row, curve
 
 
+def chronology(r, curve):
+    """Join command events to post states, preserving the two distinct indices."""
+    labels = {}
+    def mark(state, name):
+        if state is not None:
+            labels.setdefault(state, []).append(name)
+    for s in (0, 8, 9, 16):
+        if s < len(curve):
+            mark(s, "state_" + str(s))
+    for name in ("first_increment_reversal", "first_origin_crossing", "first_opposite_after8",
+                 "first_goal_xy", "first_other_xy", "first_pad_state", "first_other", "first_goal",
+                 "first_loss_bilateral", "first_both_zero"):
+        mark(r[name], name)
+    for name in ("first_alarm_t", "max_rewrite_t", "max_jump_t", "max_step_mae_t"):
+        if r[name] is not None:
+            mark(r[name]+1, "post_" + name)
+    mark(r["steps"], "terminal")
+    return [dict(events=" ".join(labels[s]), **curve[s]) for s in sorted(labels)]
+
+
 def group(rows):
     """One row per scheduled class member, including non-hits. No denominator shortcuts."""
     mode = rows[0]["mode"]
@@ -181,7 +205,9 @@ def group(rows):
         require(len(targets) == n, "wrong label denominator")
         counts = {k: sum(r["first_pad"] == k for r in targets) for k in ("orange", "green", "none")}
         ok = sum(r["success"] for r in targets)
-        by_class.append(dict(mode=mode, choice=label, goal=PAD[label], n=n, **counts,
+        gates = {key: sum(r[key] for r in targets) if all(r[key] is not None for r in targets) else None
+                 for key in ("strict_second", "strict_all", "joint", "wrong_then_success")}
+        by_class.append(dict(mode=mode, choice=label, goal=PAD[label], n=n, **counts, **gates,
                              first_correct=counts[PAD[label]], first_rate=counts[PAD[label]]/n,
                              success=ok, success_rate=ok/n))
     summary = dict(mode=mode, n=len(rows), historical=int(mode == "vision"),

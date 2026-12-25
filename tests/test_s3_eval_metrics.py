@@ -8,7 +8,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from campaign_shared import SCENES
 from s3_campaign_contract import LABELS, PAD
-from s3_eval_metrics import contact, direction, episode, first_pad, group, latency, pairs, tracking
+from s3_eval_metrics import chronology, contact, direction, episode, first_pad, group, latency, pairs, tracking
 from uni_eval_metrics import geometry, motion
 
 
@@ -55,6 +55,10 @@ def test_wrong_first_and_official_success_with_independent_xy_and_post_state():
     assert curve[9]["command_t"] == 8 and curve[9]["rewrite_mrad"] == 0
     assert curve[8]["rewrite_mrad"] is None and curve[-1]["command_t"] == 16
     assert observed["bilateral_until_hit"] == 1
+    events = {x["state"]: x for x in chronology(observed, curve)}
+    assert "post_max_rewrite_t" in events[9]["events"] and events[9]["command_t"] == 8
+    assert "first_pad_state" in events[8]["events"] and "first_goal" in events[17]["events"]
+    assert observed["rtt_max_t"] == 16 and observed["rtt_max_scene"] == 8801
     assert observed["rtt_over_window"] == 3 and observed["compute_over_window"] == 0
     with pytest.raises(ValueError):
         episode(r, z, None, requests[::-1])
@@ -121,3 +125,26 @@ def test_replanning_thresholds_and_worst_indices():
     assert b["strict_second"] == 1 and b["joint"] == 0 and b["first_alarm_t"] == 16
     with pytest.raises(ValueError):
         latency([dict(compute_ms=0., worker_ms=10.)])
+
+
+def test_outlying_rtt_remains_in_denominator():
+    requests = [dict(scene=8801, t=t, worker_ms=177., compute_ms=94.) for t in (0, 8, 16)]
+    requests[0]["worker_ms"] = 29776.
+    r = latency(requests)
+    assert r["rtt_max_t"] == 0 and r["rtt_max_ms"] == 29776.
+    assert r["rtt_p50_ms"] == 177. and r["rtt_p95_ms"] > 26000
+    assert r["requests"] == r["rtt_over_window"] == 3 and r["compute_over_window"] == 0
+
+
+def test_video_index_separates_first_hit_from_success_and_keeps_non_hits(tmp_path):
+    from s3_eval_report import video_index
+    path = tmp_path / "video_index.md"
+    entry = dict(mode="vision", historical=True, first_pad="green", first_pad_state=8, scene=8801,
+                 success=1, terminal_state=17, frames=18, path="/a b/c.mp4")
+    missing = dict(entry, mode="query", historical=False, first_pad="none", first_pad_state=None, success=0)
+    video_index(path, [entry, missing])
+    md = path.read_text()
+    assert "Vision（历史）|8801|绿 8|是|17|18|[MP4](</a b/c.mp4>)" in md
+    assert "Query|8801|均未达|否|17|18|" in md
+    with pytest.raises(FileExistsError):
+        video_index(path, [entry])
