@@ -22,6 +22,19 @@
 
 首条验证轨迹 83 的 t=0、8、16 已逐一核验左填充、头部和腕部图像、双指顺序、状态、下一帧标签、流噪声和选列后的输入。首指目标还原到米后最大标签误差 0.000466 µm。两份新权重的 65 窗归一化输入和 4 组噪声与训练导出逐值一致。独立 CPU 回放使用原缓存编码特征、对应终步权重、起点 0，10 个中点区间实测每窗 20 次网络调用，执行前缀为索引 0–7。三种权重共 9 窗均通过原容差 `rtol=.01, atol=.005`，比较反标准化的七关节及首指比例。按 S0、S2、S3 顺序，整块最大绝对偏差为手臂 0.116、0.177、0.110 mrad，首指 0.209、0.224、0.240 µm。[逐窗结果](data/validation_replay.csv)与模型机在线原图编码检查分开记录。
 
+## 模型机在线验证
+
+主控在两项评估前分别用原图、原触觉和同一验证场景 83 的 t=0、8、16 核对终步导出。[6 份逐窗记录](data/online_validation.csv)各有 20 次网络调用。S2 的七关节最大偏差 0.283 mrad、首指最大偏差 0.256 µm，S3 为 0.169 mrad、0.359 µm。均通过原入口的数值容差。两组的 query 与 direct 输出改变量均为 0，符合 Vision 路径。
+
+本轮评估部署修订为 `8fe2f8d8359d016cd6be61db0428f32fd19ba21c`，归档 SHA-256 为 `9664c1bf4a8469f296e8fba851475d5f6cb26ecb953f637f7e7d562f6f59fc5f`。主控使用 A 的校验脚本，S2 回执的校验修订为 `8523471583062d60f652e2663894f5526eb9ebb8`，S3 为 `0985a23fe77e0bbaa9781fc3110131a3002175cf`。实际运行版本、校验版本与分析提交分别记录。每个任务均为 attempt 01，模型服务和仿真器的退出码均为 0。
+
+| 配置 | 模型 PID | 仿真 PID | 指令数 | 请求数 | 网络调用 | 逐回合 elapsed_s 之和 |
+|---|---:|---:|---:|---:|---:|---:|
+| S2 | 3756357 | 3700566 | 865 | 110 | 2,200 | 298.59 s |
+| S3 | 3757157 | 3711555 | 964 | 122 | 2,440 | 253.55 s |
+
+B 在本地逐包核验权重、配置、场景、t 和文件哈希，按实测关节重建 9 帧历史、物理量和原始 32 维条件，复核选列、训练统计量、标准化输入、预测物理目标及八步前缀。232 个请求全部通过，输入改写数为零。重算官方成功事件、两种恢复起点、绿垫位姿、相对末端漂移、时延及逐回合指标，逐条比对 A 的回执。每回合保留一个预抓持后初态，S2、S3 分别有 870、969 个状态。所有重规划边界的 `sent−new` 为 0，逐条控制器接收、仿真缓存和采用目标与预测前缀一致。双指均取第八维目标。
+
 ## 回执及复核
 
 B 接口提交 `827ecdbde13f19e803fd369f50c5860733199a30`，两次实际训练集成修订 `eeff3582de02394719c878aa3460431dfb739905`。主控在两张 H200 上各启动一次，均为 attempt 01。退出码均为 0，逐个比对 stdout 与每 500 步进度、7 份产物哈希、配置和严格权重加载、四组验证预测以及两份 JSON 指标。独立复核通过后各申请 8800–8804 五条开发回合。
@@ -52,7 +65,8 @@ for s in s2 s3; do
         --revision eeff3582de02394719c878aa3460431dfb739905 > "$work/$s.json"
 done
 "$py" scripts/uni_state_validation.py --root "$b/unidev01" --batch "$b" --out "$work/validation"
-"$py" -m pytest -q -p no:cacheprovider tests/test_uni_state_*.py tests/test_campaign_shared.py
+"$py" -m pytest -q -p no:cacheprovider tests/test_uni_state_*.py tests/test_campaign_shared.py tests/test_fm_boundary.py
+"$py" scripts/check_forward.py
 ```
 
 `b/unidev01` 通过只读使用的符号链接组合原 `univtac_20261223/data` 与 `univtac_20261223/unidev01/{cache,policy,logs}`。训练机器的 `unidev01` 已直接包含这四项目录。严格加载要求保留打包时的 `campaign_shared.py`、`uni_state_load.py`、`uni_state_train.py` 和原依赖指纹。

@@ -154,16 +154,94 @@ def timeline(root, out, groups):
         plt.close(fig)
 
 
+def rough(root, conditions, out):
+    """Only recorded rough-prism episodes, with independent state and command axes."""
+    receipt = read(conditions / "manifest.json")
+    compare = read(root / "manifest.json")
+    evidence = conditions / "rough_boundaries.csv"
+    require(sha(evidence) == receipt["files"][evidence.name] and all(
+            receipt["sources"][schema]["checkpoint"] ==
+            compare["sources"]["b_"+schema.lower()]["checkpoint"] for schema in ("S2", "S3")),
+            "different condition audit or checkpoint")
+    inputs = list(read_csv(evidence))
+    positions = list(read_csv(root / "positions.csv"))
+    episodes = list(read_csv(root / "episodes.csv"))
+    styles = [("S2", PLAN, "o", "-"), ("S3", JUMP, "s", "--")]
+    with plt.rc_context({"font.family": "sans-serif", "font.sans-serif": ["DejaVu Sans"]}):
+        fig, axes = plt.subplots(4, 3, figsize=(12.2, 8.6),
+                                 gridspec_kw=dict(height_ratios=(1.45, 1, 1, 1)))
+        fig.subplots_adjust(left=.086, right=.985, bottom=.072, top=.892, wspace=.195, hspace=.38)
+        handles = [Line2D([], [], color=c, lw=1.7, marker=m, markersize=4, ls=ls, label=label)
+                   for label, c, m, ls in styles]
+        handles.extend([Line2D([], [], color=c, marker=m, markeredgecolor=c, markersize=7,
+                               linestyle="", label=l) for c, m, l in
+                        ((REF, "v", "First green-pad pose"), (TRACK, "X", "First alarm"),
+                         (TARGET, "*", "Orange-pad success"))])
+        fig.legend(handles=handles, ncol=5, loc="upper center", frameon=True, framealpha=1,
+                   edgecolor="#AAAAAA", fontsize=10, handlelength=2.1, columnspacing=1.7)
+        for col, scene in enumerate((8800, 8801, 8803)):
+            travel, margin, rewrite, mae = axes[:, col]
+            travel.set_title(f"Rough prism   /   {scene}", fontweight="bold", pad=9, fontsize=12)
+            for ax in axes[:, col]:
+                panel(ax)
+            travel.set_xlim(-3, 303)
+            travel.set_xticks(range(0, 301, 60))
+            travel.set_ylim(-130, 260)
+            travel.set_yticks([-100, 0, 100, 200])
+            travel.axhline(0, color=OTHER, lw=1, ls=":")
+            travel.set_xlabel("State index", fontsize=9.5, labelpad=1)
+            for ax, line, limits in ((margin, 0, (-1.65, 3.7)), (rewrite, 50, (-6, 140)), (mae, 5, (-2, 48))):
+                ax.set_xlim(-1, 65)
+                ax.set_xticks(range(0, 65, 8))
+                ax.set_ylim(*limits)
+                ax.axhline(line, color=OTHER, lw=1.35, ls=":")
+            margin.set_yticks(range(-1, 4))
+            mae.set_xlabel("Command index", fontsize=10)
+            for schema, color, marker, style in styles:
+                def match(r):
+                    return r["schema"] == schema and r["scene"] == scene
+                episode, = filter(match, episodes)
+                pos, seq = list(filter(match, positions)), list(filter(match, inputs))
+                require([r["t"] for r in seq] == list(range(0, 65, 8)) and
+                        [r["state"] for r in pos] == list(range(episode["steps"]+1)),
+                        "incomplete rough-prism record")
+                travel.plot([r["state"] for r in pos], [r["projected_mm"] for r in pos],
+                            color=color, lw=1.65, ls=style)
+                wrong = episode["other_pose_first"]
+                if wrong is not None:
+                    travel.scatter(wrong, pos[wrong]["projected_mm"], marker="v", s=52, color=REF,
+                                   edgecolor="white", linewidth=.6, zorder=4)
+                if episode["success"]:
+                    travel.scatter(pos[-1]["state"], pos[-1]["projected_mm"], marker="*", s=150,
+                                   color=TARGET, edgecolor="white", linewidth=.6, zorder=4)
+                for ax, key in ((margin, "margin_z"), (rewrite, "rewrite_mrad"), (mae, "tracking_mae_mrad")):
+                    points = [(r["t"], r[key]) for r in seq if r[key] is not None]
+                    ax.plot(*zip(*points), color=color, lw=1.6, ls=style, marker=marker, markersize=4)
+                    alarms = [(t, y) for t, y in points if t == episode["first_alarm_t"]]
+                    if alarms:
+                        ax.scatter(*alarms[0], s=80, color=TRACK, marker="X", zorder=5,
+                                   edgecolor="white", linewidth=.6)
+        for ax, label in zip(axes[:, 0], ("Toward orange (mm)", "Max excess (z)", "Rewrite (mrad)",
+                                         "Post-step MAE (mrad)")):
+            ax.set_ylabel(label, fontsize=10)
+        fig.savefig(out / "rough.png", dpi=300, facecolor="white")
+        plt.close(fig)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tables", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--conditions", type=Path)
     args = parser.parse_args()
     groups = check_tables(args.tables)
     args.out.mkdir(parents=True, exist_ok=False)
     counts(args.tables, args.out, groups)
     timeline(args.tables, args.out, groups)
+    if args.conditions:
+        rough(args.tables, args.conditions, args.out)
     write(args.out / "figures.json", dict(tables_sha256=sha(args.tables / "manifest.json"),
+          conditions_sha256=sha(args.conditions / "manifest.json") if args.conditions else None,
           script_sha256=sha(__file__), groups=groups, dpi=300,
           files={p.name: sha(p) for p in sorted(args.out.glob("*.png"))}))
 
