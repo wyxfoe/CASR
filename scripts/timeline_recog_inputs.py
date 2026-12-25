@@ -9,7 +9,6 @@ from io import BytesIO
 import json
 import os
 from pathlib import Path
-import re
 import sys
 import tempfile
 import zipfile

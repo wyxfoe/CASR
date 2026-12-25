@@ -2,8 +2,6 @@
 from __future__ import annotations
 
 import argparse
-from collections import Counter
-from io import BytesIO
 import os
 from pathlib import Path
 import subprocess

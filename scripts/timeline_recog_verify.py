@@ -21,7 +21,7 @@ import scipy
 from timeline_recog_inputs import (BASE, BENCH, CAMERAS, CAPS, METHOD_SHA, PADS, PROTOCOL_SHA,
                                     check, check_hash, episode_lock, json_at, plan, read_csv,
                                     require_cpu, sha, write_csv, write_json)
-from timeline_recog_pixels import CUES, POSITION
+from timeline_recog_pixels import CUES
 from tacloop.datasets.tacmind import _h264_rows
 
 

@@ -2,14 +2,12 @@
 from __future__ import annotations
 
 import argparse
-from collections import Counter
 from contextlib import ExitStack
 import csv
 import json
 import os
 from pathlib import Path
 import subprocess
-import sys
 
 import numpy as np
 
@@ -17,7 +15,7 @@ from timeline_recog_blind import verified_numeric
 from timeline_recog_clock import nominal_rows, tick
 from timeline_recog_events import SIDES, at, first, min_known, spans
 from timeline_recog_inputs import (
-    BASE, CAMERAS, CAPS, METHOD_SHA, PROTOCOL_SHA, atomic, check, json_at,
+    BASE, CAMERAS, CAPS, METHOD_SHA, PROTOCOL_SHA, atomic, check,
     read_csv, require_cpu, sha, write_csv, write_json,
 )
 from timeline_recog_pixels import CUES, POSITION, binocular, classify_frame, load_clip

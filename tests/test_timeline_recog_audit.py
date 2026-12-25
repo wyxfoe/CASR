@@ -218,3 +218,22 @@ def test_surface_details_never_name_a_surface():
     gray[9] = 30
     assert rib_support(gray, mask, bounds, 1)[:2] == (1, "parallel_ridge_detail_only")
     assert rib_support(gray, mask, bounds, -1)[0] == -1
+
+
+def test_interval_roundtrip_preserves_one_unknown_camera(tmp_path):
+    from timeline_recog_inputs import write_csv
+    from timeline_recog_seal import verify_intervals
+    prefix = dict(event_id="sample", cue="position_s0")
+    streams = (("agentview", 0), ("wristview", -1), ("either", -1))
+    for joint in (0, -1):
+        folder = tmp_path/str(joint)
+        table = [dict(**prefix, start=2, stop=4, first_frame=2, last_frame=3,
+                      view=k, visible=v if k != "either" else joint) for k, v in streams]
+        write_csv(folder/"intervals.csv", table)
+        write_csv(folder/"visibility.csv", [dict(**prefix, frame=i, view=k, visible=v)
+                                           for i in (2, 3) for k, v in streams[:2]])
+        if joint == 0:
+            with pytest.raises(ValueError, match="invalid joint"):
+                verify_intervals(folder)
+        else:
+            assert verify_intervals(folder) == 6
