@@ -1,5 +1,14 @@
 # CASR — Contact-conditioned Action-guided Spatiotemporal Retrieval
 
+## 2026-12-25 · UniVTAC 四策略恢复与六任务失败定位
+
+[综合研究报告](docs/results/uni_20261225_083247/README.md) · [8801 与完整录像索引](docs/results/uni_20261225_083247/video_index.md) · [只读复算](docs/results/uni_20261225_083247/REPRODUCE.md)
+
+首指差分按原规则处理后，四种 FM 的第二次规划均达标（20/20）。官方完整成功为 Vision 4/5、Parallel 4/5、Query 3/5、Hybrid 3/5。仅用当前本体的 Vision 全程连续 5/5，却始终去绿色目标，成功 2/5。
+这批单种子结果支持区分动作连续性与分类能力，未显示稳定的检索优势。
+
+新增两次训练、25 次开发闭环。另只读复核 OpenViTac 与 TacMind 既有 196 条常规记录。原始证据在 `runs/uni_20261225_083247/`。未改变旧模型默认行为，未并入历史主表。
+
 ## 2026-12-25 · FM 第九条指令诊断
 
 [中文结论](docs/results/fm_boundary/README.md) · [逐轴和噪声证据](docs/results/fm_boundary/TRACE.md) · [复算入口](docs/results/fm_boundary/REPRODUCE.md)

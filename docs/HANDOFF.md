@@ -1,5 +1,15 @@
 # CASR 研究交接
 
+## 已收口 · 2026-12-25 · 三项并行研究
+
+[四个研究判断](results/uni_20261225_083247/README.md) · [实际版本和复算](results/uni_20261225_083247/REPRODUCE.md) · [录像索引](results/uni_20261225_083247/video_index.md) · [结果清单](results/uni_20261225_083247/data/ledger.csv)
+
+- 基线 `d3a135a`。批次 `runs/uni_20261225_083247/` 中 `a/`、`b/`、`c/` 分别保存独立证据。`orchestrator/` 保留实际运行清单、双端退出码及复核日志，`artifacts/UniVTAC_gallery/index.html` 可离线浏览。两项训练及 25 次新增开发闭环均完成，无待续任务。勿再次调度。
+- [A](results/uni_20261225_083247/a/README.md) 沿用 Vision 的 `fm_single01`，其余模型沿用原权重。S1 有 14/20 完整成功、13/20 全程连续。8801 仅 Parallel、Hybrid 同时满足。Query 在高度达标前已回退。
+- [B](results/uni_20261225_083247/b/README.md) 使用 seed 0、同 515 个训练窗口、每项 8,000 步。S2 成功 3/5、全程 2/5，S3 成功 2/5、全程 5/5。S3 的 3 次失败都先到错误的绿色目标。S1 保留为本任务开发参照。没有替换默认本体输入。
+- [C](results/uni_20261225_083247/c/README.md) 对 196 次常规回合分阶段，50 次早期插入缺完整轨迹。240 条官方预设与补录、重试不进入常规分母。未发现足以把六项任务归为同一差分故障的证据。
+- **停在研究审查。** 唯一建议是下一轮固定 S3，在同五个编号比较 Parallel、Query 和已有 Vision 的选向、全程连续性与官方成功。本轮未执行。不得自动启动新训练、正式评估或真机。
+
 ## 已完成 · 2026-12-25 · FM 重规划
 
 [第九条指令报告](results/fm_boundary/README.md) · [复核命令](results/fm_boundary/REPRODUCE.md) · [预案](results/fm_boundary/PREREGISTRATION.md)
