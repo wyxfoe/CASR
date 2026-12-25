@@ -220,3 +220,36 @@ def test_failed_receipt_may_have_valid_success(tmp_path):
     report["episodes"][0]["goal_status"]["success"] = False
     with pytest.raises(ValueError):
         official(info, report)
+
+
+def add_model(run, key, grant=1):
+    rec = row(key, grant)
+    path = run / rec["receipt"]
+    write(path, dict(**identity(key, grant), sha256={"policy.pt": rec["policy_sha256"]}))
+    rec["receipt_sha256"] = filehash(path)
+    return rec
+
+
+@pytest.mark.parametrize("missing", [False, True])
+def test_single_score_only_after_acceptance(tmp_path, missing):
+    from recog07_freeze_report import publish_score, saved_score
+
+    key = Key("R4", "query", 9000)
+    data = accepted()
+    data["rollout"] = [build_archive(tmp_path, key, missing_images=missing)]
+    data["train"] = [add_model(tmp_path, key.model)]
+    ix = validate_index(data)
+    with pytest.raises(ValueError, match="not accepted"):
+        publish_score(tmp_path, Key("R4", "query", 9001), ix, "a"*64)
+    result = publish_score(tmp_path, key, ix, "a"*64)
+    assert result["verified"] is (not missing)
+    saved = saved_score(tmp_path, key, ix)
+    assert saved["episode"]["pixels_verified"] is (not missing)
+    assert saved["episode"]["official_valid"] and saved["episode"]["success"] is False
+    assert saved["episode"]["selection"] == "none" and saved["episode"]["continuous"]
+    assert saved["diagnostics"]["fk_um"] < 10
+    with pytest.raises(ValueError, match="published"):
+        publish_score(tmp_path, key, ix, "a"*64)
+    ix[key]["grant_id"] = "f"*32
+    with pytest.raises(ValueError, match="stale"):
+        saved_score(tmp_path, key, ix)
