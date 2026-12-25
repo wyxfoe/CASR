@@ -18,7 +18,7 @@ from timeline_recog_blind import verified_numeric
 from timeline_recog_clock import nominal_rows, tick
 from timeline_recog_events import first, min_known
 from timeline_recog_inputs import (
-    BASE, CAMERAS, CAPS, METHOD_SHA, PROTOCOL_SHA, check, check_hash, json_at,
+    BASE, CAMERAS, CAPS, METHOD_SHA, PROTOCOL_SHA, check, check_hash, episode_lock, json_at,
     read_csv, require_cpu, sha, write_csv, write_json,
 )
 
@@ -50,9 +50,34 @@ def frame_number(s, start, stop):
     return i if start <= i < stop else None
 
 
+def link_trajectory(root, run, info, prior):
+    """The historical CSV hashes its derivative NPZ, trace.json hashes the raw NPZ."""
+    check(info["split"] == "dev" and prior["group"] == "nominal" and
+          prior["task"] == "recog/07" and info["policy"] == prior["policy"] and
+          info["scene"] == int(prior["scene"]), "nominal keys")
+    source = root/info["source"]
+    path = (root/"runs/isaac_visual_diagnosis/recog_07"/f'seed_{info["scene"]}'/
+            info["policy"]/"trajectory.npz")
+    check(path.resolve() == path and source.resolve() == source, "trajectory link")
+    with episode_lock(run):
+        meta = json_at(path.with_name("metrics.json"))
+        check(meta["trajectory_sha256"] == prior["trajectory_sha256"] and
+              root/meta["source"] == source.parent and meta["trace_sha256"] == info["trace_sha256"],
+              "derived trajectory provenance")
+        check_hash(path, prior["trajectory_sha256"])
+        check_hash(source, info["sha256"])
+        check_hash(source.with_name("trace.json"), meta["trace_sha256"])
+        with np.load(path, allow_pickle=False) as derived, np.load(source, allow_pickle=False) as raw:
+            for name in raw.files:
+                np.testing.assert_array_equal(raw[name], derived[name])
+            count = len(raw.files)
+    return dict(episode=info["episode"], source=info["source"], source_sha256=info["sha256"],
+                trace_sha256=info["trace_sha256"], historical_trajectory=str(path.relative_to(root)),
+                historical_sha256=prior["trajectory_sha256"], identical_raw_arrays=count)
+
+
 def validate_dev(info, events, fk, prior):
     """Check identities before and after switches as well as all native goal times."""
-    check(prior["trajectory_sha256"] == info["sha256"], "historical trajectory SHA")
     r = events[0]
     identity = CAPS[fk["by_slot"][int(r["raw_approach_slot"][1:])]]
     check(identity == prior["raw_approach_cap"], "first approach identity")
@@ -176,18 +201,22 @@ def main():
     records = {r["event_id"]: r for r in read_csv(out/"events.csv")}
     paths = {r["event_id"]: r for r in read_csv(out/"sensor_paths.csv")}
     prior = {(r["policy"], int(r["scene"])): r for r in nominal_rows(root)}
-    actions = []
+    actions, linkage = [], []
     for info, z, fk, events, series, _ in verified_numeric(root, run, out):
         if info["split"] == "dev":
-            validate_dev(info, events, fk, prior.pop((info["policy"], info["scene"])))
+            ref = prior.pop((info["policy"], info["scene"]))
+            linkage.append(link_trajectory(root, run, info, ref))
+            validate_dev(info, events, fk, ref)
         actions.extend(local_actions(info, z, fk, events, series, records, paths))
     check(not prior and len(actions) == len(paths) == len(records) == checks["events"] and
           set(paths) == set(records) == {r["event_id"] for r in actions}, "scope")
     detail = list(train_detail(records, read_csv(out/"checks/cue_bounds.csv")))
     check(sum(r["n"] for r in detail) == 4*sum(r["split"] == "train" for r in actions), "train detail")
+    write_csv(out/"checks/nominal_sources.csv", linkage)
     write_csv(out/"checks/probe_actions.csv", actions)
     write_csv(out/"checks/surface_train.csv", detail)
-    items = ["checks/"+x for x in ("checks.json", "cue_bounds.csv", "probe_actions.csv", "surface_train.csv")]
+    items = ["checks/"+x for x in ("checks.json", "cue_bounds.csv", "probe_actions.csv",
+                                           "surface_train.csv", "nominal_sources.csv")]
     ready = dict(role="A", stage="audit", base=BASE, method_sha256=METHOD_SHA, protocol_sha256=PROTOCOL_SHA,
                  git=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
                  files={p: sha(out/p) for p in items},
