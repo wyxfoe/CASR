@@ -163,3 +163,58 @@ def test_atomic_refuses_duplicate_or_incomplete_and_wrong_hash(tmp_path):
 def test_nominal_gate_before_open(tmp_path):
     with pytest.raises(ValueError):
         load_dev(tmp_path, tmp_path, dict(split="dev", policy="act", scene=9000, n_frames=1))
+
+
+def test_expert_scope_denies_unlisted_before_loading(tmp_path, monkeypatch):
+    import timeline_recog_inputs as inputs
+    monkeypatch.setattr(inputs, "protocol", lambda *_: {"allowed_recog": {"train": [], "val": []}})
+    for split in ("test", "train", "val"):
+        with pytest.raises(ValueError, match="sealed or invalid"):
+            inputs.load_expert(tmp_path, tmp_path, dict(split=split, episode="recog/07/fake"))
+
+
+def test_no_future_event_can_confirm_an_earlier_lift():
+    from timeline_recog_audit import bounded_first, frame_number
+    mask = np.array([1, 1, 0, 1, 1, 1, 1], bool)
+    assert bounded_first(mask, 0, 5) is None
+    assert bounded_first(mask, 0, 6) == 3
+    assert bounded_first(mask, 4, 7) == 4
+    assert frame_number(.25, 4, 5) is None
+    assert frame_number(.25, 5, 6) == 5
+    assert frame_number("", 0, 6) is None
+
+
+def test_tilt_cannot_certify_box_clearance_from_root_alone():
+    from timeline_recog_audit import lift_masks
+    objects = np.zeros((4, 7))
+    objects[:, 3] = 1
+    objects[1:, 2] = .020
+    objects[2, 3:7] = [np.sqrt(.5), 0, np.sqrt(.5), 0]
+    root, box = lift_masks(objects, objects[:, :3]*1000, np.array([0, 1, 1, 0], bool))
+    assert root.tolist() == [False, True, True, False]
+    assert box.tolist() == [False, True, False, False]
+
+
+def test_image_association_uses_same_pad_and_never_forces_an_identity():
+    from timeline_recog_audit import image_identity
+    z = dict(gel=np.zeros((24, 5, 2, 3, 3)))
+    series = dict(valid=True, runs=[[(17, 21)], []])
+    z["gel"][17, :, 1, 0] = 1
+    assert image_identity(z, series)[1] == ()
+    z["gel"][18, :, 0, 1] = 1
+    assert image_identity(z, series) == (17, (CAPS[1],), "same_pad_load")
+    z["gel"][16, :, 0, 2] = 1
+    assert image_identity(z, series) == (17, CAPS[1:], "ambiguous_or_no_load")
+    assert image_identity(z, None)[0] is None
+
+
+def test_surface_details_never_name_a_surface():
+    from timeline_recog_pixels import rib_support
+    gray = np.zeros((256, 256), np.uint8)
+    gray[6] = 30
+    mask = np.full_like(gray, 255)
+    bounds = (1, 1, 12, 12, 144, 7, 7)
+    assert rib_support(gray, mask, bounds, 1)[0] == -1
+    gray[9] = 30
+    assert rib_support(gray, mask, bounds, 1)[:2] == (1, "parallel_ridge_detail_only")
+    assert rib_support(gray, mask, bounds, -1)[0] == -1
