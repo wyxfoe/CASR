@@ -150,10 +150,20 @@ def validate_requests(records, info, z):
                 and all(hexadecimal(r["input_sha256"][k]) for k in ("rgb", "touch")),
                 "prediction or state digest")
         require(r["noise_sha256"] == noise_hash(info["scene_seed"], t), "unpaired FM noise")
-        require(math_is_positive(r["latency_ms"]) and isinstance(r["tactile_stats"], dict)
-                and r["tactile_stats"], "request latency or tactile log")
+        require(math_is_positive(r["latency_ms"]), "invalid request latency")
+        check_latents(r["tactile_stats"])
         out[t] = r
     return out
+
+
+def check_latents(stats):
+    """Two [64,8] continuous pre-position latent summaries, left then right."""
+    require(isinstance(stats, list) and len(stats) == 2, "expected both pads")
+    for s in stats:
+        require(isinstance(s, dict) and type(s["mean"]) in (float, int) and np.isfinite(s["mean"])
+                and type(s["nonzero"]) is int and 0 < s["nonzero"] <= 512
+                and math_is_positive(s["variance"]) and math_is_positive(s["max_abs"])
+                and hexadecimal(s["sha256"]), "invalid latent summary")
 
 
 def math_is_positive(x):

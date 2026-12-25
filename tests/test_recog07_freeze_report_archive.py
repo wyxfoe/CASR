@@ -119,7 +119,9 @@ def build_archive(run, key, *, t=5, success=False, missing_images=False, grant=2
             req.append(dict(**key.fields(), policy_sha256=info["policy_sha256"], t=i, time_s=i/20,
                             rgb_indices=ri, touch_indices=ti, prediction_sha256=bytehash(
                                 z["predicted_chunks"][i//4]), noise_sha256=noise_hash(key.scene, i),
-                            tactile_stats={"finite": True}, executed=min(4, t-i), latency_ms=20.,
+                            tactile_stats=[dict(mean=0., variance=.1, max_abs=1., nonzero=512,
+                                                sha256=d*64) for d in ("a", "b")],
+                            executed=min(4, t-i), latency_ms=20.,
                             input_sha256=dict(state=bytehash(z["joints"][i]),
                                               rgb=bytehash(np.stack([rgb[k] for k in ri])),
                                               touch=bytehash(np.stack([touch[k] for k in ti])))))
@@ -253,3 +255,14 @@ def test_single_score_only_after_acceptance(tmp_path, missing):
     ix[key]["grant_id"] = "f"*32
     with pytest.raises(ValueError, match="stale"):
         saved_score(tmp_path, key, ix)
+
+
+def test_dual_pre_position_content():
+    from recog07_freeze_report_trace import check_latents
+
+    item = dict(mean=0., variance=.01, max_abs=.5, nonzero=86, sha256="a"*64)
+    check_latents([item, item])
+    for bad in ([], [item], [item, dict(item, nonzero=0)], [dict(item, variance=0.), item],
+                [item, dict(item, mean=float("nan"))]):
+        with pytest.raises(ValueError):
+            check_latents(bad)
