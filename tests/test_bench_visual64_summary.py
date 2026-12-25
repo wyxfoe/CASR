@@ -105,3 +105,30 @@ def test_peak_is_a_batch_statistic(tmp_path):
     s.dump(tmp_path/"incorrect",memory)
     with pytest.raises(ValueError,match="allocator"):
         s.memory_row(tmp_path/"incorrect",meta)
+
+
+def test_telemetry_rejects_unoccupied_or_foreign_samples():
+    from bench_visual64_telemetry import check_activity
+    idle = dict(compute=[],graphics=[])
+    own = dict(compute=[17],graphics=[])
+    assert check_activity([idle,own],17) == 2
+    for bad in (idle,dict(compute=[17,18],graphics=[]),dict(compute=[17],graphics=[18])):
+        with pytest.raises(ValueError,match="foreign"):
+            check_activity([own,bad],17,active=True)
+    with pytest.raises(ValueError,match="gap"):
+        check_activity([],17)
+
+
+def test_redaction_blocks_private_fields(tmp_path):
+    from bench_visual64_telemetry import check_redaction
+    d = tmp_path/"receipts/lease01"
+    d.mkdir(parents=True)
+    s.dump(d/"lease.json",dict(device=dict(host="demo.private.example", gpu="fake-device-id")))
+    public = tmp_path/"public"
+    public.mkdir()
+    s.dump(public/"example.json",dict(device="NVIDIA H200"))
+    check_redaction(tmp_path,public)
+    for x in ('"pid"', "demo.private.example", "fake-device-id", "/data/wyx/x"):
+        (public/"note.md").write_text(x)
+        with pytest.raises(ValueError,match="private"):
+            check_redaction(tmp_path,public)

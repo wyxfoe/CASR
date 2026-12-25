@@ -11,6 +11,7 @@ import shutil
 
 import numpy as np
 
+from bench_visual64_telemetry import check_redaction, monitor
 from bench_visual64_common import (BASE, CHECKPOINT, CONFIGS, KEYS, MATRIX, PACK_FILES, TICKS, atomic,
                                     dump, offsets, read, require, rows, schedule, seal, sha, table, verify)
 
@@ -317,15 +318,16 @@ def distribution_plot(raw, summary, out):
         ax.set_ylim(-.02,1.025)
         ax.yaxis.set_major_formatter(PercentFormatter(xmax=1))
         ax.set_title("A    All measured requests", loc="left", fontsize=12, fontweight="bold", pad=10)
-        ax.legend(loc="lower right", fontsize=9, frameon=True, facecolor="white", edgecolor="#acb5c1")
+        ax.legend(loc="center", bbox_to_anchor=(.58,.45), fontsize=9, frameon=True,
+                  facecolor="white", edgecolor="#acb5c1", framealpha=1.)
         bx.set_xticks([1,2,3,4])
         bx.set_xlabel("Round")
         bx.set_ylabel("Worker P95 (ms)")
         bx.set_title("B    Variation across rounds", loc="left", fontsize=12, fontweight="bold", pad=10)
-        bx.axhline(BUDGET, color="#56677D", lw=1.1, linestyle="--")
-        bx.text(.5, BUDGET, "200 ms planning interval", transform=bx.get_yaxis_transform(), fontsize=9,
-                ha="center", va="bottom", color="#415575", bbox=dict(fc="white",ec="none",pad=.4))
-        bx.margins(y=.12)
+        late = sum(float(r["worker_ms"]) > BUDGET for r in raw)
+        bx.text(.5, .60, f"{late} of {len(raw)} requests exceeded {BUDGET} ms",
+                transform=bx.transAxes, fontsize=9, ha="center", va="center", color="#415575")
+        bx.margins(y=.10)
         for axis in (ax,bx):
             axis.grid(False)
             axis.tick_params(direction="out", length=4, width=.8)
@@ -339,6 +341,10 @@ def summarize(pack, raw, out):
     info = read(pack/"provenance.json")
     data = collect(raw, manifest["run_id"], inputs, info)
     primary, stages, ledger = data["raw"], data["stages"], data["ledger"]
+    if not data["missing"] and not data["failures"]:
+        reviewed, telemetry = monitor(raw, data)
+    else:
+        reviewed, telemetry = {"status":"incomplete campaign"}, []
     summary, individual = by_config(primary, stages, ledger, inputs, data["env"]["device"])
     deltas, pairs = pair_differences(primary, stages)
     complete = not data["missing"] and not data["failures"] and len(primary) == 640 and len(stages) == 320
@@ -349,6 +355,8 @@ def summarize(pack, raw, out):
     table(out/"latency_raw.csv",primary,[*IDS,"worker_ms"])
     table(out/"latency_stages.csv",stages,[*IDS,*METRICS])
     table(out/"perf_summary.csv",summary)
+    if telemetry:
+        table(out/"telemetry.csv",telemetry)
     if ledger:
         table(out/"resource_ledger.csv",ledger)
         table(out/"round_summary.csv",individual)
@@ -359,7 +367,7 @@ def summarize(pack, raw, out):
                   deployment=data["env"]["revision"], pack_sha256=PACK_SHA, receipts=data["receipts"],
                   verified_batches=len(ledger), worker=len(primary), stages=len(stages), episodes=5, keys=20,
                   validation=3, missing=data["missing"], failures=data["failures"], complete=complete,
-                  telemetry="external controller ledger, pending separate review",
+                  telemetry=reviewed,
                   percentile="NumPy linear, all samples, no trimming", pairing="round, repeat, index, episode, t, noise",
                   timing="CPU packet through complete CPU actions, 200 ms reference, no IPC or simulator",
                   gpu_plan="GPU inputs, normalized condition and noise resident through raw actions on device. "
@@ -367,6 +375,7 @@ def summarize(pack, raw, out):
                   visual="RGB indexing and normalization through projection before touch in stage path",
                   temporal="FP16 spatial storage -> FP32 group mean -> FP16. T=4 identity intervals include events.")
     dump(out/"checks.json",status)
+    check_redaction(raw,out)
     seal(out,[f.name for f in out.iterdir()], run_id=manifest["run_id"], complete=complete)
     return status
 
