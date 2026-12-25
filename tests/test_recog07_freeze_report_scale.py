@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from recog07_freeze_report_scale import derive, manifest, movement
+from recog07_freeze_report_scale import derive, initial_check, manifest, movement
 
 
 def test_differences_do_not_cross_episode_boundaries():
@@ -60,3 +60,16 @@ def test_missing_terminal_or_nan_is_not_a_failed_episode():
     u[1, 2] = np.nan
     with pytest.raises(ValueError):
         movement(u, np.zeros((3, 2)), np.zeros((4, 9)))
+
+
+def test_initial_check_only_uses_first_pair_and_detects_joint_norm():
+    a = np.zeros((3, 7))
+    a[2] = 100  # after the first command
+    b = a.copy()
+    b[1, :4] = [.036, .069, .037, .061]
+    c = a.copy()
+    c[1, 4] = .017
+    report = initial_check([(15, a), (16, b), (17, c)])
+    assert report["violations"] == [16, 17]
+    assert report["initial"]["adjacent_pairs"] == 3
+    assert report["initial"]["axis_max_mrad"][4] == 17

@@ -54,7 +54,7 @@ def manifest(folder):
     return v["spec"], [rows[key] for key in split["train"]]
 
 
-def train_commands(root, sources):
+def train_commands(root, sources, *, include_initial=False):
     os.environ.setdefault("HDF5_PLUGIN_PATH", str(root / "deps/hdf5plugin/plugins"))
     import h5py
 
@@ -76,6 +76,10 @@ def train_commands(root, sources):
                           ("arm_offset", "arm_scale", "arm_joint_names", "state_names"))
                   and demo.attrs["seed"] == row["seed"]
                   and demo.attrs["num_samples"] == row["frames"], f"metadata {name}")
+            if include_initial:
+                q0 = demo["obs/joint_pos"][0]
+                check(q0.shape == (9,) and q0.dtype == np.float32 and np.isfinite(q0).all(),
+                      f"invalid initial state {name}")
             a = demo["actions"][:]
             check(a.shape == (row["frames"], 8) and a.dtype == np.float32
                   and np.isfinite(a).all(), f"invalid actions {name}")
@@ -86,6 +90,9 @@ def train_commands(root, sources):
         sources.append(dict(file=name, frames=len(a), catalog_sha256=row["sha256"],
                             actions_f32le_sha256=digest(a.astype("<f4").tobytes()),
                             targets_f32le_sha256=digest(u.astype("<f4").tobytes())))
+        if include_initial:
+            sources[-1]["q0_f32le_sha256"] = digest(q0.astype("<f4").tobytes())
+            u = np.vstack([q0[:7], u])
         yield row["seed"], u
 
 
@@ -148,12 +155,39 @@ def reference(root):
                        "from little-endian C-order float32 data. No RGB streams read.")
 
 
+def initial_check(records):
+    """The supplied records are [q0_arm, u0, ..., u_last] for each training episode."""
+    pairs, failures = [], []
+    for seed, x in records:
+        pair = np.asarray(x[:2], dtype=np.float64)
+        check(pair.shape == (2, 7) and np.isfinite(pair).all(), "invalid initial pair")
+        step = (pair[1] - pair[0]) * 1000
+        if np.any(abs(step) > AXIS_MRAD) or np.linalg.norm(step) > NORM_MRAD:
+            failures.append(seed)
+        pairs.append((seed, pair))
+    return dict(initial=derive(pairs), violations=failures, axis_limit_mrad=list(AXIS_MRAD),
+                l2_limit_mrad=NORM_MRAD, comparison="1000 * (u[0] - joints[0, :7])",
+                t_index="pair slot 1 is command 0")
+
+
+def initial_reference(root):
+    sources = []
+    report = initial_check(train_commands(root, sources, include_initial=True))
+    check(report["initial"]["episodes"] == 80, "incomplete initial reference")
+    return dict(task=TASK, split="train", split_sha256=SPLIT, verified_sha256=VERIFIED,
+                collection_sha256=COLLECTION, sources=sources, summary=report,
+                dataset="data/demo_0/obs/joint_pos[0] and data/demo_0/actions[0]")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True, help="bench_dev_20261221")
+    parser.add_argument("--initial-check", action="store_true",
+                        help="separately compare command 0 to the measured initial pose")
     args = parser.parse_args()
     check(os.environ.get("CUDA_VISIBLE_DEVICES") == "", 'set CUDA_VISIBLE_DEVICES=""')
-    print(json.dumps(reference(args.root), ensure_ascii=False, sort_keys=True, indent=2,
+    report = initial_reference(args.root) if args.initial_check else reference(args.root)
+    print(json.dumps(report, ensure_ascii=False, sort_keys=True, indent=2,
                      allow_nan=False))
 
 
