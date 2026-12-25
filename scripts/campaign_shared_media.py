@@ -159,7 +159,7 @@ def render(trials,out):
                 view=Image.new("RGB",(4*W,2*H+TOP),BG)
                 d=ImageDraw.Draw(view)
                 txt(d,20,36,"UniVTAC     /     8801     ·     物体分类",29,TEXT,True)
-                txt(d,646,38,"同编号开发场景     ·     按物理时间对齐     ·     各次预抓持状态有微差",21,HINT)
+                txt(d,646,38,"同编号开发场景     ·     按物理时间对齐     ·     预抓持后的状态不完全相同",21,HINT)
                 speed="正常速度" if fps==60 else "0.25 倍速"
                 txt(d,1898,36,f"{speed}       t={t:03d}       {t/60:5.3f} s",25,TEAL,True,"rm")
                 for i,(a,z) in enumerate(zip(trials,streams)):

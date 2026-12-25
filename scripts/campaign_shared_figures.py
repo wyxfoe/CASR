@@ -96,7 +96,7 @@ def matrix(rows,base):
         ax.plot([x,x],[1.15,6.98],color="#d5dfe9",lw=.7)
     ax.plot([.33,12.27],[6.98]*2,color=INK,lw=1.15)
     text(.37,7.34,"第二次   同刻改写 ≤ 20、实际跳变 ≤ 25、第二块跟踪 MAE ≤ 1 mrad。全程另需 MAE ≤ 1.1 mrad，且全程无越界警报。",10.4,color=MUTED)
-    text(.37,7.77,"两次 S0 Vision 采集独立列示。S1 Vision 复用上轮结果。训练种子 0，预抓持后的真实状态有微差。",10.4,color=MUTED)
+    text(.37,7.77,"两次 S0 Vision 采集独立列示。S1 Vision 复用上轮结果。训练种子 0，预抓持后的真实状态不完全相同。",10.4,color=MUTED)
     finish(fig,base)
 
 
