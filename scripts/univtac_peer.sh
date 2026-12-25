@@ -91,6 +91,11 @@ tail -n 15 "$out/sim.log" | cut -c1-300
 case "$op" in
     smoke) grep 'PASS backend=taxim' "$out/sim.log" ;;
     replay) grep -E 'Final Result: [012]/2' "$out/sim.log"|tail -1 ;;
-    control|rgb) test -s "$out/complete.json"; grep -E '^(RESULT|REUSED)' "$out/sim.log";;
+    control|rgb)
+        test -s "$out/complete.json"
+        # The progress display writes carriage returns immediately before RESULT.
+        # Strip those at the log reader only. Never change the simulator output.
+        tr '\r' '\n' < "$out/sim.log" | grep -E '^(RESULT|REUSED)'
+        ;;
 esac
 echo "$op" > "$out/verified"

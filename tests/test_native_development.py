@@ -13,6 +13,24 @@ from train_native_rgb import executed
 from univtac_data import aligned,sensors
 from eval_univtac import policy_input, policy_block
 from report_univtac import assess, local_pose, predicate
+from report_univtac_tracking import measures
+
+
+def test_measured_before_and_after_an_action_are_separate():
+    q=np.zeros((11,9),dtype=np.float32)
+    q[1:,0]=.001
+    q[9:,0]=.010
+    q[8:,7]=.00002
+    cmd=q[1:,:8].copy()
+    rows=measures(q,cmd,dict(condition_means=np.zeros(32),condition_scales=np.ones(32),
+                  absolute_training_peak_z=1,max_train_step_rad=.002),True)
+    assert [r["step"] for r in rows]==[1,9]
+    assert rows[0]["block_arm_tracking_mae_mrad"]==0
+    assert rows[1]["first_target_vs_measured_max_rad"]==pytest.approx(.009)
+    assert rows[1]["block_arm_tracking_mae_mrad"]==0
+    assert rows[1]["finger_change_1_um"]==pytest.approx(20.)
+    assert rows[1]["steps"]==2 and rows[1]["exceeds_largest_demonstration_increment"]
+    assert "max_abs_finger_lag_z" not in measures(q,cmd,dict(max_train_step_rad=.002),False)[0]
 
 
 def test_clean51_pose_uses_local_goal_offset_and_strict_bounds():

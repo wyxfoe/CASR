@@ -70,7 +70,7 @@ def main():
     with (a.out/"video_index.md").open("x") as f:
         print("# 本地视频目录\n",file=f)
         print(f"共 {len(rows)} 条 H.264。逐文件对照 SHA-256、ffprobe 和完整解码回执。"
-              "所有帧数含初始帧。优先查看 comparison_eight、comparison 和 expert_vs_query。"
+              "局部慢放与专家示范回放的首帧按原始记录计算。优先查看 comparison_eight、comparison 和 expert_vs_query。"
               "终止后保留末帧。近静止时间超过一秒的文件见 media_checks.csv，须结合相机与传感器原始记录判断。\n",file=f)
         print("每个相对链接从本文件出发。TacMind 插入的旧回合仅有稀疏命令，"
               "专家和非 π0.5 插入视频均为单独诊断复现。M03 是历史 0.8 秒接管，单独保留。\n",file=f)

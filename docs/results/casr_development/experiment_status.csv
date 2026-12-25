@@ -1,0 +1,22 @@
+status,work,coverage,scope,evidence,decision
+Completed,OpenViTac Weight,28/28,12 full successes across 7 policies,main_results.csv,retain all outcomes including Query 0 of 4
+Completed,OpenViTac Hardness,28/28,27 full successes across 7 policies,main_results.csv,limited separation
+Completed,TacMind Precision 04,30/30,0 full successes across 6 policies,failure_analysis.csv,retain negative result
+Completed,TacMind Dynamic 00,30/30,0 full successes across 6 policies,failure_analysis.csv,retain negative result
+Completed,TacMind Recog 03,40/40,3 full successes across 8 policies,stage_summary.csv,limited lifts and placements
+Completed,TacMind Recog 07,40/40,10 full successes across 8 policies,stage_summary.csv,candidate for review
+Completed,UniVTAC grasp_classify,30/30,9 full successes across 6 policies,main_results.csv,FM stability unresolved
+Completed,Recog 07 official environment presets,240/240,12 presets x 4 policies x 5 recurring seeds,generalization_groups.csv,descriptive only
+Completed,Training ledger,104/104,90 local hashes and 14 remote weight receipts,model_inventory.csv,48 seed-zero policies deployed
+Completed,Video QC,325/325,135953 decoded H.264 frames including historical and repeat clips,media_checks.csv,retain near-still flags
+Completed,FR3 replay-only preparation,18/18,6 checkpoints across draw and dispense,runs/casr_main_experiments/fr3_replay/replay.json,no actuation
+Completed,M03 archived,288/288,pre-existing 0.8 s simulation takeovers,runs/casr_main_experiments/reports/m03_physical_results.csv,excluded from full-task results
+Failed,Hardness IPC attempts,4,Vision 7804 incomplete watchdog attempts,docs/AUDIT_FINDINGS.md,logs retained and complete recovery counted once
+Failed,Recog 07 first-frame cross-device replay,2,Vision and Parallel initial cross-device mismatch,docs/results/casr_development/recog07_reproduction.json,same-device singleton passed
+Failed,UniVTAC RGB log wrapper,1,CR-prefixed RESULT lines caused wrapper failure after simulator exited 0,runs/casr_main_experiments/univtac_grasp_classify/rgb01.json,ten outcomes independently verified
+Failed,Interrupted launchers,2,scale_085 forwarding session and UniVTAC control01,docs/AUDIT_FINDINGS.md,full remote completion or hashed recovery before inclusion
+Completed,Runtime check for Running jobs,0,observed on all four machines at closing snapshot,resources.csv,no jobs submitted
+Pending,D06 formal evaluation,0,development review required,d06_recommendation.md,formal holdout sealed
+Pending,FR3 live development,0/36,unexecuted paired draw scenarios,docs/FR3_DEVELOPMENT.md,no motion authorized
+Blocked,Historical insertion object trajectories,50,only outcomes and sparse clipped commands survive,runs/isaac_visual_diagnosis/README.md,diagnostic repeats kept separate
+Blocked,OpenVTLA,0,licensed weights unavailable,docs/HANDOFF.md,out of current scope

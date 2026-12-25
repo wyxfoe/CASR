@@ -207,11 +207,11 @@ def alignment(episodes):
 def audit(run,videos):
     root=ROOT/"output"/run
     require(Path(run).name==run and (root/"exit_code").read_text().strip()=="0","execution did not exit cleanly")
-    op=(root/"verified").read_text().strip()
-    require(op in ("control","rgb"),"missing native receipt")
-    arms=MODES if op=="control" else RGB
     proof=read(root/"complete.json")
     plan=read(root/"plan.json")
+    op="rgb" if list(plan["weights"])==list(RGB) else "control"
+    arms=MODES if op=="control" else RGB
+    receipt=verify_termination(root,op,proof)
     require(sha(root/"plan.json")==proof["plan"] and plan["upstream"]==REV and
             plan["config"]==sha(ROOT/"UniVTAC/task_config/clean51.yml") and plan["task"]==TASK and
             plan["seeds"]==list(SEEDS) and not plan["expert_screening"] and plan["train_seed"]==0 and
@@ -235,9 +235,49 @@ def audit(run,videos):
         dest=videos/f"seed_{r['scene']}"/(r["policy"]+".mp4")
         render_one(root/k,dest,r,dist[k])
         r.update(video=str(dest),video_sha256=sha(dest))
-    return (rows,dist),dict(run=run,plan=proof["plan"],episodes=rows,reused=reused,
+    return (rows,dist),dict(run=run,plan=proof["plan"],episodes=rows,reused=reused,termination=receipt,
             source_archive=(root/"source.sha256").read_text().strip(),
             counts={m:sum(r["success"] for r in rows.values() if r["policy"]==m) for m in arms})
+
+
+def verify_termination(root,op,proof):
+    """Cross-check simulator evidence, worker and transport even if the wrapper's grep rejected CR."""
+    import subprocess
+    seal=root.with_suffix(".sha256")
+    require(seal.is_file(),"missing L20 transfer receipt")
+    subprocess.run(["sha256sum","--quiet","-c",str(seal.resolve())],cwd=root,check=True)
+    bridge=ROOT/"logs"/(root.name+"-bridge")
+    bridge_code=int((bridge/"exit_code").read_text())
+    code=int((root/"exit_code").read_text())
+    require(code==0 and proof["episodes"]==len(proof["results"]) and proof["episodes"]>0,
+            "incomplete execution")
+    output=(root/"sim.log").read_bytes()
+    require(b"Traceback (most recent call last)" not in output,"simulator exception")
+    lines=output.decode("utf-8",errors="replace").splitlines()
+    used=read(root/"reused.json")
+    for k,r in proof["results"].items():
+        if k in used:
+            prefix=f'REUSED {r["scene"]} {r["policy"]} '
+            require(sum(l.startswith(prefix) and used[k]["result"] in l for l in lines)==1,"reuse log")
+        else:
+            identity=f'RESULT {TASK} {r["scene"]} {r["policy"]} {r["success"]} {r["reason"]} {r["steps"]}'
+            require(lines.count(identity)==1,"missing logged result")
+    worker=(bridge/"log").read_text(errors="replace").splitlines()
+    label=f"COMPLETE {TASK}" if op=="rgb" else "WORKER_COMPLETE"
+    require(f'{label} {proof["calls_this_run"]}' in worker,"missing inference completion")
+    if (root/"verified").is_file():
+        require((root/"verified").read_text().strip()==op and bridge_code==0,"launcher mismatch")
+        cause=None
+    else:
+        # Only the original archive has a known diagnostic grep with a line-start bug.
+        # A successful process by itself or a partial result file never admits a run.
+        require(op=="rgb" and bridge_code!=0 and not used and
+                (root/"source.sha256").read_text().strip()=="72790bfbd4ab3f379665c196f6c741a243f0ab92269ced0a2efc9ed39a9fa0b8"
+                and output.count(b"\rRESULT ")==proof["episodes"] and b"\nRESULT " not in output and
+                any("simulation client failed 1" in s for s in worker),"unexplained launcher error")
+        cause="Historical wrapper rejected CR-prefixed RESULT log lines after successful Python exit."
+    return dict(python_exit=code,bridge_exit=bridge_code,launcher_error=cause,
+                log_sha256=sha(root/"sim.log"),transfer_receipt_sha256=sha(seal),worker_log_sha256=sha(bridge/"log"))
 
 
 def replay(root,videos):

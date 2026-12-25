@@ -1,0 +1,5 @@
+snapshot_utc,role,cpu_threads,load_1m,load_5m,load_15m,ram_total_mib,ram_available_mib,disk_available_gib,gpus,driver,vram_total_per_gpu_mib,vram_used_per_gpu_mib,gpu_util_per_gpu_percent,casr_jobs_seen,checkout
+2026-12-25T06:32:39Z,local,32,1.14,0.92,0.63,128545,110439,366.3,RTX 5090,595.112.07,32607,1126,9,0,7770a6b
+2026-12-25T06:32:17Z,l20,16,0.43,0.46,0.51,32089,16603,307.7,L20,580.178.04,46068,3,0,0,file copy
+2026-12-25T06:32:30Z,h20,16,0.66,1.20,1.39,24025,19446,336.1,2x H20,580.178.04,97871,0 0,0 0,0,file copy
+2026-12-25T06:32:19Z,h200,96,0.09,0.08,0.02,964542,525266,1431.0,8x H200,560.35.05,143771,1 1 1 1 1 1 1 1,0 0 0 0 0 0 0 0,0,file copy

@@ -1,5 +1,25 @@
 # Audit of the A/B/C/D mechanism screen
 
+## UniVTAC policy and launcher evidence, 25 December
+
+* The RGB trial simulator exited 0. The old launcher exited 1 because its
+  line-start grep missed all ten carriage-return-prefixed RESULT records.
+  Both logs are retained. Only that known archive is accepted after checking
+  its digest, all ten unique rows, worker request count, successful interpreter exit,
+  transfer hashes, state traces and official terminal predicates. Subsequent launches
+  normalize the log reader's line endings. No simulator output or action is edited.
+* For all 20 FM rollouts the first out-of-training-range condition occurs
+  at the second request, 8/60 s. The three finger difference scales at lags
+  1, 4, 8 are 0.400, 0.787, 1.344 micrometres. The largest standardized finger
+  difference at that point ranges from 7.48 to 92.56. The largest absolute
+  arm history score is 1.73. Normalization matches all four saved checkpoints.
+  Report both the command relative to the pre-step state and tracking error
+  after the command. The logs do not establish what caused the large command.
+* Under the official pre_move planner, matching scene IDs across the six policies
+  allows up to 0.5775 mm object position difference and 0.18943 rad norm of
+  initial joint differences. Do not claim matched joint state. The two successful
+  validation replays use different scenes from the policy trials.
+
 ## Native evaluation and replay, 24 December
 
 * At UniVTAC d541e55 the standalone smoke script requests `eval_test`, while the

@@ -1,16 +1,28 @@
 # CASR — Contact-conditioned Action-guided Spatiotemporal Retrieval
 
-当前优先核验 OpenViTac、TacMind-Bench 与 UniVTAC 的原生完整任务成功率。
-[最新实测](docs/EXPERIMENTS.md)和[交接记录](docs/HANDOFF.md)区分开发回合、
-官方场景泛化、诊断性录像、历史短程接管和 FR3 离线结果。保持正式留出集封存。
-本地统一结果在 `runs/casr_main_experiments/`，TacMind 视频在
-`runs/isaac_visual_diagnosis/`。大文件不进入版本库。
+## 2026-12-25 · 三基准开发闭环
+
+[结果与录像索引](docs/results/casr_development/README.md) ·
+[中文结论](docs/results/casr_development/research_summary_zh.md) ·
+[D06 评估建议](docs/results/casr_development/d06_recommendation.md) ·
+[复核命令](docs/results/casr_development/command_index.md) ·
+[FR3 准备](docs/FR3_DEVELOPMENT.md)
+
+OpenViTac、TacMind-Bench 和 UniVTAC 七项任务已核验 **226 次常规闭环**。
+另有 Recog 07 官方环境预设 240 次。默认环境下 Query 3/5、Parallel 0/5、Vision 2/5、
+视觉 Diffusion Policy 3/5。换用官方预设后，Query 14/60、Parallel 12/60、Vision 21/60。
+同五个开发场景重复，单训练种子。现有结果不支持检索普遍优于直接融合或纯视觉。
+正式留出集继续封存。FR3 只做离线部署核验，未启动真机。
+
+本地结果在 `runs/casr_main_experiments/reports/`，TacMind 视频在
+`runs/isaac_visual_diagnosis/`。[台账](docs/EXPERIMENTS.md)与[交接](docs/HANDOFF.md)
+按时间倒序列出。历史的短程接管和离线验证不纳入完整成功率。
 
 研究接触反馈能否改变动作生成时对历史视频证据的选择，并改善机器人精细操作。
 投稿方向为 Machine Intelligence Research (MIR) 的视频理解特刊。
 此前 FR3 指定的五项工作均已完成。见[交付清单](docs/HANDOFF.md)和[实验台账](docs/EXPERIMENTS.md)。
 
-## 当前进展 · 触觉是否需要进入视频查询
+## 历史辅助研究 · 触觉是否需要进入视频查询
 
 2026-12-21 已完成多任务触觉表示、双布局检索、成组训练消融和真机四段验证。
 建议保留**连续触觉 AE + 普通四层 FM-DiT**，在第一层条件块后读视频。

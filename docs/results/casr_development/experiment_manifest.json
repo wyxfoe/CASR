@@ -1,0 +1,196 @@
+{
+  "nominal": 226,
+  "official_presets": 240,
+  "nominal_checkpoints": 48,
+  "training_artifacts": 104,
+  "nominal_compiler_git": "7770a6bb14a0ec7bbc16bc65854ca870d2ded7ed",
+  "compiler_sha256": "7bd1705f97f8a6daa942e2acf3c4c5c5c38fc2bb42f52ed546f88923c02ecf3d",
+  "inventory_sha256": "a2bcc5e8a47a3ac5cf61488b3aa9727cf7658e949833bf62f8ee1ad0102a891f",
+  "official_catalog_sha256": "5ec142f2850041c7e0980a7d551e638923a77eb4ab75bbbe5ff07190a3610209",
+  "tacmind_git": "c32136505ccd13ff919e7bb9623d27617e1466b2",
+  "rollout_sources": {
+    "scripts/tacmind_worker.py": "ec1c10e8c5e9008474fca1d077fc7e9ddf853db73275365d38110b5fc6823c65",
+    "scripts/run_tacmind_sim.sh": "57c21f18a9e816d94b0103dc785441ea52232c101f7fda6dbed780a4d45226fc",
+    "scripts/eval_tacmind.py": "772af8e5f0a9d06ee8ebffe017fa15bedd605aab8c52095893705f14ade4ee3e",
+    "scripts/tacmind_rollout.py": "135a9e22f0ece64b9d010b68cdce56d62188b186549011ac7c0958a13ebcc432"
+  },
+  "data": {
+    "weight_classification": {
+      "splits": {
+        "train": {
+          "labels": {
+            "light": 8,
+            "heavy": 8
+          },
+          "frames": 8624,
+          "ticks": 17248
+        },
+        "val": {
+          "labels": {
+            "light": 1,
+            "heavy": 1
+          },
+          "frames": 1078,
+          "ticks": 2156
+        }
+      },
+      "split": "97aabcedeff3861a1028dfacbaf717b08da15a2cccdf2fd16627db43092c5664",
+      "episodes": 18,
+      "source": "f6499acf192c48c6200877d52f16ce810c1acf2d12bfbda9de36c692e53f739c",
+      "manifest": "d0b1482539d3924d16fbd0d4db14dfb8ba50a33f854338364c1a56bd1d50f76f",
+      "version": "1bf4d29a91eb52406919f4f6cd1e54e4e379e441",
+      "scenes": [
+        7800,
+        7804,
+        7801,
+        7807
+      ]
+    },
+    "hardness_classification": {
+      "splits": {
+        "train": {
+          "labels": {
+            "hard": 8,
+            "soft": 8
+          },
+          "frames": 8624,
+          "ticks": 17248
+        },
+        "val": {
+          "labels": {
+            "hard": 1,
+            "soft": 1
+          },
+          "frames": 1078,
+          "ticks": 2156
+        }
+      },
+      "split": "d1693f3756ac267dcb3a72e71bb386e628e4e985ef51d5e5d6ec9a5252aa359e",
+      "episodes": 18,
+      "source": "68bd49a916363d4b5b2dadafca0081ef1e8fea2277ea42c64f598d794c6250d8",
+      "manifest": "88aa3a2beef335f2f363fbb755e21c7ffa052ec1b790b2618d96d03a61cab5cd",
+      "version": "1bf4d29a91eb52406919f4f6cd1e54e4e379e441",
+      "scenes": [
+        7800,
+        7804,
+        7801,
+        7807
+      ]
+    },
+    "pull_drawer": {
+      "splits": {
+        "train": {
+          "labels": {
+            "fixed": 16
+          },
+          "frames": 14112,
+          "ticks": 28208
+        },
+        "val": {
+          "labels": {
+            "fixed": 2
+          },
+          "frames": 1764,
+          "ticks": 3526
+        }
+      },
+      "split": "6a2cfc9c5ce5af9b72f98d7a050dee4c020d0028f6f77efea0d498224a6d02d6",
+      "episodes": 18,
+      "source": "7cfcebbd70764184f0427707743d807679201efbebf9d89369ab12a1d05babcb",
+      "manifest": "23571247634588c737a7477e7af5d2bba4a1fa2ae4ba3501a44ec501bde16f61",
+      "version": "1bf4d29a91eb52406919f4f6cd1e54e4e379e441",
+      "scenes": [
+        7800,
+        7804,
+        7801,
+        7807
+      ]
+    },
+    "precision/04": {
+      "split": "5b34b7d5122460ef3af6465020932f6f50558372b9a9772749e055293d799b9c",
+      "source": "f54c19d35038244220ed45dd2c85cfc643b673c32e7ebcdc55e13d33bb09ff28",
+      "episodes": 100,
+      "checksummed_train_val": 90,
+      "test_payloads_accessed": 0,
+      "scenes": [
+        9000,
+        9001,
+        9002,
+        9003,
+        9004
+      ],
+      "limit": 293,
+      "version": "fdc1100b0ae5442c29aa1a3d64adfdce581482e24389ee59b71cf7c71c260b53",
+      "manifest": "2fce7e03c17d560067793f80f3697160f17be1514276dcfaf897a73e760fc0ab"
+    },
+    "dynamic/00": {
+      "split": "255f37eefb43dacd051a5cadaa50730967f1c6a2e2c199dc8100d4c08eaa556c",
+      "source": "ee6f5d134402f158262e035172d2303ce281d0afde4aed40a351f9ff5cc6fe49",
+      "episodes": 100,
+      "checksummed_train_val": 90,
+      "test_payloads_accessed": 0,
+      "scenes": [
+        9000,
+        9001,
+        9002,
+        9003,
+        9004
+      ],
+      "limit": 422,
+      "version": "fdc1100b0ae5442c29aa1a3d64adfdce581482e24389ee59b71cf7c71c260b53",
+      "manifest": "8589d8c670f0e2ecb61bf1c528e223f6f9cfabfb4915ef200ed1ab27458929ba"
+    },
+    "recog/03": {
+      "split": "04b190c535bc4f74e9ac3735c441da78656758cded3246b2a50d86e01a825e1c",
+      "source": "f6e3aa0232a9e282d274900cf361123144443715b14af9c78b9439bcd8aa8141",
+      "episodes": 100,
+      "checksummed_train_val": 90,
+      "test_payloads_accessed": 0,
+      "scenes": [
+        9000,
+        9001,
+        9002,
+        9003,
+        9004
+      ],
+      "limit": 696,
+      "version": "fdc1100b0ae5442c29aa1a3d64adfdce581482e24389ee59b71cf7c71c260b53",
+      "manifest": "00e9e1c80a317528ef030c3e4a00e8d6044a67a5fbd012fc8fd76828da724d70"
+    },
+    "recog/07": {
+      "split": "384229da40904e6cd08b8b94a522a74c64c9c613fd8f99d36467085d8b7483ae",
+      "source": "9c8fc4cf626229d9b66a2ebf982dcca15ee0f9629fc70c960176fc86689d44d8",
+      "episodes": 100,
+      "checksummed_train_val": 90,
+      "test_payloads_accessed": 0,
+      "scenes": [
+        9000,
+        9001,
+        9002,
+        9003,
+        9004
+      ],
+      "limit": 552,
+      "version": "fdc1100b0ae5442c29aa1a3d64adfdce581482e24389ee59b71cf7c71c260b53",
+      "manifest": "9c6679880b526836c9dc664ad2cea9d24dad810b8bfe0ce7bc02c92dbe0a6387"
+    },
+    "grasp_classify": {
+      "episodes": 18,
+      "split": "161d06fe1c802318d49947f12b8868094c1838c49c0e01bc6b1de097119afd6d",
+      "source": "e1aee7b0c95543b535e0146b2de3ee1bc6ddaabd",
+      "version": "d541e5568227ca3b66104d294f63c80acad7c52c",
+      "scenes": [
+        8800,
+        8801,
+        8802,
+        8803,
+        8804
+      ],
+      "limit": 300,
+      "test_payloads_accessed": 0,
+      "manifest": "9673cbbbafabc269c9bbc09970ce4e2b022d7e5b54ee551c13653206f07c99fc"
+    }
+  },
+  "videos": 325,
+  "decoded_frames": 135953
+}

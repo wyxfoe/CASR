@@ -1,0 +1,49 @@
+benchmark,task,policy,train_seed,successes,n,rate,success_scenes,checkpoint_sha256,scope
+TacMind,precision/04,vision,0,0,5,0.0,,89161f4f450160388e7198a355df0475ee2b1447e0611e6dcdef799c365cc234,nominal development
+TacMind,precision/04,parallel,0,0,5,0.0,,2aeaa3c83c0472586eeedba811a5ffe3a4c85878caaefd022ea7ba458543d678,nominal development
+TacMind,precision/04,query,0,0,5,0.0,,cee6b5d69e8c6950e944297c0ea74fd6d7c7acdf42051b997c180a3fb7c2768e,nominal development
+TacMind,precision/04,hybrid,0,0,5,0.0,,4d3b41662dbace32b115ac1369cae6058e163f37536e7d14c75ee75f0dba0546,nominal development
+TacMind,dynamic/00,vision,0,0,5,0.0,,e5e05c6c3f550344ea8fff8a5814916a295340890973541f29f7e64358f1eab3,nominal development
+TacMind,dynamic/00,parallel,0,0,5,0.0,,c9a45ae856bc48ffec5759be013d8372bb58325db7388055a4477adcc6672e32,nominal development
+TacMind,dynamic/00,query,0,0,5,0.0,,beae25fc9e1eaaaa655970a64b72ad0cb725f8c67110bbe1b2a0abe2d237dc1c,nominal development
+TacMind,dynamic/00,hybrid,0,0,5,0.0,,e09bb803d9b2b0583ed3edee55b91b2b4c730647af8d6ffdda3b879eda6275cf,nominal development
+TacMind,precision/04,act_tactile,0,0,5,0.0,,7e084d73fbe30b1445397147b8aefab0d340d29c6498755b759f5e885939659e,nominal development
+TacMind,dynamic/00,act_tactile,0,0,5,0.0,,22f011643842c6571e4125f831f4ef0ad1f151899a7f9e0e7ef7bd78ca574674,nominal development
+TacMind,precision/04,pi05,0,0,5,0.0,,5764dd1cc19cf08bbc0af04f11e2724037045827fd7038ede911c05b9c29a6e7,nominal development
+TacMind,dynamic/00,pi05,0,0,5,0.0,,e10c106d81f1f7bd242b73e1d65f1de0f3797500d6c3c077fd881ca0b4b9c6ad,nominal development
+TacMind,recog/03,vision,0,1,5,0.2,9004,5fe9400564423be674acff841bd9aabf482a5e74288afe87c4c33ae103e73af4,nominal development
+TacMind,recog/03,parallel,0,0,5,0.0,,e971342db60c09f0b26399a066b65288ae1e2c9974a5da3e401ebc9ac149aeba,nominal development
+TacMind,recog/03,query,0,0,5,0.0,,df7dfe42e2bec0474816108a35cf8a384df9bfd59d66f1f3419b49a44942a02c,nominal development
+TacMind,recog/03,hybrid,0,0,5,0.0,,64583ab743eafa273b72c3277d8998320606bd6081de127b0114f664f5bb6db1,nominal development
+TacMind,recog/07,vision,0,2,5,0.4,9001 9003,68e7dea380135cdceaccbe44797bc54a877afc33e2680fdbcf451ccafede817c,nominal development
+TacMind,recog/07,parallel,0,0,5,0.0,,f8d6a6bd3fade126422b63d88eb4ea389e0071cc8ac1ea3a4609beeb5788dd80,nominal development
+TacMind,recog/07,query,0,3,5,0.6,9000 9001 9004,8aee23f2339a8bbfa4e291fc807849d858fe77afae8100e17fe054c43caabdd9,nominal development
+TacMind,recog/07,hybrid,0,0,5,0.0,,4a24c26b1819846e6fdf039f6ad234cc5dd7cb622cdda80c995d5ba55eec7936,nominal development
+TacMind,recog/03,act_tactile,0,0,5,0.0,,04c8573df620caf1224667f83c83b58d0fdf9d28643950cd541fb53209a9006d,nominal development
+TacMind,recog/07,act_tactile,0,0,5,0.0,,0c406c54469474e58e9b111bd5ca007e26578102bf8d62952c11d29bdbc5aff3,nominal development
+TacMind,recog/03,pi05,0,1,5,0.2,9000,b456f4fc507d548c578c2bbb84aba9de90ef6a4b7c742cd6e68ff29bc98ac77b,nominal development
+TacMind,recog/07,pi05,0,0,5,0.0,,4d3651beb9e79939d735ee7126c96a27c9a2b67edd7d6ffb08bf426f76651b00,nominal development
+TacMind,recog/03,act,0,0,5,0.0,,5114a1baa3babef29b3d887e2f76265a2035a5ed1e7e500e02fb7d7403abb5a7,nominal development
+TacMind,recog/07,act,0,2,5,0.4,9002 9004,73baa61fcdc39fd7292587357c7e1a50e58e7d613ed7a08e61aa0bf8bc7950d8,nominal development
+TacMind,recog/03,diffusion,0,1,5,0.2,9002,e7e1ba28c005301bd5600ac3107c3d2564db24e800065e2a0117710dc7311406,nominal development
+TacMind,recog/07,diffusion,0,3,5,0.6,9000 9002 9004,8a06a041c63cc6de16130d4af62c183677be23960f09842ae26388ebf3f3f621,nominal development
+OpenViTac,weight_classification,vision,0,2,4,0.5,7804 7807,256c373ee4e47f245bc7cca3c658d63bd8f15a23876a11c7595ce9c78b6c9878,nominal development
+OpenViTac,weight_classification,parallel,0,1,4,0.25,7804,848ae47209402f20bf7f628e88a8f22a814c695e19318de3173190f729757a82,nominal development
+OpenViTac,weight_classification,query,0,0,4,0.0,,f26ac2dabc41011fb79e62958214fcde84e94dc5869983652e86be93a78796b9,nominal development
+OpenViTac,weight_classification,hybrid,0,0,4,0.0,,9ce64aaa076cb58c745a95eba1bc9a2f4394c29c7ce3fb125514ff5e71c9e524,nominal development
+OpenViTac,weight_classification,pi05,0,3,4,0.75,7800 7804 7807,261e1c352ef14069a1db327af55e1e7a11937954da4ff9b0ce5f886ed9682b1c,nominal development
+OpenViTac,weight_classification,act,0,3,4,0.75,7804 7801 7807,b616367b7d116fcb14ae429f22c99246f95fa468df031c4bbd4ae79c51b3d6fe,nominal development
+OpenViTac,weight_classification,diffusion,0,3,4,0.75,7804 7801 7807,648427464fe89f5bc2a35674fe0ae526c90b2b7c38b0f62fb56048486d8bd07b,nominal development
+OpenViTac,hardness_classification,vision,0,4,4,1.0,7800 7804 7801 7807,c678d6b4f0ebd918e812ee7c63bb1215ada1285f0c552df7cb6fe2b7c552dfb8,nominal development
+OpenViTac,hardness_classification,parallel,0,4,4,1.0,7800 7804 7801 7807,61c67ab6b329a3392f3a5198df9ec930dedd178acd6d4e2c514dfb2e278780bf,nominal development
+OpenViTac,hardness_classification,query,0,4,4,1.0,7800 7804 7801 7807,dd3b80168478236464a09c774c974190cf98adc0796125d521c33f23426e1290,nominal development
+OpenViTac,hardness_classification,hybrid,0,3,4,0.75,7800 7804 7801,e36651e29b6bbdc2091bc32ce6aaff5c7549d3efe7b160ed53f2aa2d2e0e69e2,nominal development
+OpenViTac,hardness_classification,pi05,0,4,4,1.0,7800 7804 7801 7807,dfb5cd41e1e523b332910413f7b456003a5a517f8c42c8160425ef300d0bb2ae,nominal development
+OpenViTac,hardness_classification,act,0,4,4,1.0,7800 7804 7801 7807,5c2077d0b58b71ca6e7dca4327216f734f521620f3ce9c7e4427850667f30b0c,nominal development
+OpenViTac,hardness_classification,diffusion,0,4,4,1.0,7800 7804 7801 7807,815244c3b9548bb5f0f30b159f2fd024cc6c6ab126a0369a85b5d873a4b84cfd,nominal development
+UniVTAC,grasp_classify,vision,0,0,5,0.0,,5382814f248568ff069d16586eb78ca80edec5e0bbb2c8c999d1a89474961d0d,nominal development
+UniVTAC,grasp_classify,parallel,0,0,5,0.0,,3c1921004648fcc567474b0240e692dd7ec6530e3dc2ae3fb51a6b0003d54a3d,nominal development
+UniVTAC,grasp_classify,query,0,0,5,0.0,,83689bb8500fb675cbe0524cdbc1713286a0826df55ae079eefa4a1a298d57f4,nominal development
+UniVTAC,grasp_classify,hybrid,0,0,5,0.0,,654bf88fc605d74a50f314265b5311e1e099094b6741684f0614e944e5922243,nominal development
+UniVTAC,grasp_classify,act,0,5,5,1.0,8800 8801 8802 8803 8804,87bd8f5988de52279d130d5e707acc6e67df8e61a6ae474c125e779c99b9905d,nominal development
+UniVTAC,grasp_classify,diffusion,0,4,5,0.8,8800 8802 8803 8804,bc9ab3db1ea41dea4adf5f991f81bbfde3323964cb2f5ea2b0390929531749e4,nominal development

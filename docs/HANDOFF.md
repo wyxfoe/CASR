@@ -1,5 +1,35 @@
 # CASR 研究交接
 
+## 最新交接 · 2026-12-25
+
+[三基准结果](results/casr_development/README.md) · [D06](results/casr_development/d06_recommendation.md) ·
+[命令与证据](results/casr_development/command_index.md)
+
+- 已完成 226 条常规开发闭环与 240 条官方预设。最后九个预设的本地进程退出 0，逐组远端启动退出 0。
+  原始文件在 `runs/bench_dev_20261221/l20/std07_*`，数据汇总在
+  `runs/casr_main_experiments/tacmind_generalization`。其中 20 行 nominal 与常规闭环相同，禁止重计。
+- 2026-12-25 06:32 UTC 复核本机、L20、H20 和 H200，无 CASR 训练、评测或采集在跑。
+  `scripts/package_casr_development.py --verify` 检查交付内容，无须重新运行策略。
+- Recog 07 默认环境 Query 3/5，Parallel 0/5，视觉 DP 3/5。预设下 Query 14/60，
+  Parallel 12/60，Vision 21/60。没有稳定领先证据。完整报告与七份核心交付在
+  `runs/casr_main_experiments/reports`，Git 中只留小型表格、图、文档、摘要与程序。
+- 下一步是负责人审查开发结果。保持正式留出、真机运动和 1,800 次评估冻结。历史中所有计划均不能自动重启。
+  长工作每 10 小时用新上下文 Agent 接续，按 AGENTS.md 交接。下文从新到旧保留历史。
+
+常规开发闭环已经复核 226/226，训练 seed 0，三基准按任务单列。
+`runs/casr_main_experiments/reports/{main_results,failure_analysis,deployment_efficiency}.csv`
+与同名 JSON 可追溯到逐回合文件。325 条 H.264 共 135,953 帧，含多视角、历史短程和复现录像，
+录像索引为该目录的 `video_index.md`。TacMind 逐步证据见 `runs/isaac_visual_diagnosis/README.md`。
+UniVTAC 新增 RGB 对照 `rgb01`，10 条完整。复核日志须保留原启动器退出 1 和仿真进程退出 0
+两个状态。第 9 步异常见 `univtac_grasp_classify/tracking`。
+泛化只使用 Recog 07 的 12 种官方配置，凭日志、哈希与 `report_tacmind_generalization.py`
+复核。下文为各阶段历史记录，勿依照旧分母重复提交训练或评测。
+
+UniVTAC 首 20 次控制结果在 `runs/univtac_20261223/output/control02`，含 6 条复用，
+模型和仿真通道的日志在同级 `logs/control02-bridge` 目录。用 `report_univtac_tracking.py`
+对照训练统计与真实状态。正常 Recog 07 的场景 9004 有逐步记录，无原始 RGB，
+时间轴从 `plot_casr_development.py --figures contact` 导出。
+
 UniVTAC 官方重放通过 2/2。环境和入口见 `scripts/build_univtac.sh`、
 `scripts/stage_univtac_sim.sh` 与 `scripts/univtac_peer.sh`。仅正式的 `eval` 支持本版控制器。
 `scripts/report_univtac.py` 复核逐步评分、姿态、控制分频、动作前缀与初始状态，
