@@ -44,3 +44,18 @@ def test_drift_before_pad_loss_is_not_forced():
         assert info["open_050_s"] == 20/120
         assert info["down_3_s"] == start/120
         assert info["drift_3_pad_clock_s"] == start/120
+
+
+def test_projected_gate_requires_concurrent_placement():
+    from ovtm_audit_sort import direction_and_height, flange
+    q = np.zeros((6, 8))
+    p = flange(q)
+    d = dict(state=q, ee=p, sent=q[:-1], xyz=np.zeros_like(p))
+    ready = np.array([0, 1, 1, 0, 1, 1], bool)
+    stats, _ = direction_and_height(d, ready, p[1, 2]-.001, None, 1)
+    assert stats["cmd_above_gate_longest_s"] == 1/120
+    assert stats["cmd_above_gate_total_s"] == 2/120
+    assert stats["cmd_ready_margin_mm"] == pytest.approx(1.)
+    d["ee"][2, 1] -= .0001
+    with pytest.raises(ValueError):
+        direction_and_height(d, ready, 0, None, 1)

@@ -3,13 +3,14 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+import hashlib
 import json
 from pathlib import Path
 import re
 
 import numpy as np
 
-from ovtm_audit_io import (CAP, DEV, FM, FM_DATA, ID, MAIN, OV, OV_SEEDS, PLUG,
+from ovtm_audit_io import (DEV, FM, FM_DATA, ID, MAIN, OV, OV_SEEDS, PLUG,
                            RGB, SORT, TASKS, TM, TM_SEEDS, check, clips, identity,
                            index, ov_arrays, read, rows, sha, sparse, tacmind_arrays,
                            tacmind_result, write)
@@ -19,6 +20,35 @@ def roster():
     return {(t, p, s) for t in TASKS for p in FM + ("pi05",) +
             (RGB if t not in PLUG else ()) + (("act_tactile",) if t not in SORT else ())
             for s in (OV_SEEDS if t in SORT else TM_SEEDS)}
+
+
+def verify_models(root):
+    """Load no model state. Check sealed files and the six archived pi receipts."""
+    registry = [r for r in rows(DEV/"model_inventory.csv") if r["task"] in TASKS and r["seed"] == "0"]
+    remote = {line.split()[0] for line in (root/MAIN/"reports/pi05_remote.sha256").read_text().splitlines()}
+    check(set(index(registry, "task", "mode")) == {(t, p) for t, p, _ in roster()}, "model roster")
+    result = []
+    for r in registry:
+        folder = root/r["path"]
+        sha(folder/"completed.json", r["completion"])
+        signatures = read(folder/"completed.json")["sha256"]
+        m = read(folder/"manifest.json")
+        cfg = m["config"]
+        check((cfg["seed"], cfg["steps"], cfg.get("task", m.get("task")), m["git"],
+               m.get("split_sha256", m.get("split")), cfg.get("mode", cfg.get("policy_type", r["mode"]))) ==
+              (0, 8000, r["task"], r["git"], r["split"], r["mode"]) and not m.get("smoke"), folder)
+        check(hashlib.sha256(json.dumps(cfg, sort_keys=True).encode()).hexdigest() == r["config_sha256"]
+              and signatures["val.npz"] == r["validation"], folder)
+        weights, = [k for k in signatures if k.endswith(("policy.pt", "model.safetensors"))]
+        check(signatures[weights] == r["checkpoint"], folder)
+        for name, fingerprint in signatures.items():
+            if name == weights and r["mode"] == "pi05":
+                check(fingerprint in remote and (folder/"weights.sha256").read_text().strip() == fingerprint
+                      and name.endswith("8000/model.safetensors"), folder)
+            else:
+                sha(folder/name, fingerprint)
+        result.append({**r, "weight_file": weights, "rehashed_locally": r["mode"] != "pi05"})
+    return result
 
 
 def evidence(root):
@@ -90,7 +120,8 @@ def evidence(root):
         out.append(dict(group="expert", task=t, policy="expert", scene=m["seed"],
                         steps=m["n"], success=m["success"], duration_s=m["n"]/120, source=str(path),
                         source_sha256=sha(root/path), trajectory=str(path.with_suffix(".npz")),
-                        trajectory_sha256=m["trace_sha256"], coverage="trajectory", video="",
+                        trajectory_sha256=m["trace_sha256"], coverage="trajectory",
+                        video=str(MAIN/"videos"/path.parts[-3]/f"seed_{m['seed']}"/"expert.mp4"),
                         termination="expert", checkpoint=None))
     checked = index(out, *ID)
     for (g, t, p, scene), a in full.items():
@@ -195,6 +226,7 @@ def main():
     a = parser.parse_args()
     out, root = a.out, a.root.resolve()
     out.mkdir(parents=True, exist_ok=False)
+    write(out/"models.csv", verify_models(root))
     ledger = evidence(root)
     replay, retries = exclusions(root)
     looks = presets(root, ledger)

@@ -90,7 +90,9 @@ def verify(root):
             for j in range(x.shape[1]):
                 norms.append(dict(task=t, kind=name, channel=j, minimum=x[:, j].min(),
                                   maximum=x[:, j].max(), mean=mean[j], scale=scale[j], peak_z=peak[j]))
-        arm_mae = np.concatenate([abs(q[1:, :7]-u[:-1, :7]).mean(1)*1000 for _, _, q, u in raw])
+        err = np.concatenate([abs(q[1:, :7].astype(float)-u[:-1, :7]) for _, _, q, u in raw])
+        check(err.max() == ref["max_label_vs_next_state_rad"], t)
+        arm_mae = err.mean(1)*1000
         summary.append(dict(task=t, episodes=len(raw), windows=len(c), arm_post_p99_mrad=np.percentile(arm_mae, 99),
                             arm_post_max_mrad=arm_mae.max(), grip_min=y[:, 7].min(), grip_max=y[:, 7].max()))
         print(summary[-1], flush=True)

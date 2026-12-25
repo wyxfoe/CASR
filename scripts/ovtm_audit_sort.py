@@ -4,7 +4,7 @@ from __future__ import annotations
 import numpy as np
 
 from ovtm_audit_io import OV_SEEDS, SORT, at, check, first, identity, ov_arrays, spans
-from ovtm_audit_signals import norm, signals
+from ovtm_audit_signals import norm, panda, signals
 
 
 def sec(i):
@@ -61,6 +61,28 @@ def handling(d, up, loss, offset, cmd):
                     loss_xy_to_goal_mm=norm(xyz[loss, :2]-np.asarray(d["goal_xy_mm"])),
                     contact_reappears_s=sec(first((t > loss) & (d["contact_vertices"] > 0).any(1), 6)))
     return info, drift, dz
+
+
+def flange(q):
+    """World XYZ only. The 107 mm flange offset is checked against every logged EE sample."""
+    base = np.zeros((len(q), 7))
+    base[:, 3] = 1
+    p, rot = panda(q, base)
+    return p+rot.apply([0, 0, .107])
+
+
+def direction_and_height(d, ready, gate, up, side):
+    error = norm(flange(d["state"])-d["ee"])*1e6
+    check(error.max() < 2, "OpenViTac flange position")
+    sent = flange(d["sent"])
+    above = (sent[:, 2] >= gate) & ready[:-1] & ready[1:]
+    y = side*(sent[:, 1]-d["xyz"][0, 1])*1000
+    info = dict(fk_um=error.max(), cmd_above_gate_s=sec(first(above)),
+                cmd_above_gate_total_s=above.sum()/120,
+                cmd_above_gate_longest_s=max((j-i for i, j in spans(above)), default=0)/120,
+                cmd_ready_margin_mm=(sent[ready[1:], 2].max()-gate)*1000 if ready[1:].any() else None,
+                cmd_away_s=sec(first((d["tick"][:-1] >= up) & (y < -10), 6)) if up is not None else None)
+    return info, sent
 
 
 def episode(r, a, d, m):
@@ -131,6 +153,8 @@ def episode(r, a, d, m):
                 stale_n=d["stale"].any(1).sum(), invalid_n=(~d["pad_valid"].all(1)).sum(),
                 fallback_n=(~d["object_sensor"]).sum(), lag_one_ticks=((ticks-d["pad_step"]) == 1).sum(),
                 counter_only_n=((d["contact_count"] > 0) & ~touch).any(1).sum())
+    arm_info, projected = direction_and_height(d, ready, gate, up, side)
+    info.update(arm_info)
     drift = dz = np.full(len(ticks), np.nan)
     if up is not None:
         extra, drift, dz = handling(dict(d, goal_xy_mm=np.array(m["goal"][:2])*1000), up, loss, offset, cmd)
@@ -161,6 +185,7 @@ def episode(r, a, d, m):
                   vz_mm_s=velocity(xyz[:, 2]), ee_vz_mm_s=velocity(ee[:, 2]),
                   speed_mm_s=np.r_[np.nan, norm(np.diff(xyz, axis=0))*120000],
                   ee_speed_mm_s=np.r_[np.nan, norm(np.diff(ee, axis=0))*120000],
+                  cmd_ee_z_mm=np.r_[projected[:, 2]*1000, np.nan], cmd_ee_y_mm=np.r_[projected[:, 1]*1000, np.nan],
                   x_mm=xyz[:, 0]*1000, signed_y_mm=signed_y, upright=upright, ready=ready)
     return info, curves
 
