@@ -87,9 +87,9 @@ do
 done
 python scripts/campaign_shared_references.py --original "$U" --out "$Z/references"
 python scripts/campaign_shared_media.py --root "$R" --original "$U" \
-  --episodes "$Z/verified/episodes.csv" --out "$Z/overview"
+  --episodes "$R/artifacts/verified/episodes.csv" --out "$Z/overview"
 python scripts/campaign_shared_figures.py --root "$R" --original "$U" \
-  --episodes "$Z/verified/episodes.csv" --out "$Z/figures"
+  --episodes "$R/artifacts/verified/episodes.csv" --out "$Z/figures"
 ```
 
 ## 4. 已执行的任务与恢复规则
@@ -100,3 +100,14 @@ python scripts/campaign_shared_figures.py --root "$R" --original "$U" \
 2. 训练按 `python scripts/campaign_launch.py OP --root R --job b_s2 --train --hgpu GPU_UUID --attempt 01 --candidate 01` 的形式依次执行 `stage`、`start`、`fetch`。`b_s3` 同理，两个训练可并行，公共 stage 串行。未调用默认四臂 launcher。每项验收后，`train_verified.json` 记录最后一步权重及其来源。`campaign_shared_checkpoint.py` 是对本轮实际核对和落盘过程的只读再现，新增的 `--publish` 只允许创建尚不存在的凭据文件。
 3. 评估以 `python scripts/campaign_launch.py OP --root R --job JOB --hgpu GPU_UUID --lgpu GPU_UUID --attempt 01 --candidate 01 --accept-nvidia-eula` 运行。仅使用此前获准的仿真许可，顺序固定为 `a_parallel → a_query → a_hybrid → b_s2 → b_s3`，一组双端退出后才启动下一组。真正的 Python 命令逐项记录在 `meta/command.txt`，不使用目录名猜测运行版本。
 4. 丢失控制台时先检查物理 GPU、PID、双端 `meta/exit_code` 和已封存结果。`fetch` 采用 rsync 部分传输、校验和与逐文件 SHA-256，已成功取回的文件以硬链接发布。不要手动清空 `started.json` 或重启整组。完整失败回合一律保留。`missing` 按任务、模式、条件、训练种子和场景联合去重。只在明确基础设施中断并核定缺失键后才可恢复，本轮未触发。
+
+## 5. 离线视频目录
+
+在第 1 节初始化的环境里执行以下命令。脚本逐个核查来源摘要和视频哈希，再构建只含 64 份回放、视频目录和校验表的便携压缩包。网页直接读取本地文件，无需连接仿真机。
+
+```bash
+python scripts/campaign_shared_gallery.py --root "$R" --out "$Z/UniVTAC_gallery"
+(cd "$Z/UniVTAC_gallery" && sha256sum --quiet -c SHA256SUMS)
+```
+
+复核中最初在单独工作树直接寻找被忽略的 `runs`，以及把复算拆成两个临时目录时缺少前一节的表。第 1 节现可通过 `CASR_EVIDENCE_REPO` 指向证据仓库，第 3 节直接读取已核对的交付表。两次路径错误均发生在本地复核，未接触在线执行。修正后两份训练核验、五组逐回合表、55 份单路视频、七路正常与慢放视频和两张汇总图均已在独立目录重建比对。

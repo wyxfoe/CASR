@@ -1,0 +1,37 @@
+{
+  "run_id": "uni_20261225_083247",
+  "plan": "73066a29f35c6795e8966f68d7ab7d52002bd3c174fae46f830b4839edecc759",
+  "counts": {
+    "planned_training": 2,
+    "complete_training": 2,
+    "planned_dev": 25,
+    "complete_dev": 25,
+    "successes": 15,
+    "failures": 10,
+    "missing": 0,
+    "frames": 3952,
+    "seconds": {
+      "train": 230.24,
+      "model": 1975.22,
+      "sim": 1987.5
+    }
+  },
+  "audits": "709a037c416197c2244ccb01aaccc58d8bd87bd08bc5fdf29174c7fcd3e63840",
+  "source_files_verified": {
+    "8fe2f8d8359d016cd6be61db0428f32fd19ba21c": 194,
+    "eeff3582de02394719c878aa3460431dfb739905": 191
+  },
+  "attempts": 7,
+  "infrastructure_failures": 0,
+  "verified_videos": 64,
+  "video_frames": 13854,
+  "hashes": {
+    "episodes.csv": "1c6b9b2c7fa5574751923643e410163ecb93227a3bb9935d37cb59be1855f9b8",
+    "inference.csv": "6955906b743ffa5ee9dda1540ce8f4c88f3875a379c82845c8b8e33da79853e3",
+    "jobs.csv": "5f96ee245fcda295c034c6def2bffb2ec92b2a9040b29aadea4557c69230c3b5",
+    "ledger.csv": "2caaedd65b3a5ee91f3688a9c9ced6621eaf68e4256a93b91ab8ef4c9b70648f",
+    "methods.csv": "e73d0e89e3bcbe6342ab997e3bbf46c0ddc8d79bc66e260c52a9d92bd89c9ccd",
+    "movies.csv": "639cf923edf86f0cee924f2124eb9df7185ad0490f03e720f9d0f155a1533f21",
+    "public_tasks.csv": "e00faac069d732bc01b7a0de948ae1fbc016709c0e46c1af7c9b3cfa06115b2a"
+  }
+}
