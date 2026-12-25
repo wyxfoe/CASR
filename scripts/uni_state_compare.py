@@ -198,6 +198,11 @@ def group_source(original, batch, group):
     summary = next((verified / name for name in ("decisions.csv", "episodes.csv")
                     if (verified / name).is_file()), None)
     require(summary is not None, f"missing independent episode verification for {group}")
+    seal = read(verified / "manifest.json")
+    require(seal["job"] == job and seal["revision"] == job["source_sha"] and
+            seal["archive"] == (run / "sim/source.sha256").read_text().strip() and
+            seal["exits"] == {"worker": 0, "simulator": 0} and
+            seal["files"][summary.name] == sha(summary), "invalid evaluation receipt")
     return run / "sim", job["schema"], job["checkpoint_sha256"], summary
 
 
@@ -208,17 +213,26 @@ def check_independent(path, episodes):
             "expected five verified Vision scenes")
     for row in episodes:
         ref, = [r for r in refs if r["scene"] == row["scene"]]
-        for key in ("success", "steps", "second_rewrite_mrad", "second_cmd_jump_mrad",
-                    "second_block_mae_mrad", "all_mae_mrad", "max_rewrite_mrad",
-                    "strict_second", "strict_all", "recovery_start_t"):
-            if key in ref:
-                observed = (row["recovery_from_any_alarm_t"] if key == "recovery_start_t"
-                            and row["group"] not in HISTORICAL else row[key])
-                if ref[key] is None:
-                    require(observed is None, "unexpected recovery or metric")
-                else:
-                    np.testing.assert_allclose(observed, ref[key], rtol=1e-6, atol=1e-6,
-                                               err_msg=f'{row["group"]} {row["scene"]} {key}')
+        keys = {key: key for key in ("success", "steps", "second_rewrite_mrad", "second_cmd_jump_mrad",
+                "second_block_mae_mrad", "all_mae_mrad", "max_rewrite_mrad", "strict_second",
+                "strict_all", "recovery_start_t") if key in ref}
+        if row["group"] not in HISTORICAL:
+            require((row["group"], row["schema"], row["checkpoint_sha256"], row["choice"], row["goal"]) ==
+                    (ref["job_id"], ref["schema"], ref["checkpoint_sha256"], ref["choice"], ref["goal"])
+                    and ref["variant"] == "native" and ref["train_seed"] == 0 and
+                    ref["n_edited_requests"] == 0, "wrong verified configuration")
+            keys.update(recovery_start_t="recovery_start_t", recovery_after_alarm_t="recovery_from_any_alarm_t",
+                        first_alarm_t="first_alarm_t", next_alarm_t="after_any_recovery_alarm_t",
+                        first_other_pose_state="other_pose_first", first_block_axis_mm="prefix_goal_projection_mm",
+                        first_lost_bilateral_state="first_nonbilateral", max_relative_ee_drift_mm="max_item_ee_drift_mm",
+                        latency_p50_ms="rtt_p50_ms", latency_p95_ms="rtt_p95_ms")
+        for key, observed_key in keys.items():
+            observed = row[observed_key]
+            label = f'{row["group"]} {row["scene"]} {key}'
+            if ref[key] is None or observed is None:
+                require(observed is ref[key], "missing or unexpected value " + label)
+            else:
+                np.testing.assert_allclose(observed, ref[key], rtol=1e-6, atol=1e-6, err_msg=label)
         if "hash" in ref:
             require(row["trajectory_sha256"] == ref["hash"], "different trajectory")
 
