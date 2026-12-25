@@ -50,3 +50,42 @@ def test_fk_with_constant_tool_offset_rejects_drift():
     ee[-1, 2] += .001
     with pytest.raises(ValueError):
         tcp(z)
+
+
+def test_tipping_raises_root_without_lifting_base():
+    from ovtm_audit_caps import bottom_rise
+    # A 24 mm high, 20 mm radius cylinder is rotated onto its side with its lowest point fixed.
+    axes = np.array([[0., 0., 1.], [1., 0., 0.], [0., 0., -1.]])
+    cylinder = [(np.array([0., 0., 12.]), (20., 12.))]
+    np.testing.assert_allclose(bottom_rise(axes, np.array([0., 20., 24.]), cylinder), 0)
+    rib = (np.array([-20., 0., 12.]), np.array([1.5, 1.5, 11.]))
+    np.testing.assert_allclose(bottom_rise(axes, np.array([0., 20., 24.]), cylinder+[rib]), [0, -1.5, 0])
+
+
+def test_geometry_release_and_stability_are_separate(tmp_path):
+    from ovtm_audit_caps import score_trace
+    path = tmp_path/"glazed_rim_porcelain_ramekin"/"asset.usda"
+    path.parent.mkdir()
+    path.write_text('def Mesh "BlindRamekinVisual" { extent = [(0, 0, 0.000003), (1, 1, 0.043333)] '
+                    'physics:collisionEnabled = 1 } over "glazed_rim_porcelain_ramekin" '+26*"active = false ")
+    n = 12
+    obj = np.zeros((n+1, 2, 13))
+    obj[:, :, 3] = 1
+    obj[0, 0, 0] = .1
+    obj[:, 1, 0] = .1
+    z = dict(objects=obj, destination=np.zeros((n+1, 13)), success=np.arange(n) == 11)
+    conditions = [dict(ref_obj=k, xy_threshold=.018, relationship=relation)
+                  for k, relation in (("cap_horizontal", "in"), ("cap_smooth", "not_in"))]
+    tr = dict(mode="query", score=dict(floor_tolerance_m=.003, pose_window_s=.5, max_position_drift_m=.005,
+                         max_orientation_drift_rad=.1, stable_steps=1, goals=conditions),
+              object_names=["cap_horizontal", "cap_smooth"])
+    combined = np.zeros((n*5, 2, 2), bool)
+    combined[4, 0, 0] = True
+    goals = [dict(distance_error_m=0, target_released=i > 0) for i in range(n)]
+    goals[-1].update(stable_duration_s=.5, peak_position_drift_m=0, peak_orientation_drift_rad=0)
+    sc = score_trace(z, tr, goals, 0, combined, tmp_path)
+    assert sc["geo"][1] and not sc["released"][1] and sc["released"][2]
+    assert list(np.flatnonzero(sc["passed"])) == [12]
+    obj[1, 1, 0] = .0
+    with pytest.raises(AssertionError):
+        score_trace(z, tr, goals, 0, combined, tmp_path)

@@ -8,7 +8,7 @@ from collections import Counter
 import numpy as np
 
 from ovtm_audit_io import PLUG, VIS, at, check, first, identity, load, read, sha, spans, tacmind_arrays
-from ovtm_audit_signals import norm, rotation, signals, tcp
+from ovtm_audit_signals import norm, pose_window, rotation, signals, tcp
 
 
 def final_score(task, goal):
@@ -30,17 +30,11 @@ def final_score(task, goal):
 
 def stability(geo, xyz, attitude, dynamic):
     """Dynamic needs three valid samples. Precision resets its drift anchor on a miss."""
+    if not dynamic:
+        return pose_window(geo, xyz, attitude, 2, .02)
     passed = np.zeros(len(geo), bool)
     for start, stop in spans(geo):
-        if dynamic:
-            passed[start+2:stop] = True
-            continue
-        anchor = start
-        for i in range(start+1, stop):
-            if (norm(xyz[i]-xyz[anchor]) > 2 or
-                    (attitude[anchor].inv()*attitude[i]).magnitude() > .02):
-                anchor = i
-            passed[i] = i-anchor >= 10
+        passed[start+2:stop] = True
     return passed
 
 

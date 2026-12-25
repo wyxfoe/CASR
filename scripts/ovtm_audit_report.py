@@ -16,20 +16,21 @@ from ovtm_audit_io import (CAP, DEV, FM, FM_DATA, ID, PLUG, SORT, TASKS, at, che
                            identity, index, read, rows, sha, write)
 from ovtm_audit_reference import reference
 
-COMMON = """success stage coverage duration_s cue_s cue event_s event alternative reference_scope controls
+COMMON = """success stage coverage steps duration_s cue_s cue event_s event alternative reference_scope controls
 control_n control_same_cue_n phase anchor_s reached_s fastest_ref_s slowest_ref_s still_missing_at_s first_clip_s clip_n clip_s peak_excess peak_raw peak_clip_s longest_clip_s
 tiny_le_0p0001_n first_gt_0p1_s excess_gt_0p1_n longest_gt_0p1_s first_arm_clip_s arm_clip_n
 first_raw_grip_oor_t first_raw_arm_oor_t first_current_oor_t first_arm_oor_t first_finger_oor_t
 first_finger_gt5_t finger_z_max rewrite_gt50_t rewrite_peak_mrad jump_gt50_t arm_post_over_demo_t
 arm_post_mae_mrad arm_post_peak_mae_mrad finger_post_mae_mm source source_sha256 trajectory_sha256 video""".split()
 
-DETAIL = """label target grasp_s lift_s open_050_s observed_open_s drift_3_s first_one_off_s both_off_s
+DETAIL = """label target grasp_s lift_s open_050_s observed_open_s drift_3_s first_one_off_s first_both_empty_s both_off_s
+z_at_loss_mm loss_xy_to_goal_mm post_mae_window_mm
 cmd_away_s first_side_wrong_s first_plate_s first_plate_correct ready_s first_ready_end_s first_ready_break
 placed_at_end cmd_ready_margin_mm cmd_above_gate_longest_s min_retract_shortfall_mm raw_approach_cap raw_approach_s first_touched first_touch_s
 target_touch_s contact_n last_touch_s remaining_after_touch_s bilateral_gel_s target_bilateral_s
-pull_sent_s pull_actual_s predicted_pull_n open_withdraw_s max_rise_mm first_lifted first_lift_s
+pull_sent_s pull_actual_s predicted_pull_n open_withdraw_s max_rise_mm max_bottom_rise_mm bottom_15mm_s first_lifted first_lift_s
 remaining_after_lift_s target_50mm_progress_s target_xy_18_s open_after_lift_s target_loss_s
-target_xy_min_mm goal_geometry_s goal_release_s stable_s final_radial_mm final_axial_mm final_angle_deg
+target_xy_min_mm tip_30_s final_tilt_deg final_bottom_mm goal_geometry_s goal_release_s stable_s final_radial_mm final_axial_mm final_angle_deg
 raw_diff10_t plug_diff10_t near_t near_radial_mm near_axial_mm local3_t local10_t
 fine_sustained_empty_s first_no_load_t""".split()
 

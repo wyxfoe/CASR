@@ -4,7 +4,7 @@ from __future__ import annotations
 import numpy as np
 from scipy.spatial.transform import Rotation
 
-from ovtm_audit_io import FM, SORT, check, first, identity
+from ovtm_audit_io import FM, SORT, check, first, identity, spans
 from ovtm_audit_reference import condition
 
 
@@ -124,3 +124,16 @@ def signals(r, z, ref, channels):
         timeline[key] = np.full(n, np.nan)
         timeline[key][req] = values
     return stats, timeline
+
+
+def pose_window(eligible, xyz_mm, attitude, position_mm, angle_rad, ticks=10):
+    """TacMind resets the pose anchor on a miss or excess drift from that anchor."""
+    passed = np.zeros(len(eligible), bool)
+    for start, stop in spans(eligible):
+        anchor = start
+        for i in range(start+1, stop):
+            if (norm(xyz_mm[i]-xyz_mm[anchor]) > position_mm or
+                    (attitude[anchor].inv()*attitude[i]).magnitude() > angle_rad):
+                anchor = i
+            passed[i] = i-anchor >= ticks
+    return passed

@@ -96,7 +96,8 @@ def episode(r, a, d, m):
     first_clear = first(post_grasp & ~touch.any(1), 6)
     after = ticks > (up if up is not None else len(ticks))
     bilateral = first(after & ~both, 6)
-    loss = first(after & ~touch.any(1), 6)
+    empty = after & ~touch.any(1)
+    loss = first(empty, 6)
     right_at, wrong_at = first(moving & tests["footprint"], 6), first(moving & wrong, 6)
     choice = min((i for i in (right_at, wrong_at) if i is not None), default=None)
     retained = choice is not None and choice >= up and (bilateral is None or bilateral >= choice)
@@ -142,6 +143,8 @@ def episode(r, a, d, m):
                 first_plate_s=sec(choice), first_plate_correct=choice is not None and choice == right_at,
                 first_plate_wrong=choice is not None and choice == wrong_at,
                 first_one_off_s=sec(bilateral), both_off_s=sec(loss), clear_after_grasp_s=sec(first_clear),
+                first_both_empty_s=sec(first(empty)), both_off_3ticks_s=sec(first(empty, 3)),
+                both_off_12ticks_s=sec(first(empty, 12)),
                 ready_break_contact=bool(touch[leave].any()) if leave is not None else None,
                 wrong_footprint_final=wrong[-1],
                 placed_at_end=ready[-1], ready_s=sec(place), ready_total_s=ready.sum()/120,
