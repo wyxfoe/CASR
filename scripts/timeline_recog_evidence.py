@@ -107,7 +107,7 @@ def summarize_numeric(event, z, fk, approaches):
     j = CAPS.index(event["cap"])
     slot = int(event["slot"][1]) if event["slot"] else None
     frame = (event["first_touch_tick"]+4)//5
-    end = min(len(z["q"]), (event["last_tick"]+4)//5+1)
+    end = min(len(z["q"]), (event["last_touch_tick"]+4)//5+1)
     side = z["gel"][:, :, :, j, :]
     held = np.any(side != 0, axis=(1, 2, 3))
     rise = fk["actual"][:, 2]-fk["actual"][frame, 2]
