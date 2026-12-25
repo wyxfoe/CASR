@@ -69,7 +69,7 @@ def intervals(source, task, part, fixes):
                 labels["team_" + field] = "?" if v == "-1" else v
                 hit = task, key[1], frame, key[3], key[4], field
                 labels[field] = "?" if hit in fixes else labels["team_" + field]
-            tags = dict(**labels, reason=row["reason"], confidence=row.get("confidence", ""),
+            tags = dict(**labels, policy_only=row.get("policy_only", ""), reason=row["reason"], confidence=row.get("confidence", ""),
                         review_tags=row.get("review_tags", ""), primary_cue=row.get("primary_cue", ""))
             if key in states:
                 old = states[key]
@@ -111,6 +111,47 @@ def export_annotations(run, dest):
     table(dest/"visibility.csv", lines)
     condensed(run/"fr3/frames.csv", dest/"fr3/timestamps.csv.gz",
               ("split", "episode", "frame", "source_timestamp"))
+
+
+def contact_order(events, windows, inventory):
+    """Purely descriptive audit of the actual later probes, after selection and the main vote."""
+    by_episode = defaultdict(list)
+    for e in events:
+        if e["task"] == "recog":
+            by_episode[e["episode"]].append(e)
+    inputs = {r["episode"]:r for r in inventory if r["task"]=="recog"}
+    timeline = defaultdict(dict)
+    for w in windows:
+        if w["task"] == "recog" and w["config"] in CONFIGS:
+            timeline[w["episode"]][w["config"]] = w
+    require(set(timeline) == set(inputs) == set(by_episode),"episode mismatch")
+    for ep, probes in by_episode.items():
+        probes.sort(key=lambda e:int(e["event_order"]))
+        e, = [p for p in probes if p["primary"]=="1"]
+        spec = timeline[ep]
+        require(set(spec) == set(CONFIGS) and {s["event_id"] for s in spec.values()} == {e["event_id"]},
+                "unaligned probe")
+        require([int(p["event_order"]) for p in probes]==list(range(1,len(probes)+1)), "probe gap")
+        subsequent = [p["slot"] for p in probes[int(e["event_order"]):]]
+        cues = set(spec["L16"]["recovered_cues"].split("|"))-{""}
+        uses = [j+1 for j,s in enumerate(subsequent) if "position_"+s in cues]
+        target = [j for j,p in enumerate(probes,1) if p["cap"]=="cap_horizontal"]
+        flags = {}
+        for c in CONFIGS:
+            vote = spec[c]
+            flags[c+"_sampled_recovered_frames"] = (len(vote["recovered_frames"].split())
+                                                   if vote["common"]=="1" else "")
+        yield dict(split=e["split"],episode=ep,scene=e["scene"],policy=e["policy"],
+                   first_slot=probes[0]["slot"],first_cap=probes[0]["cap"],probe_count=len(probes),
+                   sequence=" ".join(p["slot"] or "?" for p in probes),
+                   first_target_probe=target[0] if target else "",
+                   primary_event_id=e["event_id"], primary_slot=e["slot"],role=e["role"],
+                   t=e["t"],has_rgb=inputs[ep]["has_rgb"],has_touch=inputs[ep]["has_touch"],
+                   eligible=spec["L16"]["common"],verdict=spec["L16"]["verdict"],
+                   l16_cues="|".join(sorted(cues)),**flags,
+                   later_sustained_probe_at_l16_cue=(str(uses[0]) if uses else "unobserved") if cues else "",
+                   any_alternative=spec["L16"]["any_alternative"],
+                   last_control_proxy=probes[-1]["departure_type"])
 
 
 def common_stats(a, b):
@@ -186,6 +227,8 @@ def export(run, dest):
             folder = {"full":"", "perf":"", "figures02":"figures"}.get(name, name)
             transfer(src,dest/folder/src.name)
     export_annotations(run,dest)
+    table(dest/"recog/contact_order.csv", contact_order(rows(dest/"events.csv"), rows(dest/"windows.csv"),
+                                                        rows(dest/"inventory.csv")))
     verify(work/"adjudication.csv",sha(work/"replicate/adjudication.csv"))
     verify(art/"crosscheck.json",sha(work/"replicate/crosscheck.json"))
     verify(dest/"confirmation.json",sha(art/"confirmation/confirmation.json"))
@@ -317,6 +360,9 @@ def check_coverage(source, scratch):
             table(run/task/file,(r for r in rows(source/file) if r["task"]==task))
     table(run/"fr3/phase_order.csv", (dict(event_id=r["event_id"],task_relevance=r["task_relevance"])
                                       for r in rows(run/"fr3/events.csv")))
+    table(scratch/"order.csv", contact_order(rows(source/"events.csv"), rows(source/"windows.csv"),
+                                             rows(source/"inventory.csv")))
+    verify(scratch/"order.csv",sha(source/"recog/contact_order.csv"))
     check_clocks(source,run)
     expand_visibility(source,run)
     opts = SimpleNamespace(mode="report",run=run,domains=tuple(COHORT),out=scratch/"scores",
