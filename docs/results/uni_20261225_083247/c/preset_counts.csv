@@ -1,0 +1,16 @@
+level,name,n,success,vision,parallel,query,hybrid
+family,camera,120,32,10,9,7,6
+family,lighting,80,18,9,1,5,3
+family,scale,40,6,2,2,2,0
+look,camera_far_110,20,8,3,2,3,0
+look,camera_far_120,20,5,3,1,0,1
+look,camera_high,20,6,2,1,1,2
+look,camera_left,20,4,0,2,1,1
+look,camera_low,20,6,1,2,2,1
+look,camera_right,20,3,1,1,0,1
+look,lighting_cool,20,2,1,0,1,0
+look,lighting_fluorescent,20,4,3,0,0,1
+look,lighting_night,20,6,2,1,2,1
+look,lighting_warm,20,6,3,0,2,1
+look,scale_085,20,3,1,1,1,0
+look,scale_090,20,3,1,1,1,0
