@@ -51,7 +51,7 @@ def fixture(folder, window="R4", success=True):
     report = dict(seeds=[9004], seed_start=9004, episodes_requested=1, episodes=[episode], successes=int(success),
                   score_complete=True, episodes_completed=1, status="completed", task_id=7, suite="tac_recog",
                   backend="gsmini", model=g["mode"], window=window, train_seed=0, checkpoint_sha256=g["policy_sha256"],
-                  control_hz=20, replan_hz=5, scene_reset="fresh_per_seed", max_steps=552, score_type="nominal",
+                  control_hz=20, replan_hz=5, replan_every_steps=4, scene_reset="fresh_per_seed", max_steps=552, score_type="nominal",
                   success_contract=score)
     io.publish(d / "results.json", report)
     writer = io.RawWriter(d)
@@ -89,7 +89,7 @@ def test_complete_short_prefix_and_terminal_boundary(tmp_path, window, success):
         arc.audit(d)
 
 
-@pytest.mark.parametrize("failure", ["pixels", "request", "prefix", "timing", "missing_official"])
+@pytest.mark.parametrize("failure", ["pixels", "request", "prefix", "timing", "missing_official", "partial_official"])
 def test_incomplete_archive_preserves_existing_verdict(tmp_path, failure):
     d, g = fixture(tmp_path)
     if failure == "pixels":
@@ -98,6 +98,10 @@ def test_incomplete_archive_preserves_existing_verdict(tmp_path, failure):
         requests = arc.read(d / "requests.json")
         requests[0]["rgb_indices"][-1] = 1
         (d / "requests.json").write_bytes(io.encoded(requests))
+    elif failure == "partial_official":
+        report = arc.read(d / "results.json")
+        report.update(score_complete=False, status="error")
+        (d / "results.json").write_bytes(io.encoded(report))
     elif failure == "missing_official":
         (d / "results.json").unlink()
     else:
@@ -109,7 +113,7 @@ def test_incomplete_archive_preserves_existing_verdict(tmp_path, failure):
             data["predicted_chunks"][-1, 0, 0] = 1
         np.savez(d / "trajectory.npz", **data)
     receipt = arc.seal(d, g, [])
-    assert receipt["official_valid"] == (failure != "missing_official")
-    assert receipt["success"] is (None if failure == "missing_official" else True)
+    assert receipt["official_valid"] == (not failure.endswith("_official"))
+    assert receipt["success"] is (None if failure.endswith("_official") else True)
     assert not receipt["archive_complete"] and receipt["error"]
     assert (d / "failed.json").is_file() and not (d / "completed.json").exists()

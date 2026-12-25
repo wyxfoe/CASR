@@ -40,20 +40,20 @@ def outcome(report, g):
     require(report["seeds"] == [scene] and report["seed_start"] == scene
             and report["episodes_requested"] == 1 and report["suite"] == "tac_recog"
             and report["task_id"] == 7 and report["backend"] == "gsmini"
-            and report["control_hz"] == 20 and report["replan_hz"] == 5
+            and report["control_hz"] == 20 and report["replan_hz"] == 5 and report["replan_every_steps"] == 4
             and report["max_steps"] == MAX_STEPS and report["score_type"] == "nominal"
             and report["scene_reset"] == "fresh_per_seed" and report["train_seed"] == 0
             and report["model"] == g["mode"] and report["window"] == g["window"]
             and report["checkpoint_sha256"] == g["policy_sha256"], "invalid native report identity")
     rows = report["episodes"]
-    if not rows and report.get("current_episode", {}).get("status") == "completed":
-        rows = [report["current_episode"]]
-    require(len(rows) == 1, "expected one native verdict")
+    require(report["score_complete"] is True and report["status"] == "completed"
+            and report["episodes_completed"] == len(rows) == 1, "expected one complete native verdict")
     row = rows[0]
     require(row["seed"] == scene and row["status"] == "completed"
             and type(row["steps"]) is int and 0 < row["steps"] <= MAX_STEPS
             and type(row["success"]) is bool and row["success"] is row["goal_status"]["success"]
-            and not row["perturbation"]["enabled"] and row["reason"], "unknown official result")
+            and report["successes"] == int(row["success"]) and row["perturbation"]["enabled"] is False
+            and row["reason"], "unknown official result")
     reason = ("shared task success monitor" if row["success"] else
               "environment termination" if row["terminated"] else
               "policy time limit" if row["truncated"] else f"{MAX_STEPS}-step evaluation limit")
@@ -109,7 +109,7 @@ def check_requests(folder, g, a, trace, t):
         r = requests[i // 4]
         require(identity(r) == g and r["t"] == i and r["time_s"] == i * .05
                 and r["executed"] == min(t - i, 4) and np.isfinite(r["latency_ms"])
-                and r["latency_ms"] >= 0 and valid_hash(r["noise_sha256"]), "wrong request identity")
+                and r["latency_ms"] > 0 and valid_hash(r["noise_sha256"]), "wrong request identity")
         require(r["rgb_indices"] == frames(i, g["window"]).tolist()
                 and r["touch_indices"] == history(i).tolist(), "wrong history indices")
         packet = pack_history(buf, g["window"])
@@ -117,9 +117,9 @@ def check_requests(folder, g, a, trace, t):
                 and r["prediction_sha256"] == sha_array(a["predicted_chunks"][i // 4]),
                 "raw observation or prediction does not match worker")
         stats = r["tactile_stats"]
-        require(len(stats) == 2 and all(valid_hash(x["sha256"]) and 0 <= x["nonzero"] <= 512
+        require(len(stats) == 2 and all(valid_hash(x["sha256"]) and 0 < x["nonzero"] <= 512
                 and np.isfinite([x["mean"], x["variance"], x["max_abs"]]).all()
-                and x["variance"] >= 0 and x["max_abs"] >= 0 for x in stats), "incomplete AE statistics")
+                and x["variance"] > 0 and x["max_abs"] > 0 for x in stats), "incomplete AE statistics")
 
 
 def check_trace(folder, g, row, report):
