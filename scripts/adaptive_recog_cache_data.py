@@ -101,7 +101,9 @@ def check_reference(tok, net, rest, scale, packets):
     from train_policy import FrozenTactileTokenizer
 
     ae = FrozenTactileTokenizer(torch.load(tok, map_location="cpu", weights_only=True)).to(rest.device)
-    calibrate(ae, rest, scale)
+    # The legacy calibrator runs NumPy validation before copying to ae.rest.
+    # Keep the device tensor untouched for the adaptive path below.
+    calibrate(ae, rest.detach().cpu().numpy(), scale)
     pads = torch.as_tensor(packets["touch"], device=rest.device)
     spatial = []
     handle = ae.enc.register_forward_hook(lambda m, args, output: spatial.append(output))
