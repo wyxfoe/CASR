@@ -63,13 +63,14 @@ def comparisons(episodes, plan):
             arms = contrast.replace("(", "").replace(")", "").split("-")
             if not set(arms) <= set(available):
                 continue
-            label = dict(queue=queue, contrast=contrast, primary=queue == "T2" and contrast == "Full-DPX")
             metrics = ["success"]
             if queue != "U1":
                 metrics += ["correct_lift", "correct_lift_without_success", "continuous"]
             else:
                 metrics += ["first_correct", "strict_all"]
             for metric in metrics:
+                label = dict(queue=queue, contrast=contrast,
+                             primary=(queue, contrast, metric) == ("T2", "Full-DPX", "success"))
                 rows = []
                 for scene in scenes:
                     for seed in SEEDS:
