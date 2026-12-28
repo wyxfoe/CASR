@@ -96,6 +96,7 @@ def verify_training(ev, plan, key):
                   steps=done["optimizer_steps"], windows=done["windows"], seconds=done["seconds"],
                   device=info["device"], torch=info["torch"], cuda=info["cuda"], precision=info["precision"],
                   checkpoint_sha256=ev.declared["model.pt"], local_model_hash=model_local,
+                  receipt_sha256=ev.checked["completed.json"],
                   local_order_hash=order_local, source_digest=digest(info["source_sha256"]),
                   repeated_log_rows=repeated, n_active_8000=activity[-1]["n_active"],
                   streams=done["streams"], _init=info["init_tensors"], _probe_ids=info["probes"])

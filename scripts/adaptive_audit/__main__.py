@@ -21,9 +21,11 @@ def main(argv=None):
     p.add_argument("--run", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--compare", type=Path, help="previous audit tables to compare byte for byte")
+    p.add_argument("--timing", nargs="+", type=Path, default=[], action="extend",
+                   help="explicit local E timing directories under the run, each containing timing.json")
     p.add_argument("--require-complete", action="store_true")
     args = p.parse_args(argv)
-    report, tables = run_audit(args.run)
+    report, tables = run_audit(args.run, args.timing)
     publish(args.run, args.out, report, tables, args.compare.resolve(strict=True) if args.compare else None)
     print(encoded({k: v for k, v in report.items() if k in ("counts", "probes", "complete", "invalid", "changed_tables")}))
     if report["invalid"] or report.get("changed_tables"):

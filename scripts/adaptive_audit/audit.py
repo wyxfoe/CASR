@@ -12,6 +12,7 @@ import numpy as np
 
 from .core import Evidence, TM, check, local, matches, parse, read_plan, sha
 from .dispatch import verify_control
+from .latency import online, timings
 from .mechanism import collect_probes
 from .offline import fr3_tables
 from .paired import comparisons, summarize
@@ -101,7 +102,7 @@ def evidence_index(ev, identity):
             for name in sorted(ev.checked.keys() | ev.declared.keys())]
 
 
-def run_audit(run):
+def run_audit(run, timing_dirs=()):
     run = run.resolve(strict=True)
     plan = read_plan(run)
     tables = defaultdict(list)
@@ -195,6 +196,8 @@ def run_audit(run):
                          "receipt_sha256", "score_sha256", "media_evidence", "video_sha256", "video_frames",
                          "native_frames")} for e in episodes]
     tables["summary"] = summarize(episodes)
+    tables["online_latency"] = online(tables["request_timing"])
+    tables.update(timings(run, timing_dirs, verified, BAD_DATA))
     tables.update(comparisons(episodes, plan))
     tables.update(fr3_tables(tables["fr3_demo"]))
     for name in ("training", "deployment", "evidence", "activity", "unlinked_episodes",
@@ -206,13 +209,19 @@ def run_audit(run):
                           if r["queue"] == q and r["kind"] == kind])) for kind, queues in
                           (("train", ["T1", "U1", "F1"]), ("rollout", ["T1", "T2", "U1"])) for q in queues]
     deploy_errors = sum(r["status"] == "invalid" for r in tables["deployment"])
+    timing_errors = sum(r["status"] == "invalid" for r in tables["timing_issues"])
+    cohorts = defaultdict(list)
+    for row in tables["timing_cold"]:
+        cohorts[row["cohort"]].append(row["mode"])
     probes = Counter(r["status"] for r in tables["probe_coverage"])
     report = dict(run_id=run.name, plan_sha256=plan.hashes, counts=coverage,
                   probes=dict(planned=len(tables["probe_coverage"]), valid=probes["valid"],
                               missing=probes["missing"], invalid=probes["invalid"]),
+                  timing_cohorts=dict(cohorts),
                   complete=all(c["unfinished"] == 0 for c in coverage.values()) and not probes["missing"]
+                  and not tables["timing_issues"]
                   and not probes["invalid"] and not deploy_errors,
-                  invalid=sum(c["invalid"] for c in coverage.values())+probes["invalid"]+deploy_errors,
+                  invalid=sum(c["invalid"] for c in coverage.values())+probes["invalid"]+deploy_errors+timing_errors,
                   primary=[r for r in tables["paired"] if r["primary"] and r["seed"] == "all"],
                   t2_target_slot_counts=plan.protocol["t2_slot_counts"],
                   fr3_seed0_quartets={task: all((task, mode, 0) in verified for mode in modes)
@@ -222,6 +231,8 @@ def run_audit(run):
                               uncertainty=plan.protocol["uncertainty"],
                               paired="Match seed in scene, average within scene, then equal cluster weight.",
                               strict=plan.protocol["strict"],
+                              latency="Live percentiles use all verified requests. Compare synchronized replay "
+                              "only within one timing cohort. Component scopes overlap and cannot be added.",
                               seed_spread="Sample SD across available per-seed scene means, descriptive only.",
                               probes="Span <= 0.01 labels a near-constant probe. Main-effect shares use "
                               "three tau by eight training windows by sixteen positions. No contact attribution.",

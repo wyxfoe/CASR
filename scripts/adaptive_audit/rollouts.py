@@ -73,7 +73,7 @@ def gate_stats(x):
                 ge_095=int((x >= float(np.float32(.95))).sum()))
 
 
-def plan_evidence(base, t, gates, noise, local_ms, end_ms):
+def plan_evidence(base, t, gates, noise, local_ms, end_ms, pack_ms=None, client_ms=None):
     task, mode, scene = (base[k] for k in ("task", "mode", "scene"))
     stride, hz = (4, 20) if task == TM else (8, 60)
     n = base["steps"]
@@ -96,6 +96,16 @@ def plan_evidence(base, t, gates, noise, local_ms, end_ms):
         base[label+"_over_window"] = int((values > 1000*stride/hz).sum())
     base["requests"] = k
     base["execution_ms"] = 1000*stride/hz
+    if pack_ms is not None or client_ms is not None:
+        for name, values in (("pack_ms", pack_ms), ("client_ms", client_ms)):
+            check_array(values, (k,), name)
+            check(np.all(values >= 0), "negative request duration")
+        check(np.allclose(end_ms, pack_ms+client_ms, rtol=0, atol=1e-6), "request duration decomposition")
+    base["_timing"] = [dict(t=int(when), compute_ms=local_ms[i], roundtrip_ms=end_ms[i],
+                            pack_ms=pack_ms[i] if pack_ms is not None else None,
+                            client_ms=client_ms[i] if client_ms is not None else None,
+                            execution_ms=base["execution_ms"], noise_sha256=evidence[i])
+                       for i, when in enumerate(ticks)]
     for j, gate in enumerate(GATES):
         values = gates[..., j]
         if gate not in gate_names(mode):
@@ -142,6 +152,7 @@ def audit_episode(ev, plan, key, media=None):
     else:
         from .univtac import verify
     extras = verify(ev, plan, base, done, score)
+    extras["request_timing"] = base["_timing"]
     base["trajectory_sha256"] = ev.checked["trajectory.npz"]
     base["media_evidence"] = verify_video(ev, media, base)
     return base, extras
