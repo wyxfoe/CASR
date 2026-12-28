@@ -78,6 +78,9 @@ def weights(folder):
 def budget(batch):
     authorized = {(task, arm, s) for arm in POLICIES.values() for task in (*TASKS, UNI)
                   for s in range(1 if task == UNI else 3)}
+    for ext in (".cmd", ".rc", ".log"):
+        require(len(list((batch / "logs").glob("*_train_*" + ext))) == len(authorized),
+                f"unexpected training attempts {ext}")
     actual = set()
     result = []
     archives = {}
@@ -114,11 +117,18 @@ def budget(batch):
         command = logs[0].with_suffix(".cmd").read_text().split()
         require(command[-4:] == [task, arm, str(seed), "train"] and command[-6] == m["archive"]
                 and command[-7] == revision, "wrong launch command")
+        pre = logs[0].with_name(logs[0].name.replace("_train_", "_check_"))
+        require(pre.read_text().strip() == "0" and
+                pre.with_suffix(".cmd").read_text().split() == command[:-1] + ["check"]
+                and f"PREFLIGHT {task} {arm} {seed}" in pre.with_suffix(".log").read_text(),
+                f"wrong pre-training check {key}")
+        original = folder.parents[2] / "preflight" / task / revision / (folder.name + ".json")
+        require(sha(original) == sha(folder / "preflight.json"), f"preflight changed {key}")
         stdout = logs[0].with_suffix(".log").read_text()
         require("COMPLETE " in stdout and m["uuid"] in stdout, "missing job exit evidence")
         loss = np.load(folder / "losses.npy", allow_pickle=False)
         progress = [json.loads(line) for line in (folder / "progress.jsonl").read_text().splitlines()]
-        require(loss.shape == (8000,) and progress[-1]["step"] == 8000 and
+        require(loss.shape == (8000,) and np.isfinite(loss).all() and progress[-1]["step"] == 8000 and
                 all(loss[row["step"]-1] == row["loss"] for row in progress), "training log mismatch")
         result.append(dict(task=task, arm=arm, seed=seed, updates=len(loss), uuid=m["uuid"],
                            hardware=m["device"], git=revision, archive=m["archive"],
@@ -230,6 +240,43 @@ def uni(batch, paper):
     return len(rows)*5
 
 
+def deployment(batch):
+    """Bind physical rollouts to the deployed Git archive and successful peer exits."""
+    root = batch / "uni"
+    sim = root / "sim"
+    plans = list((sim / "sessions").glob("*/plan.json"))
+    require(len(plans) == 1, "expected one rollout session")
+    plan = read(plans[0])
+    claims = {p.parent.name: read(p) for p in sim.glob("*/claimed.json")}
+    require(len(plan["cases"]) == len(claims) == 10 and set(plan["cases"]) == set(claims)
+            and all(v["session"] == plans[0].parent.name and v["no_retry"] for v in claims.values()),
+            "missing, repeated or foreign reset")
+    require(plan["train_seed"] == 0 and plan["seeds"] == list(range(8800, 8805))
+            and [plan[k] for k in ("horizon", "prefix", "clock", "decimation", "step_lim")]
+            == [16, 8, 60, 2, 300] and plan["score"] == "official task.eval_success", "execution protocol")
+    require(plan["preflight"] == [[0.] * 3] * 2, "nonzero offline / online difference")
+    src = batch / "sources" / (plan["archive"] + ".tar")
+    require(sha(src) == plan["archive"], "changed rollout source package")
+    with src.open("rb") as f:
+        git = subprocess.check_output(["git", "get-tar-commit-id"], stdin=f, text=True).strip()
+    with tarfile.open(src) as tar:
+        for k, expected in plan["implementation"].items():
+            require(hashlib.sha256(tar.extractfile("scripts/"+k+".py").read()).hexdigest() == expected,
+                    f"changed implementation {k}")
+    peers = {}
+    for role in ("check", "model", "sim"):
+        folders = list((root / "logs").glob(role + ".*"))
+        require(len(folders) == 1, f"expected one {role} process")
+        d = folders[0]
+        require(all((d / rc).read_text().strip() == "0" for rc in ("python.rc", "exit_code"))
+                and plan["archive"] in (d / "command.txt").read_text(), f"peer {role}")
+        peers[role] = dict(command=sha(d / "command.txt"), log=sha(d / (role + ".log")),
+                           uuid=(d / "gpu").read_text().split(",")[1].strip(), exit_code=0)
+    return dict(session=plans[0].parent.name, plan_sha256=sha(plans[0]), git=git, archive=plan["archive"],
+                simulator=plan["simulator"], upstream=plan["upstream"], config=plan["config"],
+                preflight=plan["preflight"], peers=peers, ledger_sha256=sha(sim / "complete.json"))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--batch", type=Path, required=True)
@@ -241,7 +288,7 @@ def main():
     audit = read(a.paper / "audit.json")
     for filename, value in audit["sha256"].items():
         require(sha(a.paper / filename) == value, f"paper checksum mismatch {filename}")
-    report = dict(rollouts=len(cases), fr3_cells=fr3(a.batch, a.paper),
+    report = dict(rollouts=len(cases), deployment=deployment(a.batch), fr3_cells=fr3(a.batch, a.paper),
                   uni_episodes=uni(a.batch, a.paper), fits=budget(a.batch),
                   table1=sha(a.paper / "table1.csv"), table2=sha(a.paper / "table2.csv"))
     with a.out.open("x") as f:
