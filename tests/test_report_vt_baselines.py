@@ -210,3 +210,16 @@ def test_decoder_uses_exact_normalized_touch_per_observed_frame(tmp_path, start)
     r = dict(steps=8, prefix_start=start, scene=8800, checkpoint=weight.tobytes().hex(), physical_hz=120)
     out = verify_requests(tmp_path, r, z, {"observation.state": stats})
     assert out["plans"] == 1 and out["left_min_feature_variance"] == out["right_min_feature_variance"] == 1
+
+
+def test_sensor_range_uses_only_supplied_frames():
+    from scripts.report_vt_baselines_uni import finger_range
+    q = np.full((11, 9), .02)
+    # The prior frame belongs to DP only. Terminal state is never a policy input.
+    q[7, 7], q[10, 7] = .05, -.01
+    before = q.copy()
+    act, dp = (finger_range(q, 10, offset) for offset in (0, 1))
+    assert (act["obs_finger_count"], act["obs_finger_outside"]) == (2, 0)
+    assert (dp["obs_finger_count"], dp["obs_finger_outside"]) == (4, 1)
+    assert dp["obs_finger_min"] == .5 and dp["obs_finger_max"] == 1.25
+    np.testing.assert_array_equal(q, before)

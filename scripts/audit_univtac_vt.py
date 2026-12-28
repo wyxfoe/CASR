@@ -127,6 +127,11 @@ def check_request(folder, t, sha, history, z, result, stats):
     return req["features_var"].min(0)
 
 
+def distance_text(metres):
+    # report_univtac.assess returns a trace in metres and a summary in millimetres.
+    return f"Goal distance    {1000 * metres:.1f} mm"
+
+
 def panel(images, result, t, dist):
     scene, arm = CASES[f'{result["scene"]}_{result["policy"]}']
     finished = t == result["steps"]
@@ -136,7 +141,7 @@ def panel(images, result, t, dist):
                             f"step {t}    {status}", color)], 20)
     rgb = np.hstack([tile(im, 480, 302, k) for im, k in zip(images[:2], ("Head", "Wrist"))])
     desc = lines(320, 272, [("Grasp classify", color), f'Surface    {result["choice"]}',
-                            f'Goal pad    {result["goal"]}', f"Goal distance    {dist[t]:.1f} mm",
+                            f'Goal pad    {result["goal"]}', distance_text(dist[t]),
                             "60 Hz    /    8-step prefix"], 18)
     bottom = np.hstack([tile(im, 320, 272, k) for im, k in zip(images[2:], ("Left marker", "Right marker"))] + [desc])
     return np.vstack((title, rgb, bottom))

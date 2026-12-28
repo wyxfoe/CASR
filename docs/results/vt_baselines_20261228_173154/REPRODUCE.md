@@ -22,6 +22,10 @@ for platform in fr3 uni; do
 done
 python scripts/eval_fr3_vt.py "$R"/fr3/models/*/*_s*
 python scripts/audit_univtac_vt.py --sim "$R/uni/sim" --out "$Q/sensors" --verify-only
+python scripts/index_vt_videos.py --sim "$R/uni/sim" --videos "$R/uni/videos" --out "$Q/index"
+for file in video_files.csv uni_evidence.csv uni_packets.csv; do
+  cmp "$Q/index/$file" "$X/docs/results/vt_baselines_20261228_173154/$file"
+done
 python scripts/report_vt_baselines.py --runs "$X/runs" --batch "$R" --out "$Q/paper"
 python scripts/verify_vt_delivery.py --batch "$R" --paper "$Q/paper" --out "$Q/release.json"
 for file in table{1,2}.{md,csv,tex}; do

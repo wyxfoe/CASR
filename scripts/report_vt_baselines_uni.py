@@ -215,6 +215,16 @@ def verify_prior(rows):
         require(sum(r["success"] for r in rows if r["method"] == name) == count, f"{name} historical discrepancy")
 
 
+def finger_range(q, steps, start):
+    """Review physical inputs to old and new policies without altering observations."""
+    current = np.arange(0, steps, 8)
+    frames = np.r_[np.maximum(current-1, 0), current] if start else current
+    values = q[frames, 7].astype("d") / .04
+    require(np.isfinite(values).all(), "non-finite finger position")
+    return dict(obs_finger_min=values.min(), obs_finger_max=values.max(),
+                obs_finger_count=len(values), obs_finger_outside=int(((values < 0) | (values > 1)).sum()))
+
+
 def uni(runs, batch=None):
     root = runs / "univtac_20261223"
     verify(root / "UniVTAC", {
@@ -272,7 +282,8 @@ def uni(runs, batch=None):
             rows.append(dict(method=name, cohort=cohort, policy=policy, scene=scene, choice=choice,
                              goal=r["goal"], **replayed, trace_sha256=r["files"]["trajectory.npz"],
                              weights_sha256=r["checkpoint"], result_sha256=sha(folder / "result.json"),
-                             path=str(folder.relative_to(runs)), **initial))
+                             path=str(folder.relative_to(runs)), **initial,
+                             **finger_range(trajectory["q"], r["steps"], start)))
         episodes.extend(rows)
         table.append(summary(rows))
     verify_prior(episodes)

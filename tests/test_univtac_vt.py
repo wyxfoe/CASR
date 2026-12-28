@@ -149,3 +149,14 @@ def test_cpu_audit_normalized_marker_roundtrip_and_raw_poses(tmp_path, arm):
     np.testing.assert_array_equal(var, np.ones(4))
     frame = panel([np.full(s, 120, dtype=np.uint8) for s in SHAPES], result, 10, np.ones(11))
     assert frame.dtype == np.uint8 and frame.shape == (620, 960, 3)
+
+
+def test_video_distance_matches_assess_millimetres():
+    from audit_univtac_vt import distance_text
+    from report_univtac import assess
+
+    pad = np.array([0, 0, 0, 1, 0, 0, 0.], dtype=float)
+    item = np.array([[.10, 0, .015, 1, 0, 0, 0], [.009, 0, .015, 1, 0, 0, 0.]])
+    _, info, metres = assess(item, pad, pad)
+    assert distance_text(metres[0]).endswith("100.0 mm")
+    assert distance_text(metres[-1]).endswith(f"{info['final_goal_mm']:.1f} mm")
