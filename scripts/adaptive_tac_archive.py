@@ -7,7 +7,7 @@ import time
 
 import numpy as np
 
-from adaptive_tac_scenes import OBJECTS, compare_reset, key
+from adaptive_tac_scenes import DUPLICATE_M, OBJECTS, compare_reset, key
 from recog07_freeze_rollout_archive import ACTIONS, JOINTS, SCENE_KEYS, STATES, check_commands
 from recog07_freeze_rollout_io import (MAX_STEPS, SENSORS, SHAPES, atomic_file, hashes,
                                       now, publish, raw_arrays, sha_array)
@@ -150,7 +150,64 @@ def trace(folder, g, row, report, *, check_noise=False):
     return tr, goals, z, requests
 
 
-def seal(folder, g, gaps, *, timing, began):
+def compare_state(left, right):
+    """Strict recorded positions and orientations. Quaternion signs are equivalent."""
+    diff = {}
+    for name in ("joints", "velocity", "robot_base", "ee", "objects", "destination"):
+        a, b = (np.asarray(row[name], dtype=float) for row in (left, right))
+        require(a.shape == b.shape and np.isfinite(a).all() and np.isfinite(b).all(),
+                "invalid reset field "+name)
+        if name in ("joints", "velocity"):
+            diff[name+"_max_abs"] = float(abs(a-b).max())
+            continue
+        qa, qb = a[..., 3:7], b[..., 3:7]
+        sign = np.where((qa*qb).sum(axis=-1, keepdims=True) < 0, -1., 1.)
+        diff[name+"_xyz_max_abs_m"] = float(abs(a[..., :3]-b[..., :3]).max())
+        diff[name+"_quat_max_abs"] = float(abs(qa-sign*qb).max())
+        if a.shape[-1] > 7:
+            diff[name+"_velocity_max_abs"] = float(abs(a[..., 7:]-b[..., 7:]).max())
+    diff["equal_robot_and_task_poses"] = all(diff[k] == 0 for k in (
+        "joints_max_abs", "objects_xyz_max_abs_m", "objects_quat_max_abs",
+        "destination_xyz_max_abs_m", "destination_quat_max_abs"))
+    diff["equal_all_recorded_fields"] = all(value == 0 for k, value in diff.items()
+                                                 if k.endswith(("abs", "abs_m")))
+    return diff
+
+
+def reset_audit(previous, folder, g, tr, z, requests, geometry):
+    """Compare to the first recorded reset per scene within this app.
+
+    Retain compact snapshots outside the policy. No references to an environment,
+    a history packet or the full trajectory survive. Differences are evidence,
+    never grounds to retry, suppress a score or replace a seed.
+    """
+    scene = g["scene"]
+    xy = np.array(geometry["reset_xy_m"])
+    others = sorted(s for s, prior in previous.items() if s != scene
+                    and abs(xy-prior["xy"]).max() <= DUPLICATE_M)
+    forces = ("gel_force_w", "case_force_w", "gel_net_w", "case_net_w")
+    current = dict(key={k: g[k] for k in IDENTITY}, xy=xy, reset=tr["reset"], initial=tr["initial"],
+                   first_counter=tr["first_counter"], noise=requests[0]["noise_sha256"],
+                   raw=read(folder / "frames.json")[0]["sha256"],
+                   forces={k: sha_array(z[k][0]) for k in forces})
+    report = dict(measured_duplicate_of=others, first_counter=current["first_counter"],
+                  initial_force_max_abs_n={k: float(abs(z[k][0]).max()) for k in forces},
+                  reference=None, strict_match=None)
+    if scene not in previous:
+        previous[scene] = current
+    else:
+        ref = previous[scene]
+        diffs = {k: compare_state(ref[k], current[k]) for k in ("reset", "initial")}
+        report.update(reference=ref["key"], **diffs,
+                      strict_match=all(d["equal_robot_and_task_poses"] for d in diffs.values()),
+                      same_first_counter=ref["first_counter"] == current["first_counter"],
+                      same_first_noise=ref["noise"] == current["noise"],
+                      same_initial_forces={k: ref["forces"][k] == current["forces"][k] for k in forces},
+                      same_raw={k: ref["raw"][k] == current["raw"][k] for k in SENSORS})
+    return report
+
+
+def seal(folder, g, gaps, *, timing, began, previous=None):
     """Record the verdict even when a later archive check fails. Never allow silent replay."""
     before = time.perf_counter()
     receipt = dict(**g, consumed=True, official_valid=False, archive_complete=False, success=None,
@@ -160,9 +217,11 @@ def seal(folder, g, gaps, *, timing, began):
         row = official(report, g)
         timing["native_loop_s"] = row["elapsed_seconds"]
         receipt.update(official_valid=True, **{k: row[k] for k in ("success", "steps", "reason")})
-        tr, _, _, requests = trace(folder, g, row, report)
+        tr, _, z, requests = trace(folder, g, row, report)
         geometry = compare_reset(g["layout"], tr["reset"])
         receipt.update(frames=row["steps"] + 1, requests=len(requests), geometry=geometry)
+        receipt["reset_audit"] = reset_audit({} if previous is None else previous, folder, g, tr,
+                                             z, requests, geometry)
         require(geometry["matches"], "measured reset does not match generated scene")
     except Exception as exc:
         receipt["gaps"].append(f"{type(exc).__name__}: {exc}")

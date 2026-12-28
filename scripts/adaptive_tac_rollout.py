@@ -201,7 +201,7 @@ def evaluate_one(app, root, gate, rec, meta, schedule):
         evaluate(app, opts, {}, run=run)
 
 
-def execute(job, app, root, sock, reg, meta, sources):
+def execute(job, app, root, sock, reg, meta, sources, previous=None):
     from adaptive_client import Client
     from adaptive_sensors import pack_history
 
@@ -243,7 +243,7 @@ def execute(job, app, root, sock, reg, meta, sources):
             rec.passive("finalize", rec.close)
             rec.passive("plans", write_plans, folder, runner.plans)
             timing = rec.durations(began, worker_ready, gate.entered, ended)
-            receipt = seal(folder, g, rec.gaps.values(), timing=timing, began=began)
+            receipt = seal(folder, g, rec.gaps.values(), timing=timing, began=began, previous=previous)
             print("SCENE_RECEIPT", folder, receipt["official_valid"], receipt["archive_complete"],
                   receipt["success"], receipt["steps"], receipt["gaps"], flush=True)
     require(receipt and receipt["archive_complete"], "scene archive incomplete, inspect failed.json")
@@ -329,8 +329,10 @@ def main():
         print("TAC_STARTUP", dict(static_s=launcher_start-cold_start,
                                   launch_s=time.perf_counter()-launcher_start), flush=True)
 
+        previous = {}
+
         def run(item):
-            return execute(item, app, root, args.socket, reg, meta, sources)
+            return execute(item, app, root, args.socket, reg, meta, sources, previous)
 
         if args.queue is None:
             run(job)

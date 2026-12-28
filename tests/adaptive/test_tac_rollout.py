@@ -148,7 +148,7 @@ def test_occupied_or_indirect_output_never_starts(tmp_path):
         output(dict(item, out=str(tmp_path / "arbitrary")))
 
 
-def fixture_archive(tmp_path, mode="Full", steps=5, gap=None):
+def fixture_archive(tmp_path, mode="Full", steps=5, gap=None, previous=None):
     """Fabricated arrays only. Use real runner, raw writer, trajectory writer and receipt path."""
     import time
 
@@ -217,7 +217,7 @@ def fixture_archive(tmp_path, mode="Full", steps=5, gap=None):
                   model=mode, revision=g["revision"], checkpoint_sha256=g["checkpoint_sha256"],
                   episodes=[row], success_contract={})
     publish(folder / "results.json", report)
-    result = seal(folder, g, [gap] if gap else [], timing={}, began=began)
+    result = seal(folder, g, [gap] if gap else [], timing={}, began=began, previous=previous)
     assert result["official_valid"] and result["archive_complete"] == (not gap), result["gaps"]
     return folder
 
@@ -334,3 +334,29 @@ def test_dispatch_copies_metadata_and_excludes_layout_from_runner(tmp_path, monk
     assert meta["nested"]["x"] == 0
     with pytest.raises(ValueError, match="registry"):
         launch.execute(dict(item, scenes_sha256="0"*64), None, tmp_path, "fixture.sock", reg, meta, {})
+
+
+def test_resident_reset_checks_are_passive_and_scoped_to_one_app(tmp_path):
+    previous = {}
+    first = fixture_archive(tmp_path, previous=previous)
+    ref = read(first / "completed.json")["reset_audit"]
+    assert ref["reference"] is ref["strict_match"] is None
+    second = fixture_archive(tmp_path, "D", previous=previous)
+    paired = read(second / "completed.json")["reset_audit"]
+    assert paired["reference"]["mode"] == "Full" and paired["strict_match"]
+    assert paired["same_first_counter"] and paired["same_first_noise"]
+    assert all(paired["same_initial_forces"].values()) and all(paired["same_raw"].values())
+    assert set(previous) == {9000} and "trajectory" not in previous[9000]
+    previous[9000]["initial"]["joints"][0] += 1e-9
+    previous[9000]["forces"]["gel_force_w"] = "changed"
+    previous[9000]["raw"]["agentview"] = "changed"
+    previous[9001] = dict(xy=previous[9000]["xy"] + .000099)
+    previous[9002] = dict(xy=previous[9000]["xy"] + .000101)
+    third = fixture_archive(tmp_path, "DPX", previous=previous)
+    receipt = read(third / "completed.json")
+    audit = receipt["reset_audit"]
+    assert receipt["official_valid"] and not receipt["success"] and receipt["archive_complete"]
+    assert audit["reference"]["mode"] == "Full" and not audit["strict_match"]
+    assert audit["reset"]["equal_robot_and_task_poses"] and not audit["initial"]["equal_robot_and_task_poses"]
+    assert not audit["same_initial_forces"]["gel_force_w"] and not audit["same_raw"]["agentview"]
+    assert audit["measured_duplicate_of"] == [9001]

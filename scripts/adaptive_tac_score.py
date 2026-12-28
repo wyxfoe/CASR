@@ -17,7 +17,7 @@ import zipfile
 import cv2
 import numpy as np
 
-from adaptive_tac_archive import GATES, IDENTITY, identity, official, trace
+from adaptive_tac_archive import GATES, IDENTITY, compare_state, identity, official, trace
 from adaptive_tac_scenes import TASK, compare_reset
 from recog07_freeze_report_events import behavior, placement, tcp
 from recog07_freeze_report_scale import movement
@@ -90,30 +90,6 @@ def stages(z, goals, mode, requests, touch):
                           gripper_rewrite=float(abs(new[7]-old[7]))))
     checks = dict(fk_um=fk["fk_um"], fk_urad=fk["fk_urad"], official_recheck_disagreements=mismatches)
     return dict(episode=metrics, events=events, objects=objects, checks=checks, replans=jumps)
-
-
-def compare_state(left, right):
-    """Strict recorded positions and orientations. Quaternion signs are equivalent."""
-    diff = {}
-    for name in ("joints", "velocity", "robot_base", "ee", "objects", "destination"):
-        a, b = (np.asarray(row[name], dtype=float) for row in (left, right))
-        require(a.shape == b.shape and np.isfinite(a).all() and np.isfinite(b).all(),
-                "invalid reset field "+name)
-        if name in ("joints", "velocity"):
-            diff[name+"_max_abs"] = float(abs(a-b).max())
-            continue
-        qa, qb = a[..., 3:7], b[..., 3:7]
-        sign = np.where((qa*qb).sum(axis=-1, keepdims=True) < 0, -1., 1.)
-        diff[name+"_xyz_max_abs_m"] = float(abs(a[..., :3]-b[..., :3]).max())
-        diff[name+"_quat_max_abs"] = float(abs(qa-sign*qb).max())
-        if a.shape[-1] > 7:
-            diff[name+"_velocity_max_abs"] = float(abs(a[..., 7:]-b[..., 7:]).max())
-    diff["equal_robot_and_task_poses"] = all(diff[k] == 0 for k in (
-        "joints_max_abs", "objects_xyz_max_abs_m", "objects_quat_max_abs",
-        "destination_xyz_max_abs_m", "destination_quat_max_abs"))
-    diff["equal_all_recorded_fields"] = all(value == 0 for k, value in diff.items()
-                                                 if k.endswith(("abs", "abs_m")))
-    return diff
 
 
 def compare_pair(a, b):
