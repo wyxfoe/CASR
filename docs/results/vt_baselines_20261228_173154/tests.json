@@ -1,0 +1,30 @@
+{
+  "revision": "476e0b78ab6d94652791ae38774df70eefa78c66",
+  "python": "3.10.22",
+  "torch": "2.7.0+cu128",
+  "pytest": "9.1.1",
+  "device": "CPU",
+  "checks": [
+    {
+      "command": "python scripts/check_forward.py",
+      "exit_code": 0,
+      "summary": "7/7 checks passed",
+      "log": "control/release/forward.log",
+      "sha256": "f564afc0df66514e4b74dc982de970bc0f3eb6be91b55fdb7f01bb527f6442c2"
+    },
+    {
+      "command": "pytest -q tests/test_{vt_baselines_core,univtac_vt,fr3_vt,report_vt_baselines}.py",
+      "exit_code": 0,
+      "summary": "38 passed in 2.95s",
+      "log": "control/release/targeted.log",
+      "sha256": "6b25feda79f2334b897a4d99c25a7193aa7df75bb0abdd6d6a37fbeafae5a944"
+    },
+    {
+      "command": "pytest -q tests/",
+      "exit_code": 0,
+      "summary": "595 passed in 28.74s",
+      "log": "control/release/suite.log",
+      "sha256": "695e9ba33e5eb63e0eeeea64ebb2e2fbd01fa39e1a126c21df2ae015d38da89a"
+    }
+  ]
+}
