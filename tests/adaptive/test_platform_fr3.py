@@ -87,3 +87,14 @@ def test_pool_transport_matches_native_z_and_single_cnn_pass(fr):
         assert len(seen) == 2  # one call for the reference, one for both cache tensors
         assert torch.equal(ref.half(), actual)
         assert torch.equal(seen[0], instant)
+
+
+def test_audit_uses_acquisition_time_for_full_history(fr):
+    from adaptive_fr3_cache_audit import spans
+    t = np.array([135, 143], dtype=np.int64)
+    clock = np.arange(40, dtype=np.float64)/30
+    clock[31:] += .02
+    np.testing.assert_allclose(spans(clock, t), [[1/30+.02, 31/30+.02], [1/30, 31/30+.02]])
+    clock[28] = clock[27]
+    with pytest.raises(ValueError, match="clock"):
+        spans(clock, t)
