@@ -36,7 +36,7 @@ def source(base, record, out):
     return relative(path, out)
 
 
-def snapshot(videos, out):
+def snapshot(videos, out, run=None):
     videos, out = Path(videos).resolve(), Path(out).resolve()
 
     def read(name):
@@ -46,7 +46,14 @@ def snapshot(videos, out):
     selection = read("selection.json")
     states = read("initial_states.json") if (videos / "initial_states.json").is_file() else {}
     # The CSV is relative to R. Comparison filenames are relative to the snapshot.
-    run = videos.parent.parent if videos.parent.name == "analysis" else videos.parent
+    if run is None:
+        run = next((d for d in videos.parents if d.name == summary["run_id"]), None)
+        if run is None:
+            run = videos.parent.parent if videos.parent.name == "analysis" else videos.parent
+    else:
+        run = Path(run).resolve(strict=True)
+        if run.name != summary["run_id"]:
+            raise ValueError("wrong campaign root")
     rows = {}
     with (videos / "videos.csv").open(encoding="utf-8", newline="") as file:
         for row in csv.DictReader(file):
@@ -87,6 +94,11 @@ def snapshot(videos, out):
         job.pop("video", None)
         jobs.append(job)
 
+    if summary.get("complete"):
+        if (not rows or len(rows) != summary["verified"]
+                or any(not r["src"] for r in rows.values())
+                or any(j["status"] == "rendered" and not j["src"] for j in jobs)):
+            raise ValueError("unresolved verified video in completed snapshot")
     groups = {q: {k: g[k] for k in ("modes", "paired", "planned", "counts", "strict_counts")}
               for q, g in selection.items()}
     links = {name: relative(videos / name, out) for name in
@@ -96,11 +108,11 @@ def snapshot(videos, out):
                 singles=[rows[i] for i in sorted(rows)], jobs=jobs, links=links)
 
 
-def build(videos, out):
+def build(videos, out, run=None):
     out = Path(out)
     if out.suffix.lower() not in (".html", ".htm"):
         raise ValueError("expected an HTML output path")
-    data = snapshot(videos, out)
+    data = snapshot(videos, out, run)
     payload = json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
     # Keep free-form receipt text inside the inert JSON script, even for </script>.
     page = PAGE.replace("__SNAPSHOT__", payload.replace("<", r"\u003c"))
@@ -528,9 +540,10 @@ openTab("fixed");
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--videos", type=Path, required=True, help="adaptive_videos.py 输出目录")
+    parser.add_argument("--run", type=Path, help="原始运行目录，单场视频相对此目录定位")
     parser.add_argument("--out", type=Path, required=True, help="新建的离线 HTML 文件")
     args = parser.parse_args()
-    build(args.videos, args.out)
+    build(args.videos, args.out, args.run)
     print(args.out)
 
 

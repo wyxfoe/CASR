@@ -36,7 +36,7 @@ replay_episodes() {
 
 decode_media() {
     python scripts/adaptive_videos.py --run "$R" --out "$A/videos" --workers 4 --require-complete
-    python scripts/adaptive_gallery.py --videos "$A/videos" --out "$A/videos/gallery.html"
+    python scripts/adaptive_gallery.py --run "$R" --videos "$A/videos" --out "$A/videos/gallery.html"
     ( cd "$A/videos" && sha256sum -c SHA256SUMS --quiet )
 }
 

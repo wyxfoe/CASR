@@ -92,6 +92,27 @@ def test_cli_offline_relative_urls_and_escaped_metadata(directory, tmp_path, loc
     assert out.read_text(encoding="utf-8") == page
 
 
+def test_nested_seal_and_explicit_outside_rebuild(directory, tmp_path):
+    run = directory.parent.parent
+    nested = directory.parent / "seal_1" / "videos"
+    nested.parent.mkdir()
+    directory.rename(nested)
+    out = nested / "gallery.html"
+    for base in (None, run):
+        rows = gallery.snapshot(nested, out, base)["singles"]
+        assert rows[0]["src"] == "../../../media/recog07/Full_s0/9000/video.mp4"
+        assert (nested / rows[0]["src"]).is_file()
+    outside = tmp_path / "separate"
+    nested.rename(outside)
+    out = outside / "gallery.html"
+    assert gallery.snapshot(outside, out, run)["singles"][0]["src"].startswith("../development/media/")
+    with pytest.raises(ValueError, match="wrong campaign"):
+        gallery.snapshot(outside, out, tmp_path)
+    (outside / "summary.json").write_text(json.dumps(dict(run_id=run.name, complete=True, verified=10)))
+    with pytest.raises(ValueError, match="unresolved"):
+        gallery.snapshot(outside, out, run)
+
+
 def test_first_case_stays_selected_with_missing_video_and_distinct_initial_states(directory):
     data = gallery.snapshot(directory, directory / "gallery.html")
     singles = data["singles"]
