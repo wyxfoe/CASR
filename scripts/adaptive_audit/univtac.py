@@ -101,14 +101,19 @@ def verify(ev, plan, base, done, score):
           and all((np.diff(z[name], axis=0) > 0).all() for name in ("camera_frame", "camera_timestamp")),
           "incorrect U1 clock or termination")
     if (ev.folder/"native/metadata.json").is_file():
-        meta = ev.json("native/metadata.json")[str(scene)]
+        metadata = ev.json("native/metadata.json")
+        check(set(metadata) == {str(scene)}, "unexpected metadata keys")
+        meta = metadata[str(scene)]
         matches(meta, dict(result="success" if success else "failed", cost_physics_step=done["physical"],
                            cost_step=int(z["native_step"][-1])), "U1 native metadata")
     for name, dims in dict(target=(n, 8), predicted=(k, 16, 8), state=(k, 8), q=(n+1, 9)).items():
         check_array(z[name], dims, name, np.float32)
     check(np.array_equal(z["target"], z["predicted"][:, :8].reshape(-1, 8)[:n]), "U1 prefix")
     gates = plan_evidence(base, z["t"], z["gates"], z["noise"], z["compute_ms"], z["worker_ms"])
-    check(np.allclose(z["worker_ms"], z["pack_ms"]+z["client_ms"], atol=1e-6), "U1 worker latency")
+    for name in ("pack_ms", "client_ms"):
+        check_array(z[name], (k,), name)
+        check(np.all(z[name] >= 0), "negative U1 request time")
+    check(np.allclose(z["worker_ms"], z["pack_ms"]+z["client_ms"], rtol=0, atol=1e-6), "U1 worker latency")
     t = np.arange(0, n, 8)
     touch = np.maximum(0, t[:, None]+np.arange(-31, 1))
     state = z["q"][t, :8].copy()
@@ -123,7 +128,7 @@ def verify(ev, plan, base, done, score):
               and h[-1] == array_sha(np.int64(min(t[j], 31))), "U1 input digest")
     if (ev.folder/"controller.json").is_file():
         matches(ev.json("controller.json"), dict(file=ev.declared["controller.npz"],
-                result=ev.declared["result.json"]), "U1 controller")
+                result=ev.declared["result.json"], arm_rad=0., finger_m=0.), "U1 controller")
     base["controller_local"] = (ev.folder/"controller.npz").is_file()
     if base["controller_local"]:
         c = ev.arrays("controller.npz")
@@ -132,6 +137,7 @@ def verify(ev, plan, base, done, score):
               for name in ("receiver", "sim_buffer", "adopted")), "U1 delivered commands differ")
     derived = metrics(z, goal)
     if score is not None:
+        matches(score, {k: v for k, v in done.items() if k != "hashes"}, "U1 score identity")
         matches(score, dict(**derived, choice=choice, goal=goal, replans=k, png_frames_per_stream=n+1,
                             trajectory_sha256=ev.checked["trajectory.npz"]), "U1 independent score")
         for name in ("worker_ms", "compute_ms"):

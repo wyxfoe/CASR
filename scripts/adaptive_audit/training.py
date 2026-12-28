@@ -42,7 +42,13 @@ def verify_training(ev, plan, key):
                        protocol_sha256=plan.hashes["protocol.json"], architecture="adaptive_v1",
                        draws=4, horizon=16, midpoint=10, cond_dim=9 if task == TM else 8,
                        site="block1", observation="native", probe_steps=PROBES, probe_tau=[.1, .5, .9],
+                       optimizer="AdamW, fused, wd=.01, lr=2e-4, warmup=250, cosine floor .05, clip=1",
+                       precision="BF16 autocast train, FP32 high validation",
                        rng=[1000+seed, 2000+seed, 3000+seed]), "manifest")
+    check("H200" in info["device"], "unexpected training device")
+    if task == TM and seed == 0:
+        check(done["streams"]["order"] == "90539fcd0ea4b08de7062087e5e5f21a3a1e3aceea12f37cfb16b8396dba3627",
+              "Recog seed zero order")
     attrs = ("git", "cache_sha256", "params", "trainable", "train", "val",
              "init_sha256", "stats_sha256", "split_sha256")
     matches(done, {k: info[k] for k in attrs}, "train vs manifest")

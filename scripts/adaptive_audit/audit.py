@@ -11,6 +11,7 @@ from zipfile import BadZipFile
 import numpy as np
 
 from .core import Evidence, TM, check, local, matches, parse, read_plan, sha
+from .dispatch import verify_control
 from .mechanism import collect_probes
 from .offline import fr3_tables
 from .paired import comparisons, summarize
@@ -102,7 +103,8 @@ def run_audit(run):
     plan = read_plan(run)
     tables = defaultdict(list)
     ledger, models, separate, verified, episodes = {}, {}, {}, {}, []
-    sources = {}
+    sources, releases = {}, {}
+    sequence = Counter()
     for kind, grid in (("train", plan.train), ("rollout", plan.rollout)):
         if kind == "rollout":
             for key, reasons in conflicts(models).items():
@@ -128,17 +130,28 @@ def run_audit(run):
                 identity.update(scene=key[3])
             row = ledger[key] = dict(**identity, config_hash=job["config_hash"])
             ev = None
+            if kind == "rollout":
+                index = sequence[task]
+                sequence[task] += 1
             try:
                 observe(folder, row)
+                if kind == "rollout":
+                    verify_control(run/"control", row, index, folder)
                 if not row["completed"]:
                     continue
                 ev = Evidence(folder)
                 if kind == "train":
                     m, demos, activity = verify_training(ev, plan, key)
-                    release = deployment(run, m) if job["queue"] != "F1" else None
-                    if release:
-                        tables["deployment"].append(release)
-                    m["deployment_receipt"] = bool(release)
+                    if job["queue"] != "F1":
+                        try:
+                            release = deployment(run, m)
+                        except BAD_DATA as err:
+                            release = dict(task=task, mode=mode, seed=seed, status="invalid", issue=str(err)[:220])
+                        if release:
+                            release.setdefault("status", "valid")
+                            tables["deployment"].append(release)
+                            releases[key] = release
+                        m["deployment_receipt"] = bool(release and release["status"] == "valid")
                     models[key] = m
                     sources[key] = ev
                     separate[key] = demos, activity
@@ -155,6 +168,12 @@ def run_audit(run):
                         tables["unlinked_episodes"].append(e)
                         continue
                     matches(e, dict(checkpoint_sha256=parent["checkpoint_sha256"]), "deployed model")
+                    if task == TM:
+                        matches(e, dict(split_sha256=parent["split_sha256"]), "deployment split")
+                    release = releases.get(key[:3])
+                    if release:
+                        check(release["status"] == "valid", "invalid deployment receipt")
+                        matches(e, dict(revision=release["revision"]), "deployment revision")
                     e["deployment_receipt"] = parent["deployment_receipt"]
                     episodes.append(e)
                     for name, data in extra.items():
@@ -178,13 +197,14 @@ def run_audit(run):
     tables["coverage"] = [dict(kind=kind, queue=q, **inventory([r for r in tables["ledger"]
                           if r["queue"] == q and r["kind"] == kind])) for kind, queues in
                           (("train", ["T1", "U1", "F1"]), ("rollout", ["T1", "T2", "U1"])) for q in queues]
+    deploy_errors = sum(r["status"] == "invalid" for r in tables["deployment"])
     probes = Counter(r["status"] for r in tables["probe_coverage"])
     report = dict(run_id=run.name, plan_sha256=plan.hashes, counts=coverage,
                   probes=dict(planned=len(tables["probe_coverage"]), valid=probes["valid"],
                               missing=probes["missing"], invalid=probes["invalid"]),
                   complete=all(c["unfinished"] == 0 for c in coverage.values()) and not probes["missing"]
-                  and not probes["invalid"],
-                  invalid=sum(c["invalid"] for c in coverage.values())+probes["invalid"],
+                  and not probes["invalid"] and not deploy_errors,
+                  invalid=sum(c["invalid"] for c in coverage.values())+probes["invalid"]+deploy_errors,
                   primary=[r for r in tables["paired"] if r["primary"] and r["seed"] == "all"],
                   t2_target_slot_counts=plan.protocol["t2_slot_counts"],
                   fr3_seed0_quartets={task: all((task, mode, 0) in verified for mode in modes)

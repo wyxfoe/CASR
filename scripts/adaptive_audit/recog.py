@@ -9,7 +9,7 @@ from .stages import stages, visibility
 
 
 def verify(ev, plan, base, done, score):
-    from recog07_freeze_report_trace import arrays, trace_checks
+    from recog07_freeze_report_trace import arrays, clipping, trace_checks
 
     scene, n, mode = base["scene"], base["steps"], base["mode"]
     layout = plan.scenes[scene]
@@ -22,6 +22,10 @@ def verify(ev, plan, base, done, score):
             "Recog scene identity")
     if done.get("dispatched"):
         matches(done["dispatched"], {k: assignment[k] for k in ("run_id", "config_hash")}, "dispatch")
+    for name in ("events.jsonl", f"seed{scene:05d}_clipped_actions.npz"):
+        ev.optional_hash(name)
+    check(all("raw/"+name+".rgb" in ev.declared for name in
+              ("agentview", "wristview", "gsmini_left", "gsmini_right")), "raw stream hashes")
     report = ev.json("results.json")
     matches(report, dict(suite="tac_recog", backend="gsmini", task_id=7, model=mode, control_hz=20.,
                          replan_hz=5., replan_every_steps=4, max_steps=552, score_type="nominal",
@@ -55,9 +59,12 @@ def verify(ev, plan, base, done, score):
         matches(ev.json("reset_entered.json"), identity, "reset entry")
     if score is not None:
         matches(score, dict(initial=tr["initial"], reset=tr["reset"], geometry=done["geometry"]), "score reset")
+    base["split_sha256"] = done["split_sha256"]
     ev.optional_hash("trajectory.npz")
     z = arrays(ev.path("trajectory.npz"), n)
     controls = trace_checks(z, tr, goals)
+    if (ev.folder/f"seed{scene:05d}_clipped_actions.npz").exists():
+        clipping(ev.folder, z, episode)
     check(controls["arm_controller_verified"] and
           controls["clipped_steps"] == episode["action_clipping"]["clipped_steps"], "arm or clipping trace")
     poses = {}
