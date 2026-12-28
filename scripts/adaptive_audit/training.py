@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+from .capacity import check_capacity
 from .core import FR3, PROBES, TM, array_sha, check, digest, is_hash, matches, parse
 from .offline import evaluate, fr3_grids
 
@@ -65,6 +66,7 @@ def verify_training(ev, plan, key):
     required = {"manifest.json", "model.pt", "resume.pt", "predictions.npz", "eval_val.json", "order.npy",
                 "train.jsonl", *(f"probes/step{i}.json" for i in PROBES)}
     check(required <= ev.declared.keys(), "missing declared training artifacts")
+    sizes = check_capacity(info, done)
     repeated = check_log(ev.blob("train.jsonl"))
     activity = []
     for k in (1, 2, 3, 250, 1000, 4000, 8000):
@@ -92,7 +94,7 @@ def verify_training(ev, plan, key):
             group = ids[ids[:, 0] == ep]
             probes.extend(group[[len(group)//4, 3*len(group)//4]].tolist())
         check(info["probes"] == probes, "wrong FR3 probe windows")
-    record = dict(**identity, **{k: done[k] for k in attrs}, **metrics, sensor_sha256=info["sensor_sha256"],
+    record = dict(**identity, **sizes, **{k: done[k] for k in attrs}, **metrics, sensor_sha256=info["sensor_sha256"],
                   steps=done["optimizer_steps"], windows=done["windows"], seconds=done["seconds"],
                   device=info["device"], torch=info["torch"], cuda=info["cuda"], precision=info["precision"],
                   checkpoint_sha256=ev.declared["model.pt"], local_model_hash=model_local,

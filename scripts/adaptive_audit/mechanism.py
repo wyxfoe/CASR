@@ -123,6 +123,9 @@ def verify_probe(data, model, step):
         g = list(gradient_rows(z, key))
         gradients.extend(g)
         read = z["gradients"]["readout"]
+        check(read["connected_numel"] == model["casr_params"] and
+              {"casr."+k for k in read["parameter_l2"]} ==
+              {k for k in model["_init"] if k.startswith("casr.")}, "readout parameter coverage")
         terms.append(dict(**key, loss=z["loss"], **norms, **updates(z, model, step),
                           max_add_error_rel=max(r["add_error_rel"] for r in g),
                           **{k: v for k, v in read.items() if k != "parameter_l2"}))

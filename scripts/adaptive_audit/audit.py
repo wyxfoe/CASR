@@ -10,6 +10,7 @@ from zipfile import BadZipFile
 
 import numpy as np
 
+from .capacity import capacity_deltas
 from .core import Evidence, TM, check, local, matches, parse, read_plan, sha
 from .dispatch import verify_control
 from .latency import online, timings
@@ -190,6 +191,7 @@ def run_audit(run, timing_dirs=()):
                     tables["evidence"].extend(evidence_index(ev, identity))
     tables["ledger"] = list(ledger.values())
     tables["episodes"] = episodes
+    tables["capacity_deltas"] = capacity_deltas(verified)
     tables["exceptions"] = [r for r in tables["ledger"] if r["status"] in ("invalid", "partial")
                             or r.get("infrastructure_reviews") or r.get("official_success") is False]
     tables["videos"] = [{k: e.get(k) for k in ("queue", "task", "mode", "seed", "scene", "steps", "success",

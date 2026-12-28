@@ -1,5 +1,6 @@
 """End-to-end audit of a synthetic signed grid and one numeric U1 rollout."""
 import csv
+import hashlib
 import json
 import math
 
@@ -7,6 +8,7 @@ import numpy as np
 import pytest
 
 from adaptive_audit.__main__ import main
+from adaptive_audit.capacity import tensor_sizes
 from adaptive_audit.core import (MODES, OBJECTS, PLAN_FILES, PROBES, SCENES, SECONDARY, TM, UNI,
                                  array_sha, digest, read_plan, sha)
 from adaptive_audit.rollouts import noise_sample
@@ -78,9 +80,12 @@ def freeze(run):
 def training(run, plan):
     f = run/"train"/UNI/"Full_s0"
     row = plan.train[UNI, "Full", 0]
-    init = {"tensor": PIN}
+    sizes = tensor_sizes(UNI, "Full")
+    total = sum(sizes.values())
+    init = {k: hashlib.sha256(bytes(4*n)).hexdigest() if k.startswith("casr.") else PIN
+            for k, n in sizes.items()}
     doc = dict(task=UNI, mode="Full", seed=0, config_hash=row["config_hash"], git="rev", cache_sha256=PIN,
-               params=100, trainable=100, train=515, val=2, init_sha256=digest(init), split_sha256=PIN,
+               params=total, trainable=total, train=515, val=2, init_sha256=digest(init), split_sha256=PIN,
                stats_sha256=dict.fromkeys(("cm", "cs", "ym", "ys"), PIN), steps=8000)
     save(f/"manifest.json", dict(**doc, run_id=run.name, batch=128, plan_key=row, source_sha256={"x": PIN},
          protocol_sha256=plan.hashes["protocol.json"], architecture="adaptive_v1", draws=4, horizon=16,
@@ -97,8 +102,8 @@ def training(run, plan):
             print(json.dumps(dict(step=k, lr=lr, grad=1., loss=.1, seconds=k, peak_bytes=2)), file=out)
     hashes = {p.name: sha(p) for p in f.iterdir()}
     hashes.update(dict.fromkeys(["model.pt", "resume.pt", "order.npy", *(f"probes/step{i}.json" for i in PROBES)], PIN))
-    activity = {str(i): dict(n_active=90, connected=100) for i in (1, 2, 3, 250, 1000, 4000, 8000)}
-    save(f/"completed.json", dict(**doc, seconds=8000., optimizer_steps=8000, windows=8000*128, states=1,
+    activity = {str(i): dict(n_active=total, connected=total, no_signal=[]) for i in (1, 2, 3, 250, 1000, 4000, 8000)}
+    save(f/"completed.json", dict(**doc, seconds=8000., optimizer_steps=8000, windows=8000*128, states=len(sizes),
          streams=dict.fromkeys(["order", "noise", "tau"], PIN), activity=activity, sha256=hashes))
 
 

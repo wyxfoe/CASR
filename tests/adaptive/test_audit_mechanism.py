@@ -76,3 +76,28 @@ def test_update_geometry_and_noise():
     seed = int(hashlib.sha256(payload).hexdigest()[:16], 16)
     x = torch.randn((16, 8), generator=torch.Generator(device="cpu").manual_seed(seed), device="cpu")
     assert noise_digest("cap", 7, 31) == array_sha(x.numpy())
+
+
+def test_capacity_and_activity_reconstruction():
+    from adaptive_audit.capacity import capacity_deltas, check_capacity, tensor_sizes
+    from adaptive_audit.core import TM
+
+    sizes = tensor_sizes(TM, "Full")
+    n = sum(sizes.values())
+    assert n == 25109387 and tensor_sizes(TM, "DPX") == sizes
+    assert sum(tensor_sizes("gauze", "Full").values()) == n-512
+    hashes = {k: hashlib.sha256(bytes(size*4)).hexdigest() if k.startswith("casr.") else "f"*64
+              for k, size in sizes.items()}
+    info = dict(task=TM, mode="Full", init_tensors=hashes)
+    seen = dict(connected=n, n_active=n-512, no_signal=["casr.out.bias"])
+    done = dict(params=n, trainable=n, states=len(sizes), activity={"1": seen})
+    assert check_capacity(info, done)["casr_params"] == 4864899
+    seen["n_active"] += 1
+    with pytest.raises(ValueError, match="n_active"):
+        check_capacity(info, done)
+    hashes["casr.gate_q.mlp.2.weight"] = "e"*64
+    with pytest.raises(ValueError, match="nonzero"):
+        check_capacity(info, done)
+    models = {(TM, m, 0): dict.fromkeys(("params", "trainable", "n_active_8000", "casr_params"),
+                                         sum(tensor_sizes(TM, m).values())) for m in ("IS", "SS")}
+    assert capacity_deltas(models)[0]["params_delta"] == 787968
