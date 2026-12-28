@@ -266,10 +266,13 @@ def uni(runs, batch=None):
                     and r["replans"] == len(trajectory["predicted"]), f"Score mismatch in {folder}")
             if new:
                 requests.append(dict(method=name, scene=scene, **verify_requests(folder, r, trajectory, stats)))
+            # Post-pregrasp poses are for retrospective pairing only.
+            initial = {f"reset_{k}_{i}": float(v) for k in ("q", "item", "orange", "green")
+                       for i, v in enumerate(trajectory[k][0])}
             rows.append(dict(method=name, cohort=cohort, policy=policy, scene=scene, choice=choice,
                              goal=r["goal"], **replayed, trace_sha256=r["files"]["trajectory.npz"],
                              weights_sha256=r["checkpoint"], result_sha256=sha(folder / "result.json"),
-                             path=str(folder.relative_to(runs))))
+                             path=str(folder.relative_to(runs)), **initial))
         episodes.extend(rows)
         table.append(summary(rows))
     verify_prior(episodes)

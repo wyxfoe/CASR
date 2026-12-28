@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from pathlib import Path
 import sys
 
@@ -59,7 +60,14 @@ def paired_scenes(rows):
         for scene, choice in CHOICE.items():
             u, v = keys[a, scene], keys[b, scene]
             delta = {f"delta_{k}": u[k]-v[k] for k in ("success", "first_correct", "all_mae")}
+            def displacement(k, indices):
+                return [(u[f"reset_{k}_{i}"] - v[f"reset_{k}_{i}"])*1000 for i in indices]
+            poses = {"reset_"+k+"_mm": math.hypot(*displacement(k, range(3)))
+                     for k in ("item", "orange", "green")}
             pairs.append(dict(method_a=a, method_b=b, scene=scene, choice=choice,
+                              plan_a=u["plan_direction"], plan_b=v["plan_direction"],
+                              max_arm_reset_mrad=max(map(abs, displacement("q", range(7)))),
+                              first_finger_reset_mm=abs(displacement("q", [7])[0]), **poses,
                               first_a=u["first_pad"], first_b=v["first_pad"],
                               success_a=u["success"], success_b=v["success"], **delta))
     return pairs
