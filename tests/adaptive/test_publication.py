@@ -1,5 +1,4 @@
 """Public counts must not confuse missing cases, a tie and an observed failure."""
-import csv
 import gzip
 import hashlib
 from importlib import import_module

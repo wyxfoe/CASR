@@ -392,12 +392,12 @@ def render_video_index(p):
     cases = {"win":"Full 胜","loss":"Full 负","both_success":"同成功","both_failure":"同失败","fixed":"固定"}
     lines = ["# 录像与归档索引",
         "录像保存在授权存储。路径均相对于 §runs/"+p.meta["run"]+"/§。"
-        "离线浏览器位于 §analysis/videos_FINAL/gallery.html§，可筛选单场、同步对比及结果。"
+        "离线浏览器位于 §analysis/seal_1/videos/gallery.html§，可筛选单场、同步对比及结果。"
         "单场相对路径和解码记录见 [media_videos.csv](data/media_videos.csv)。"
         "逐场原始档案、无损字节摘要和评分见 [archive_index.csv](data/archive_index.csv)。",
         "同步视频按仿真时钟对齐，提前结束的画面停留于末帧。T1 每场分两页，U1 固定 8801。"
         "代表案例取冻结序列中每类最早出现的配对，T2 比 Full 和 DPX，U1 比 Full 和 D。"
-        "初态按实测记录判断。下表文件相对于 §analysis/videos_FINAL/§。"]
+        "初态按实测记录判断。下表文件相对于 §analysis/seal_1/videos/§。"]
     values=[]
     for it in items:
         modes = ", ".join(plan[k]["mode"] for k in it.get("orders",[]))

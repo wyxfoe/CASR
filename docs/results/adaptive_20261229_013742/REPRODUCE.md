@@ -1,0 +1,81 @@
+# 复算与实验复现
+
+本次开发批次为 `adaptive_20261229_013742`。起点为 `eddabf03b99f8eba69bd7be12748fd06ea456a00`，独立分支为 `research/casr-adaptive-adaptive_20261229_013742`。所有命令从研究分支根目录执行。原始观测、权重、主机配置和用户任务书仅在授权存储中保留。
+
+## 1　只有 Git 仓库时
+
+最小复算依赖 Python 3.10 和 NumPy 1.26.4。下面的程序只读公开数字。首个检查逐文件核验交付摘要。独立校验器把四个冻结文件的摘要固定在源码中，从每个示范的误差平方和和每场的实际结果重新计算。它不导入训练器、仿真器或原有评分器。
+
+```bash
+RID=adaptive_20261229_013742
+D="$PWD/docs/results/$RID"
+(cd "$D" && sha256sum --check --quiet SHA256SUMS)
+python scripts/adaptive_packet_check.py --data "$D/data"
+TMP="$(mktemp -d)"
+python scripts/adaptive_publication.py --data "$D/data" --out "$TMP/tables"
+for f in RESULTS.md english.md paper.tex video_index.md; do
+    cmp "$TMP/tables/$f" "$D/$f"
+done
+```
+
+主比较为 T2 官方完整成功率 Full − DPX。`--allow-partial` 只用于施工期间的独立检查。验收不传该参数。若某项指令报错，保留输入和错误记录，先核对摘要、样本数、键和环境。`data/packet.json` 给出每一份入包文件的 SHA-256 以及解压前后的字节数和摘要。`.gz` 结尾的文件可用 `gzip -dc` 读取。
+
+图表由 `scripts/adaptive_figures.py` 绘制。模型图、FR3、T2 的差值图与逐场网格可以直接从轻量表格生成，不需要模型。重新生成时 PDF 的写入日期可能不同。英文三线表可在导言中加载 `\usepackage{booktabs}` 后用 `\input{paper.tex}` 插入。
+
+```bash
+MPLBACKEND=Agg python scripts/adaptive_figures.py --audit "$D/data" --out "$TMP/figures"
+```
+
+## 2　有完整本地证据时
+
+`R` 指向工作区中的授权证据根目录。公开仓库不包含该目录。在独立 worktree 内执行时，用 `CASR_RUNS` 指向实际 `runs` 目录。CPU 分析环境与已封存的 GPU 环境分开，版本见 [versions.json](data/versions.json)。本地环境包含 PyAV 17.1.0、libx264、Pillow、NumPy、OpenCV、Matplotlib 及项目原有依赖。全库测试还需原项目使用的 RoboVerse 依赖。
+
+```bash
+RID=adaptive_20261229_013742
+R="$(realpath "${CASR_RUNS:-$PWD/runs}/$RID")"
+export CUDA_VISIBLE_DEVICES=""
+export PYTHONPATH="$PWD/scripts:$PWD:${PYTHONPATH:-}"
+export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+python scripts/check_forward.py
+python -m pytest -q tests/adaptive
+python -m pytest -q tests/
+A="$R/analysis/recheck_$(date -u +%Y%m%d_%H%M%S)"
+bash scripts/adaptive_recompute.sh "$R" "$A"
+```
+
+复算脚本只调用本地 CPU。它核对存档租约和远程回读凭证，复算两遍数值，检查各表的一致性。还会重新解码全部逐场视频并导出同步对比。重新生成的录像和 HTML 在 `$A/videos`。仓库的录像索引始终指向本次交付快照。脚本要求新目录，避免覆盖任何旧结果。
+
+* `train/<task>/<mode>_s<seed>/` 中的 `manifest.json`、`completed.json`、`train.jsonl`、`order.npy`、`eval_val.json`、`predictions.npz` 与 `probes/` 支持复查窗口与原始预测。完整 `model.pt`、`resume.pt` 和冻结特征库在 H200 项目的同名运行目录，保留每个模型的末步权重与恢复状态。对应摘要见 [models.csv](data/models.csv)。
+* `rollout/<task>/<mode>_s<seed>/<scene>/` 保存复位记录、逐次输入索引与指纹、门与动作、实测状态以及任务回执。`media/` 同一相对层级有 `score.json` 和 `video.mp4`。`control/grants` 与 `control/receipts` 区分已签发、已受理与有效终局。正常任务失败和流程故障分开核算。
+* [archive_index.csv](data/archive_index.csv) 的 `store` 表示授权存储代号。`archive` 相对于该存储的本批目录。无损档案按场保存传感记录，落库先校验成员、字节数及摘要，随后再在存储端读取校验。受控迁移只释放本轮已验证的暂存副本。离线复算使用既有回读记录。需要在线复核存储时由授权主控执行 `scripts/adaptive_evidence.py --verify-remote`，保留既有逐场回读证明。
+* `timing/<task>/<mode>_s0/` 存同步计时原文。各组独立冷启动，预热 20 次后测量 100 次。算法时间与传输时钟分别记录。`control/ledger.jsonl` 与 `evidence/hosts` 是分配、释放、设备采样和命令依据。
+
+## 3　训练和部署的真实路径
+
+| 平台 | 训练 / 验证示范 | 训练 / 验证窗口 | 本体 | 16 步目标 | 前缀 |
+|---|---:|---:|---|---|---|
+| Recog 07 | 80 / 10 | 20,933 / 2,318 | 9 维实测 | 当步至第 15 个后续专家指令 | 20 Hz，4 步 |
+| Grasp Classify | 16 / 2 | 515 / 65 | 7 轴与首指位置 | 后续第 1 至 16 步实测位置 | 60 Hz，8 步 |
+| Cap | 170 / 22 | 32,255 / 4,057 | 7 轴与夹爪开度 | 后续第 1 至 16 条专家指令 | 仅离线 |
+| Draw | 167 / 22 | 22,489 / 2,890 | 同上 | 同上 | 仅离线 |
+| Dispense | 167 / 22 | 13,201 / 1,735 | 同上 | 同上 | 仅离线 |
+| Gauze | 164 / 21 | 11,137 / 1,321 | 同上 | 同上 | 仅离线 |
+
+**训练调用链**　平台缓存入口 → `adaptive_sensors` 编码双路视觉、连续 AE 的双指 Z 和当前 E → `adaptive_bank.Bank` 选择任务与有效窗口 → `adaptive_train.train` → `adaptive_policy.make_policy` → `train_policy.build_policy` 的 `adaptive_v1` 分支 → `train_casr_crossed.bind` → 第一个块后的读出增量 → `openvitac_fm.loss`。每个任务只使用训练窗口统计本体与动作的均值和总体标准差。动作按 8 个通道跨时域统计，分母下限 `1e-5`。统计及精度协议随权重保存。
+
+**部署调用链**　`adaptive_tac_rollout` 或 `adaptive_lab_sim` 收集真实观测 → `adaptive_client` 经专用通道发送当前及真实历史索引 → `adaptive_infer.Worker` 核对任务、模式、种子、模型摘要、缓存、预检凭据，严格载入第 8,000 步模型和归一化参数 → 相同的 `adaptive_sensors` → `adaptive_policy.physical` 与 `openvitac_fm.sample` → 反归一化后返回 16×8 → 原生控制器执行前缀。对一份请求只做一次传感编码。十步中点法每步调用两次速度网络，流时间从 0 到 1，动作、查询与门随速度调用更新。跨机等待暂停物理仿真。
+
+1. **Recog 07** 使用 100 Hz 物理时钟、20 Hz 指令与原生 TaskSuccessMonitor，最多 552 条指令。T1 为 9000–9004，T2 为 9100–9114。取官方场景生成器的命名物体和碗的 XY，先登记名义初态，再按实测状态核对。同物体最大分量差不超过 0.1 mm 时标记重复。配对时还核对关节与物体姿态，分别保留完整样本和严格子集。
+2. **UniVTAC** 沿用 clean51 的预抓持、120 Hz 物理、60 Hz 控制与绝对位置接口。首指输入为物理位置除以 0.04 m，沿用原来的范围处理，目标缩放一次、下发时还原一次。不引入历史本体差分。训练标签是下一步实测值。首个请求没有实际历史画面。
+3. **FR3** 按 `split_names` 的 174 条训练与 22 条验证示范筛选 dit02 合法分段。每个决策窗口从 `t=31+8k` 的原网格取样，要求 `t-31` 到 `t+16` 全在同段。分段算法仅用于离线筛选。原生开度为 `clip(1−raw/10000,0,1)`，1 为打开。评价时保留原始预测，包括范围外预测。两台固定相机为 front/high。对齐补充原图后重新编码，没有沿用包含当前帧的旧混合特征。按 174 条训练示范的 674,056 帧复核连续 AE 的原始标定。模板包含接触样本。名义 30 Hz，真实源时钟的年龄分位数见 [fr3_clocks.csv](data/fr3_clocks.csv)。同一示范的不同段不能视为不同机器人。正式留出集未启用。
+
+每组独立训练。种子 0、1、2 按公共参数名映射相同初值，独立随机流产生训练窗口、标准高斯噪声与均匀流时间。对相同任务和种子逐项比较哈希。单次更新为 128 个有放回的窗口，使用 BF16 autocast、fused AdamW、学习率 `2e-4`、权重衰减 `0.01`、250 步预热、余弦下限比例 `0.05`、全局梯度裁剪 1。`loss` 令带噪动作在高斯样本和标准化动作之间线性插值，拟合目标为动作减噪声。没有按验证成绩选点。条件路径、位置和门的公式见 [MODEL.md](MODEL.md)。
+
+## 4　原始执行记录与重新构建条件
+
+唯一运行键、任务版本、完整命令和源码摘要分别见 [frozen.json](data/frozen.json)、[sources.json](data/sources.json)、[commands.csv](data/commands.csv) 及 [models.csv](data/models.csv)。`{R}` 表示节点上的本批目录，`{H}` 表示该授权节点的项目根。命令是实际租约记录，含被隔离的故障启动。不要按行重放至已用目录。每条记录的 `revision` 可在本研究分支历史中检出，`package_sha256` 指向该版本实际分发的 `source.sha256` 清单。
+
+- `adaptive_plan.py` 根据受控任务书和预先冻结的 `scenes.json` 生成训练、闭环清单。`adaptive_dispatch.py` 打包干净代码，在节点检查文件哈希。私有主机信息通过 `control/hosts.json` 传入。每个别名包含连接参数、目的节点、项目根与批次根。未发布这些连接参数。
+- `adaptive_lease.sh` 锁定逻辑键与物理 GPU UUID，再检查活跃进程和显存。`adaptive_sim.sh` 为原生渲染单独加锁。`adaptive_{recog,uni,fr3}_cache.py` 分段建库，`adaptive_check.py` 分离初始化测试副本与正式初始化。`adaptive_train.py` 的单键参数只有 `--run --task --mode --seed`。`adaptive_infer.py --check` 对齐原生输入、噪声与离线动作。`adaptive_release.py` 在工程验证通过后签发其余种子。
+- 恢复时使用完整优化器、随机数生成器、窗口顺序、学习率位置和训练步数。闭环执行时使用 `adaptive_rollouts.py` 和 `adaptive_native_queue.py`，场间密封回执，控制器等待上一条完成才放行下一条。`adaptive_preserve.py` 进行逐场无损转存、视频和评分核验。官方终局一经产生就保留。
+- 训练及推理使用 H200。仿真使用独占 L20、Isaac Sim 5.1.0 及两平台原有环境。必须具备相应数据、商用仿真器许可、预训练编码器和项目依赖。Git 中没有打包私有模型或受限仿真资源。用户侧的轻量复算不需要这些资源。

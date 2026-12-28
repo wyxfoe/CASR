@@ -48,6 +48,16 @@ def secure(data):
     return data
 
 
+def versions(path):
+    # Keep the OpenCV library version and wheel build unambiguous to privacy scanners.
+    versions = read(path)
+    for env in versions.values():
+        for name in ("opencv-python", "opencv-python-headless"):
+            if env.get(name) == "4.11.0.86":
+                env[name] = dict(version="4.11.0", wheel_build=86)
+    return encoded(versions)
+
+
 def identity(row):
     return tuple(row[k] for k in ("task", "mode", "seed", "scene"))
 
@@ -120,7 +130,7 @@ def packet(opt):
         name = name or source.name
         require(not source.is_symlink() and re.fullmatch(r"[\w.-]+\.(json|csv)", name), "unsafe artifact")
         try:
-            raw = secure(source.read_bytes())
+            raw = secure(versions(source) if name == "versions.json" else source.read_bytes())
         except ValueError as exc:
             raise ValueError(f"check before disclosing {name}") from exc
         compressed = (len(raw) >= 400000 and name not in PUBLIC_RAW) if compress is None else compress
@@ -135,10 +145,13 @@ def packet(opt):
     for name in AUDIT:
         add(opt.audit / (name + ".csv"))
     add(opt.audit / "audit.json")
+    add(opt.run / "control" / "versions.json")
     for name in PLAN:
         add(opt.provenance / name)
     for f in PROBE:
         add(opt.probes / f, "fixed_" + f)
+    for f in ("gradient_geometry.csv","gradient_endpoint.csv"):
+        add(opt.geometry / f)
     for f in ("online_gate_axes.csv", "event_gate_pairs.csv", "event_gate_summary.csv"):
         add(opt.events / f)
     for f in ("fr3_crossed_intervals.csv", "fr3_gripper_range.csv"):
@@ -166,7 +179,7 @@ def packet(opt):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("run", "audit", "provenance", "probes", "events", "crossed",
-                "videos", "archive", "resources", "out"):
+                "videos", "archive", "resources", "geometry", "out"):
         parser.add_argument("--" + key, required=True, type=Path)
     parser.add_argument("--preview", action="store_true", help="explicitly unsealed local rehearsal")
     packet(parser.parse_args())
