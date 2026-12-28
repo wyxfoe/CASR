@@ -142,3 +142,126 @@ def test_occupied_or_indirect_output_never_starts(tmp_path):
         output(item)
     with pytest.raises(ValueError):
         output(dict(item, out=str(tmp_path / "arbitrary")))
+
+
+def fixture_archive(tmp_path, mode="Full", steps=5, gap=None):
+    """Fabricated arrays only. Use real runner, raw writer, trajectory writer and receipt path."""
+    import time
+
+    from adaptive_tac_archive import seal, write_plans
+    from adaptive_tac_rollout import TimedRecorder
+    from adaptive_tac_scenes import OBJECTS
+    from recog07_freeze_rollout_archive import JOINTS, SCENE_KEYS, STATES
+    from recog07_freeze_rollout_io import SHAPES, RawWriter
+
+    began = time.perf_counter()
+    folder = output(job(tmp_path, mode))
+    initial = {k: np.zeros(shape, "f") for k, shape in STATES.items() if k not in ("time", "sim_step")}
+    for k in ("robot_base", "ee", "objects", "destination"):
+        initial[k][..., 3] = 1
+    initial["objects"][:, 0] = [.17, .11, .05]
+    initial["destination"][1] = -.24
+    coords = np.vstack([initial["objects"], initial["destination"]])[:, :3]
+    poses = {name: dict(position=xyz.tolist()) for name, xyz in zip(OBJECTS, coords)}
+    layout = dict(scene=9000, permutation="120", target_slot=2, poses=poses)
+    g = dict(**key(mode, 0, 9000), scene_seed=9000, train_seed=0, group="T1",
+             checkpoint_sha256="a"*64, revision="fixture", layout=layout)
+    runner = Runner(Client(0), pack, g)
+    gate = Episode(folder, runner)
+    rec = TimedRecorder(folder, runner)
+    gate.enter(9000, runner)
+    gate.check_initialization(9000)
+    runner.reset()
+    rec.started = True
+    rec.raw = RawWriter(folder)
+    rec.journal = (folder / "events.jsonl").open("xb")
+    limits = [[-2, 2]]*7
+    arm = dict(arm_position_limits=limits, arm_joint_names=JOINTS[:7], state_names=JOINTS,
+               observations="pre-action", arm_scale=[1]*7, arm_offset=[0]*7)
+    gripper = {"joint_names": JOINTS[7:], "closed": [0., 0.], "open": [.04, .04]}
+    align = dict(matching_control_and_camera_episodes=80)
+    rec.info.update(initial=initial, reset=initial, shapes=SHAPES, dt=.05, physics_dt=.01,
+                    decimation=5, first_counter=7, arm_limits=limits, score={}, alignment=align,
+                    scene_keys=SCENE_KEYS, joint_names=JOINTS, object_names=OBJECTS[:3],
+                    filters=OBJECTS[:3], quaternion="wxyz", destination="bowl",
+                    contract=dict(joint_action=arm, gripper_action=gripper))
+    publish(folder / "reset.json", rec.info)
+    for i in range(steps+1):
+        rec.raw.append(i, 7+i, {name: np.full(shape, i, np.uint8) for name, shape in SHAPES.items()})
+        row = dict(**initial, sim_step=7+i)
+        if i:
+            row.update(arm_processed=action[0, :7].numpy(), finger_processed=np.full(2, .02, "f"))
+        rec.states.append(row)
+        if i < steps:
+            action = runner.select_action(observation(i))
+            rec.command(action, action, action)
+            rec.goals.append(dict(success=False))
+            runner.requests[-1]["executed"] += 1
+    rec.terminal = True
+    rec.close()
+    assert not rec.gaps
+    write_plans(folder, runner.plans)
+    clipping = dict(clipped_steps=0, arm_steps=0, gripper_steps=0)
+    row = dict(seed=9000, success=False, terminated=True, truncated=False, steps=steps,
+               reason="environment termination", status="completed", goal_status=rec.goals[-1],
+               recording_alignment=align, elapsed_seconds=1., action_clipping=clipping,
+               perturbation=dict(enabled=False))
+    report = dict(score_complete=True, status="completed", successes=0, episodes_completed=1,
+                  episodes_requested=1, control_hz=20, replan_hz=5, replan_every_steps=4,
+                  suite="tac_recog", task_id=7, backend="gsmini", seeds=[9000], seed_start=9000,
+                  max_steps=552, score_type="nominal", scene_reset="fresh_per_seed", train_seed=0,
+                  model=mode, revision=g["revision"], checkpoint_sha256=g["checkpoint_sha256"],
+                  episodes=[row], success_contract={})
+    publish(folder / "results.json", report)
+    result = seal(folder, g, [gap] if gap else [], timing={}, began=began)
+    assert result["official_valid"] and result["archive_complete"] == (not gap), result["gaps"]
+    return folder
+
+
+def test_complete_archive_video_and_verified_zip(tmp_path):
+    from adaptive_tac_score import compress, render, score
+
+    folder = fixture_archive(tmp_path)
+    result = score(folder)
+    assert not result["episode"]["success"]
+    assert result["episode"]["no_clear_selection"] == 1
+    assert result["episode"]["placement_den"] == 0
+    assert result["episode"]["placement"] is None
+    assert result["checks"]["frames"] == 6
+    assert result["checks"]["verified_input_packets"] == 2
+    assert result["checks"]["unique_frames"] == dict.fromkeys(SENSORS, 6)
+    assert not any(result["checks"]["official_recheck_disagreements"].values())
+    assert compress(folder, tmp_path / "episode.zip", result["receipt_sha256"])["verified"]
+    assert render(tmp_path / "single.mp4", [(folder, result)])["decoded_frames"] == 6
+    other = fixture_archive(tmp_path, "D", 3)
+    both = [(folder, result), (other, score(other))]
+    assert render(tmp_path / "pair.mp4", both)["decoded_frames"] == 6
+    with pytest.raises(FileExistsError):
+        render(tmp_path / "single.mp4", [(folder, result)])
+    with (folder / "raw" / "agentview.rgb").open("r+b") as stream:
+        stream.write(b"x")
+    with pytest.raises(ValueError, match="changed scene file"):
+        score(folder)
+
+
+def test_official_failure_persists_after_archive_gap(tmp_path):
+    folder = fixture_archive(tmp_path, gap="missing auxiliary trace")
+    receipt = read(folder / "failed.json")
+    assert receipt["official_valid"] and receipt["consumed"] and not receipt["success"]
+    assert not (folder / "completed.json").exists()
+    with pytest.raises(ValueError):
+        output(job(tmp_path))
+
+
+def test_issuing_request_is_not_the_contact_state():
+    from adaptive_tac_score import attribution
+
+    event = [dict(first_touch_tick=202)]
+    metrics = dict(selection_request_t=40, first_fusion_read_t=44, tactile_path=1)
+    assert attribution(metrics, event)["selection_timing"] == "issued_before_first_touch"
+    metrics["selection_request_t"] = 44
+    assert attribution(metrics, event)["selection_after_read"] == 1
+    metrics.update(first_fusion_read_t=None, tactile_path=0)
+    assert attribution(metrics, event)["selection_timing"] == "vision_only_after_touch"
+    metrics.update(selection_request_t=None)
+    assert attribution(metrics, event)["selection_timing"] == "no_clear_selection"
