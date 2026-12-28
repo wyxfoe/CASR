@@ -204,3 +204,15 @@ def test_timeout_at_limit(tmp_path):
     task = SimpleNamespace(eval_success=False, check_early_stop=lambda: False, _physics_step_count=840)
     assert sim.terminal(task, 299, {}, tmp_path) is None
     assert sim.terminal(task, 300, {}, tmp_path)["reason"] == "step_limit"
+
+
+def test_stopped_or_unreconciled_queue_never_boots_kit(tmp_path, monkeypatch):
+    import sys
+    monkeypatch.setattr(sim, "official", lambda _: {})
+    monkeypatch.setattr(sim, "clock_sources", lambda _: {})
+    monkeypatch.setattr(sys, "argv", ["lab", "--socket", "unused", "--queue", str(tmp_path)])
+    (tmp_path / "STOP").touch()
+    sim.main()
+    (tmp_path / "active.json").touch()
+    with pytest.raises(ValueError, match="unreconciled"):
+        sim.main()

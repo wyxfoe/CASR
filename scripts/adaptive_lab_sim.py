@@ -29,6 +29,20 @@ from tacmind_rollout import checksum, read, require
 from univtac_data import CAMERAS, EXEC, H, REV, TACTILE, TASK as NATIVE_TASK
 
 
+SIM_FILES = ("adaptive_lab_sim", "adaptive_lab_archive", "adaptive_sensors", "adaptive_client",
+             "eval_fm_boundary", "eval_univtac", "eval_univtac_vt", "univtac_data",
+             "univtac_vt_data", "univtac_vt_protocol", "tacmind_rollout", "uni_eval_protocol",
+             "fm_vision_probe", "campaign_shared", "casr_stdio", "openvitac_transfer")
+
+
+def clock_sources(root):
+    """Also record the code providing camera sample times, timing and native playback."""
+    lab = "../IsaacLab/source/isaaclab/isaaclab/"
+    return hashes(root, ("envs/utils/env_parser.py", "envs/utils/data.py", "envs/sensors/camera.py",
+                         lab + "sensors/sensor_base.py", lab + "sensors/camera/tiled_camera.py",
+                         lab + "app/app_launcher.py"))
+
+
 def snapshot(task, archive, t):
     """One policy observation per boundary. Observer also captures the PD readback."""
     def cpu(x):
@@ -196,9 +210,10 @@ def main():
     options, _ = p.parse_known_args()
     root = options.root.resolve()
     upstream = official(root)
+    clocks = clock_sources(root)
     if options.check:
         p.parse_args()
-        print(json.dumps(dict(upstream=REV, files=upstream), indent=2))
+        print(json.dumps(dict(upstream=REV, files=upstream, clock_sources=clocks, scripts=SIM_FILES), indent=2))
         return
     require(options.socket is not None, "private --socket required")
     socket = str(options.socket.absolute())
@@ -211,6 +226,9 @@ def main():
         require(all(v is None for v in (options.out, options.mode, options.seed, options.scene)),
                 "queue dispatch uses per-job out, mode, seed and scene")
         work = options.queue.absolute()
+        require(not (work/"active.json").exists(), "unreconciled active.json")
+        if (work/"STOP").exists():
+            return
     work.mkdir(mode=0o700, parents=True, exist_ok=True)
     os.chdir(root)
     sys.path.insert(1, str(root))
@@ -242,12 +260,13 @@ def main():
         require(task.cfg.decimation == 2 and abs(float(task.physics_dt)-1/120) < 1e-7 and
                 task.cfg.step_lim == LIMIT and env.timing.action_stride == 1 and
                 env.timing.control_hz == HZ and EXEC == 8 and H == 16, "wrong action clock")
-        files = ("adaptive_lab_sim", "adaptive_lab_archive", "adaptive_sensors", "adaptive_client",
-                 "eval_fm_boundary", "eval_univtac_vt", "univtac_data", "tacmind_rollout",
-                 "uni_eval_protocol", "fm_vision_probe")
         session = dict(start_ns=start_ns, startup_s=time.perf_counter()-start, upstream=REV,
                        simulator=upstream, cv2=cv2.__version__, numpy=np.__version__, torch=torch.__version__,
-                       implementation=hashes(Path(__file__).parent, [f + ".py" for f in files]),
+                       implementation=hashes(Path(__file__).parent, [f + ".py" for f in SIM_FILES]),
+                       clock_sources=clocks, sensor_clock="render_physical at forced tactile update",
+                       camera_clock="SensorBase._timestamp_last_update at policy observation",
+                       state_units="rad x 7, first finger m / 0.04 clipped to [0, 1]",
+                       target_units="rad x 7, first finger m", physics_paused_during_plan=True,
                        revision=os.environ.get("CASR_GIT_REVISION"), horizon=H, prefix=EXEC, offset=1,
                        clock_hz=HZ, decimation=2, step_lim=LIMIT, input_sha256_order=PACKED,
                        instruction=seen, gate_order=["gf", "gq", "gh"], mode="eval")
