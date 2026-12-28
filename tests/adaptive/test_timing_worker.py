@@ -214,6 +214,14 @@ def test_cli_receipt_on_cpu(monkeypatch, tmp_path):
     assert done["local_plan"]["worker_ms"]["n"] == 2
     assert done["components"]["velocity20"]["cuda_ms"]["n"] == 2
     assert "opaque" not in str(raw)
+    import adaptive_timing_report as report
+    assert report.cohort([args.out])["by_mode"]["Full"]["local_plan"] == done["local_plan"]
+    with pytest.raises(ValueError, match="duplicate mode"):
+        report.cohort([args.out, args.out])
+    with (args.out / "timing.json").open("a") as f:
+        f.write(" ")
+    with pytest.raises(ValueError, match="checksum"):
+        report.cohort([args.out])
     (folder / "model.pt").write_bytes(b"other checkpoint")
     with pytest.raises(ValueError, match="checkpoint_sha256"):
         timing.provenance(args)
