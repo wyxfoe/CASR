@@ -17,6 +17,7 @@ class FixtureClient:
         self.calls = []
 
     def reset(self, task, mode, seed, scene):
+        self.mode = mode
         return dict(task=task, mode=mode, seed=seed, scene=scene,
                     checkpoint_sha256="a"*64, revision="b"*40)
 
@@ -28,8 +29,12 @@ class FixtureClient:
         y = np.zeros((16, 8), "f")
         y[:, 0] = np.arange(t+1, t+17) / 1000.
         y[:, 7] = .007
-        return dict(target=y, noise=np.full_like(y, t), gates=np.full((20, 16, 3), .5, "f"),
-                    latency_ms=80.)
+        gates = np.full((20, 16, 3), .5, "f")
+        if self.mode in ("V", "D"):
+            gates[..., 1] = -1
+        if self.mode in ("V", "NF"):
+            gates[..., 0] = -1
+        return dict(target=y, noise=np.full_like(y, t), gates=gates, latency_ms=80.)
 
 
 class BoundaryRecords:
@@ -110,13 +115,13 @@ def fixture_job(folder):
     return dict(task=TASK, mode="Full", seed=0, scene=8801, out=str(folder))
 
 
-def run_fixture(folder, task, client):
+def run_fixture(folder, task, client, mode="Full"):
     import torch
 
     def execute(path, peer, service):
         return sim.trial(sim.Observer(task), path, peer, ["fixture"], service, fixture_pack, torch.as_tensor)
 
-    return sim.dispatch(fixture_job(folder), {}, lambda: nullcontext(client), execute)
+    return sim.dispatch(dict(fixture_job(folder), mode=mode), {}, lambda: nullcontext(client), execute)
 
 
 def test_prefix_partial_chunk_and_controller(tmp_path):

@@ -101,3 +101,22 @@ def test_video_decodes_all_boundaries(episode, tmp_path):
     video = tmp_path / "proof.mp4"
     result = verify_episode(episode, video)
     assert video.is_file() and result["video_frames"] == 18 and len(result["video_sha256"]) == 64
+
+
+@pytest.mark.skipif(not all(shutil.which(cmd) for cmd in ("ffmpeg", "ffprobe")),
+                    reason="CPU video tools unavailable")
+def test_synchronized_comparison_and_paired_noise(episode, tmp_path):
+    from adaptive_lab_compare import pair, render, pane
+
+    second = tmp_path / "D_s0" / "8801"
+    run_fixture(second, BoundaryRecords(), FixtureClient(), mode="D")
+    path = tmp_path / "comparison.mp4"
+    result = render(tmp_path, 0, 8801, ["Full", "D"], path)
+    assert result["video"]["decoded"] == 18
+    assert result["pairs"][0]["matched_draws"] == 3
+    assert result["pairs"][0]["item_mm"] == 0
+    assert pane(None, result["sources"]["Full"], 18).shape == (316, 800, 3)
+    x, y = (load(d / "trajectory.npz") for d in (episode, second))
+    y["noise"][1, 0, 0] += .001
+    with pytest.raises(AssertionError):
+        pair("Full", "D", x, y)
