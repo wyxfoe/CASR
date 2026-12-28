@@ -3,10 +3,14 @@ import hashlib
 import json
 from types import SimpleNamespace
 
+from pathlib import Path
+import sys
+
 import numpy as np
 import pytest
 import torch
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 from adaptive_tac_archive import identity, indices, plan_arrays
 from adaptive_tac_rollout import Episode, Runner, output, queue, settings
 from adaptive_tac_scenes import TASK, key
@@ -287,3 +291,46 @@ def test_pair_distinguishes_quaternion_sign_pixel_drift_and_robot_motion(tmp_pat
     assert not changed["strict_pair"]
     with pytest.raises(ValueError, match="same seed"):
         compare_pair(a, a)
+
+
+def test_dispatch_copies_metadata_and_excludes_layout_from_runner(tmp_path, monkeypatch):
+    import adaptive_tac_rollout as launch
+
+    calls = []
+
+    class Worker:
+        def __init__(self, path):
+            assert path == "fixture.sock"
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            calls.append("close")
+
+        def reset(self, task, mode, seed, scene):
+            calls.append((task, mode, seed, scene))
+            return dict(**key(mode, seed, scene), revision="r", checkpoint_sha256="b"*64)
+
+    monkeypatch.setitem(sys.modules, "adaptive_client", SimpleNamespace(Client=Worker))
+    monkeypatch.setitem(sys.modules, "adaptive_sensors", SimpleNamespace(pack_history=pack))
+    reg = dict(scenes=[dict(scene=9000, group="T1", poses={"secret": "archive only"})],
+               schedules={"T1": dict(seeds=[9000])}, split_sha256="d"*64, source={})
+
+    def inspect(app, root, gate, rec, meta, schedule):
+        assert "layout" not in rec.runner.g and "layout" in rec.info
+        assert meta["nested"]["x"] == 0
+        meta["nested"]["x"] = 1
+        raise InterruptedError("before physical entry")
+
+    monkeypatch.setattr(launch, "evaluate_one", inspect)
+    meta = dict(nested=dict(x=0))
+    for mode in ("Full", "D"):
+        item = job(tmp_path, mode)
+        with pytest.raises(InterruptedError):
+            launch.execute(item, None, tmp_path, "fixture.sock", reg, meta, {})
+        assert not output(item).exists()
+    assert calls == [(TASK, "Full", 0, 9000), "close", (TASK, "D", 0, 9000), "close"]
+    assert meta["nested"]["x"] == 0
+    with pytest.raises(ValueError, match="registry"):
+        launch.execute(dict(item, scenes_sha256="0"*64), None, tmp_path, "fixture.sock", reg, meta, {})

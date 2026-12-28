@@ -127,6 +127,7 @@ def compare_pair(a, b):
                 strict_pair=all(d["equal_robot_and_task_poses"] for d in diffs.values()),
                 same_first_counter=u["counter"] == v["counter"],
                 same_first_noise=u["noise_sha256"] == v["noise_sha256"],
+                initial_force_max_abs_n=[u["initial_force_max_abs_n"], v["initial_force_max_abs_n"]],
                 same_raw={k: u["raw"][k] == v["raw"][k] for k in u["raw"]},
                 same_packet={k: u["input"][k] == v["input"][k] for k in u["input"]})
 
@@ -156,7 +157,9 @@ def score(folder, *, with_visibility=False):
             result["visibility"] = visibility(folder, tr, z, requests, result["episode"])
         except (ValueError, KeyError, IndexError, cv2.error) as exc:
             result["visibility"] = dict(status="insufficient_evidence", reason=str(exc))
+    forces = {k: float(abs(z[k][0]).max()) for k in ("gel_force_w", "case_force_w")}
     first = dict(counter=tr["first_counter"], raw=read(folder / "frames.json")[0]["sha256"],
+                 initial_force_max_abs_n=forces,
                  input=requests[0]["input_sha256"], noise_sha256=requests[0]["noise_sha256"])
     result.update(receipt_sha256=receipt_hash, initial=tr["initial"], reset=tr["reset"], geometry=geometry,
                   first=first,

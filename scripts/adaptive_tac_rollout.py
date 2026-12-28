@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import argparse
 from collections import deque
+from copy import deepcopy
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -22,7 +24,7 @@ import numpy as np
 
 from adaptive_tac_archive import identity, indices, plan_arrays, seal, write_plans
 from adaptive_tac_scenes import MODES, NATIVE_TASK, SCENES, TASK, key, registry
-from recog07_freeze_rollout_io import (FRAME_BYTES, MAX_STEPS, SENSORS, now, publish,
+from recog07_freeze_rollout_io import (FRAME_BYTES, MAX_STEPS, SENSORS, encoded, now, publish,
                                       sha_array, sync_dir)
 from recog07_freeze_rollout_observer import Recorder, watch
 from recog07_freeze_rollout_static import resolve
@@ -204,6 +206,8 @@ def execute(job, app, root, sock, reg, meta, sources):
     from adaptive_sensors import pack_history
 
     folder = output(job)
+    registry_digest = hashlib.sha256(encoded(reg)).hexdigest()
+    require(job.get("scenes_sha256", registry_digest) == registry_digest, "wrong scene registry")
     folder.parent.mkdir(parents=True, exist_ok=True)
     require(shutil.disk_usage(folder.parent).free >= (MAX_STEPS + 1)*FRAME_BYTES + (64 << 20),
             "insufficient space for one full raw episode")
@@ -217,14 +221,17 @@ def execute(job, app, root, sock, reg, meta, sources):
             worker = client.reset(TASK, job["mode"], job["seed"], scene)
             worker_ready = time.perf_counter()
             ids = identity(worker, job)
-            g = dict(**ids, train_seed=ids["seed"], scene_seed=scene, group=layout["group"],
-                     layout=layout, upstream=reg["source"], split_sha256=reg["split_sha256"],
-                     code_sha256=sources, dispatched={k: job[k] for k in
-                     ("run_id", "config_hash", "attempt") if k in job})
-            runner = Runner(client, pack_history, g)
+            public = dict(**ids, train_seed=ids["seed"], scene_seed=scene, group=layout["group"])
+            runner = Runner(client, pack_history, public)
             gate = Episode(folder, runner)
             rec = TimedRecorder(folder, runner)
-            evaluate_one(app, root, gate, rec, meta, schedule)
+            # Privileged task information is confined to the archive, outside the runner.
+            g = dict(**public, layout=layout, upstream=reg["source"], scenes_sha256=registry_digest,
+                     split_sha256=reg["split_sha256"], code_sha256=sources,
+                     dispatched={k: job[k] for k in
+                                 ("run_id", "config_hash", "train_hash", "order", "attempt") if k in job})
+            rec.info.update(g)
+            evaluate_one(app, root, gate, rec, deepcopy(meta), schedule)
             require(gate.initialized and rec.started, "native reset or observation hook did not run")
     except BaseException as exc:
         if rec is not None:
@@ -236,7 +243,7 @@ def execute(job, app, root, sock, reg, meta, sources):
             rec.passive("finalize", rec.close)
             rec.passive("plans", write_plans, folder, runner.plans)
             timing = rec.durations(began, worker_ready, gate.entered, ended)
-            receipt = seal(folder, runner.g, rec.gaps.values(), timing=timing, began=began)
+            receipt = seal(folder, g, rec.gaps.values(), timing=timing, began=began)
             print("SCENE_RECEIPT", folder, receipt["official_valid"], receipt["archive_complete"],
                   receipt["success"], receipt["steps"], receipt["gaps"], flush=True)
     require(receipt and receipt["archive_complete"], "scene archive incomplete, inspect failed.json")
@@ -305,6 +312,7 @@ def main():
     code = Path(__file__).resolve().parent
     names = ("adaptive_tac_rollout", "adaptive_tac_scenes", "adaptive_tac_archive", "adaptive_client",
              "adaptive_sensors", "eval_tacmind", "tacmind_rollout", "tacmind_observer",
+             "openvitac_transfer", "recog07_freeze_common", "recog07_freeze_dispatch",
              "recog07_freeze_rollout_io", "recog07_freeze_rollout_observer",
              "recog07_freeze_rollout_archive", "recog07_freeze_rollout_static")
     sources = {k: checksum(code / (k + ".py")) for k in names}

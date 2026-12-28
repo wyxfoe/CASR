@@ -1,7 +1,11 @@
 """Position evidence must come from the actual past index set, never a dense substitute."""
+from pathlib import Path
+import sys
+
 import numpy as np
 import pytest
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 from adaptive_tac_archive import indices
 from adaptive_tac_visibility import opportunities
 
