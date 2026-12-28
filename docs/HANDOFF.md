@@ -1,5 +1,14 @@
 # CASR 研究交接
 
+## 2026-12-28 · 外部视触觉基线补充完成，等待论文审查
+
+[中文研究报告与两张主表](results/vt_baselines_20261228_173154/README.md) · [复算入口](results/vt_baselines_20261228_173154/REPRODUCE.md) · [输入审计](results/vt_baselines_20261228_173154/PROTOCOL.md) · [视频索引](results/vt_baselines_20261228_173154/video_index.md)
+
+- 从 `30846d5` 接续，独立批次 `runs/vt_baselines_20261228_173154/`。原始预测、训练日志、终步权重、双指与双视角原图、视频均已同步到本地。批次清单 `manifest.json` 的 SHA-256 为 `5383d272e2c475466507260f46095bfcd6cf894c38ed4ccaaaa1ba0d84b02ff3`。开发预算全部用完。H200 的 26 个训练锁、8 个卡锁和 L20 的 GPU、Isaac 锁均已释放。无待续跑任务。
+- **FR3** 新增 24 个模型，历史 96 个模型只读复算。CASR 的关节误差在两套设备上都低于 Parallel，Draw 和 Dispense 的配对区间均在有利方向。Vision 在八个设备与任务组合中的七个更低。外部基线为 H200，必须与 RTX 5090、H20 两组分开呈现。没有真机闭环结果。
+- **UniVTAC** 新增 2 个模型和 10 场正常闭环。ACT 的 RGB 和双指版分别为 5/5、5/5，DP 分别为 4/5、5/5。CASR、Parallel、Vision 分别为 3/5、3/5、2/5。DP 的平衡首次到达正确率为 66.7% 和 100%。8801 的两版 DP 预抓持后关节初态最大差达 191.26 mrad，不能作单因素因果解释。
+- **验收**　[训练和仿真回执](results/vt_baselines_20261228_173154/release.json)、[测试](results/vt_baselines_20261228_173154/tests.json)和[评分哈希](results/vt_baselines_20261228_173154/audit.json)已归档。前向 7/7、专项 38 项、全库 595 项通过。复用时只执行 CPU 复算。Recog 07 封板和正式留出集均未动用。本轮停止，不自动安排追加实验。
+
 ## 2026-12-26 · Recog 07 收口，等待审查
 
 **本轮已封板。** [主报告](results/recog07_s3_r4_l16_freeze_20261227/README.md) · [完整性复核](results/recog07_s3_r4_l16_freeze_20261227/acceptance.json) · [复算路径](results/recog07_s3_r4_l16_freeze_20261227/REPRODUCE.md)

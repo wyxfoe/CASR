@@ -1,0 +1,44 @@
+{
+  "cohort": "vt_baselines_20261228_173154",
+  "table": "both",
+  "counts": {
+    "fr3_trajectory": 2610,
+    "fr3_seed": 120,
+    "fr3_training": 120,
+    "fr3_summary": 40,
+    "fr3_contrasts": 80,
+    "table1": 10,
+    "uni_scenes": 35,
+    "uni_training": 7,
+    "uni_summary": 7,
+    "uni_requests": 10,
+    "uni_pairs": 20,
+    "table2": 7
+  },
+  "sha256": {
+    "fr3_contrasts.csv": "6f8377ca0aa9611da2421008adad4cef95a323d2e7b5e71b4d7231669011f4e1",
+    "fr3_seed.csv": "789b0517213577d281d0b72ec6cc9a7d93de1f406a5e5e4910ff8d89d4a03563",
+    "fr3_summary.csv": "49666f3ab1c312852defe85f722a855525c940c7666f753f8744e2e86d5ff4bd",
+    "fr3_training.csv": "1089f366f734718a3f242ef1bad7b74710361b888da54808abd277e3223b7ba9",
+    "fr3_trajectory.csv": "856812173452e3d18f9c81fcd76f4b9cbb2df63c198cf94deb0307125d76f6c9",
+    "table1.csv": "307b2e7f0d0f105b275a0230939410efa7b2c8123d07b42f32da8f4ad47acb7e",
+    "table1.md": "3a6cad62246365a0279b2305ac60b76127e201de13e07d011e8ece3fb99e970b",
+    "table1.tex": "1542ee2a2ab9f5ef565db9fdc551f8c123eae559a5d75ced9913d87ecb183df5",
+    "table2.csv": "3425e3c17a135aa5dd2364144591936489a335a13170d9eafb35740d912514b7",
+    "table2.md": "c8adffe53a38a1b0368e3457db789745b4ff4ff8c86aea2d11fc0be455fe1bfc",
+    "table2.tex": "c4f856930b4b568fe8d87f3bde2d2d12d32ebe291d12a902b36cb5e900f77603",
+    "uni_pairs.csv": "204f8c722f9c981db083ebd2ca8c50fa9aa1a4a89f3040a7012a069032ac93d4",
+    "uni_requests.csv": "08683623b42e7a660da896b242519ad04fd38deab6d3fa509ee857905631b062",
+    "uni_scenes.csv": "bd5ec747b1ce6849d7910738cc32b2dab688556858da8c8c2e0c3421c9a0d509",
+    "uni_summary.csv": "fe0c12f53eb14823fbb3be2e145a0f3ab617d90f247c64356c4743d24356dcec",
+    "uni_training.csv": "209af54cf536de56e7401ebe4dfa3d7734436073d2f294e0d35ef3869a83afa8"
+  },
+  "code": {
+    "report_vt_baselines.py": "81960d3df7c26dcea178626201d0acfd78536dd3c1bd058ca89647e1d052c3bd",
+    "report_vt_baselines_common.py": "e9d58a3780f9ae7e9460b01e32bd0d6368aecc8db1298aae18f2d488d54d2c63",
+    "report_vt_baselines_fr3.py": "6fa2afefce3b446d3146cf7b0ad95cc3c99c587f278072eb3eb2d4ed4ba96d17",
+    "report_vt_baselines_inputs.py": "2bae6bef0da7e05c0a676db2c842884ee683c6487eca3dbabcc8c0b759f41fb3",
+    "report_vt_baselines_uni.py": "cb13e8c06f50b7a9cbfaa39f2470fd193ef47a04eb25a9c7840d8bbe45888b5e"
+  },
+  "resampling": "2000 crossed paired draws of whole validation trajectories and training seeds, seed 20261217. Positive gain means lower error for method A. Unadjusted 95% intervals."
+}

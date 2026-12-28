@@ -1,5 +1,19 @@
 # 实验台账
 
+## 2026-12-28 · VT 外部基线，FR3 与 UniVTAC
+
+**假设**　检验 CASR 相对常规融合及两种代表性视触觉策略的预测与操作表现，并区分 ACT、DP 接入双指前后的目标选择与任务成败。
+
+**对照**　H200 新训 ACT-Tactile 与 DP-Tactile，每个模型固定 8,000 步、有效批量 128。FR3 四项 × 两策略 × 三种子，UniVTAC 两策略 × seed 0，总计 208,000 次更新。保留 ACT 和 DP 原生目标，双指图像直接送入两种网络。既有 RGB 与内部策略按归档复算。UniVTAC 的 L20 官方仿真在 8800–8804 各执行两种新策略一次，无额外试跑。
+
+**实测**　FR3 四项顺序为 Cap、Draw、Dispense、Gauze。ACT-Tactile 关节 RMSE 为 42.771 / 23.909 / 25.438 / 31.648 mrad，DP-Tactile 为 44.157 / 23.922 / 25.822 / 30.557 mrad。CASR 相对同机 Parallel 的误差降幅在 Draw 为 2.10% 和 2.22%，Dispense 为 7.98% 和 6.68%。UniVTAC 的 ACT-RGB 5/5，DP-RGB 4/5，两种新模型均 5/5，Vision 2/5，Parallel 和 CASR 均 3/5。
+
+**解释**　DP 的首次正确到达增加两场，最终成功增加一场。ACT 的两项计数都没有增加。CASR 和 Parallel 在 8800、8803 同样失败。FR3 的七轴增益没有一致延伸至夹爪，Draw 与 Dispense 中 CASR 的夹爪误差高于 Parallel。两设备的 Vision 在 8 个组合中有 7 个关节误差低于 CASR。
+
+**局限**　FR3 的外部对照跨设备且编码器不同。UniVTAC 只有一个训练种子和五个场景，预抓持初态不完全相同。ACT-Tactile 在 8801 成功但未通过连续性检查。DP-Tactile 的跨机往返中位数为 148.09 ms。不能由离线误差、任务成功或输入梯度推断实时部署或触觉的独立因果效应。
+
+**下一步**　[主表与原始统计](results/vt_baselines_20261228_173154/README.md) · [复算](results/vt_baselines_20261228_173154/REPRODUCE.md) · [视频](results/vt_baselines_20261228_173154/video_index.md)。完成后仅待论文审查。
+
 ## 2026-12-26 · Recog 07 六组封板闭环
 
 **假设**　扩展视觉历史或让触觉调制查询，能提高完整识别、提起和放置成功率。

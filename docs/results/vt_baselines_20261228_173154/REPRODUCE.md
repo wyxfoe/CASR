@@ -85,3 +85,11 @@ python scripts/univtac_vt_data.py --root "$X/runs/univtac_20261223" --out "$R/un
 - [单卡入口](../../../scripts/run_vt_slot.sh) 的参数依次为批次、Git 修订、包哈希、GPU 编号、任务、策略、训练种子与阶段。先执行 `check`，在实际首批上反向检查但不调用优化器，再执行 `train`。训练进程退出前用落盘终步权重验证，DP 固定使用终步 EMA。每个键的实际参数由 `$R/logs/*.cmd` 保存。只读复算不运行这些命令。
 - [双端入口](../../../scripts/univtac_vt_peer.sh) 使用 `check` 在验证示范的第 0、1、8 个时刻验证控制端和训练端预测一致性。随后通过 `scripts/casr_stdio.py` 在两条认证 SSH 连接之间转发数字包。H200 的角色为 `model`，L20 为 `sim`。五个场景的两种策略交替先后，目录在首次 reset 前独占创建。全过程无额外试跑。模型端和仿真端分别存留子进程日志、原始命令、返回码与 GPU 标识。
 - 首次 DP 零更新自检保留为失败记录。diffusers 的 `add_noise` 把调度器未持久化的 `alphas_cumprod` 移到 CUDA。此时直接使用训练对象推理与恢复对象之间有 0.000290632 的最大绝对差。预检改用与原生 EMA 同时机建立的部署调度器。相同权重与噪声下该差异可由调度器设备状态复现，重载前后误差归零。没有放宽容差，未更换扩散算法或执行额外优化步。
+
+## 完成交付的核验记录
+
+- [批次验收](release.json) 中的 `fits` 对应 26 个模型，含终步权重、初始化和采样顺序哈希、真实训练耗时、参数量及 GPU UUID。校验时分别核对预检和训练的命令及退出码。26 次训练实计 208,000 次优化更新，训练计时合计 9.24 卡时，不含准备与验证。预检不执行更新。正式预检回执位于 `$R/{fr3,uni}/preflight/<task>/<git>/<policy>_s<seed>.json`。
+- `$R/manifest.json` 绑定训练清单、传感器记录、预检、报告、测试和资源释放回执。训练目录内的 `order.npy` 是实际抽样次序，`losses.npy` 是各步损失，`progress.jsonl` 是周期日志，`val.npz` 存储验证预测。终步 `model.safetensors` 哈希与 `completed.json` 一致。
+- 归档 `$R/analysis/full01` 与 `full02` 的完整重算结果逐字节相同。[计分清单](audit.json)包含全部生成文件和计分脚本的哈希。独立复算还分别保存于 `$R/analysis/review_fr3/all.json` 和 `$R/analysis/review_c/`。后者先核对了 35 场，再在正式归档中增加首指范围统计列，任务评分和表格保持一致。
+- `$R/analysis/tables.pdf` 为两张英文表的双栏文章排版预览。`$R/analysis/UniVTAC-videos.zip` 收录所有 35 个视频和逐场索引。视频内的目标距离从米换算到毫米，仅在渲染时显示。以 `$R/uni/videos` 为准，`$R/control/rejected_meter_overlay` 仅保留初版单位标注错误的审计记录。
+- [测试记录](tests.json)中列出的修订覆盖本轮最终执行代码，其后仅追加数据清单和文档。退出时检查全部 26 个训练键及 H200、L20 GPU 锁和 Isaac 锁，回执位于 `$R/control/{h200,l20}_release_utc.log`。

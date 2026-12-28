@@ -1,5 +1,11 @@
 # CASR — Contact-conditioned Action-guided Spatiotemporal Retrieval
 
+## 2026-12-28 · 论文 Section 4.2 补充基线
+
+[中文报告](docs/results/vt_baselines_20261228_173154/README.md) · [FR3 Table 1](docs/results/vt_baselines_20261228_173154/table1.md) · [UniVTAC Table 2](docs/results/vt_baselines_20261228_173154/table2.md) · [输入与时间对齐](docs/results/vt_baselines_20261228_173154/PROTOCOL.md) · [复算与归档](docs/results/vt_baselines_20261228_173154/REPRODUCE.md)
+
+24 个 FR3 模型、2 个 UniVTAC 模型、10 场正常闭环已完成。FR3 的 CASR 相对 Parallel 在 Draw 和 Dispense 上关节误差较低。UniVTAC 的 CASR 与 Parallel 均为 3/5，ACT-Tactile 与 DP-Tactile 均为 5/5。开发集比较按设备分组，保留历史纯视觉对照。
+
 ## 2026-12-26 · TacMind Recog 07 实验封板
 
 [中文报告](docs/results/recog07_s3_r4_l16_freeze_20261227/README.md) · [逐场结果](docs/results/recog07_s3_r4_l16_freeze_20261227/per_episode.csv) · [视频与归档](docs/results/recog07_s3_r4_l16_freeze_20261227/REPRODUCE.md) · [测试](docs/results/recog07_s3_r4_l16_freeze_20261227/tests.json)
