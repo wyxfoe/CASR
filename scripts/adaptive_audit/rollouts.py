@@ -69,7 +69,8 @@ def gate_stats(x):
     x = x.astype(float)
     p05, p50, p95 = np.percentile(x, [5, 50, 95])
     return dict(n=x.size, mean=x.mean(), std=x.std(), p05=p05, p50=p50, p95=p95,
-                le_005=int((x <= .05).sum()), ge_095=int((x >= .95).sum()))
+                le_005=int((x <= float(np.float32(.05))).sum()),
+                ge_095=int((x >= float(np.float32(.95))).sum()))
 
 
 def plan_evidence(base, t, gates, noise, local_ms, end_ms):

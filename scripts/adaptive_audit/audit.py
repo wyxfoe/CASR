@@ -11,6 +11,7 @@ from zipfile import BadZipFile
 import numpy as np
 
 from .core import Evidence, TM, check, local, matches, parse, read_plan, sha
+from .mechanism import collect_probes
 from .offline import fr3_tables
 from .paired import comparisons, summarize
 from .rollouts import audit_episode, deployment
@@ -101,6 +102,7 @@ def run_audit(run):
     plan = read_plan(run)
     tables = defaultdict(list)
     ledger, models, separate, verified, episodes = {}, {}, {}, {}, []
+    sources = {}
     for kind, grid in (("train", plan.train), ("rollout", plan.rollout)):
         if kind == "rollout":
             for key, reasons in conflicts(models).items():
@@ -113,6 +115,10 @@ def run_audit(run):
                 tables["training"].append(m)
                 tables["fr3_demo"].extend(demos)
                 tables["activity"].extend(activity)
+            tables.update(collect_probes(plan, verified, sources, BAD_DATA))
+            for key, ev in sources.items():
+                identity = {k: ledger[key][k] for k in ("kind", "queue", "task", "mode", "seed")}
+                tables["evidence"].extend(evidence_index(ev, identity))
         for key, job in grid.items():
             task, mode, seed = key[:3]
             folder = run/kind/task/f"{mode}_s{seed}"
@@ -134,6 +140,7 @@ def run_audit(run):
                         tables["deployment"].append(release)
                     m["deployment_receipt"] = bool(release)
                     models[key] = m
+                    sources[key] = ev
                     separate[key] = demos, activity
                 else:
                     media = run/"media"/folder.relative_to(run/kind)
@@ -156,7 +163,7 @@ def run_audit(run):
             except BAD_DATA as err:
                 status_error(row, err)
             finally:
-                if ev:
+                if ev and key not in sources:
                     tables["evidence"].extend(evidence_index(ev, identity))
     tables["ledger"] = list(ledger.values())
     tables["episodes"] = episodes
@@ -171,9 +178,13 @@ def run_audit(run):
     tables["coverage"] = [dict(kind=kind, queue=q, **inventory([r for r in tables["ledger"]
                           if r["queue"] == q and r["kind"] == kind])) for kind, queues in
                           (("train", ["T1", "U1", "F1"]), ("rollout", ["T1", "T2", "U1"])) for q in queues]
+    probes = Counter(r["status"] for r in tables["probe_coverage"])
     report = dict(run_id=run.name, plan_sha256=plan.hashes, counts=coverage,
-                  complete=all(c["unfinished"] == 0 for c in coverage.values()),
-                  invalid=sum(c["invalid"] for c in coverage.values()),
+                  probes=dict(planned=len(tables["probe_coverage"]), valid=probes["valid"],
+                              missing=probes["missing"], invalid=probes["invalid"]),
+                  complete=all(c["unfinished"] == 0 for c in coverage.values()) and not probes["missing"]
+                  and not probes["invalid"],
+                  invalid=sum(c["invalid"] for c in coverage.values())+probes["invalid"],
                   primary=[r for r in tables["paired"] if r["primary"] and r["seed"] == "all"],
                   t2_target_slot_counts=plan.protocol["t2_slot_counts"],
                   fr3_seed0_quartets={task: all((task, mode, 0) in verified for mode in modes)

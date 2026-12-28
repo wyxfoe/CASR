@@ -25,7 +25,7 @@ def main(argv=None):
     args = p.parse_args(argv)
     report, tables = run_audit(args.run)
     publish(args.run, args.out, report, tables, args.compare.resolve(strict=True) if args.compare else None)
-    print(encoded({k: v for k, v in report.items() if k in ("counts", "complete", "invalid", "changed_tables")}))
+    print(encoded({k: v for k, v in report.items() if k in ("counts", "probes", "complete", "invalid", "changed_tables")}))
     if report["invalid"] or report.get("changed_tables"):
         return 1
     if args.require_complete and not report["complete"]:
