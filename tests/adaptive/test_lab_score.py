@@ -120,3 +120,34 @@ def test_synchronized_comparison_and_paired_noise(episode, tmp_path):
     y["noise"][1, 0, 0] += .001
     with pytest.raises(AssertionError):
         pair("Full", "D", x, y)
+
+
+@pytest.mark.skipif(not all(shutil.which(cmd) for cmd in ("ffmpeg", "ffprobe")),
+                    reason="CPU video tools unavailable")
+def test_native_movie_clock_is_separate(tmp_path):
+    from adaptive_lab_score import native_video
+    from casr_movie import Movie
+
+    dest = tmp_path / "native/video"
+    dest.mkdir(parents=True)
+    with Movie(dest / "8801_failed.mp4", fps=10, threads=1) as movie:
+        for i in range(5):
+            movie.frame(np.full((64, 96, 3), 32*i, dtype="u1"))
+    assert native_video(tmp_path, 8801, False, 5) == dict(native_frames=5, native_playback_fps=10)
+    with pytest.raises(ValueError, match="clock"):
+        native_video(tmp_path, 8801, False, 6)
+
+
+def test_full_timeout_preserves_last_four_commands(tmp_path):
+    folder = tmp_path / "NF_s0" / "8801"
+    client = FixtureClient()
+    done = run_fixture(folder, BoundaryRecords(success_at=None), client, mode="NF")
+    assert not done["success"] and done["reason"] == "step_limit" and done["steps"] == 300
+    assert client.calls == list(range(0, 300, 8)) and done["replans"] == 38
+    z = load(folder / "trajectory.npz")
+    np.testing.assert_array_equal(z["target"][-4:], z["predicted"][-1, :4])
+    np.testing.assert_array_equal(z["physical"][[0, -1]], [240, 840])
+    assert z["length"][-1] == 31
+    row = verify_episode(folder)
+    assert row["first_pad"] == "none" and row["strict_all"] and not row["joint"]
+    assert row["png_frames_per_stream"] == 301

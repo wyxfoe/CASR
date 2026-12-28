@@ -39,8 +39,9 @@ class FixtureClient:
 
 class BoundaryRecords:
     """A caller can consume only the next prescribed row, with its exact command."""
-    def __init__(self):
+    def __init__(self, success_at=17):
         import torch
+        self.success_at = success_at
         self.device, self.cfg = "cpu", SimpleNamespace(step_lim=300)
         self.choice, self.plan_success = "rough", True
         self.take_action_cnt, self._physics_step_count, self.eval_success = 0, 240, False
@@ -76,7 +77,7 @@ class BoundaryRecords:
         for camera in self._camera_manager.cameras.values():
             camera.frame[0] = 7+i
             camera._timestamp_last_update[0] = 2+i/60
-        self.frame[:, :, 0] = 60+i*4
+        self.frame[:, :, 0] = 60+(i*4)%180
         self.frame[:, :, 1] = 96
         item = self.pose.clone()
         if self.eval_success:
@@ -95,7 +96,7 @@ class BoundaryRecords:
         self.q[0] = i / 1000
         self.q[8] = .007
         self._robot_manager.robot.data.joint_pos_target[0] = self.q
-        self.take_action_cnt, self._physics_step_count, self.eval_success = i, 240+2*i, i == 17
+        self.take_action_cnt, self._physics_step_count, self.eval_success = i, 240+2*i, i == self.success_at
         return True, self.eval_success
 
     def check_success(self):
@@ -105,10 +106,11 @@ class BoundaryRecords:
         return False
 
     def clean_cache(self, result):
-        assert result == "success"
+        assert result == ("success" if self.eval_success else "failed")
         self.cfg.save_dir.mkdir()
+        n = self.take_action_cnt
         publish(self.cfg.save_dir / "metadata.json", {"8801": dict(
-            result=result, cost_physics_step=274, cost_step=257)})
+            result=result, cost_physics_step=240+2*n, cost_step=240+n)})
 
 
 def fixture_job(folder):

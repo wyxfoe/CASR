@@ -10,9 +10,11 @@ import argparse
 from collections import deque
 from contextlib import nullcontext
 import csv
+from fractions import Fraction
 from itertools import product
 import json
 from pathlib import Path
+import subprocess
 from zipfile import ZipFile
 
 import numpy as np
@@ -183,12 +185,31 @@ def pixels(folder, z, done, dist, video=None):
     return qc
 
 
+def native_video(folder, scene, success, steps):
+    """Upstream VideoHandler writes only post-command frames and tags them at 10 fps."""
+    files = list((folder / "native/video").glob("*.mp4"))
+    if not files:
+        return dict(native_frames=None, native_playback_fps=None)
+    status = "success" if success else "failed"
+    require(len(files) == 1 and files[0].name == f"{scene}_{status}.mp4", "wrong native clip")
+    probe = subprocess.run(["ffprobe", "-v", "error", "-threads", "1", "-count_frames",
+                            "-select_streams", "v:0", "-show_entries",
+                            "stream=codec_name,nb_read_frames,avg_frame_rate", "-of", "json",
+                            str(files[0])], check=True, capture_output=True)
+    stream, = json.loads(probe.stdout)["streams"]
+    count, fps = int(stream["nb_read_frames"]), float(Fraction(stream["avg_frame_rate"]))
+    require(not probe.stderr and stream["codec_name"] == "h264" and count == steps and fps == 10,
+            "native video decode or clock mismatch")
+    return dict(native_frames=count, native_playback_fps=fps)
+
+
 def verify_episode(folder, video=None):
     done, native = receipts(folder)
     z = load(folder / "trajectory.npz")
     check_trace(folder, z, done, native)
     metrics, dist = score(z, done["choice"])
-    qc = pixels(folder, z, done, dist, video)
+    qc = native_video(folder, done["scene"], done["success"], done["steps"])
+    qc.update(pixels(folder, z, done, dist, video))
     row = {k: v for k, v in done.items() if k != "hashes"}
     for field in ("compute_ms", "worker_ms"):
         values = z[field]
