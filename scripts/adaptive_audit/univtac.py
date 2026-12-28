@@ -131,8 +131,14 @@ def verify(ev, plan, base, done, score):
         check(np.array_equal(c["physics"], z["physical"]) and all(np.array_equal(c[name][1:], sent)
               for name in ("receiver", "sim_buffer", "adopted")), "U1 delivered commands differ")
     derived = metrics(z, goal)
-    matches(score, dict(**derived, choice=choice, goal=goal, replans=k, png_frames_per_stream=n+1,
-                        trajectory_sha256=ev.checked["trajectory.npz"]), "U1 independent score")
+    if score is not None:
+        matches(score, dict(**derived, choice=choice, goal=goal, replans=k, png_frames_per_stream=n+1,
+                            trajectory_sha256=ev.checked["trajectory.npz"]), "U1 independent score")
+        for name in ("worker_ms", "compute_ms"):
+            p50, p95 = np.percentile(z[name], [50, 95])
+            matches(score, {name+"_p50": p50, name+"_p95": p95,
+                            name+"_over_window": int((z[name] > 8/60*1000).sum())}, "U1 latency")
+    score = score or {}
     if score.get("video_frames") is not None:
         check(score["video_frames"] == n+1 and is_hash(score["video_sha256"]), "U1 decoded video")
     if score.get("native_frames") is not None:

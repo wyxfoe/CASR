@@ -136,7 +136,12 @@ def run_audit(run):
                     models[key] = m
                     separate[key] = demos, activity
                 else:
-                    e, extra = audit_episode(ev, plan, key)
+                    media = run/"media"/folder.relative_to(run/kind)
+                    e, extra = audit_episode(ev, plan, key, media)
+                    if not e["score_sha256"]:
+                        row.update(status="partial", issue="awaiting score.json")
+                        tables["unscored_episodes"].append(e)
+                        continue
                     parent = verified.get(key[:3])
                     if not parent:
                         row.update(status="partial", issue="no verified training parent")
@@ -159,7 +164,7 @@ def run_audit(run):
     tables.update(comparisons(episodes, plan))
     tables.update(fr3_tables(tables["fr3_demo"]))
     for name in ("training", "deployment", "evidence", "activity", "unlinked_episodes",
-                 "contacts", "visibility", "online_gates"):
+                 "contacts", "visibility", "online_gates", "unscored_episodes"):
         tables.setdefault(name, [])
     coverage = {kind: inventory([r for r in tables["ledger"] if r["kind"] == kind])
                 for kind in ("train", "rollout")}
@@ -180,7 +185,7 @@ def run_audit(run):
                               strict=plan.protocol["strict"], fr3="Offline expert commands only. Pooled SSE, "
                               "mrad and native gripper fraction. Resample whole demos with fixed matched seeds.",
                               limits="Small development samples. Partial pairs are descriptive. No slot 2 in T2. "
-                              "Remote pixel and decode statements are checked against receipts only."))
+                              "Raw pixels are remote. Video decode evidence is labelled by source."))
     return report, tables
 
 
@@ -188,7 +193,7 @@ def publish(run, out, report, tables, compare=None):
     out = out.absolute()
     check(not out.exists() and not out.is_symlink(), "output must be a new directory")
     local(out)
-    check(not any(out.is_relative_to(run.resolve()/p) for p in ("train", "rollout", "cache")),
+    check(not any(out.is_relative_to(run.resolve()/p) for p in ("train", "rollout", "cache", "media")),
           "cannot write inside source artifacts")
     out.mkdir(parents=True)
     outputs = {}

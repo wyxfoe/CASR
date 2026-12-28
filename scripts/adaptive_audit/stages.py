@@ -36,13 +36,14 @@ def stages(z, goals, requests, score, mode):
         requests = {t: dict(r, rgb_indices=[t]*4) for t, r in requests.items()}
     stats, events, objects = behavior(z, "vision" if mode == "V" else mode, requests=requests)
     placed, disagreements = placement(z, goals, stats["target_lift_i"])
-    check(score["objects"] == objects and len(score["events"]) == len(events), "physical events differ")
-    check(score["checks"]["official_recheck_disagreements"] == disagreements and
-          not any(disagreements.values()), "native placement geometry, release or stability disagreement")
+    if score is not None:
+        check(score["objects"] == objects and len(score["events"]) == len(events), "physical events differ")
+        check(score["checks"]["official_recheck_disagreements"] == disagreements, "placement recheck differs")
+    check(not any(disagreements.values()), "native placement geometry, release or stability disagreement")
     reads = []
     image_fields = {"touch_frame", "touch_confirm_frame", "touch_side", "image_status",
                     "read_request_t", "read_rgb_indices"}
-    for e, reported in zip(events, score["events"]):
+    for e, reported in zip(events, score["events"] if score is not None else []):
         matches(reported, {k: v for k, v in e.items() if k not in image_fields}, "contact event")
         t = read_time(reported, z, requests)
         if t is not None:
@@ -77,7 +78,8 @@ def stages(z, goals, requests, score, mode):
                  peak_joint_step_mrad=float(abs(delta).max()), peak_l2_step_mrad=float(norm.max()),
                  arm_mae_mrad=float(abs(arm-q[1:, :7]).mean()*1000), finger_mae_mm=float(abs(gap).mean()),
                  opening_mae_mm=float(abs(gap.sum(1)).mean()))
-    matches(score["episode"], stats, "Recog recomputation")
+    if score is not None:
+        matches(score["episode"], stats, "Recog recomputation")
     return stats, events
 
 

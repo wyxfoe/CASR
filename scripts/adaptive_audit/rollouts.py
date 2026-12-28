@@ -7,20 +7,30 @@ import json
 
 import numpy as np
 
-from .core import TM, array_sha, check, is_hash, local, matches, parse, sha
+from .core import FR3, TM, array_sha, check, is_hash, local, matches, parse, sha
+
+from .media import read_score, verify_video
 
 GATES = ("gf", "gq", "gh")
 
 
 @lru_cache(maxsize=4096)
-def noise_digest(task, scene, t):
+def noise_sample(task, scene, t):
     """Recreate the native draw-0 random stream on CPU, without executing a model."""
     import torch
     name = "recog/07" if task == TM else "grasp_classify"
-    buf = json.dumps((0, name, int(scene), int(t), "sample"), ensure_ascii=False).encode()
+    key = (f"ep{int(scene):03d}", int(t)) if task in FR3 else (name, int(scene), int(t))
+    buf = json.dumps((0, *key, "sample"), ensure_ascii=False).encode()
     seed = int.from_bytes(hashlib.sha256(buf).digest()[:8], "big")
     generator = torch.Generator(device="cpu").manual_seed(seed)
-    return array_sha(torch.randn(16, 8, generator=generator, device="cpu", dtype=torch.float32).numpy())
+    draw = torch.randn(16, 8, generator=generator, device="cpu", dtype=torch.float32).numpy()
+    draw.setflags(write=False)
+    return draw
+
+
+@lru_cache(maxsize=4096)
+def noise_digest(task, scene, t):
+    return array_sha(noise_sample(task, scene, t))
 
 
 def deployment(run, model):
@@ -36,6 +46,7 @@ def deployment(run, model):
     check([r["t"] for r in doc["rows"]] == times, "replay clock")
     for r in doc["rows"]:
         matches(r, dict(episode=ep, valid=True, exact_singleton=True), "native replay")
+        check(r["noise"] == noise_digest(task, ep, r["t"]) and is_hash(r["target"]), "replay fingerprints")
         check(0 <= r["arm_max_mrad"] and 0 <= r["grip_max"], "invalid replay error")
         if task == TM:
             check(r["arm_max_mrad"] <= 5 and r["grip_max"] <= .05, "Recog deployment tolerance")
@@ -107,7 +118,7 @@ def plan_evidence(base, t, gates, noise, local_ms, end_ms):
     return rows
 
 
-def audit_episode(ev, plan, key):
+def audit_episode(ev, plan, key, media=None):
     task, mode, seed, scene = key
     assignment = plan.rollout[key]
     done = ev.seal("sha256" if task == TM else "hashes")
@@ -115,19 +126,21 @@ def audit_episode(ev, plan, key):
     check(is_hash(done["checkpoint_sha256"]) and isinstance(done["revision"], str) and done["revision"]
           and type(done["success"]) is bool and type(done["steps"]) is int
           and 0 < done["steps"] <= (552 if task == TM else 300), "invalid completion")
-    score = ev.json("score.json")
+    score, source = read_score(ev, media)
     keys = ("task", "mode", "seed", "scene", "checkpoint_sha256", "revision", "steps", "success", "reason")
     base = {k: done[k] for k in keys}
-    matches(score["episode"] if task == TM else score, base, "score verdict")
-    field = "receipt_sha256" if task == TM else "completed_sha256"
-    check(score[field] == ev.checked["completed.json"], "score references different receipt")
+    if score is not None:
+        matches(score["episode"] if task == TM else score, base, "score verdict")
+        field = "receipt_sha256" if task == TM else "completed_sha256"
+        check(score[field] == ev.checked["completed.json"], "score references different receipt")
     base.update(queue=assignment["queue"], config_hash=assignment["config_hash"],
-                receipt_sha256=ev.checked["completed.json"], score_sha256=ev.checked["score.json"])
+                receipt_sha256=ev.checked["completed.json"], score_source=source,
+                score_sha256=ev.checked.get("media/score.json", ev.checked.get("score.json")))
     if task == TM:
         from .recog import verify
     else:
         from .univtac import verify
     extras = verify(ev, plan, base, done, score)
     base["trajectory_sha256"] = ev.checked["trajectory.npz"]
-    base["media_evidence"] = "remote_receipt" if base.get("video_frames") else "no_decode_receipt"
+    base["media_evidence"] = verify_video(ev, media, base)
     return base, extras

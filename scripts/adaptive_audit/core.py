@@ -68,6 +68,8 @@ def is_hash(h):
 
 def matches(row, expected, where):
     for k, v in expected.items():
+        if isinstance(v, np.generic):
+            v = v.item()
         if isinstance(v, float):
             ok = type(row.get(k)) in (int, float) and math.isclose(
                 row[k], v, rel_tol=1e-7, abs_tol=1e-10)
@@ -169,10 +171,11 @@ class Evidence:
 
     def seal(self, field):
         receipt = self.json("completed.json")
-        self.declared = receipt[field]
-        check(isinstance(self.declared, dict) and self.declared and
+        manifest = receipt[field]
+        check(isinstance(manifest, dict) and manifest and
               all(is_hash(v) and not Path(k).is_absolute() and ".." not in Path(k).parts
-                  for k, v in self.declared.items()), "invalid receipt manifest")
+                  for k, v in manifest.items()), "invalid receipt manifest")
+        self.declared = manifest
         return receipt
 
     def path(self, key):

@@ -18,11 +18,13 @@ def verify(ev, plan, base, done, score):
     matches(done, dict(group=base["queue"], layout=layout, requests=k, frames=n+1, official_valid=True,
                        archive_complete=True, consumed=True, gaps=[], gate_order=list(GATES)), "Recog seal")
     assignment = plan.rollout[base["task"], mode, base["seed"], scene]
-    for name, v in done.get("dispatched", {}).items():
-        check(str(v) == assignment[name], "dispatched plan mismatch")
+    matches(done, dict(scene_seed=scene, train_seed=base["seed"], scenes_sha256=plan.hashes["scenes.json"]),
+            "Recog scene identity")
+    if done.get("dispatched"):
+        matches(done["dispatched"], {k: assignment[k] for k in ("run_id", "config_hash")}, "dispatch")
     report = ev.json("results.json")
-    matches(report, dict(suite="tac_recog", backend="gsmini", task_id=7, model=mode, control_hz=20,
-                         replan_hz=5, replan_every_steps=4, max_steps=552, score_type="nominal",
+    matches(report, dict(suite="tac_recog", backend="gsmini", task_id=7, model=mode, control_hz=20.,
+                         replan_hz=5., replan_every_steps=4, max_steps=552, score_type="nominal",
                          scene_reset="fresh_per_seed", seed_start=scene, seeds=[scene], train_seed=base["seed"],
                          episodes_requested=1, episodes_completed=1, score_complete=True, status="completed",
                          checkpoint_sha256=base["checkpoint_sha256"], revision=base["revision"],
@@ -36,7 +38,10 @@ def verify(ev, plan, base, done, score):
     check(reason == base["reason"] and (base["success"] or episode["terminated"] or episode["truncated"]
           or n == 552) and episode["goal_status"]["success"] is base["success"]
           and episode["perturbation"]["enabled"] is False, "Recog early or wrong terminal")
-    matches(score, dict(official_valid=True, native_sha256=ev.checked["results.json"]), "Recog score")
+    if score is not None:
+        matches(score, dict(official_valid=True, native_sha256=ev.checked["results.json"]), "Recog score")
+        matches(score["episode"], dict(group=base["queue"], terminated=episode["terminated"],
+                                       truncated=episode["truncated"]), "Recog termination")
     tr, goals = ev.json("trace.json"), ev.json("goals.json")
     matches(tr, dict(**identity, steps=n, goal=episode["goal_status"], score=report["success_contract"],
                      dt=.05, physics_dt=.01, decimation=5, destination="bowl", quaternion="wxyz",
@@ -48,7 +53,8 @@ def verify(ev, plan, base, done, score):
         matches(tr, ev.json("reset.json"), "reset vs trace")
     if (ev.folder/"reset_entered.json").exists():
         matches(ev.json("reset_entered.json"), identity, "reset entry")
-    matches(score, dict(initial=tr["initial"], reset=tr["reset"], geometry=done["geometry"]), "score reset")
+    if score is not None:
+        matches(score, dict(initial=tr["initial"], reset=tr["reset"], geometry=done["geometry"]), "score reset")
     ev.optional_hash("trajectory.npz")
     z = arrays(ev.path("trajectory.npz"), n)
     controls = trace_checks(z, tr, goals)
@@ -86,27 +92,38 @@ def verify(ev, plan, base, done, score):
                 "Recog request inputs")
         check(all(is_hash(r["input_sha256"][q]) for q in ("rgb", "touch")), "input digest")
         requests[t] = r
-    matches(score["first"], dict(counter=tr["first_counter"], input=requests[0]["input_sha256"],
-                                 noise_sha256=base["_noise"][0]), "initial packet")
-    matches(score["checks"], dict(frames=n+1, decoded_per_stream=n+1, verified_input_packets=k),
-            "frame count")
+    if score is not None:
+        forces = {k: float(abs(z[k][0]).max()) for k in ("gel_force_w", "case_force_w")}
+        matches(score["first"], dict(counter=tr["first_counter"], input=requests[0]["input_sha256"],
+                                     noise_sha256=base["_noise"][0], initial_force_max_abs_n=forces),
+                "initial packet")
+        matches(score["checks"], dict(frames=n+1, decoded_per_stream=n+1, verified_input_packets=k),
+                "frame count")
+        if "planning" in score:
+            matches(score["planning"], dict(n=k, window_ms=200., synchronous=True,
+                    over_window=base["roundtrip_over_window"]), "Recog planning")
+            for name in ("pack_ms", "client_ms", "roundtrip_ms", "latency_ms"):
+                if all(name in r for r in packets):
+                    p50, p95 = np.percentile([r[name] for r in packets], [50, 95])
+                    matches(score["planning"][name], dict(p50=p50, p95=p95), "Recog latency")
     if (ev.folder/"frames.json").exists():
         frames = ev.json("frames.json")
-        check(len(frames) == n+1 and frames[0]["sha256"] == score["first"]["raw"], "frame index")
+        check(len(frames) == n+1 and (score is None or frames[0]["sha256"] == score["first"]["raw"]), "frame index")
         for i, f in enumerate(frames):
             matches(f, dict(t=i, scene_seed=scene, sim_step=tr["first_counter"]+i, time_s=i/20,
                             request_t=None if i == n else i//4*4), "native frame clock")
             check(len(f["sha256"]) == 4 and all(is_hash(h) for h in f["sha256"].values()), "camera hashes")
-    check(len(score["replans"]) == k-1, "Recog replan count")
-    for i, r in enumerate(score["replans"], 1):
-        diff = abs(p["target"][i, 0]-p["target"][i-1, 4])
-        matches(r, dict(t=i*4, arm_rewrite_mrad=float(diff[:7].max())*1000, gripper_rewrite=float(diff[7])),
-                "replan rewrite")
+    if score is not None:
+        check(len(score["replans"]) == k-1, "Recog replan count")
+        for i, r in enumerate(score["replans"], 1):
+            diff = abs(p["target"][i, 0]-p["target"][i-1, 4])
+            matches(r, dict(t=i*4, arm_rewrite_mrad=float(diff[:7].max())*1000, gripper_rewrite=float(diff[7])),
+                    "replan rewrite")
     stats, events = stages(z, goals, requests, score, mode)
-    cue, opportunities = visibility(score, requests, z["objects"][:, 1, :3].astype(float),
+    cue, opportunities = visibility(score or {}, requests, z["objects"][:, 1, :3].astype(float),
                                      stats["selection_request_t"], stats["first_fusion_read_t"],
                                      layout["target_slot"])
-    movie = score.get("video", {})
+    movie = (score or {}).get("video", {})
     if movie:
         panels = movie["panels"]
         check(any(r["receipt_sha256"] == base["receipt_sha256"] and r["steps"] == n for r in panels)
