@@ -97,6 +97,13 @@ class FrozenTactileTokenizer(nn.Module):
 
 
 def build_policy(norm, policy_kwargs):
+    # The opt-in S3 policy receives normalized current state in the native FM
+    # call, including both measured fingers on Recog. Do not apply FR3 transforms.
+    if policy_kwargs.get("architecture") == "adaptive_v1":
+        from scripts.adaptive_policy import _assemble
+        if norm is not None or set(policy_kwargs) != {"architecture", "task", "mode", "seed"}:
+            raise ValueError("unexpected adaptive factory inputs")
+        return _assemble(policy_kwargs["task"], policy_kwargs["mode"], policy_kwargs["seed"])
     # VisuoTactileFlowPolicy owns the backbone; the old code built a policy and then
     # overwrote policy.model with a second, subtly different class. That is how
     # slot_emb went missing. There is now exactly one construction path.
