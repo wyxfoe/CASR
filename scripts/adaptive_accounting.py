@@ -157,7 +157,7 @@ def download(root, jobs):
         dst.mkdir(parents=True, exist_ok=True)
         for name in ("leases", "logs", "requests"):
             node.sync(str(dst/name)+"/", f"{node.r}/control/{name}/", down=True)
-        node.sync(str(dst)+"/", f"{node.r}/control/", down=True, extra=["--include=*.json","--exclude=*"])
+        node.sync(str(dst)+"/", f"{node.r}/control/", down=True, extra=["--include=*.json","--include=*_plan.csv","--exclude=*"])
 
 
 def main():
