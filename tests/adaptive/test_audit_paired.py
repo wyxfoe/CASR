@@ -23,6 +23,9 @@ def test_pair_order_and_partial_cluster_weighting():
     all_pairs, strict = [p for p in out["paired"] if p["primary"] and p["seed"] == "all"]
     assert (all_pairs["pairs"], all_pairs["clusters"], all_pairs["wins"], all_pairs["losses"]) == (4, 2, 3, 1)
     assert all_pairs["delta_pp"] == 0 and all_pairs["pooled_delta_pp"] == 50
+    assert all_pairs["cluster_wins"] == all_pairs["cluster_losses"] == 1
+    assert all_pairs["seed_deltas_pp"] == [100, 0, 100]
+    assert all_pairs["seed_range_pp"] == 100
     assert (all_pairs["ci95_low_pp"], all_pairs["ci95_high_pp"]) == (-100., 100.)
     assert strict["delta_pp"] == 100 and strict["ci95_high_pp"] is None
     assert strict["excluded_reset"] == 1 and strict["unmatched_or_ineligible"] == 41
@@ -36,6 +39,8 @@ def test_interaction_needs_complete_same_seed_quartet():
     out = comparisons(rows, SimpleNamespace(scenes={}))
     matched = [r for r in out["paired_keys"] if r["contrast"].startswith("(")]
     assert len(matched) == 1 and matched[0]["diff"] == 2
+    cluster = next(r for r in out["paired_scenes"] if r["contrast"].startswith("("))
+    assert cluster["wins"] == 1 and cluster["delta_pp"] == 200
 
 
 def test_reset_sign_and_empty_groups():

@@ -52,6 +52,9 @@ def inventory(rows):
     planned = len(rows)
     return dict(planned=planned, executed_evidence=sum(r["executed"] for r in rows),
                 completion_receipts=sum(r["completed"] for r in rows), valid=counts["valid"],
+                control_receipts=sum(bool(r.get("control_received")) for r in rows),
+                native_success=sum(r.get("official_success") is True for r in rows),
+                native_failure=sum(r.get("official_success") is False for r in rows),
                 invalid=counts["invalid"], partial=counts["partial"], missing=counts["missing"],
                 unfinished=planned-counts["valid"])
 
@@ -186,6 +189,11 @@ def run_audit(run):
                     tables["evidence"].extend(evidence_index(ev, identity))
     tables["ledger"] = list(ledger.values())
     tables["episodes"] = episodes
+    tables["exceptions"] = [r for r in tables["ledger"] if r["status"] in ("invalid", "partial")
+                            or r.get("infrastructure_reviews") or r.get("official_success") is False]
+    tables["videos"] = [{k: e.get(k) for k in ("queue", "task", "mode", "seed", "scene", "steps", "success",
+                         "receipt_sha256", "score_sha256", "media_evidence", "video_sha256", "video_frames",
+                         "native_frames")} for e in episodes]
     tables["summary"] = summarize(episodes)
     tables.update(comparisons(episodes, plan))
     tables.update(fr3_tables(tables["fr3_demo"]))
@@ -213,7 +221,11 @@ def run_audit(run):
                   method=dict(success="Official complete task only. Unknown outcomes never become failures.",
                               uncertainty=plan.protocol["uncertainty"],
                               paired="Match seed in scene, average within scene, then equal cluster weight.",
-                              strict=plan.protocol["strict"], fr3="Offline expert commands only. Pooled SSE, "
+                              strict=plan.protocol["strict"],
+                              seed_spread="Sample SD across available per-seed scene means, descriptive only.",
+                              probes="Span <= 0.01 labels a near-constant probe. Main-effect shares use "
+                              "three tau by eight training windows by sixteen positions. No contact attribution.",
+                              fr3="Offline expert commands only. Pooled SSE, "
                               "mrad and native gripper fraction. Resample whole demos with fixed matched seeds.",
                               limits="Small development samples. Partial pairs are descriptive. No slot 2 in T2. "
                               "Raw pixels are remote. Video decode evidence is labelled by source."))
@@ -236,8 +248,16 @@ def publish(run, out, report, tables, compare=None):
         outputs[p.name] = dict(rows=len(rows), sha256=sha(p))
     report["outputs"] = outputs
     if compare:
-        report["changed_tables"] = [name for name, rec in outputs.items()
-                                    if not (compare/name).is_file() or sha(local(compare/name)) != rec["sha256"]]
+        changed = [name for name, rec in outputs.items()
+                   if not (compare/name).is_file() or sha(local(compare/name)) != rec["sha256"]]
+        try:
+            prior = parse(local(compare/"audit.json").read_bytes())
+            prior.pop("changed_tables", None)
+            if encoded(prior) != encoded(report):
+                changed.append("audit.json")
+        except BAD_DATA:
+            changed.append("audit.json")
+        report["changed_tables"] = changed
     with (out/"audit.json").open("x") as f:
         json.dump(report, f, ensure_ascii=False, indent=2, default=plain, allow_nan=False)
         f.write("\n")

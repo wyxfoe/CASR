@@ -6,10 +6,9 @@ from itertools import combinations
 
 import numpy as np
 
-from .core import MODES, SCENES, SEEDS, TM, UNI, check
+from .core import MODES, SCENES, SECONDARY, SEEDS, TM, UNI, check
 
-CONTRASTS = ("Full-DPX", "Full-D", "Full-V", "Full-IS", "SD-SS", "Full-SD", "IS-SS",
-             "Full-NH", "Full-NF", "Full-POS", "(Full-IS)-(SD-SS)")
+CONTRASTS = ("Full-DPX", *SECONDARY)
 RESAMPLES = 10000
 BOOT_SEED = 20261229
 
@@ -40,6 +39,22 @@ def reset_delta(a, b):
             out[key+"_mm"] = float(abs(left[..., :3]-right[..., :3]).max()*1000)
             out[key+"_quat"] = float(abs(q-sign*r).max())
     return out
+
+
+def outcomes(values):
+    return dict(wins=sum(d > 0 for d in values), ties=values.count(0), losses=sum(d < 0 for d in values))
+
+
+def seed_effects(matched):
+    nested = defaultdict(lambda: defaultdict(list))
+    for row in matched:
+        nested[row["seed"]][row["cluster"]].append(row["diff"])
+    shifts = {s: float(100*np.mean([np.mean(v) for v in clusters.values()]))
+              for s, clusters in sorted(nested.items())}
+    values = list(shifts.values())
+    return dict(seed_deltas_pp=[shifts.get(s) for s in SEEDS], seeds=len(shifts),
+                seed_sd_pp=float(np.std(values, ddof=1)) if len(values) > 1 else None,
+                seed_range_pp=max(values)-min(values) if len(values) > 1 else None)
 
 
 def comparisons(episodes, plan):
@@ -103,9 +118,7 @@ def comparisons(episodes, plan):
                             units.append(value)
                             if seed == "all":
                                 by_scene.append(dict(**tag, cluster=cluster, n_pairs=len(values), delta_pp=value,
-                                                     wins=values.count(1) if len(arms) == 2 else None,
-                                                     ties=values.count(0),
-                                                     losses=values.count(-1) if len(arms) == 2 else None))
+                                                     **outcomes(values)))
                         lo, hi = interval(units)
                         ds = [r["diff"] for r in matched]
                         planned = len(scenes)*(3 if seed == "all" else 1)
@@ -114,8 +127,10 @@ def comparisons(episodes, plan):
                                                                               [r for r in rows if r["seed"] == seed]),
                                             excluded_reset=sum(not r["strict"] for r in rows if
                                                                seed == "all" or r["seed"] == seed) if subset == "strict" else 0,
-                                            clusters=len(units), wins=sum(d > 0 for d in ds), ties=ds.count(0),
-                                            losses=sum(d < 0 for d in ds), delta_pp=np.mean(units) if units else None,
+                                            clusters=len(units), **outcomes(ds),
+                                            **{"cluster_"+k: v for k, v in outcomes(units).items()},
+                                            **(seed_effects(matched) if seed == "all" else {}),
+                                            delta_pp=np.mean(units) if units else None,
                                             pooled_delta_pp=100*np.mean(ds) if ds else None, ci95_low_pp=lo,
                                             ci95_high_pp=hi, **{k+"_num": sum(r[k] for r in matched) for k in arms}))
     return dict(paired=summary, paired_keys=pairs, paired_scenes=by_scene, reset_differences=differences)
@@ -170,6 +185,15 @@ def summarize(episodes):
                                      "issued_with_readable_touch", "no_clear_selection"):
                         row[category+"_n"] = sum(e["selection_timing"] == category for e in group)
                     row["contacts"] = sum(e["probes"] for e in group)
+                    measured = [e for e in group if e["visibility"] == "remote_annotations"]
+                    row.update(visibility_measured=len(measured),
+                               visibility_insufficient=sum(e["visibility"] == "insufficient_evidence" for e in group),
+                               visibility_no_selection=sum(e["visibility"] == "no_clear_selection" for e in group))
+                    for field in ("history_before_n", "history_eligible", "history_positive", "history_unknown"):
+                        row[field] = sum(e[field] for e in measured)
+                    row["history_opportunity_rate"] = (row["history_positive"]/row["history_eligible"]
+                                                        if row["history_eligible"] else None)
+                    rate("history_at_selection", [e["history_at_selection"] for e in measured])
                     median("arm_mae_mrad")
                 median("finger_mae_mm")
                 result.append(row)

@@ -21,6 +21,8 @@ SEEDS = (0, 1, 2)
 SCENES = {"T1": range(9000, 9005), "T2": range(9100, 9115), "U1": range(8800, 8805)}
 PROBES = [0, 250, 1000, 4000, 8000]
 OBJECTS = ["cap_smooth", "cap_horizontal", "cap_crosshatch", "bowl"]
+SECONDARY = ("Full-D", "Full-V", "Full-IS", "SD-SS", "Full-SD", "IS-SS",
+             "Full-NH", "Full-NF", "Full-POS", "(Full-IS)-(SD-SS)")
 PLAN_FILES = ("protocol.json", "train_plan.csv", "rollout_plan.csv", "scenes.json")
 
 
@@ -107,6 +109,9 @@ def read_plan(run: Path):
         check(sha(local(control / "brief.md")) == p["prompt_sha256"], "changed brief")
     matches(p, dict(run_id=run.name, scope="development only, no test or robot", task_modes=MODES,
                     steps=8000, batch=128, checkpoint="last", seeds=list(SEEDS), horizon=16,
+                    architecture="adaptive_v1", optimizer="fused AdamW", lr=.0002, weight_decay=.01,
+                    clip=1, warmup=250, cosine_floor=.05, secondary=list(SECONDARY),
+                    strict="equal recorded physical reset, joints, object and goal poses, align quaternion signs",
                     midpoint_steps=10, probes=PROBES, probe_taus=[.1, .5, .9],
                     present_offsets=[0]*4, past_offsets=list(range(-31, 0, 2)),
                     touch_offsets=list(range(-31, 1)), primary="T2 Full - DPX official success",
@@ -158,6 +163,9 @@ def read_plan(run: Path):
             check(key not in index, "duplicate logical key")
             index[key] = row
     check(len(train) == 90 and len(rollout) == 660, "incomplete development grid")
+    for task, first in ((TM, 9000), (UNI, 8801)):
+        check([k[1:] for k in rollout if k[0] == task][:2] == [("Full", 0, first), ("D", 0, first)],
+              "changed engineering pair or release order")
     return Plan(p, hashes, scenes, train, rollout)
 
 
