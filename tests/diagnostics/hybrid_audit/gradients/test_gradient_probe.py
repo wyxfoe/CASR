@@ -268,9 +268,10 @@ def test_frozen_grid_join_summary_and_corruption(native, tmp_path):
                        "12,val,9,7,approach,1\n2,train,44,6,transfer,1\n5,val,10,29,approach,0\n")
     path = primary / "draw/hybrid_s0.npz"
     np.savez(path, rows=[2, 12], tau=analyze.TAU, **grid)
+    # This synthetic receipt describes the frozen 32/36-D primary run.
     sidecar = dict(task="draw", key="hybrid_s0", role="gradients", smoke=False,
                    n=2, tau=analyze.TAU.tolist(), precision="highest",
-                   probe=hashlib.sha256(Path(gradients.__file__).read_bytes()).hexdigest(),
+                   probe=analyze.PROBE_SHA,
                    sha256=hashlib.sha256(path.read_bytes()).hexdigest())
     path.with_suffix(".json").write_text(json.dumps(sidecar))
     ref = np.column_stack((grid["fm_mse"][:, 1], np.ones(5), grid["fm_mse"][:, 0]))
@@ -310,3 +311,13 @@ def test_frozen_grid_join_summary_and_corruption(native, tmp_path):
     with pytest.raises(ValueError, match="receipt"):
         path.with_suffix(".json").write_text(json.dumps(dict(sidecar, sha256="wrong")))
         analyze.read_grid(path, index, "hybrid")
+
+
+def test_sim14_shared_35d_condition(native):
+    model, f, x, tau, history, target = native(n=3, dim=35)
+    cond = torch.cat((history[:, :32], torch.eye(3)), 1)
+    with torch.no_grad():
+        expected = (f(x, tau, global_cond=cond) - target).square().mean((1, 2))
+    result = gradients.probe(model, f, x, tau, cond, target)
+    torch.testing.assert_close(result["fm_mse"], expected, atol=0, rtol=0)
+    assert result["p_total_cos"].isfinite().all()

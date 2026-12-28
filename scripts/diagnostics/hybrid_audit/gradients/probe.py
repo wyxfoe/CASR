@@ -62,7 +62,7 @@ def _check(model, x, tau, cond, target):
              "disable inference_mode and autocast for FP32 differentiation")
     _require(not any(m.training for m in model.modules()), "model must be in eval mode")
     _require(x.ndim == 3 and len(x) and x.shape[1:] == (16, 8) and target.shape == x.shape
-             and tau.shape == (len(x),) and cond.shape in ((len(x), 32), (len(x), 36)),
+             and tau.shape == (len(x),) and cond.shape in ((len(x), 32), (len(x), 35), (len(x), 36)),
              "unexpected x, target, tau or condition shape")
     _require(all(v.dtype == torch.float32 and v.device == x.device
                  for v in (x, tau, cond, target, *model.parameters())), "expected one FP32 device")
