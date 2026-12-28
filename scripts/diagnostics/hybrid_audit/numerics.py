@@ -118,6 +118,34 @@ def check_layouts(out, weights, dest):
     table(dest/"layouts.csv", rows)
 
 
+def check_shared(out, weights, dest):
+    """Recheck mixed-precision replay on the original shared-task hardware."""
+    from train_sim_codes import load_view
+    rows = []
+    for task in ("weight_classify", "hardness_classify", "pull_drawer"):
+        folder = out/"shared"/task
+        for seed in range(3):
+            data, records = read_inputs(folder, "cuda", seed)
+            for mode in ("hybrid", "parallel", "query", "vision"):
+                key = f"{mode}_s{seed}"
+                record = records[key]
+                provenance(record["manifest"])
+                model = build_readout(mode, 35, "cuda")
+                strict_checkpoint(model, record, weights, data)
+                if mode == "vision":
+                    original = {"c": data["c"], "reference": data["touch"]}
+                    load_view(None, original, "shared", seed, "none", data["c"])
+                    data["touch"] = original["touch"]
+                with np.load(folder/"native.npz") as ref:
+                    info, replay = midpoint_trace(model, data, ref[key+"_ref"], 256)
+                rows.append(dict(task=task, mode=mode, seed=seed, draw=0, batch=256,
+                                 n=len(replay), uuid=str(torch.cuda.get_device_properties(0).uuid),
+                                 torch=str(torch.__version__), max_joint_mrad=1000*info["max_joint_rad"],
+                                 max_grip=info["max_gripper"]))
+                del model
+    table(dest/"shared.csv", rows)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out", type=Path, required=True)
@@ -125,11 +153,17 @@ def main():
     p.add_argument("--dest", type=Path, required=True)
     p.add_argument("--uuid", required=True)
     p.add_argument("--layouts", action="store_true")
+    p.add_argument("--shared", action="store_true")
     a = p.parse_args()
     require(torch.cuda.device_count() == 1 and a.uuid.removeprefix("GPU-") ==
             str(torch.cuda.get_device_properties(0).uuid).removeprefix("GPU-"), "locked GPU only")
     torch.set_float32_matmul_precision("highest")
-    (check_layouts if a.layouts else compare_on_record)(a.out, a.weights, a.dest)
+    if a.layouts:
+        check_layouts(a.out, a.weights, a.dest)
+    if a.shared:
+        check_shared(a.out, a.weights, a.dest)
+    if not a.layouts and not a.shared:
+        compare_on_record(a.out, a.weights, a.dest)
 
 
 if __name__ == "__main__":
