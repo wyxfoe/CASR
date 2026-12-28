@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 from adaptive_lab_archive import (MODES, SEEDS, TASK, checked_packet, identity, inputs, key,
-                                  prediction, publish)
+                                  prediction, publish, s3_state)
 
 
 def test_development_keys_and_peer():
@@ -29,7 +29,7 @@ def test_s3_sensor_order_and_units():
         [(270, 480, 3)]*2 + [(240, 320, 3)]*2, [3, 7, 11, 19])]
     x, rgb, pad = inputs(q, frames)
     np.testing.assert_array_equal(x[:7], q[:7])
-    assert x.dtype == np.float32 and x[7] == np.float32(q[7]/.04)
+    assert x.dtype == np.float32 and x[7] == np.float32(float(q[7])/.04)
     assert rgb.shape == (2, 256, 256, 3) and pad.shape == (2, 28, 16)
     assert list(rgb[:, 0, 0, 0]) == [3, 7] and list(pad[:, 0, 0]) == [11, 19]
     assert q[7] == np.float32(.007)
@@ -68,3 +68,12 @@ def test_invalid_prediction_and_exclusive_receipt(tmp_path):
     with pytest.raises(FileExistsError):
         publish(path, {"success": True})
     assert "false" in path.read_text()
+
+
+def test_s3_scalar_rounding_and_clamp():
+    probe = np.zeros(8, "f")
+    for metres in (-.001, .00650001, .00700136, .048):
+        probe[7] = metres
+        expected = np.float32(np.clip(float(probe[7])/.04, 0, 1))
+        assert s3_state(probe)[7] == expected
+        assert probe[7] == np.float32(metres)

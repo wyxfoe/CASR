@@ -57,11 +57,19 @@ def hashes(folder, names):
     return {name: checksum(folder / name) for name in names}
 
 
-def inputs(q, frames):
+def s3_state(q):
     """Original S3 sim_state on the first finger, in metres before conversion."""
+    state = np.array(q, dtype=np.float32, copy=True)
+    require(state.shape == (8,) and np.isfinite(state).all(), "bad S3 state")
+    # NumPy 2 changed promotion for scalar arithmetic. Pin the original S3
+    # float64 intermediate before the single assignment back to float32.
+    state[7] = np.clip(float(state[7]) / .04, 0., 1.)
+    return state
+
+
+def inputs(q, frames):
     state, images, pads = sensors(q, frames[:2], frames[2:])
-    state[7] = np.clip(state[7] / .04, 0., 1.)
-    return state, images, pads
+    return s3_state(state), images, pads
 
 
 def indices(t):
