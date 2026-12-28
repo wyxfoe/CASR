@@ -101,3 +101,15 @@ def test_capacity_and_activity_reconstruction():
     models = {(TM, m, 0): dict.fromkeys(("params", "trainable", "n_active_8000", "casr_params"),
                                          sum(tensor_sizes(TM, m).values())) for m in ("IS", "SS")}
     assert capacity_deltas(models)[0]["params_delta"] == 787968
+
+
+def test_gate_trajectory_needs_all_post_init_steps():
+    from adaptive_audit.mechanism import trajectories
+    from adaptive_audit.rollouts import variation
+    rows = [dict(task="cap", mode="Full", seed=0, step=k, gate="gh", mean=.25, span=.001,
+                 near_constant=True, saturated_fraction=0.) for k in (0, 250, 1000, 4000, 8000)]
+    assert trajectories(rows[:-1])[0]["near_constant_all_four"] is None
+    assert trajectories(rows)[0]["near_constant_all_four"] is True
+    x = np.broadcast_to(np.arange(20)[None, :, None]/20, (5, 20, 16))
+    effects = variation(x, ("request_t", "tau", "action"))
+    assert effects["tau_share"] == pytest.approx(1.) and effects["action_share"] == pytest.approx(0.)

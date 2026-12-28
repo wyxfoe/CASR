@@ -150,9 +150,21 @@ def fr3_tables(rows):
     for r in rows:
         for seed in (r["seed"], "all"):
             groups[r["task"], r["mode"], seed].append(r)
-    summary = []
+    summary, independent = [], []
     for (task, mode, seed), group in groups.items():
+        by_demo = defaultdict(list)
+        for r in group:
+            by_demo[r["episode"]].append(r)
+        demos = [dict(task=task, mode=mode, episode=ep, seeds=len(items),
+                      windows=items[0]["windows"], **pool(items)) for ep, items in sorted(by_demo.items())]
+        if seed == "all":
+            independent.extend(demos)
+        dist = {}
+        for field in ("joint_rmse_mrad", "gripper_rmse"):
+            x = [r[field] for r in demos]
+            dist[field+"_equal_demo_mean"] = np.mean(x)
+            dist[field+"_demo_p50"], dist[field+"_demo_p95"] = np.percentile(x, [50, 95])
         summary.append(dict(task=task, mode=mode, seed=seed, seeds=len({r["seed"] for r in group}),
-                            demos=len({r["episode"] for r in group}), seed_windows=sum(r["windows"] for r in group),
-                            **pool(group)))
-    return dict(fr3_demo=rows, fr3_summary=summary, fr3_paired=contrasts(rows))
+                            demos=len(by_demo), seed_windows=sum(r["windows"] for r in group),
+                            **pool(group), **dist))
+    return dict(fr3_demo=rows, fr3_independent=independent, fr3_summary=summary, fr3_paired=contrasts(rows))

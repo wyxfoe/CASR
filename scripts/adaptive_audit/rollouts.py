@@ -73,6 +73,18 @@ def gate_stats(x):
                 ge_095=int((x >= float(np.float32(.95))).sum()))
 
 
+def variation(x, axes):
+    """Marginal variance shares on the balanced Cartesian product. Keep all interactions."""
+    x = np.asarray(x, float)
+    var = x.var()
+    effects = {}
+    for i, name in enumerate(axes):
+        dims = tuple(j for j in range(x.ndim) if j != i)
+        effects[name+"_share"] = min(1., np.var(x.mean(dims))/var) if np.ptp(x) > 0 else None
+    effects["interaction_share"] = max(0., 1-sum(effects.values())) if np.ptp(x) else None
+    return effects
+
+
 def plan_evidence(base, t, gates, noise, local_ms, end_ms, pack_ms=None, client_ms=None):
     task, mode, scene = (base[k] for k in ("task", "mode", "scene"))
     stride, hz = (4, 20) if task == TM else (8, 60)
@@ -121,7 +133,8 @@ def plan_evidence(base, t, gates, noise, local_ms, end_ms, pack_ms=None, client_
             rows.append(dict(gate=gate, axis="request_t", value=int(ticks[i]), **gate_stats(values[i]),
                              worker_ms=float(local_ms[i]), roundtrip_ms=float(end_ms[i])))
         if len(active):
-            rows.append(dict(gate=gate, axis="all_active", value=None, **gate_stats(active)))
+            rows.append(dict(gate=gate, axis="all_active", value=None, **gate_stats(active),
+                             **variation(active, ("request_t", "tau", "action"))))
             for i in range(20):
                 rows.append(dict(gate=gate, axis="flow_tau", value=i/20, **gate_stats(active[:, i])))
             for i in range(16):

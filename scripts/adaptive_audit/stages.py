@@ -28,6 +28,26 @@ def read_time(event, z, requests):
     return t
 
 
+def decision_timing(events, stats):
+    """Temporal opportunities only. No attribution of a policy decision to a gate."""
+    stats["early_target"] = (None if stats["selection_target"] in (None, -1)
+                             or stats["first_touch_tick"] is None else
+                             int(stats["selection_target"] and stats["selection_timing"] == "issued_before_first_touch"))
+    stats["target_given_read"] = (stats["selection_target"] if stats["selection_after_read"] == 1 else None)
+    for event in events:
+        # A new probe after a correct rejection must have a measurable issuing request.
+        state = None
+        if stats["tactile_path"] and event["reexploration"] == 1:
+            start, read = event["next_motion_request_t"], event["read_request_t"]
+            state = -1 if read is None or start is None else int(start >= read)
+        event["new_motion_after_read"] = state
+    values = [event["new_motion_after_read"] for event in events]
+    stats.update(new_motion_after_read_num=values.count(1),
+                 new_motion_after_read_den=values.count(1)+values.count(0),
+                 new_motion_after_read_unknown=values.count(-1),
+                 new_motion_after_read_ineligible=values.count(None))
+
+
 def stages(z, goals, requests, score, mode):
     # Public frozen definitions, without either adaptive scorer or any raw image loader.
     from recog07_freeze_report_events import behavior, placement
@@ -80,6 +100,7 @@ def stages(z, goals, requests, score, mode):
                  opening_mae_mm=float(abs(gap.sum(1)).mean()))
     if score is not None:
         matches(score["episode"], stats, "Recog recomputation")
+    decision_timing(events, stats)
     return stats, events
 
 

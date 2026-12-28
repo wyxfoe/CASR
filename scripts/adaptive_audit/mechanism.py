@@ -8,7 +8,7 @@ import numpy as np
 
 from .core import PROBES, array_sha, check, digest, is_hash, matches
 from .gradients import close, gradient_rows
-from .rollouts import gate_names, gate_stats, noise_sample
+from .rollouts import gate_names, gate_stats, noise_sample, variation
 
 
 def gate_effects(values):
@@ -18,11 +18,7 @@ def gate_effects(values):
     spread = float(np.ptp(x))
     result = dict(**gate_stats(x), span=spread, near_constant=spread <= .01)
     result["saturated_fraction"] = (result["le_005"]+result["ge_095"])/x.size
-    var = x.var()
-    for k, dims in (("tau", (1, 2)), ("window", (0, 2)), ("action", (0, 1))):
-        result[k+"_share"] = np.var(x.mean(dims))/var if spread > 0 else None
-    result["interaction_share"] = (max(0., 1-sum(result[k+"_share"] for k in
-                                   ("tau", "window", "action"))) if spread > 0 else None)
+    result.update(variation(x, ("tau", "window", "action")))
     return result
 
 
@@ -140,6 +136,24 @@ def verify_probe(data, model, step):
     return common, dict(probe_terms=terms, probe_gates=effects, probe_gradients=gradients)
 
 
+def trajectories(effects):
+    groups = defaultdict(list)
+    for r in effects:
+        if r["step"] != 0:
+            groups[r["task"], r["mode"], r["seed"], r["gate"]].append(r)
+    result = []
+    for (task, mode, seed, gate), rows in groups.items():
+        steps = sorted(r["step"] for r in rows)
+        count = sum(r["near_constant"] for r in rows)
+        result.append(dict(task=task, mode=mode, seed=seed, gate=gate, static=mode in ("SS", "IS"),
+                           trained_steps=steps, near_constant_steps=count,
+                           near_constant_all_four=count == 4 if steps == PROBES[1:] else None,
+                           mean_span=np.ptp([r["mean"] for r in rows]),
+                           min_span=min(r["span"] for r in rows), max_span=max(r["span"] for r in rows),
+                           saturated_fraction=np.mean([r["saturated_fraction"] for r in rows])))
+    return result
+
+
 def collect_probes(plan, models, sources, errors):
     tables = {k: [] for k in ("probe_coverage", "probe_terms", "probe_gates", "probe_gradients")}
     pending, groups = [], defaultdict(lambda: defaultdict(list))
@@ -174,4 +188,5 @@ def collect_probes(plan, models, sources, errors):
         if row["status"] == "valid":
             for name, values in data.items():
                 tables[name].extend(values)
+    tables["probe_trajectory"] = trajectories(tables["probe_gates"])
     return tables

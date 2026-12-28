@@ -38,7 +38,12 @@ def test_paired_demos_not_pooled_as_seeds():
                 e = np.ones((4, ep+1, 16, 8))*(mode == "Full")*ep
                 rows.append(dict(task="cap", mode=mode, seed=seed, episode=ep, windows=ep+1,
                                  **pool([sufficient(e)])))
-    row = fr3_tables(rows)["fr3_paired"][0]
+    result = fr3_tables(rows)
+    row = result["fr3_paired"][0]
+    assert len(result["fr3_independent"]) == 4
+    aggregate = next(r for r in result["fr3_summary"] if r["mode"] == "Full" and r["seed"] == "all")
+    assert aggregate["joint_rmse_mrad_equal_demo_mean"] == pytest.approx(500)
+    assert aggregate["joint_rmse_mrad"] == pytest.approx(1000*np.sqrt(2/3))
     assert row["demos"] == 2 and row["seeds"] == [0, 1, 2]
     assert row["delta"] == pytest.approx(1000*np.sqrt(2/3))
     assert row["ci95_low"] == 0 and row["ci95_high"] == 1000

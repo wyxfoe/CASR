@@ -67,3 +67,17 @@ def test_history_excludes_selection_and_unknown():
     result, _ = visibility({"visibility": v}, requests, np.zeros((9, 3)), 8, 4, 1)
     assert result["history_positive"] == result["history_eligible"] == 0
     assert result["history_unknown"] == 1 and result["history_at_selection"] is True
+
+
+def test_new_motion_uses_issuing_prefix_and_its_own_contact():
+    from adaptive_audit.stages import decision_timing
+    stats = dict(selection_target=1, first_touch_tick=41, selection_timing="issued_before_first_touch",
+                 selection_after_read=0, tactile_path=1)
+    events = [dict(reexploration=1, read_request_t=12, next_motion_request_t=t) for t in (8, 12, None)]
+    events.append(dict(reexploration=0))
+    decision_timing(events, stats)
+    assert stats["early_target"] == 1 and stats["target_given_read"] is None
+    assert [e["new_motion_after_read"] for e in events] == [0, 1, -1, None]
+    assert stats["new_motion_after_read_den"] == 2 and stats["new_motion_after_read_unknown"] == 1
+    decision_timing(events, dict(stats, tactile_path=0))
+    assert all(e["new_motion_after_read"] is None for e in events)
