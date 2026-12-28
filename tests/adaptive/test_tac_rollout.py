@@ -265,3 +265,25 @@ def test_issuing_request_is_not_the_contact_state():
     assert attribution(metrics, event)["selection_timing"] == "vision_only_after_touch"
     metrics.update(selection_request_t=None)
     assert attribution(metrics, event)["selection_timing"] == "no_clear_selection"
+
+
+def test_pair_distinguishes_quaternion_sign_pixel_drift_and_robot_motion(tmp_path):
+    from copy import deepcopy
+
+    from adaptive_tac_score import compare_pair, score
+
+    a = score(fixture_archive(tmp_path))
+    b = score(fixture_archive(tmp_path, "D"))
+    for field in ("reset", "initial"):
+        b[field]["objects"][2][3] *= -1
+    b["first"]["raw"]["wristview"] = "changed"
+    report = compare_pair(a, b)
+    assert report["strict_pair"] and report["same_first_noise"]
+    assert not report["same_raw"]["wristview"]
+    c = deepcopy(b)
+    c["initial"]["joints"][7] += 1e-9
+    changed = compare_pair(a, c)
+    assert changed["reset"]["equal_robot_and_task_poses"]
+    assert not changed["strict_pair"]
+    with pytest.raises(ValueError, match="same seed"):
+        compare_pair(a, a)

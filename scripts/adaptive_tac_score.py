@@ -21,7 +21,7 @@ from adaptive_tac_archive import GATES, IDENTITY, identity, official, trace
 from adaptive_tac_scenes import TASK, compare_reset
 from recog07_freeze_report_events import behavior, placement, tcp
 from recog07_freeze_report_scale import movement
-from recog07_freeze_report_trace import sensors
+from recog07_freeze_report_trace import arrays, sensors, trace_checks
 from recog07_freeze_rollout_io import (atomic_file, encoded, hashes, publish, raw_arrays, sync_dir)
 from tacmind_rollout import checksum, read, require
 
@@ -92,10 +92,53 @@ def stages(z, goals, mode, requests, touch):
     return dict(episode=metrics, events=events, objects=objects, checks=checks, replans=jumps)
 
 
+def compare_state(left, right):
+    """Strict recorded positions and orientations. Quaternion signs are equivalent."""
+    diff = {}
+    for name in ("joints", "velocity", "robot_base", "ee", "objects", "destination"):
+        a, b = (np.asarray(row[name], dtype=float) for row in (left, right))
+        require(a.shape == b.shape and np.isfinite(a).all() and np.isfinite(b).all(),
+                "invalid reset field "+name)
+        if name in ("joints", "velocity"):
+            diff[name+"_max_abs"] = float(abs(a-b).max())
+            continue
+        qa, qb = a[..., 3:7], b[..., 3:7]
+        sign = np.where((qa*qb).sum(axis=-1, keepdims=True) < 0, -1., 1.)
+        diff[name+"_xyz_max_abs_m"] = float(abs(a[..., :3]-b[..., :3]).max())
+        diff[name+"_quat_max_abs"] = float(abs(qa-sign*qb).max())
+        if a.shape[-1] > 7:
+            diff[name+"_velocity_max_abs"] = float(abs(a[..., 7:]-b[..., 7:]).max())
+    diff["equal_robot_and_task_poses"] = all(diff[k] == 0 for k in (
+        "joints_max_abs", "objects_xyz_max_abs_m", "objects_quat_max_abs",
+        "destination_xyz_max_abs_m", "destination_quat_max_abs"))
+    diff["equal_all_recorded_fields"] = all(value == 0 for k, value in diff.items()
+                                                 if k.endswith(("abs", "abs_m")))
+    return diff
+
+
+def compare_pair(a, b):
+    x, y = a["episode"], b["episode"]
+    require(all(x[k] == y[k] for k in ("task", "seed", "scene")) and x["mode"] != y["mode"],
+            "comparison requires different modes in the same seed/scene block")
+    diffs = {k: compare_state(a[k], b[k]) for k in ("reset", "initial")}
+    u, v = a["first"], b["first"]
+    return dict(scene=x["scene"], seed=x["seed"], modes=[x["mode"], y["mode"]],
+                receipt_sha256=[a["receipt_sha256"], b["receipt_sha256"]], **diffs,
+                strict_pair=all(d["equal_robot_and_task_poses"] for d in diffs.values()),
+                same_first_counter=u["counter"] == v["counter"],
+                same_first_noise=u["noise_sha256"] == v["noise_sha256"],
+                same_raw={k: u["raw"][k] == v["raw"][k] for k in u["raw"]},
+                same_packet={k: u["input"][k] == v["input"][k] for k in u["input"]})
+
+
 def score(folder):
     started = time.perf_counter()
     receipt, report, row, receipt_hash = accepted(folder)
     tr, goals, z, requests = trace(folder, receipt, row, report, check_noise=True)
+    # The renderer performs only bounded native checks. Re-open the original
+    # arrays with the separate CPU validator, including poses and controller units.
+    checked = arrays(folder / "trajectory.npz", row["steps"])
+    trace_checks(checked, tr, goals)
     geometry = compare_reset(receipt["layout"], tr["reset"])
     require(geometry == receipt["geometry"] and geometry["matches"], "wrong native reset")
     before_pixels = time.perf_counter()
@@ -105,7 +148,10 @@ def score(folder):
     result["episode"].update({k: receipt[k] for k in (*IDENTITY, "group", "success", "reason", "steps")})
     result["episode"].update(terminated=row["terminated"], truncated=row["truncated"])
     result["checks"].update(pixels)
+    first = dict(counter=tr["first_counter"], raw=read(folder / "frames.json")[0]["sha256"],
+                 input=requests[0]["input_sha256"], noise_sha256=requests[0]["noise_sha256"])
     result.update(receipt_sha256=receipt_hash, initial=tr["initial"], reset=tr["reset"], geometry=geometry,
+                  first=first,
                   official_valid=True, native_sha256=receipt["sha256"]["results.json"],
                   source_sha256=checksum(Path(__file__)),
                   timing=dict(receipt_and_trace_s=before_pixels-started,
@@ -174,8 +220,6 @@ def main():
     p.add_argument("--compare", type=Path, nargs="+", default=[])
     p.add_argument("--zip", type=Path)
     args = p.parse_args()
-    if args.compare and not args.video:
-        p.error("--compare requires --video")
     cv2.setNumThreads(1)
     folders = [f.absolute() for f in (args.out, *args.compare)]
     outputs = [f.absolute() for f in (args.score, args.video, args.zip) if f]
@@ -186,11 +230,16 @@ def main():
                 "refusing indirect path, existing output or change to source")
         path.parent.mkdir(parents=True, exist_ok=True)
     result = score(folders[0])
+    scenes = [(folders[0], result)]
+    if args.compare:
+        before = time.perf_counter()
+        scenes.extend((f, score(f)) for f in folders[1:])
+        result["pairs"] = [compare_pair(result, other) for _, other in scenes[1:]]
+        result["timing"]["pair_verification_s"] = time.perf_counter()-before
     if args.video:
         before = time.perf_counter()
-        scenes = [(folders[0], result)] + [(f, score(f)) for f in folders[1:]]
         result["video"] = render(args.video, scenes)
-        result["timing"]["video_with_comparisons_s"] = time.perf_counter()-before
+        result["timing"]["video_s"] = time.perf_counter()-before
     if args.zip:
         before = time.perf_counter()
         result["lossless_zip"] = compress(folders[0], args.zip, result["receipt_sha256"])
@@ -198,7 +247,7 @@ def main():
     if args.score:
         publish(args.score, result)
     print(encoded(result if not args.score else result["episode"]).decode().strip())
-    require(not any(result["checks"]["official_recheck_disagreements"].values()),
+    require(not any(any(r["checks"]["official_recheck_disagreements"].values()) for _, r in scenes),
             "geometry recheck disagrees with official monitor, retain and inspect both")
 
 

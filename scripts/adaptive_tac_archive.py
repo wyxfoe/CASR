@@ -8,7 +8,7 @@ import time
 import numpy as np
 
 from adaptive_tac_scenes import OBJECTS, compare_reset, key
-from recog07_freeze_rollout_archive import JOINTS, SCENE_KEYS, check_commands
+from recog07_freeze_rollout_archive import ACTIONS, JOINTS, SCENE_KEYS, STATES, check_commands
 from recog07_freeze_rollout_io import (MAX_STEPS, SENSORS, SHAPES, atomic_file, hashes,
                                       now, publish, raw_arrays, sha_array)
 from tacmind_rollout import PREFIX, read, require
@@ -111,8 +111,6 @@ def check_plans(folder, g, z, n, *, check_noise=False):
 
 def trace(folder, g, row, report, *, check_noise=False):
     """No simulation imports. Leave full RGB reconstruction for the separate CPU pass."""
-    from recog07_freeze_report_trace import arrays, trace_checks
-
     n = row["steps"]
     tr, reset = (read(folder / k) for k in ("trace.json", "reset.json"))
     for r in (tr, reset, read(folder / "reset_entered.json")):
@@ -129,8 +127,22 @@ def trace(folder, g, row, report, *, check_noise=False):
             and tr["destination"] == "bowl" and tr["shapes"] == {k: list(v) for k, v in SHAPES.items()},
             "unexpected native recording contract")
     goals = read(folder / "goals.json")
-    z = arrays(folder / "trajectory.npz", n)
-    trace_checks(z, tr, goals)
+    with np.load(folder / "trajectory.npz", allow_pickle=False) as f:
+        z = dict(f)
+    for count, fields in ((n+1, STATES), (n, ACTIONS), ((n+3)//4, {"predicted_chunks": (16, 8)})):
+        for name, shape in fields.items():
+            dtype = {"time": np.float64, "sim_step": np.int64, "success": np.bool_}.get(name, np.float32)
+            require(z[name].dtype == dtype and z[name].shape == (count, *shape)
+                    and np.isfinite(z[name]).all(), "invalid trajectory field "+name)
+    np.testing.assert_array_equal(z["sim_step"], np.arange(n+1)+tr["first_counter"])
+    np.testing.assert_array_equal(z["time"], np.arange(n+1)*.05)
+    require(len(goals) == n and goals[-1] == row["goal_status"]
+            and all(g["success"] is False for g in goals[:-1])
+            and np.array_equal(z["success"], [g["success"] for g in goals]), "goal sequence")
+    for k in ("joints", "velocity", "robot_base", "ee", "objects", "destination"):
+        require(np.asarray(tr["reset"][k]).shape == STATES[k] and np.isfinite(tr["reset"][k]).all(),
+                "incomplete reset state")
+        np.testing.assert_array_equal(z[k][0], tr["initial"][k])
     check_commands(folder, z, tr, row)
     requests = check_plans(folder, g, z, n, check_noise=check_noise)
     require(len(read(folder / "frames.json")) == n+1 and len(raw_arrays(folder, n+1)) == len(SENSORS),
