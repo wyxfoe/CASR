@@ -41,6 +41,7 @@ def table1(scores):
 def table2(scores):
     values = sorted(scores, key=lambda r: ORDER.index(r["method"]))
     return [dict(method=r["method"], success=r["success"], total=r["total"],
+                 success_pct=r["success"]*100/r["total"],
                  rough=r["rough_success"], rough_n=r["rough_n"], plain=r["plain_success"], plain_n=r["plain_n"],
                  balanced_first_pct=r["balanced_first"]*100, continuous=r["strict_all"],
                  median_mae_mrad=r["mae_median_mrad"]) for r in values]
@@ -81,7 +82,7 @@ def paper(number, rows):
             "Cross-panel differences are descriptive.",
         ]
         if any(r["device"] == "H200" for r in rows):
-            notes.append("Native uses two RGB views and two finger images. ACT is deterministic. "
+            notes.append("Native uses two RGB views, two finger images and proprioception. ACT is deterministic. "
                          "DP and flow matching use four fixed draws per window. The FR3 DP horizon starts at "
                          "the first future command. It contains all 16 future commands.")
         alignment = "lllrrrr"
@@ -108,7 +109,8 @@ def paper(number, rows):
 
         ]
         if any(r["method"] in POLICIES.values() for r in rows):
-            notes.append("Tactile additionally uses both optical finger images.")
+            notes.append("Tactile variants add both finger images. ACT uses separate finger backbones. "
+                         "DP retains the shared image encoder and adds ordered conditioning features.")
         alignment = "lrrrrrr"
     md = [f"## Table {number}. {caption}", "", "| " + " | ".join(header) + " |",
           "|" + "|".join("---:" if k == "r" else "---" for k in alignment) + "|"]
