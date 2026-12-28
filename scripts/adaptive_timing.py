@@ -101,6 +101,8 @@ def check_output(plan, ref=None):
         x = plan[name]
         require(isinstance(x, np.ndarray) and x.shape == shape
                 and x.dtype == np.float32 and np.isfinite(x).all(), "invalid worker " + name)
+        if name == "gates":
+            require(np.all((x == -1) | ((x >= 0) & (x <= 1))), "invalid gate values")
         if ref is not None:
             np.testing.assert_array_equal(x, ref[name], err_msg="same-packet " + name + " changed")
     require(np.isfinite(plan["latency_ms"]) and plan["latency_ms"] >= 0, "invalid worker latency")
@@ -159,6 +161,9 @@ def components(worker, packed, ref, args, cuda, report):
 
     timer = Timer(cuda, events=True)
     stages = report["components"]
+    episode, ticks = PINS[args.task]
+    noise = policy.keyed_noise(args.task, episode, ticks[-1], draw=0)
+    np.testing.assert_array_equal(noise.numpy(), ref["noise"], err_msg="unpaired worker noise")
     series = partial(run_series, timer, warmup=args.warmup, repeats=args.repeats)
     device = next(worker.model.parameters()).device
     norm = {k: torch.as_tensor(worker.norm[k], device=device) for k in ("cm", "cs", "ym", "ys")}
@@ -173,7 +178,7 @@ def components(worker, packed, ref, args, cuda, report):
     features = encode()
     branches = sensor_components(worker, sensors, args.mode, inputs, features)
 
-    def model():
+    def model(features):
         flow = policy.velocity(worker.model, features)
         return sample(flow, cond, eps, 10) * norm["ys"] + norm["ym"]
 
@@ -183,13 +188,13 @@ def components(worker, packed, ref, args, cuda, report):
             target[:, 7] *= 0.04
         np.testing.assert_array_equal(target, ref["target"], err_msg="worker vs components")
 
-    compare(model())
+    compare(model(features))
     del features
     for name, fn in branches.items():
         stages[name] = series(fn)
     stages["sensors"] = series(encode)
     features = encode()
-    stages["model"] = series(model)
+    stages["model"] = series(partial(model, features))
     flow = policy.velocity(worker.model, features)
     calls = []
 
@@ -213,8 +218,7 @@ def provenance(args):
     meta, done = read(cache / "complete.json"), read(train / "completed.json")
     require(meta["task"] == args.task and meta["sensor_sha256"] == hashes["sensor.pt"],
             "sensor identity mismatch")
-    if "replay_sha256" in meta:
-        require(meta["replay_sha256"] == hashes["replay.npz"], "replay identity mismatch")
+    require(meta["replay_sha256"] == hashes["replay.npz"], "replay identity mismatch")
     for k, expected in (("task", args.task), ("mode", args.mode), ("seed", args.seed),
                         ("step", 8000), ("checkpoint_sha256", hashes["model.pt"]),
                         ("model_sha256", hashes["model.pt"])):
@@ -223,6 +227,15 @@ def provenance(args):
     if isinstance(done.get("sha256"), dict) and "model.pt" in done["sha256"]:
         require(done["sha256"]["model.pt"] == hashes["model.pt"], "checkpoint digest mismatch")
     return hashes
+
+
+def sources():
+    return {k: sha(ROOT / k) for k in (
+        "scripts/adaptive_timing.py", "scripts/adaptive_timing_core.py",
+        "scripts/adaptive_infer.py", "scripts/adaptive_policy.py", "scripts/adaptive_sensors.py",
+        "scripts/openvitac_fm.py", "scripts/train_casr_crossed.py", "scripts/train_policy.py",
+        "scripts/train_tactile_vqvae.py", "scripts/sim_touch_codes.py", "scripts/eval_policy.py",
+        "tacloop/adaptive_readout.py", "tacloop/video_memory.py", "tacloop/tactile_tokenizer.py")}
 
 
 def execute(args):
@@ -241,6 +254,8 @@ def execute(args):
     try:
         report["input_sha256"] = provenance(args)
         packets = replay(args.cache / args.task / "replay.npz", args.task)
+        report["source_sha256"] = sources()
+        report["package_sha256"] = os.getenv("CASR_PACKAGE_SHA256")
         torch.set_float32_matmul_precision("high")
         cuda = torch.cuda
         start = time.perf_counter_ns()
@@ -248,11 +263,15 @@ def execute(args):
         cuda.synchronize()
         report["cuda_init_ms"] = (time.perf_counter_ns() - start) / 1e6
         from adaptive_infer import Worker
+        from adaptive_policy import check_backbone
 
         timer = Timer(cuda)
         worker, report["load_sensors"] = timer.measure(
             Worker, args.run, args.task, device="cuda:0", cache=args.cache)
         _, report["load_policy"] = timer.measure(worker.select, args.mode, args.seed)
+        check_backbone(worker.model)
+        require((worker.model.task, worker.model.mode, worker.model.train_seed)
+                == (args.task, args.mode, args.seed), "loaded policy identity mismatch")
         require(not worker.model.training and torch.get_float32_matmul_precision() == "high"
                 and not torch.is_autocast_enabled(), "unexpected inference mode or precision")
         benchmark(worker, packets, args, cuda, report, start_ns=start)
@@ -260,17 +279,15 @@ def execute(args):
             total=sum(p.numel() for p in worker.model.parameters()),
             requires_grad=sum(p.numel() for p in worker.model.parameters() if p.requires_grad))
         prop = cuda.get_device_properties(0)
-        report["environment"] = dict(device=prop.name, uuid=str(getattr(prop, "uuid", "")),
+        uuid = str(getattr(prop, "uuid", "") or os.getenv("CASR_GPU_UUID", ""))
+        report["environment"] = dict(device=prop.name,
+            uuid_sha256=hashlib.sha256(uuid.encode()).hexdigest() if uuid else None,
             total_bytes=prop.total_memory, torch=str(torch.__version__), cuda=torch.version.cuda,
             cudnn=torch.backends.cudnn.version(), threads=torch.get_num_threads(),
             matmul=torch.get_float32_matmul_precision(), policy_autocast=False,
             python=sys.version.split()[0], numpy=np.__version__)
         require(report["input_sha256"] == provenance(args), "inputs changed during timing")
-        report["source_sha256"] = {k: sha(ROOT / k) for k in (
-            "scripts/adaptive_timing.py",
-            "scripts/adaptive_timing_core.py", "scripts/adaptive_sensors.py",
-            "scripts/adaptive_policy.py", "tacloop/adaptive_readout.py", "tacloop/video_memory.py",
-            "scripts/openvitac_fm.py", "scripts/adaptive_infer.py")}
+        require(report["source_sha256"] == sources(), "source changed during timing")
         report["ended_ns"] = time.time_ns()
         write(args.out / "timing.json", report)
         write(args.out / "completed.json", dict(task=args.task, mode=args.mode, seed=args.seed,

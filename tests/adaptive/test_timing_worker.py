@@ -48,6 +48,11 @@ class Sensors:
         return features
 
 
+def keyed_noise(task, scene, t, draw):
+    assert draw == 0 and (scene, t) == (timing.PINS[task][0], timing.PINS[task][1][-1])
+    return torch.arange(128, dtype=torch.float32).reshape(16, 8) / 100
+
+
 def velocity(model, features, observer=None):
     assert observer is None and not torch.is_grad_enabled()
     assert features["length"].shape == (1,)
@@ -102,7 +107,7 @@ def make_replay(path, task, invalid=None):
 def test_native_plan_vs_independent_components(task, mode, tmp_path, monkeypatch):
     sensors = Sensors()
     monkeypatch.setitem(sys.modules, "adaptive_sensors", sensors)
-    monkeypatch.setitem(sys.modules, "adaptive_policy", SimpleNamespace(velocity=velocity))
+    monkeypatch.setitem(sys.modules, "adaptive_policy", SimpleNamespace(velocity=velocity, keyed_noise=keyed_noise))
     args = SimpleNamespace(task=task, mode=mode, warmup=1, repeats=2)
     packets = make_replay(tmp_path / "replay.npz", task)
     worker, result = Worker(args), {}
@@ -158,3 +163,57 @@ def test_no_overwrite_or_gpu_on_missing_inputs(tmp_path):
     with pytest.raises(FileExistsError):
         timing.execute(args)
     assert failed.read_bytes() == receipt
+
+
+def test_cli_receipt_on_cpu(monkeypatch, tmp_path):
+    args = timing.parse_args(["--run", str(tmp_path), "--cache", str(tmp_path / "cache"),
+                              "--out", str(tmp_path / "timing"), "--task", "recog07",
+                              "--mode", "Full", "--warmup", "1", "--repeats", "2"])
+    cache = args.cache / args.task
+    cache.mkdir(parents=True)
+    make_replay(cache / "replay.npz", args.task)
+    (cache / "sensor.pt").write_bytes(b"CPU sensor fixture")
+    timing.write(cache / "complete.json", dict(task=args.task,
+                 sensor_sha256=timing.sha(cache / "sensor.pt"),
+                 replay_sha256=timing.sha(cache / "replay.npz")))
+    folder = tmp_path / "train" / "recog07" / "Full_s0"
+    folder.mkdir(parents=True)
+    (folder / "model.pt").write_bytes(b"CPU model fixture")
+    timing.write(folder / "completed.json", dict(task=args.task, mode=args.mode, seed=0, step=8000,
+                 checkpoint_sha256=timing.sha(folder / "model.pt")))
+
+    class Loaded(Worker):
+        def __init__(self, run, task, device, cache):
+            assert (run, task, device, cache) == (args.run, args.task, "cuda:0", args.cache)
+            super().__init__(args)
+
+        def select(self, mode, seed):
+            self.model.task, self.model.mode, self.model.train_seed = args.task, mode, seed
+
+    device = FakeCuda()
+    device.device_count = lambda: 1
+    device.get_device_properties = lambda n: SimpleNamespace(name="fixture", total_memory=512, uuid="opaque")
+    monkeypatch.setattr(torch, "cuda", device)
+    monkeypatch.setattr(torch.backends.cudnn, "version", lambda: None)
+    monkeypatch.setattr(torch, "set_float32_matmul_precision", lambda p: None)
+    monkeypatch.setattr(torch, "get_float32_matmul_precision", lambda: "high")
+    monkeypatch.setattr(timing, "sources", lambda: {"fixture": "a" * 64})
+    monkeypatch.setitem(sys.modules, "adaptive_infer", SimpleNamespace(Worker=Loaded))
+    monkeypatch.setitem(sys.modules, "adaptive_sensors", Sensors())
+    monkeypatch.setitem(sys.modules, "adaptive_policy", SimpleNamespace(
+        velocity=velocity, keyed_noise=keyed_noise, check_backbone=lambda model: None))
+
+    timing.execute(args)
+    done = timing.read(args.out / "completed.json")
+    raw = timing.read(args.out / "timing.json")
+    assert done["timing_sha256"] == timing.sha(args.out / "timing.json")
+    assert done["steady_input"] == dict(episode=1201007, t=52, length=31)
+    assert done["policy_parameters"]["total"] == 2
+    assert done["first_plan_ms"] == raw["initial_plans"][0]["wall_ms"]
+    assert done["cold_start_ms"] >= done["first_plan_ms"]
+    assert done["local_plan"]["worker_ms"]["n"] == 2
+    assert done["components"]["velocity20"]["cuda_ms"]["n"] == 2
+    assert "opaque" not in str(raw)
+    (folder / "model.pt").write_bytes(b"other checkpoint")
+    with pytest.raises(ValueError, match="checkpoint_sha256"):
+        timing.provenance(args)
