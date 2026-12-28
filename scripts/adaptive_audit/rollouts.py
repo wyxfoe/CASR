@@ -8,7 +8,6 @@ import json
 import numpy as np
 
 from .core import FR3, TM, array_sha, check, is_hash, local, matches, parse, sha
-
 from .media import read_score, verify_video
 
 GATES = ("gf", "gq", "gh")

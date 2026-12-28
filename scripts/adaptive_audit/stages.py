@@ -50,13 +50,15 @@ def decision_timing(events, stats):
 
 def stages(z, goals, requests, score, mode):
     # Public frozen definitions, without either adaptive scorer or any raw image loader.
-    from recog07_freeze_report_events import behavior, placement
+    from recog07_freeze_report_events import behavior, placement, tcp
 
     if mode == "NH":
         requests = {t: dict(r, rgb_indices=[t]*4) for t, r in requests.items()}
-    stats, events, objects = behavior(z, "vision" if mode == "V" else mode, requests=requests)
+    fk = tcp(z)
+    stats, events, objects = behavior(z, "vision" if mode == "V" else mode, requests=requests, fk=fk)
     placed, disagreements = placement(z, goals, stats["target_lift_i"])
     if score is not None:
+        matches(score["checks"], {k: fk[k] for k in ("fk_um", "fk_urad")}, "Panda FK")
         check(score["objects"] == objects and len(score["events"]) == len(events), "physical events differ")
         check(score["checks"]["official_recheck_disagreements"] == disagreements, "placement recheck differs")
     check(not any(disagreements.values()), "native placement geometry, release or stability disagreement")

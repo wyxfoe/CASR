@@ -24,6 +24,44 @@ BAD_DATA = (ValueError, TypeError, KeyError, IndexError, AssertionError, OSError
             BadZipFile, AttributeError, ArithmeticError, RuntimeError)
 
 
+# Stable leading columns for empty exports and partial cohorts. Additional fields
+# are derived from the union of all records, including platform-specific metrics.
+MODEL = "task mode seed "
+EPISODE = "queue task mode seed scene "
+DEMO = MODEL+"episode windows joint_rmse_mrad gripper_rmse"
+COLUMNS = {
+    "ledger": "kind "+EPISODE+"status issue completed executed official_success reason steps",
+    "exceptions": "kind "+EPISODE+"status issue official_success reason steps",
+    "training": MODEL+"checkpoint_sha256 steps train val joint_rmse_mrad gripper_rmse",
+    "activity": MODEL+"step total trainable connected n_active",
+    "capacity_deltas": "task seed contrast params_delta n_active_8000_delta",
+    "deployment": MODEL+"status revision max_arm_mrad max_gripper",
+    "evidence": "kind "+EPISODE+"file relative_path sha256 verified_bytes",
+    "episodes": EPISODE+"success steps reason checkpoint_sha256 receipt_sha256",
+    "unlinked_episodes": EPISODE+"success steps reason checkpoint_sha256 receipt_sha256",
+    "unscored_episodes": EPISODE+"success steps reason checkpoint_sha256 receipt_sha256",
+    "videos": EPISODE+"media_evidence video_sha256 video_frames",
+    "contacts": EPISODE+"cap first_touch_tick read_request_t",
+    "visibility": EPISODE+"t current history_supplies_position",
+    "paired_keys": "queue contrast metric scene seed cluster strict diff",
+    "paired_scenes": "queue contrast metric subset seed cluster n_pairs delta_pp wins ties losses",
+    "reset_differences": "queue scene seed a b matches_reset matched_plans",
+    "fr3_demo": DEMO, "fr3_independent": "task mode seeds episode windows joint_rmse_mrad gripper_rmse",
+    "fr3_paired": "task contrast metric seeds demos delta ci95_low ci95_high",
+    "fr3_summary": MODEL+"seeds demos seed_windows joint_rmse_mrad gripper_rmse",
+    "probe_gradients": MODEL+"step tau space second_route full fixed gate",
+    "probe_terms": MODEL+"step tau loss change_l2",
+    "probe_gates": MODEL+"step gate mean std span saturated_fraction",
+    "probe_trajectory": MODEL+"gate trained_steps near_constant_all_four",
+    "online_gates": EPISODE+"gate axis value n mean std",
+    "request_timing": EPISODE+"t compute_ms roundtrip_ms pack_ms client_ms execution_ms",
+    "online_latency": "queue mode seed clock n p50 p95 over_deadline",
+    "timing_cold": MODEL+"cohort device cold_start_ms",
+    "timing_steady": MODEL+"cohort device phase n p50 p95",
+    "timing_issues": "input_index status issue",
+}
+
+
 def plain(v):
     if isinstance(v, np.generic):
         return v.item()
@@ -38,10 +76,11 @@ def public(row):
     return {k: v for k, v in row.items() if not k.startswith("_")}
 
 
-def csv_bytes(rows, empty):
-    keys = list(dict.fromkeys(k for r in rows for k in r if not k.startswith("_")))
+def csv_bytes(rows, columns):
+    keys = dict.fromkeys(columns)
+    keys.update(dict.fromkeys(k for r in rows for k in r if not k.startswith("_")))
     stream = io.StringIO()
-    writer = csv.DictWriter(stream, fieldnames=keys or empty, lineterminator="\n")
+    writer = csv.DictWriter(stream, fieldnames=list(keys), lineterminator="\n")
     writer.writeheader()
     for row in rows:
         writer.writerow({k: encoded(v) if isinstance(v, (dict, list, tuple)) else v
@@ -98,7 +137,14 @@ def status_error(row, err):
 
 
 def evidence_index(ev, identity):
-    return [dict(**identity, file=name, sha256=ev.checked.get(name) or ev.declared[name],
+    prefix = f'{identity["task"]}/{identity["mode"]}_s{identity["seed"]}'
+    if identity["kind"] == "rollout":
+        prefix += "/"+str(identity["scene"])
+    def location(name):
+        if name.startswith("media/"):
+            return "media/"+prefix+"/"+name.split("/", 1)[1]
+        return identity["kind"]+"/"+prefix+"/"+name
+    return [dict(**identity, file=name, relative_path=location(name), sha256=ev.checked.get(name) or ev.declared[name],
                  verified_bytes=name in ev.checked)
             for name in sorted(ev.checked.keys() | ev.declared.keys())]
 
@@ -216,15 +262,22 @@ def run_audit(run, timing_dirs=()):
     for row in tables["timing_cold"]:
         cohorts[row["cohort"]].append(row["mode"])
     probes = Counter(r["status"] for r in tables["probe_coverage"])
+    media = Counter(e["media_evidence"] for e in episodes)
+    primary = [r for r in tables["paired"] if r["primary"] and r["seed"] == "all"]
     report = dict(run_id=run.name, plan_sha256=plan.hashes, counts=coverage,
+                  evidence=dict(video=dict(media), checkpoint_bytes_verified=sum(m["local_model_hash"]
+                                for m in verified.values()), order_bytes_verified=sum(m["local_order_hash"]
+                                for m in verified.values()), deployed_models_verified=sum(
+                                r["status"] == "valid" for r in tables["deployment"])),
+                  primary_grid_complete=any(r["subset"] == "all" and r["pairs"] == r["planned"] for r in primary),
                   probes=dict(planned=len(tables["probe_coverage"]), valid=probes["valid"],
                               missing=probes["missing"], invalid=probes["invalid"]),
                   timing_cohorts=dict(cohorts),
                   complete=all(c["unfinished"] == 0 for c in coverage.values()) and not probes["missing"]
-                  and not tables["timing_issues"]
+                  and not tables["timing_issues"] and not media["no_decode_receipt"]
                   and not probes["invalid"] and not deploy_errors,
                   invalid=sum(c["invalid"] for c in coverage.values())+probes["invalid"]+deploy_errors+timing_errors,
-                  primary=[r for r in tables["paired"] if r["primary"] and r["seed"] == "all"],
+                  primary=primary,
                   t2_target_slot_counts=plan.protocol["t2_slot_counts"],
                   fr3_seed0_quartets={task: all((task, mode, 0) in verified for mode in modes)
                                       for task, modes in plan.protocol["task_modes"].items()
@@ -240,8 +293,9 @@ def run_audit(run, timing_dirs=()):
                               "three tau by eight training windows by sixteen positions. No contact attribution.",
                               fr3="Offline expert commands only. Pooled SSE, "
                               "mrad and native gripper fraction. Resample whole demos with fixed matched seeds.",
-                              limits="Small development samples. Partial pairs are descriptive. No slot 2 in T2. "
-                              "Raw pixels are remote. Video decode evidence is labelled by source."))
+                              limits="Small development samples. Partial pairs are descriptive. No third target slot "
+                              "in T2. Pixel evidence uses remote annotations. Checkpoint identity uses receipt "
+                              "digests unless local_model_hash is true. Timing reports are optional inputs."))
     return report, tables
 
 
@@ -256,8 +310,7 @@ def publish(run, out, report, tables, compare=None):
     for name, rows in sorted(tables.items()):
         p = out/(name+".csv")
         with p.open("xb") as f:
-            f.write(csv_bytes(rows, ["task", "mode", "seed", "scene"] if name != "training" else
-                              ["task", "mode", "seed", "checkpoint_sha256"]))
+            f.write(csv_bytes(rows, COLUMNS.get(name, "").split()))
         outputs[p.name] = dict(rows=len(rows), sha256=sha(p))
     report["outputs"] = outputs
     if compare:
