@@ -1,0 +1,103 @@
+"""Direct checks on stored measurements, eligibility and episode accounting."""
+import json
+import shutil
+
+import numpy as np
+import pytest
+
+from adaptive_lab_score import batch, load, score, summarize, verify_episode
+from test_lab_session import BoundaryRecords, FixtureClient, run_fixture
+
+
+@pytest.fixture()
+def episode(tmp_path):
+    folder = tmp_path / "Full_s0" / "8801"
+    run_fixture(folder, BoundaryRecords(), FixtureClient())
+    return folder
+
+
+def test_reconstruct_inputs_and_score(episode, tmp_path):
+    row = verify_episode(episode)
+    assert row["first_pad"] == "orange" and row["first_pad_state"] == 17
+    assert row["strict_second"] and row["strict_all"] and row["joint"]
+    assert row["all_mae_mrad"] == 0 and row["rewrite8_mrad"] == 0
+    assert row["png_frames_per_stream"] == 18 and row["head_unique_png"] == 18
+    report = batch(tmp_path, tmp_path / "report")
+    assert report["verified"] == 1 and len(report["missing"]) == 59 and not report["complete"]
+    assert report["groups"][0]["balanced_first"] is None
+    assert len((tmp_path / "report/episodes.csv").read_text().splitlines()) == 2
+
+
+def test_misses_and_wrong_then_right(episode):
+    z = load(episode / "trajectory.npz")
+    z["item"][5] = z["green"][0]
+    z["item"][5, 2] += .015
+    row, _ = score(z, "rough")
+    assert row["wrong_then_success"] and row["first_pad_state"] == 5
+    assert row["first_correct"] is False
+    z["item"][5, 2] += .011
+    z["item"][-1, 2] += .011
+    z["success"][-1] = False
+    row, dist = score(z, "rough")
+    assert row["first_pad"] == "none" and row["first_pad_state"] is None
+    assert not row["first_correct"] and not row["joint"]
+    assert abs(dist[-1] - .011) < 1e-6
+    assert abs(row["final_goal_mm"] - 11) < 1e-4
+
+
+def test_second_rewrite_not_same_as_jump_or_tracking(episode):
+    z = load(episode / "trajectory.npz")
+    z["predicted"][0, 8, 0] += .051
+    row, _ = score(z, "rough")
+    assert row["rewrite8_mrad"] == pytest.approx(51)
+    assert row["jump8_mrad"] == pytest.approx(1)
+    assert row["all_mae_mrad"] == 0 and row["first_alarm_t"] == 8
+    assert not row["strict_second"] and not row["strict_all"]
+
+
+def test_short_episode_ineligible(episode):
+    z = load(episode / "trajectory.npz")
+    for k in ("item", "q", "ee", "orange", "green", "success"):
+        z[k] = z[k][:9]
+    z["target"] = z["target"][:8]
+    z["predicted"] = z["predicted"][:1]
+    row, _ = score(z, "rough")
+    assert row["strict_all"] is row["strict_second"] is row["rewrite8_mrad"] is None
+    assert row["jump8_mrad"] is row["block2_mae_mrad"] is None
+
+
+def test_balance_and_eligibility(episode):
+    base = verify_episode(episode)
+    rows = [dict(base, scene=8800+i, choice="rough" if i < 3 else "plain",
+                 success=i >= 2, first_correct=i >= 2) for i in range(5)]
+    rows[0].update(strict_second=None, strict_all=None, joint=None)
+    result = summarize(rows)
+    assert result["success"] == 3 and result["balanced_first"] == pytest.approx(2/3)
+    assert result["rough_success"] == 1 and result["plain_success"] == 2
+    assert result["strict_all_eligible"] == 4
+    with pytest.raises(ValueError, match="duplicated"):
+        summarize(rows + [rows[0]])
+
+
+def test_rejects_receipt_tampering(episode):
+    path = episode / "completed.json"
+    data = json.loads(path.read_text())
+    data["success"] = False
+    path.write_text(json.dumps(data))
+    with pytest.raises(ValueError):
+        verify_episode(episode)
+
+
+def test_rejects_lossless_archive_damage(episode):
+    with (episode / "rgb.zip").open("ab") as f:
+        f.write(b"changed")
+    with pytest.raises(ValueError, match="hash mismatch"):
+        verify_episode(episode)
+
+
+@pytest.mark.skipif(not all(shutil.which(cmd) for cmd in ("ffmpeg", "ffprobe")),
+                    reason="CPU video tools unavailable")
+def test_video_decodes_all_boundaries(episode, tmp_path):
+    video = tmp_path / "proof.mp4"
+    result = verify_episode(episode, video)
+    assert video.is_file() and result["video_frames"] == 18 and len(result["video_sha256"]) == 64
