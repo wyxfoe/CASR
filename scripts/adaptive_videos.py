@@ -8,7 +8,10 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
-from contextlib import ExitStack
+from concurrent.futures import ProcessPoolExecutor
+from contextlib import ExitStack, nullcontext
+from itertools import repeat
+from multiprocessing import get_context
 import csv
 from fractions import Fraction
 import hashlib
@@ -468,27 +471,41 @@ def markdown(run, out, rows, selection, jobs):
     return "\n".join(text) + "\n"
 
 
-def build(run, out, *, index_only=False):
+def render_one(run, out, job, items):
+    import av
+    name = f'{job["queue"]}_{job["scene"]}_s{job["seed"]}_{job["kind"]}_p{job["page"]}.mp4'
+    try:
+        return dict(render(run, out/name, job, items), status="rendered")
+    except (*ERRORS, av.error.FFmpegError, StopIteration) as exc:
+        return dict(status="invalid", error=str(exc).replace(str(run)+"/", ""))
+
+
+def build(run, out, *, index_only=False, workers=1):
     import av
 
     run, out = Path(run).resolve(strict=True), Path(out).resolve()
     require(not any(out.is_relative_to(run / name) for name in ("media", "rollout", "train", "cache")),
             "output inside experiment inputs")
     plan, stamp = frozen_plan(run)
+    require(1 <= workers <= 6, "select one to six CPU workers")
     out.mkdir(parents=True, exist_ok=False)
-    rows = [inspect_episode(run, key) for key in plan]
-    selection = select_pairs(rows)
-    jobs = list(comparisons(rows, selection))
-    for job in jobs:
-        items = [rows[i] for i in job.get("orders", [])]
-        job["modes"] = [r["mode"] for r in items]
-        if index_only or job["status"] != "ready":
-            continue
-        name = f'{job["queue"]}_{job["scene"]}_s{job["seed"]}_{job["kind"]}_p{job["page"]}.mp4'
-        try:
-            job.update(render(run, out/name, job, items), status="rendered")
-        except (*ERRORS, av.error.FFmpegError, StopIteration) as exc:
-            job.update(status="invalid", error=str(exc).replace(str(run)+"/", ""))
+    # Ordered map preserves plan order and makes selection independent of CPU scheduling.
+    pool = (ProcessPoolExecutor(workers, mp_context=get_context("spawn")) if workers > 1
+            else nullcontext())
+    with pool as executor:
+        ordered = executor.map if executor else map
+        rows = list(ordered(inspect_episode, repeat(run), plan))
+        selection = select_pairs(rows)
+        jobs = list(comparisons(rows, selection))
+        ready, inputs = [], []
+        for job in jobs:
+            items = [rows[i] for i in job.get("orders", [])]
+            job["modes"] = [r["mode"] for r in items]
+            if not index_only and job["status"] == "ready":
+                ready.append(job)
+                inputs.append(items)
+        for job, result in zip(ready, ordered(render_one, repeat(run), repeat(out), ready, inputs)):
+            job.update(result)
     states = {r["order"]: r.pop("state") for r in rows if "state" in r}
     for name, value in (("selection", selection), ("initial_states", states), ("comparisons", jobs)):
         (out / (name+".json")).write_bytes(encoded(value))
@@ -527,8 +544,9 @@ def main():
     parser.add_argument("--out", type=Path, required=True, help="new snapshot directory")
     parser.add_argument("--index-only", action="store_true", help="verify and select without encoding")
     parser.add_argument("--require-complete", action="store_true", help="also fail on missing inputs")
+    parser.add_argument("--workers", type=int, default=1, help="parallel CPU decoders and panel writers (1-6)")
     args = parser.parse_args()
-    summary = build(args.run, args.out, index_only=args.index_only)
+    summary = build(args.run, args.out, index_only=args.index_only, workers=args.workers)
     print(json.dumps(summary, indent=2))
     if summary["invalid"] or (args.require_complete and not summary["complete"]):
         raise SystemExit(1)

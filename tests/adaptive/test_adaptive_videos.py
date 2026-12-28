@@ -242,3 +242,17 @@ def test_orphan_corrupt_mp4_is_indexed_but_never_selected(run):
     row = v.inspect_episode(run, key)
     assert row["status"] == "invalid" and "decode" in row["error"]
     assert row["decoded_frames"] == 0 and row["video_sha256"] == plan.sha(media/"video.mp4")
+
+
+def test_cpu_jobs_preserve_order_selection_and_decoded_output(run):
+    pytest.importorskip("av")
+    lab_fixture(run, "Full", 4)
+    lab_fixture(run, "D", 2)
+    a, b = run / "serial", run / "cpu"
+    serial = v.build(run, a)
+    concurrent = v.build(run, b, workers=2)
+    assert serial == concurrent
+    for f in ("selection.json", "initial_states.json", "videos.csv", "comparisons.json"):
+        assert (a / f).read_bytes() == (b / f).read_bytes()
+    with pytest.raises(ValueError):
+        v.build(run, run / "invalid", workers=0)
