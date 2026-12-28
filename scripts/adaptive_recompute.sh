@@ -64,3 +64,9 @@ python scripts/adaptive_packet.py --run "$R" --audit "$A/audit" --provenance "$A
     --archive "$A/archive" --resources "$A/resources" --out "$A/data"
 python scripts/adaptive_packet_check.py --data "$A/data" | tee "$A/logs/independent.json"
 python scripts/adaptive_publication.py --data "$A/data" --out "$A/tables"
+python scripts/adaptive_history_viewer.py --run "$R" --data "$A/data" --out "$A/videos/history.html"
+(
+    cd "$A/videos"
+    sha256sum gallery.html history.html > VIEWERS.sha256
+    sha256sum --quiet -c VIEWERS.sha256
+)

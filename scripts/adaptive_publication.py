@@ -437,6 +437,7 @@ def render_video_index(p):
     lines = ["# 录像与归档索引",
         "录像保存在授权存储。路径均相对于 §runs/"+p.meta["run"]+"/§。"
         "离线浏览器位于 §analysis/seal_1/videos/gallery.html§，可筛选单场、同步对比及结果。"
+        "§analysis/seal_1/videos/history.html§ 可并排核对当前画面与真实输入的历史帧。"
         "单场相对路径和解码记录见 "+packet_link(p,"media_videos.csv")+"。"
         "逐场原始档案、无损字节摘要和评分见 [archive_index.csv](data/archive_index.csv)。",
         "同步视频按仿真时钟对齐，提前结束的画面停留于末帧。T1 每场分两页，U1 覆盖 8800–8804。"
