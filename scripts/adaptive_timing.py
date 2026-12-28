@@ -113,8 +113,9 @@ def key(request):
     return dict(episode=episode, t=t, length=int(packed["length"]))
 
 
-def run_series(timer, fn, *, warmup, repeats, check=None, deadline=None):
-    phases = {}
+def run_series(timer, name, fn, *, output, warmup, repeats, check=None, deadline=None):
+    # Attach before starting so failure.json retains even an interrupted series.
+    phases = output[name] = {}
     for phase, count in (("warmup", warmup), ("steady", repeats)):
         rows = phases[phase] = []
         for _ in range(count):
@@ -127,7 +128,6 @@ def run_series(timer, fn, *, warmup, repeats, check=None, deadline=None):
     phases["summary"] = summarize(phases["steady"], deadline=deadline)
     if check is not None:
         phases["summary"]["worker_ms"] = distribution([r["worker_ms"] for r in phases["steady"]])
-    return phases
 
 
 def benchmark(worker, packets, args, cuda, report, start_ns=None):
@@ -146,10 +146,9 @@ def benchmark(worker, packets, args, cuda, report, start_ns=None):
     request = packets[-1]
     reference = {k: plan[k].copy() for k in ("target", "noise", "gates")}
     report["steady_input"] = key(request)
-    report["local_plan"] = run_series(timer, partial(worker.plan, *request),
-                                      warmup=args.warmup, repeats=args.repeats,
-                                      check=partial(check_output, ref=reference),
-                                      deadline=budget_ms(args.task))
+    run_series(timer, "local_plan", partial(worker.plan, *request), output=report,
+               warmup=args.warmup, repeats=args.repeats, check=partial(check_output, ref=reference),
+               deadline=budget_ms(args.task))
     report["components"] = {}
     components(worker, request[2], reference, args, cuda, report)
 
@@ -164,7 +163,7 @@ def components(worker, packed, ref, args, cuda, report):
     episode, ticks = PINS[args.task]
     noise = policy.keyed_noise(args.task, episode, ticks[-1], draw=0)
     np.testing.assert_array_equal(noise.numpy(), ref["noise"], err_msg="unpaired worker noise")
-    series = partial(run_series, timer, warmup=args.warmup, repeats=args.repeats)
+    series = partial(run_series, timer, output=stages, warmup=args.warmup, repeats=args.repeats)
     device = next(worker.model.parameters()).device
     norm = {k: torch.as_tensor(worker.norm[k], device=device) for k in ("cm", "cs", "ym", "ys")}
     cond = (torch.as_tensor(packed["state"], device=device)[None] - norm["cm"]) / norm["cs"]
@@ -191,10 +190,10 @@ def components(worker, packed, ref, args, cuda, report):
     compare(model(features))
     del features
     for name, fn in branches.items():
-        stages[name] = series(fn)
-    stages["sensors"] = series(encode)
+        series(name, fn)
+    series("sensors", encode)
     features = encode()
-    stages["model"] = series(partial(model, features))
+    series("model", partial(model, features))
     flow = policy.velocity(worker.model, features)
     calls = []
 
@@ -206,7 +205,7 @@ def components(worker, packed, ref, args, cuda, report):
     require(len(calls) == 20, "expected 20 velocity evaluations per plan")
     report["flow_times"] = torch.cat(calls).cpu().tolist()
     del calls
-    stages["velocity20"] = series(partial(sample, flow, cond, eps, 10))
+    series("velocity20", partial(sample, flow, cond, eps, 10))
 
 
 def provenance(args):
@@ -219,14 +218,13 @@ def provenance(args):
     require(meta["task"] == args.task and meta["sensor_sha256"] == hashes["sensor.pt"],
             "sensor identity mismatch")
     require(meta["replay_sha256"] == hashes["replay.npz"], "replay identity mismatch")
-    for k, expected in (("task", args.task), ("mode", args.mode), ("seed", args.seed),
-                        ("step", 8000), ("checkpoint_sha256", hashes["model.pt"]),
-                        ("model_sha256", hashes["model.pt"])):
-        if k in done:
-            require(done[k] == expected, "completion mismatch: " + k)
-    if isinstance(done.get("sha256"), dict) and "model.pt" in done["sha256"]:
-        require(done["sha256"]["model.pt"] == hashes["model.pt"], "checkpoint digest mismatch")
-    return hashes
+    require((done["task"], done["mode"], done["seed"], done["steps"], done["optimizer_steps"])
+            == (args.task, args.mode, args.seed, 8000, 8000), "wrong terminal training receipt")
+    require(done["sha256"]["model.pt"] == hashes["model.pt"], "checkpoint digest mismatch")
+    require(done["cache_sha256"] == hashes["complete.json"]
+            and done["split_sha256"] == meta["split_sha256"], "training cache mismatch")
+    training = {k: done[k] for k in ("config_hash", "git", "params", "trainable", "stats_sha256")}
+    return hashes, training
 
 
 def sources():
@@ -252,7 +250,7 @@ def execute(args):
                   model_scope="velocity construction, projection, 20 calls and denormalization, no observer",
                   velocity20_scope="10 midpoint steps using a prepared velocity function")
     try:
-        report["input_sha256"] = provenance(args)
+        report["input_sha256"], report["training"] = provenance(args)
         packets = replay(args.cache / args.task / "replay.npz", args.task)
         report["source_sha256"] = sources()
         report["package_sha256"] = os.getenv("CASR_PACKAGE_SHA256")
@@ -263,7 +261,7 @@ def execute(args):
         cuda.synchronize()
         report["cuda_init_ms"] = (time.perf_counter_ns() - start) / 1e6
         from adaptive_infer import Worker
-        from adaptive_policy import check_backbone
+        from adaptive_policy import check_backbone, tensor_hashes
 
         timer = Timer(cuda)
         worker, report["load_sensors"] = timer.measure(
@@ -274,9 +272,14 @@ def execute(args):
                 == (args.task, args.mode, args.seed), "loaded policy identity mismatch")
         require(not worker.model.training and torch.get_float32_matmul_precision() == "high"
                 and not torch.is_autocast_enabled(), "unexpected inference mode or precision")
+        training = report["training"]
+        params = sum(p.numel() for p in worker.model.parameters())
+        require(params == training["params"], "loaded parameter count differs from training")
         benchmark(worker, packets, args, cuda, report, start_ns=start)
+        norm = {k: torch.as_tensor(worker.norm[k]) for k in ("cm", "cs", "ym", "ys")}
+        require(tensor_hashes(norm) == training["stats_sha256"], "normalization mismatch")
         report["policy_parameters"] = dict(
-            total=sum(p.numel() for p in worker.model.parameters()),
+            total=params, trainable=training["trainable"],
             requires_grad=sum(p.numel() for p in worker.model.parameters() if p.requires_grad))
         prop = cuda.get_device_properties(0)
         uuid = str(getattr(prop, "uuid", "") or os.getenv("CASR_GPU_UUID", ""))
@@ -286,7 +289,7 @@ def execute(args):
             cudnn=torch.backends.cudnn.version(), threads=torch.get_num_threads(),
             matmul=torch.get_float32_matmul_precision(), policy_autocast=False,
             python=sys.version.split()[0], numpy=np.__version__)
-        require(report["input_sha256"] == provenance(args), "inputs changed during timing")
+        require((report["input_sha256"], training) == provenance(args), "inputs changed during timing")
         require(report["source_sha256"] == sources(), "source changed during timing")
         report["ended_ns"] = time.time_ns()
         write(args.out / "timing.json", report)

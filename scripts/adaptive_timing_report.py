@@ -73,6 +73,8 @@ def cohort(folders):
                                                              atol=1e-7, rtol=0), "wrong sampler grid")
         signature = {k: data[k] for k in ("run_id", "revision", "source_sha256", "task", "seed",
                      "environment", "steady_input", "warmup", "repeats", "batch")}
+        signature["cache_sha256"] = data["input_sha256"]["complete.json"]
+        signature["stats_sha256"] = data.get("training", {}).get("stats_sha256")
         signature["replay_sha256"] = data["input_sha256"]["replay.npz"]
         signature["sensor_sha256"] = data["input_sha256"]["sensor.pt"]
         signature["noise_sha256"] = [r["noise_sha256"] for r in data["initial_plans"]]

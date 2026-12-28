@@ -173,14 +173,16 @@ def test_cli_receipt_on_cpu(monkeypatch, tmp_path):
     cache.mkdir(parents=True)
     make_replay(cache / "replay.npz", args.task)
     (cache / "sensor.pt").write_bytes(b"CPU sensor fixture")
-    timing.write(cache / "complete.json", dict(task=args.task,
+    timing.write(cache / "complete.json", dict(task=args.task, split_sha256="d" * 64,
                  sensor_sha256=timing.sha(cache / "sensor.pt"),
                  replay_sha256=timing.sha(cache / "replay.npz")))
     folder = tmp_path / "train" / "recog07" / "Full_s0"
     folder.mkdir(parents=True)
     (folder / "model.pt").write_bytes(b"CPU model fixture")
-    timing.write(folder / "completed.json", dict(task=args.task, mode=args.mode, seed=0, step=8000,
-                 checkpoint_sha256=timing.sha(folder / "model.pt")))
+    timing.write(folder / "completed.json", dict(task=args.task, mode=args.mode, seed=0, steps=8000,
+                 optimizer_steps=8000, cache_sha256=timing.sha(cache / "complete.json"),
+                 split_sha256="d" * 64, config_hash="e" * 64, git="f" * 40, stats_sha256={},
+                 params=2, trainable=2, sha256={"model.pt": timing.sha(folder / "model.pt")}))
 
     class Loaded(Worker):
         def __init__(self, run, task, device, cache):
@@ -201,7 +203,8 @@ def test_cli_receipt_on_cpu(monkeypatch, tmp_path):
     monkeypatch.setitem(sys.modules, "adaptive_infer", SimpleNamespace(Worker=Loaded))
     monkeypatch.setitem(sys.modules, "adaptive_sensors", Sensors())
     monkeypatch.setitem(sys.modules, "adaptive_policy", SimpleNamespace(
-        velocity=velocity, keyed_noise=keyed_noise, check_backbone=lambda model: None))
+        velocity=velocity, keyed_noise=keyed_noise, check_backbone=lambda model: None,
+        tensor_hashes=lambda norm: {}))
 
     timing.execute(args)
     done = timing.read(args.out / "completed.json")
@@ -218,10 +221,30 @@ def test_cli_receipt_on_cpu(monkeypatch, tmp_path):
     assert report.cohort([args.out])["by_mode"]["Full"]["local_plan"] == done["local_plan"]
     with pytest.raises(ValueError, match="duplicate mode"):
         report.cohort([args.out, args.out])
+    other = tmp_path / "other"
+    other.mkdir()
+    raw["mode"] = done["mode"] = "D"
+    raw["environment"]["uuid_sha256"] = "2" * 64
+    timing.write(other / "timing.json", raw)
+    done["timing_sha256"] = timing.sha(other / "timing.json")
+    timing.write(other / "completed.json", done)
+    with pytest.raises(ValueError, match="mixed input"):
+        report.cohort([args.out, other])
     with (args.out / "timing.json").open("a") as f:
         f.write(" ")
     with pytest.raises(ValueError, match="checksum"):
         report.cohort([args.out])
     (folder / "model.pt").write_bytes(b"other checkpoint")
-    with pytest.raises(ValueError, match="checkpoint_sha256"):
+    with pytest.raises(ValueError, match="checkpoint digest"):
         timing.provenance(args)
+
+
+def test_partial_series_survives_failure_without_summary():
+    results = iter([1, 2, 3])
+    output = {}
+    with pytest.raises(StopIteration):
+        timing.run_series(timing.Timer(FakeCuda()), "local_plan", lambda: next(results),
+                          output=output, warmup=1, repeats=4)
+    assert len(output["local_plan"]["warmup"]) == 1
+    assert len(output["local_plan"]["steady"]) == 2
+    assert "summary" not in output["local_plan"]
