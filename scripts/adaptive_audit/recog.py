@@ -81,9 +81,14 @@ def verify(ev, plan, base, done, score):
             "measured geometry")
     p = ev.arrays("plans.npz")
     check(np.array_equal(z["predicted_chunks"], p["target"]), "predicted prefix disagreement")
-    gates = plan_evidence(base, p["t"], p["gates"], p["noise"], p["latency_ms"], p["roundtrip_ms"])
     packets = ev.json("requests.json")
     check(len(packets) == k, "request count")
+    phases = {}
+    for name in ("pack_ms", "client_ms"):
+        if any(name in r for r in packets):
+            phases[name] = np.asarray([r[name] for r in packets])
+            check(np.array_equal(p[name], phases[name]), "Recog request phase differs")
+    gates = plan_evidence(base, p["t"], p["gates"], p["noise"], p["latency_ms"], p["roundtrip_ms"], **phases)
     requests = {}
     for i, r in enumerate(packets):
         t = 4*i

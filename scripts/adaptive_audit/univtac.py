@@ -109,11 +109,8 @@ def verify(ev, plan, base, done, score):
     for name, dims in dict(target=(n, 8), predicted=(k, 16, 8), state=(k, 8), q=(n+1, 9)).items():
         check_array(z[name], dims, name, np.float32)
     check(np.array_equal(z["target"], z["predicted"][:, :8].reshape(-1, 8)[:n]), "U1 prefix")
-    gates = plan_evidence(base, z["t"], z["gates"], z["noise"], z["compute_ms"], z["worker_ms"])
-    for name in ("pack_ms", "client_ms"):
-        check_array(z[name], (k,), name)
-        check(np.all(z[name] >= 0), "negative U1 request time")
-    check(np.allclose(z["worker_ms"], z["pack_ms"]+z["client_ms"], rtol=0, atol=1e-6), "U1 worker latency")
+    gates = plan_evidence(base, z["t"], z["gates"], z["noise"], z["compute_ms"], z["worker_ms"],
+                          z["pack_ms"], z["client_ms"])
     t = np.arange(0, n, 8)
     touch = np.maximum(0, t[:, None]+np.arange(-31, 1))
     state = z["q"][t, :8].copy()

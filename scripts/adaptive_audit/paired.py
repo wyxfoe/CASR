@@ -170,9 +170,9 @@ def summarize(episodes):
                 else:
                     for field in ("first_probe_target", "selection_target", "no_clear_selection",
                                   "correct_lift", "placement", "correct_lift_without_success",
-                                  "selection_after_read", "continuous"):
+                                  "selection_after_read", "early_target", "target_given_read", "continuous"):
                         rate(field, [e[field] for e in group])
-                    for field in ("rejection", "reexploration", "repeated"):
+                    for field in ("rejection", "reexploration", "repeated", "new_motion_after_read"):
                         for suffix in ("num", "den", "unknown", "ineligible"):
                             key = field+"_"+suffix
                             row[key] = sum(e[key] for e in group)
