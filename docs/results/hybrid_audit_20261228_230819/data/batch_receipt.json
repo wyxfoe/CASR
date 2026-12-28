@@ -1,0 +1,45 @@
+{
+  "sha256": "568dd548886a136d82a4c98813becb83008cfc3614dab01b9f24e93cdd87e348",
+  "source": "42aebcf857ac816fe707433ad88bb8aed0a13b75ee5c059615b77c127facf9d9",
+  "torch": "2.7.0+cu126",
+  "uuid": "GPU-c19fdd59-9ec5-4c0d-5f9e-ab5340ab0f34",
+  "vram": 1614632960,
+  "files": {
+    "draw/hybrid_s0": {
+      "weight": "8e9c03832674a5b79ecf2eb177dfa88860376858293015813b2810ae4a8a3e92",
+      "ready": "caaf497d7120389e0a0ef4ace89f2739a486993f7a069a20ced222e8fe685fa0"
+    },
+    "draw/hybrid_s1": {
+      "weight": "79dc467b600ea269002bee9579d2bea34657c1238a9734a74c41a886201c2272",
+      "ready": "caaf497d7120389e0a0ef4ace89f2739a486993f7a069a20ced222e8fe685fa0"
+    },
+    "draw/hybrid_s2": {
+      "weight": "8011a53288352ae24c369825218a9079e40ad6b32b35cdbf1f98d1e734a64587",
+      "ready": "caaf497d7120389e0a0ef4ace89f2739a486993f7a069a20ced222e8fe685fa0"
+    },
+    "dispense/hybrid_s0": {
+      "weight": "1b8339807d459030f8a7b14af73a6412920ce17cc72bd8445597804c1a7c07db",
+      "ready": "c2d8c7aa71fdf66d2b8335b46b677d4a7bb3bacf631fc5e1450add203033f3b0"
+    },
+    "dispense/hybrid_s1": {
+      "weight": "4f57b36d07f1c51897c302843438e5082d303ef09e443e7b4bc9d60ca512fa1f",
+      "ready": "c2d8c7aa71fdf66d2b8335b46b677d4a7bb3bacf631fc5e1450add203033f3b0"
+    },
+    "dispense/hybrid_s2": {
+      "weight": "c93f68a29f6f539940d4cf7a6b3b3c4fa91607564cb0ed3de504ae71765a0f40",
+      "ready": "c2d8c7aa71fdf66d2b8335b46b677d4a7bb3bacf631fc5e1450add203033f3b0"
+    },
+    "recog07/hybrid_s0": {
+      "weight": "4a24c26b1819846e6fdf039f6ad234cc5dd7cb622cdda80c995d5ba55eec7936",
+      "ready": "ca9273b9a4549cd3c26fd60ec218d5f927cd9670ebc77bfedd9cda399065aa29"
+    },
+    "recog07/hybrid_s1": {
+      "weight": "3f2680681f2af4f1c7cd55f889eab96949561ad9115efc8896b2f6e4ec26efde",
+      "ready": "ca9273b9a4549cd3c26fd60ec218d5f927cd9670ebc77bfedd9cda399065aa29"
+    },
+    "recog07/hybrid_s2": {
+      "weight": "5b210851fd52fd1c907563e720ddb48216c998019573c9d4606cda9f4e2bb088",
+      "ready": "ca9273b9a4549cd3c26fd60ec218d5f927cd9670ebc77bfedd9cda399065aa29"
+    }
+  }
+}

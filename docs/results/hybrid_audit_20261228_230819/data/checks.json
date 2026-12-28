@@ -1,0 +1,46 @@
+{
+  "checkpoints": 96,
+  "task_models": 132,
+  "max_errors": {
+    "max_fm_delta": 1.2278556823730469e-05,
+    "check_t_route": 2.635064433320622e-08,
+    "check_projection_route": 0.00020394762395881116,
+    "check_loss_mix": 0.00025990084395743906,
+    "check_h_mean": 3.646878212748561e-06
+  },
+  "input_sets": {
+    "primary": [
+      "draw",
+      "dispense",
+      "recog07"
+    ],
+    "secondary": [
+      "cap",
+      "gauze",
+      "recog03"
+    ],
+    "layouts": [
+      "sim14",
+      "m02"
+    ],
+    "shared_sim": [
+      "weight_classify",
+      "hardness_classify",
+      "pull_drawer"
+    ]
+  },
+  "n_bootstrap": 10000,
+  "fixed_seeds": [
+    0,
+    1,
+    2
+  ],
+  "tau": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "source": "dc65e06531b50d37b016bf78c921ccccece5123183c9e6995957b4747d409c02"
+}

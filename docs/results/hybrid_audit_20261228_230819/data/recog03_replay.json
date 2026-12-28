@@ -1,0 +1,52 @@
+{
+  "info": {
+    "policy_sha256": "014b8ff7572954ebd18f96037bf48500ee625efa61ded16d587ea00b884302df",
+    "reference_sha256": "ff3948e5f6d33e905e4d714459d8200bd0c3d80a5289287b2521de08c6f1c38c",
+    "noise_sha256": "cf5d4b24f0e45f9a4b0a24f3d3c00631c9f7560a1b1b0916c897e8f88ca0bac6",
+    "episode": 20006,
+    "t": 0,
+    "draw": 3,
+    "seed": 1,
+    "batch": 192,
+    "torch": "2.7.0+cu126",
+    "GPU": "b4a6cf1f-9238-453e-dce9-625fd2d22cb9"
+  },
+  "summaries": {
+    "cpu_highest": {
+      "max_arm_mrad": 14.399349689483643,
+      "prefix4_max_mrad": 2.2920072078704834,
+      "grip_max": 0.001870870590209961,
+      "step": 16,
+      "axis": 2,
+      "all192_max_arm_mrad": 14.399349689483643,
+      "all192_max_grip": 0.001870870590209961
+    },
+    "cuda_highest": {
+      "max_arm_mrad": 14.41878080368042,
+      "prefix4_max_mrad": 2.2948235273361206,
+      "grip_max": 0.0018742084503173828,
+      "step": 16,
+      "axis": 2,
+      "all192_max_arm_mrad": 14.41878080368042,
+      "all192_max_grip": 0.0018742084503173828
+    },
+    "cuda_high": {
+      "max_arm_mrad": 0.0,
+      "prefix4_max_mrad": 0.0,
+      "grip_max": 0.0,
+      "step": 1,
+      "axis": 1,
+      "all192_max_arm_mrad": 0.0,
+      "all192_max_grip": 0.0
+    },
+    "cpu_highest__cuda_high": {
+      "max_arm_mrad": 14.399349689483643
+    },
+    "cpu_highest__cuda_highest": {
+      "max_arm_mrad": 0.019431114196777344
+    },
+    "cuda_highest__cuda_high": {
+      "max_arm_mrad": 14.41878080368042
+    }
+  }
+}

@@ -1,0 +1,160 @@
+key,shape,meaning
+cos_evidence_h,[B],evidence 与 h 的余弦相似度
+cos_evidence_h_h,"[B,16]",evidence 与 h 的余弦相似度
+cos_evidence_injected,[B],evidence 与 injected 的余弦相似度
+cos_ff_y,[B],ff 与 y 的余弦相似度
+cos_ff_y_ff,[B],ff 与 y_ff 的余弦相似度
+cos_ff_y_h,"[B,16]",ff 与 y 的余弦相似度
+cos_gate_t_rv,[B],gate_t 与 rv 的余弦相似度
+cos_gate_t_rv_h,"[B,16]",gate_t 与 rv 的余弦相似度
+cos_gate_t_y,[B],gate_t 与 y 的余弦相似度
+cos_gate_t_y_h,"[B,16]",gate_t 与 y 的余弦相似度
+cos_hn_h,[B],hn 与 h 的余弦相似度
+cos_q_hn,[B],q 与 hn 的余弦相似度
+cos_q_pre_hn,[B],q_pre 与 hn 的余弦相似度
+cos_q_pre_hn_h,"[B,16]",q_pre 与 hn 的余弦相似度
+cos_q_q_pre,[B],q 与 q_pre 的余弦相似度
+cos_q_q_pre_h,"[B,16]",q 与 q_pre 的余弦相似度
+cos_q_t,[B],q 与 t 的余弦相似度
+cos_rv_y,[B],rv 与 y 的余弦相似度
+cos_t_hn,[B],t 与 hn 的余弦相似度
+cos_t_hn_h,"[B,16]",t 与 hn 的余弦相似度
+cos_t_q_pre,[B],t 与 q_pre 的余弦相似度
+cos_yn_y,[B],yn 与 y 的余弦相似度
+evidence_l2,[B],CASR 输出证据 out(Y+FF)，L2 范数
+evidence_over_h,[B],||evidence||₂ / ||h||₂，同维 RMS 比值相同
+evidence_over_h_h,"[B,16]",||evidence||₂ / ||h||₂，同维 RMS 比值相同
+evidence_over_injected,[B],||evidence||₂ / ||injected||₂，同维 RMS 比值相同
+evidence_rms,[B],CASR 输出证据 out(Y+FF)，均方根
+evidence_rms_h,"[B,16]",CASR 输出证据 out(Y+FF)，均方根
+evidence_share_injected,[B],"有符号投影份额 ⟨evidence,injected⟩ / ||injected||₂²，可负或大于 1"
+evidence_slot_rel,[B],CASR 输出证据 out(Y+FF)，减去本窗动作位均值后的 L2 范数除以原范数
+ff_l2,[B],前馈输出 FF(yn)，L2 范数
+ff_over_y,[B],||ff||₂ / ||y||₂，同维 RMS 比值相同
+ff_over_y_ff,[B],||ff||₂ / ||y_ff||₂，同维 RMS 比值相同
+ff_over_y_h,"[B,16]",||ff||₂ / ||y||₂，同维 RMS 比值相同
+ff_rms,[B],前馈输出 FF(yn)，均方根
+ff_rms_h,"[B,16]",前馈输出 FF(yn)，均方根
+ff_share_y_ff,[B],"有符号投影份额 ⟨ff,y_ff⟩ / ||y_ff||₂²，可负或大于 1"
+ff_slot_rel,[B],前馈输出 FF(yn)，减去本窗动作位均值后的 L2 范数除以原范数
+flow_tau,[B],直线流匹配时间 τ，0 为噪声端，1 为目标端
+fm_grip_mse,[B],速度目标第八轴夹爪的均方误差，覆盖 16×1
+fm_joint_mse,[B],速度目标前七轴的均方误差，覆盖 16×7
+fm_mse,[B],归一化速度预测与 x1−noise 的逐窗均方误差，覆盖 16×8
+fm_mse_h,"[B,16]",各动作位的归一化速度均方误差，每位八通道
+gate,[B],当前权重中的有符号标量 tac_gate，仅直接通路启用时报告
+gate_t_l2,[B],直接残差 gate×T，仅 Parallel 和 Hybrid，L2 范数
+gate_t_over_rv,[B],||gate_t||₂ / ||rv||₂，同维 RMS 比值相同
+gate_t_over_rv_h,"[B,16]",||gate_t||₂ / ||rv||₂，同维 RMS 比值相同
+gate_t_over_y,[B],||gate_t||₂ / ||y||₂，同维 RMS 比值相同
+gate_t_over_y_h,"[B,16]",||gate_t||₂ / ||y||₂，同维 RMS 比值相同
+gate_t_rms,[B],直接残差 gate×T，仅 Parallel 和 Hybrid，均方根
+gate_t_rms_h,"[B,16]",直接残差 gate×T，仅 Parallel 和 Hybrid，均方根
+gate_t_share_y,[B],"有符号投影份额 ⟨gate_t,y⟩ / ||y||₂²，可负或大于 1"
+gate_t_share_y_h,"[B,16]","有符号投影份额 ⟨gate_t,y⟩ / ||y||₂²，可负或大于 1"
+h_l2,[B],原生注入位置的动作隐状态 H，L2 范数
+h_rms,[B],原生注入位置的动作隐状态 H，均方根
+h_rms_h,"[B,16]",原生注入位置的动作隐状态 H，均方根
+hn_l2,[B],动作归一化 norm_h(H)，L2 范数
+hn_over_h,[B],||hn||₂ / ||h||₂，同维 RMS 比值相同
+hn_rms,[B],动作归一化 norm_h(H)，均方根
+hn_rms_h,"[B,16]",动作归一化 norm_h(H)，均方根
+hn_slot_rel,[B],动作归一化 norm_h(H)，减去本窗动作位均值后的 L2 范数除以原范数
+injected_l2,[B],下一层实际收到的 H+evidence，L2 范数
+injected_rms,[B],下一层实际收到的 H+evidence，均方根
+injected_rms_h,"[B,16]",下一层实际收到的 H+evidence，均方根
+q_l2,[B],norm_q(q_pre)，视频查询投影前，L2 范数
+q_over_hn,[B],||q||₂ / ||hn||₂，同维 RMS 比值相同
+q_over_q_pre,[B],||q||₂ / ||q_pre||₂，同维 RMS 比值相同
+q_over_q_pre_h,"[B,16]",||q||₂ / ||q_pre||₂，同维 RMS 比值相同
+q_over_t,[B],||q||₂ / ||t||₂，同维 RMS 比值相同
+q_pre_l2,[B],norm_q 的输入，Query 和 Hybrid 为 hn+T，其他为 hn，L2 范数
+q_pre_over_hn,[B],||q_pre||₂ / ||hn||₂，同维 RMS 比值相同
+q_pre_over_hn_h,"[B,16]",||q_pre||₂ / ||hn||₂，同维 RMS 比值相同
+q_pre_rms,[B],norm_q 的输入，Query 和 Hybrid 为 hn+T，其他为 hn，均方根
+q_pre_rms_h,"[B,16]",norm_q 的输入，Query 和 Hybrid 为 hn+T，其他为 hn，均方根
+q_pre_slot_rel,[B],norm_q 的输入，Query 和 Hybrid 为 hn+T，其他为 hn，减去本窗动作位均值后的 L2 范数除以原范数
+q_rms,[B],norm_q(q_pre)，视频查询投影前，均方根
+q_rms_h,"[B,16]",norm_q(q_pre)，视频查询投影前，均方根
+q_slot_rel,[B],norm_q(q_pre)，视频查询投影前，减去本窗动作位均值后的 L2 范数除以原范数
+q_vid_l2,[B],q_vid(q)，视频注意力实际使用的查询，L2 范数
+q_vid_rms,[B],q_vid(q)，视频注意力实际使用的查询，均方根
+q_vid_rms_h,"[B,16]",q_vid(q)，视频注意力实际使用的查询，均方根
+read_after_block1,[B],实际读出位置，1 为第一块后，0 为输入投影后
+rv_l2,[B],视频注意力读出 R_v，L2 范数
+rv_over_y,[B],||rv||₂ / ||y||₂，同维 RMS 比值相同
+rv_rms,[B],视频注意力读出 R_v，均方根
+rv_rms_h,"[B,16]",视频注意力读出 R_v，均方根
+rv_share_y,[B],"有符号投影份额 ⟨rv,y⟩ / ||y||₂²，可负或大于 1"
+rv_slot_rel,[B],视频注意力读出 R_v，减去本窗动作位均值后的 L2 范数除以原范数
+t_l2,[B],触觉注意力读出 T，Vision 计算后丢弃，导出缺失，L2 范数
+t_over_hn,[B],||t||₂ / ||hn||₂，同维 RMS 比值相同
+t_over_hn_h,"[B,16]",||t||₂ / ||hn||₂，同维 RMS 比值相同
+t_over_q_pre,[B],||t||₂ / ||q_pre||₂，同维 RMS 比值相同
+t_rms,[B],触觉注意力读出 T，Vision 计算后丢弃，导出缺失，均方根
+t_rms_h,"[B,16]",触觉注意力读出 T，Vision 计算后丢弃，导出缺失，均方根
+t_share_q_pre,[B],"有符号投影份额 ⟨t,q_pre⟩ / ||q_pre||₂²，可负或大于 1"
+t_slot_rel,[B],触觉注意力读出 T，Vision 计算后丢弃，导出缺失，减去本窗动作位均值后的 L2 范数除以原范数
+tac_adj_tv,[B],触觉 16 个地址，Vision 缺失，15 对相邻动作位分布的平均总变差距离
+tac_eff_tokens,[B],触觉 16 个地址，Vision 缺失，有效地址数 exp(熵)，先逐头逐动作位取指数
+tac_eff_tokens_h,"[B,16]",触觉 16 个地址，Vision 缺失，有效地址数 exp(熵)，先逐头逐动作位取指数
+tac_entropy,[B],触觉 16 个地址，Vision 缺失，地址分布的 Shannon 熵，单位 nat
+tac_entropy_h,"[B,16]",触觉 16 个地址，Vision 缺失，地址分布的 Shannon 熵，单位 nat
+tac_entropy_norm,[B],触觉 16 个地址，Vision 缺失，熵除以 log(地址数)
+tac_finger0_mass,[B],触觉 16 个地址，Vision 缺失，手指索引 0 的总质量
+tac_finger0_mass_h,"[B,16]",触觉 16 个地址，Vision 缺失，手指索引 0 的总质量
+tac_first_last_tv,[B],触觉 16 个地址，Vision 缺失，首末动作位分布的总变差距离
+tac_head_js,[B],触觉 16 个地址，Vision 缺失，同动作位 8 个头分布的广义 Jensen-Shannon 散度，单位 nat
+tac_hhi,[B],触觉 16 个地址，Vision 缺失，集中度，各地址概率平方和
+tac_slot_js,[B],触觉 16 个地址，Vision 缺失，同头 16 个动作位分布的广义 Jensen-Shannon 散度，单位 nat
+tac_slot_tv,[B],触觉 16 个地址，Vision 缺失，各动作位与同头 16 位均值分布的总变差距离
+tac_slot_tv_h,"[B,16]",触觉 16 个地址，Vision 缺失，各动作位与同头 16 位均值分布的总变差距离
+tac_time_center,[B],触觉 16 个地址，Vision 缺失，触觉潜在时间槽索引 0 至 7 的概率加权均值
+tac_time_center_h,"[B,16]",触觉 16 个地址，Vision 缺失，触觉潜在时间槽索引 0 至 7 的概率加权均值
+tac_time_entropy,[B],触觉 16 个地址，Vision 缺失，历史时间槽边缘分布熵，单位 nat
+tac_time_slot_tv,[B],触觉 16 个地址，Vision 缺失，时间边缘分布的动作位总变差，参照同头 16 位均值
+tac_top1,[B],触觉 16 个地址，Vision 缺失，概率最大地址的质量
+tac_top1_h,"[B,16]",触觉 16 个地址，Vision 缺失，概率最大地址的质量
+tac_top4,[B],触觉 16 个地址，Vision 缺失，概率最大的四个地址质量之和
+uses_tactile_query,[B],当前模式是否将触觉读出加入查询，1 启用，0 关闭
+uses_tactile_residual,[B],当前模式是否将触觉读出加入直接残差，1 启用，0 关闭
+vid_adj_tv,[B],视频 64 个地址，15 对相邻动作位分布的平均总变差距离
+vid_cam0_mass,[B],视频 64 个地址，相机索引 0 的总质量
+vid_cam0_mass_h,"[B,16]",视频 64 个地址，相机索引 0 的总质量
+vid_cam0_time0_mass,[B],视频 64 个地址，相机索引 0 的较早视频时间槽总质量
+vid_cam_entropy,[B],视频 64 个地址，相机边缘分布熵，单位 nat
+vid_cam_slot_tv,[B],视频 64 个地址，相机边缘分布的动作位总变差，参照同头 16 位均值
+vid_cam_space_slot_tv,[B],视频 64 个地址，相机与空间联合分布的动作位总变差，已边缘化时间
+vid_eff_tokens,[B],视频 64 个地址，有效地址数 exp(熵)，先逐头逐动作位取指数
+vid_eff_tokens_h,"[B,16]",视频 64 个地址，有效地址数 exp(熵)，先逐头逐动作位取指数
+vid_entropy,[B],视频 64 个地址，地址分布的 Shannon 熵，单位 nat
+vid_entropy_h,"[B,16]",视频 64 个地址，地址分布的 Shannon 熵，单位 nat
+vid_entropy_norm,[B],视频 64 个地址，熵除以 log(地址数)
+vid_first_last_tv,[B],视频 64 个地址，首末动作位分布的总变差距离
+vid_head_js,[B],视频 64 个地址，同动作位 8 个头分布的广义 Jensen-Shannon 散度，单位 nat
+vid_hhi,[B],视频 64 个地址，集中度，各地址概率平方和
+vid_slot_js,[B],视频 64 个地址，同头 16 个动作位分布的广义 Jensen-Shannon 散度，单位 nat
+vid_slot_tv,[B],视频 64 个地址，各动作位与同头 16 位均值分布的总变差距离
+vid_slot_tv_h,"[B,16]",视频 64 个地址，各动作位与同头 16 位均值分布的总变差距离
+vid_space_cond_eff,[B],视频 64 个地址，exp(条件空间熵)，范围 1 至 16
+vid_space_cond_entropy,[B],视频 64 个地址，给定相机与时间槽的条件空间熵，按联合质量加权，单位 nat
+vid_space_cond_entropy_h,"[B,16]",视频 64 个地址，给定相机与时间槽的条件空间熵，按联合质量加权，单位 nat
+vid_space_tv_across_time,[B],视频 64 个地址，同相机两时间槽的条件空间分布总变差，两相机等权，零质量时缺失
+vid_time0_mass,[B],视频 64 个地址，较早视频时间槽的总质量
+vid_time0_mass_h,"[B,16]",视频 64 个地址，较早视频时间槽的总质量
+vid_time_entropy,[B],视频 64 个地址，历史时间槽边缘分布熵，单位 nat
+vid_time_slot_tv,[B],视频 64 个地址，时间边缘分布的动作位总变差，参照同头 16 位均值
+vid_top1,[B],视频 64 个地址，概率最大地址的质量
+vid_top1_h,"[B,16]",视频 64 个地址，概率最大地址的质量
+vid_top4,[B],视频 64 个地址，概率最大的四个地址质量之和
+y_ff_l2,[B],投影前的 Y+FF，L2 范数
+y_ff_rms,[B],投影前的 Y+FF，均方根
+y_ff_rms_h,"[B,16]",投影前的 Y+FF，均方根
+y_l2,[B],norm_out 前的 Y，直接残差启用时为 R_v+gate×T，其他为 R_v，L2 范数
+y_rms,[B],norm_out 前的 Y，直接残差启用时为 R_v+gate×T，其他为 R_v，均方根
+y_rms_h,"[B,16]",norm_out 前的 Y，直接残差启用时为 R_v+gate×T，其他为 R_v，均方根
+y_slot_rel,[B],norm_out 前的 Y，直接残差启用时为 R_v+gate×T，其他为 R_v，减去本窗动作位均值后的 L2 范数除以原范数
+yn_l2,[B],归一化 norm_out(Y)，L2 范数
+yn_over_y,[B],||yn||₂ / ||y||₂，同维 RMS 比值相同
+yn_rms,[B],归一化 norm_out(Y)，均方根
+yn_rms_h,"[B,16]",归一化 norm_out(Y)，均方根

@@ -1,0 +1,41 @@
+c044aad438ef7d4e2ebd9c8e5f6d6cd45d979604
+Linux, CPU, lfpilot, CUDA_VISIBLE_DEVICES='', A1_REAL_EVIDENCE=1
+
+$ pytest -q tests/diagnostics/hybrid_audit/
+..................................................                       [100%]
+50 passed in 25.53s
+Exit 0
+
+$ python scripts/check_forward.py && pytest -q tests/
+PASS  slot_gradient          slot_emb grad norm = 1.1233e-01
+PASS  slot_distinguishable   identical inputs -> max slot difference = 9.1988e-02
+PASS  batch_independence     batch permutation changes output by 0.00e+00 (tol 1e-05)
+PASS  checkpoint_roundtrip   reload max |delta| = 0.00e+00
+PASS  ablation_semantics
+PASS  fixed_equals_reuse     max |fixed - reuse| = 0.00e+00
+PASS  all_arms
+        {'fusion': 'vision', 'read_mode': 'refresh', 'params': 295113, 'finite': True}
+        {'fusion': 'vision', 'read_mode': 'fixed', 'params': 295113, 'finite': True}
+        {'fusion': 'vision', 'read_mode': 'reuse', 'params': 295113, 'finite': True}
+        {'fusion': 'parallel', 'read_mode': 'refresh', 'params': 295113, 'finite': True}
+        {'fusion': 'parallel', 'read_mode': 'fixed', 'params': 295113, 'finite': True}
+        {'fusion': 'parallel', 'read_mode': 'reuse', 'params': 295113, 'finite': True}
+        {'fusion': 'query', 'read_mode': 'refresh', 'params': 295113, 'finite': True}
+        {'fusion': 'query', 'read_mode': 'fixed', 'params': 295113, 'finite': True}
+        {'fusion': 'query', 'read_mode': 'reuse', 'params': 295113, 'finite': True}
+        {'fusion': 'hybrid', 'read_mode': 'refresh', 'params': 295113, 'finite': True}
+        {'fusion': 'hybrid', 'read_mode': 'fixed', 'params': 295113, 'finite': True}
+        {'fusion': 'hybrid', 'read_mode': 'reuse', 'params': 295113, 'finite': True}
+
+7/7 checks passed
+........................................................................ [ 11%]
+........................................................................ [ 22%]
+........................................................................ [ 33%]
+........................................................................ [ 44%]
+........................................................................ [ 55%]
+........................................................................ [ 66%]
+........................................................................ [ 78%]
+........................................................................ [ 89%]
+.....................................................................    [100%]
+645 passed in 50.56s
+Exit 0

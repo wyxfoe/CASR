@@ -1,5 +1,11 @@
 # CASR — Contact-conditioned Action-guided Spatiotemporal Retrieval
 
+## 2026-12-29 · Hybrid 双通路只读诊断
+
+[中文研究报告](docs/results/hybrid_audit_20261228_230819/README.md) · [源码追踪](docs/results/hybrid_audit_20261228_230819/TRACE.md) · [复算与检查](docs/results/hybrid_audit_20261228_230819/REPRODUCE.md)
+
+FR3 Draw、Dispense 和 TacMind Recog 07 的 Hybrid 在训练终点，直连回传到同一触觉读出的梯度分别为查询通路的 6.02、5.07、7.11 倍。共享投影整体接近正交，局部参数存在方向分歧。现有证据不能证明这些差异造成了任务性能变化。所有原始模型和成绩保持不变。
+
 ## 2026-12-28 · 论文 Section 4.2 补充基线
 
 [中文报告](docs/results/vt_baselines_20261228_173154/README.md) · [FR3 Table 1](docs/results/vt_baselines_20261228_173154/table1.md) · [UniVTAC Table 2](docs/results/vt_baselines_20261228_173154/table2.md) · [输入与时间对齐](docs/results/vt_baselines_20261228_173154/PROTOCOL.md) · [复算与归档](docs/results/vt_baselines_20261228_173154/REPRODUCE.md)

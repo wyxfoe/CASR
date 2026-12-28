@@ -1,0 +1,30 @@
+{
+  "sha256": "441cf675d5a0852464c765944397c1acc3b216934f6f7857b1f43a2f3dcf6315",
+  "uuid": "GPU-91497b10-ca2c-c66e-da68-9d1a0561dd98",
+  "inputs": {
+    "video": {
+      "elements": 3145728,
+      "maximum": 0.0,
+      "unequal": 0,
+      "relative": 0.0
+    },
+    "touch_s0": {
+      "elements": 393216,
+      "maximum": 0.0,
+      "unequal": 0,
+      "relative": 0.0
+    },
+    "touch_s1": {
+      "elements": 393216,
+      "maximum": 0.0,
+      "unequal": 0,
+      "relative": 0.0
+    },
+    "touch_s2": {
+      "elements": 393216,
+      "maximum": 0.0,
+      "unequal": 0,
+      "relative": 0.0
+    }
+  }
+}

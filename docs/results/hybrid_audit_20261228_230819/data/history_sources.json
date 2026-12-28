@@ -1,0 +1,10 @@
+{
+  "tacmind_pilot/m02.json": "6e575addb3c1a99a66bfcae500f0fd25f90d4126e2fef7b2ee4c3e8ef871eae8",
+  "tacmind_pilot/m02_content.json": "1dfaa322245bf545c63da11ca60d5bd86febd54a8a4cf40e5030f06bfa77d871",
+  "tacmind_pilot/extensions/comparisons.json": "a67e1c6d44895f4453497e3e0af73ea0f916422c1c27b0d52b1eeddfbdd73456",
+  "casr_studies/data/fr3.json": "ef1f421c2ffdd03bc6710768c6965decb5e97fd7d5c202f1c66cc02b9e42796b",
+  "casr_development/generalization_episodes.csv": "29a4d3f6e2c40028f0fce989ac29b97a66a7674411d0c9360ce52e1f967be3e2",
+  "casr_development/failure_analysis.csv": "beb8225d006e9b6745316de1e594ef5b3e7741614cfd2ca82f8150f7c846ff37",
+  "casr_development/main_results.csv": "9821aaafdba2e1b218308fd192e4adfad53d9a3c2fd9609a51ebd6465a2de3bd",
+  "uni_20261225_083247/a/data/episodes.csv": "e6dc166346c2f3082ce015e63679411e29dc689b7468fd4ce616fad8cf4960bf"
+}

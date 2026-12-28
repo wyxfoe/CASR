@@ -1,0 +1,13 @@
+mode,seed,draw,decisions,max_arm_mrad,max_grip,changed_pairs,pairs
+vision,0,0,48,0.0,0.0,0,24
+parallel,0,0,48,0.0,0.0,0,24
+query,0,0,48,0.0,0.0,0,24
+hybrid,0,0,48,0.0,0.0,0,24
+vision,1,0,48,0.0,0.0,0,24
+parallel,1,0,48,0.0,0.0,0,24
+query,1,0,48,0.0,0.0,0,24
+hybrid,1,0,48,0.0,0.0,0,24
+vision,2,0,48,0.0,0.0,0,24
+parallel,2,0,48,0.0,0.0,0,24
+query,2,0,48,0.0,0.0,0,24
+hybrid,2,0,48,0.0,0.0,0,24
