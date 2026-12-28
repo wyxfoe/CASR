@@ -26,6 +26,13 @@ done
 MPLBACKEND=Agg python scripts/adaptive_figures.py --audit "$D/data" --out "$TMP/figures"
 ```
 
+中文简报中的数值来自同一份数据，短评另存于 [interpretation_zh.json](interpretation_zh.json)。生成器使用 fontTools 4.65.0、Matplotlib 3.10.9 及 Noto Sans CJK 字体合集中的简体中文常规和粗体字形。本机字体包为 `fonts-noto-cjk 1:20220127+repack1-1`。其他系统可以用 `--font-dir` 指定放置 `NotoSansCJK-Regular.ttc` 与 `NotoSansCJK-Bold.ttc` 的目录。生成时只把所用字形嵌入 PDF。
+
+```bash
+python scripts/adaptive_brief.py --data "$D/data" --notes "$D/interpretation_zh.json" \
+    --out "$TMP/report_zh.pdf"
+```
+
 ## 2　有完整本地证据时
 
 `R` 指向工作区中的授权证据根目录。公开仓库不包含该目录。在独立 worktree 内执行时，用 `CASR_RUNS` 指向实际 `runs` 目录。CPU 分析环境与已封存的 GPU 环境分开，版本见 [versions.json](data/versions.json)。本地环境包含 PyAV 17.1.0、libx264、Pillow、NumPy、OpenCV、Matplotlib 及项目原有依赖。全库测试还需原项目使用的 RoboVerse 依赖。
@@ -44,6 +51,8 @@ bash scripts/adaptive_recompute.sh "$R" "$A"
 ```
 
 复算脚本只调用本地 CPU。它核对存档租约和远程回读凭证，复算两遍数值，检查各表的一致性。还会重新解码全部逐场视频并导出同步对比。重新生成的录像和 HTML 在 `$A/videos`。仓库的录像索引始终指向本次交付快照。脚本要求新目录，避免覆盖任何旧结果。
+
+旧归档的可选回归测试把代码文件的字节摘要列为输入。`scripts/train_policy.py` 新增 `architecture="adaptive_v1"` 分派后文件摘要发生了变化。回放旧的 Hybrid A1 和 UniVTAC S3 封存证据时，须在 `eddabf03` 的独立工作树中使用旧源码和相匹配的私有证据。旧校验拒绝在新分支签署这两类历史回放。保留了原有校验。新分支的 `tests/adaptive/test_policy_factory.py` 另行用合成输入核验不带该开关的构造、严格加载与推理。两种检查覆盖的对象不同。
 
 * `train/<task>/<mode>_s<seed>/` 中的 `manifest.json`、`completed.json`、`train.jsonl`、`order.npy`、`eval_val.json`、`predictions.npz` 与 `probes/` 支持复查窗口与原始预测。完整 `model.pt`、`resume.pt` 和冻结特征库在 H200 项目的同名运行目录，保留每个模型的末步权重与恢复状态。对应摘要见 [models.csv](data/models.csv)。
 * `rollout/<task>/<mode>_s<seed>/<scene>/` 保存复位记录、逐次输入索引与指纹、门与动作、实测状态以及任务回执。`media/` 同一相对层级有 `score.json` 和 `video.mp4`。`control/grants` 与 `control/receipts` 区分已签发、已受理与有效终局。正常任务失败和流程故障分开核算。
