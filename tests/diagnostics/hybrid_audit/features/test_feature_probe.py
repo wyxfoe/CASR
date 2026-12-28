@@ -22,7 +22,7 @@ features = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(features)
 
 
-@pytest.fixture(scope="module", params=[32, 36])
+@pytest.fixture(scope="module", params=[32, 35, 36])
 def net(request):
     # A linked worktree may be several levels below the sibling repository.
     paths = [ORIG, *(p / "tac-loop/latent-A2A" for p in ROOT.parents)]

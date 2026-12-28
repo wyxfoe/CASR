@@ -298,7 +298,7 @@ def probe(model, forward, x, tau, cond, target) -> dict[str, torch.Tensor]:
     _require(not torch.is_autocast_enabled(device.type), "disable autocast for FP32 diagnostics")
     if device.type == "cuda":
         _require(torch.get_float32_matmul_precision() == "highest", "disable TF32 for FP32 diagnostics")
-    _require(net.cond_embed.in_features in (32, 36), "expected a 32- or 36-D history model")
+    _require(net.cond_embed.in_features in (32, 35, 36), "expected a 32-, 35- or 36-D condition")
     checks = {}
     for name, value, shape in (("x", x, (b, 16, 8)), ("target", target, (b, 16, 8)),
                                ("tau", tau, (b,)), ("cond", cond, (b, net.cond_embed.in_features))):
