@@ -87,13 +87,19 @@ class Runner:
             start = time.perf_counter()
             packed = self.pack(list(self.history))
             digests = packet_hashes(packed, t, self.history[-1][0])
-            self.packet_s += time.perf_counter() - start
+            packed_at = time.perf_counter()
+            self.packet_s += packed_at - start
             response = self.client.plan(t, packed)
-            elapsed = 1000 * (time.perf_counter() - start)
-            plan = dict(t=t, roundtrip_ms=elapsed, **plan_arrays(response))
+            received = time.perf_counter()
+            # The simulator waits for the entire synchronous request. Worker
+            # latency is nested in client time and must not be added twice.
+            elapsed = 1000 * (received - start)
+            plan = dict(t=t, roundtrip_ms=elapsed, pack_ms=1000 * (packed_at - start),
+                        client_ms=1000 * (received - packed_at), **plan_arrays(response))
             target = plan["target"]
             self.requests.append(dict(**self.g, t=t, time_s=t*.05, **indices(t, self.g["mode"]),
                                       executed=0, latency_ms=plan["latency_ms"], roundtrip_ms=elapsed,
+                                      pack_ms=plan["pack_ms"], client_ms=plan["client_ms"],
                                       input_sha256=digests, prediction_sha256=sha_array(target),
                                       noise_sha256=sha_array(plan["noise"]), gates_sha256=sha_array(plan["gates"])))
             self.plans.append(plan)
@@ -141,6 +147,7 @@ class TimedRecorder(Recorder):
                     nested_capture_s=self.capture_s, nested_observation_s=self.runner.observation_s,
                     nested_pack_and_hash_s=self.runner.packet_s,
                     nested_plan_roundtrip_s=sum(p["roundtrip_ms"] for p in self.runner.plans)/1000,
+                    nested_client_s=sum(p["client_ms"] for p in self.runner.plans)/1000,
                     nested_worker_s=sum(p["latency_ms"] for p in self.runner.plans)/1000)
 
 

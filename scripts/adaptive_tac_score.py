@@ -125,6 +125,13 @@ def score(folder, *, with_visibility=False):
     result["episode"].update({k: receipt[k] for k in (*IDENTITY, "group", "success", "reason", "steps")})
     result["episode"].update(terminated=row["terminated"], truncated=row["truncated"])
     result["checks"].update(pixels)
+    clocks = {}
+    for name in ("pack_ms", "client_ms", "roundtrip_ms", "latency_ms"):
+        if all(name in r for r in requests.values()):
+            values = [r[name] for r in requests.values()]
+            clocks[name] = dict(zip(("p50", "p95"), np.percentile(values, [50, 95]).tolist()))
+    result["planning"] = dict(n=len(requests), window_ms=200, synchronous=True, **clocks,
+                              over_window=sum(r["roundtrip_ms"] > 200 for r in requests.values()))
     before_visibility = time.perf_counter()
     if with_visibility:
         from adaptive_tac_visibility import visibility

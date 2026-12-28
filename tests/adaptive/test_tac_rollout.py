@@ -233,6 +233,11 @@ def test_complete_archive_video_and_verified_zip(tmp_path):
     assert result["episode"]["placement"] is None
     assert result["checks"]["frames"] == 6
     assert result["checks"]["verified_input_packets"] == 2
+    clocks = result["planning"]
+    assert clocks["n"] == 2 and clocks["latency_ms"]["p95"] == 1.25
+    assert clocks["synchronous"] and clocks["window_ms"] == 200
+    for req in read(folder / "requests.json"):
+        assert req["pack_ms"] + req["client_ms"] == pytest.approx(req["roundtrip_ms"])
     assert result["checks"]["unique_frames"] == dict.fromkeys(SENSORS, 6)
     assert not any(result["checks"]["official_recheck_disagreements"].values())
     assert compress(folder, tmp_path / "episode.zip", result["receipt_sha256"])["verified"]

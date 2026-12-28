@@ -98,6 +98,12 @@ def check_plans(folder, g, z, n, *, check_noise=False):
                 and np.isfinite(r["roundtrip_ms"]) and r["roundtrip_ms"] > 0
                 and plans["roundtrip_ms"][i] == r["roundtrip_ms"]
                 and data["latency_ms"] == r["latency_ms"], "wrong planning record")
+        # Early receipts recorded a combined duration only. If either split
+        # clock is present require both copies to reconcile to the total.
+        if any(k in plans or k in r for k in ("pack_ms", "client_ms")):
+            require(all(0 <= r[k] == plans[k][i] for k in ("pack_ms", "client_ms"))
+                    and abs(r["pack_ms"]+r["client_ms"]-r["roundtrip_ms"]) < 1e-6,
+                    "inconsistent planning clocks")
         require(r["input_sha256"]["state"] == sha_array(z["joints"][t])
                 and r["input_sha256"]["length"] == sha_array(np.asarray(min(t, 31), np.int64))
                 and r["prediction_sha256"] == sha_array(data["target"])
