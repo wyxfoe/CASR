@@ -131,7 +131,7 @@ def compare_pair(a, b):
                 same_packet={k: u["input"][k] == v["input"][k] for k in u["input"]})
 
 
-def score(folder):
+def score(folder, *, with_visibility=False):
     started = time.perf_counter()
     receipt, report, row, receipt_hash = accepted(folder)
     tr, goals, z, requests = trace(folder, receipt, row, report, check_noise=True)
@@ -148,6 +148,14 @@ def score(folder):
     result["episode"].update({k: receipt[k] for k in (*IDENTITY, "group", "success", "reason", "steps")})
     result["episode"].update(terminated=row["terminated"], truncated=row["truncated"])
     result["checks"].update(pixels)
+    before_visibility = time.perf_counter()
+    if with_visibility:
+        from adaptive_tac_visibility import visibility
+
+        try:
+            result["visibility"] = visibility(folder, tr, z, requests, result["episode"])
+        except (ValueError, KeyError, IndexError, cv2.error) as exc:
+            result["visibility"] = dict(status="insufficient_evidence", reason=str(exc))
     first = dict(counter=tr["first_counter"], raw=read(folder / "frames.json")[0]["sha256"],
                  input=requests[0]["input_sha256"], noise_sha256=requests[0]["noise_sha256"])
     result.update(receipt_sha256=receipt_hash, initial=tr["initial"], reset=tr["reset"], geometry=geometry,
@@ -156,7 +164,8 @@ def score(folder):
                   source_sha256=checksum(Path(__file__)),
                   timing=dict(receipt_and_trace_s=before_pixels-started,
                               pixels_s=before_scoring-before_pixels,
-                              stages_s=time.perf_counter()-before_scoring))
+                              stages_s=before_visibility-before_scoring,
+                              visibility_s=time.perf_counter()-before_visibility if with_visibility else None))
     return result
 
 
@@ -217,6 +226,7 @@ def main():
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--score", type=Path)
     p.add_argument("--video", type=Path)
+    p.add_argument("--visibility", action="store_true", help="post-hoc target position evidence for --out")
     p.add_argument("--compare", type=Path, nargs="+", default=[])
     p.add_argument("--zip", type=Path)
     args = p.parse_args()
@@ -229,7 +239,7 @@ def main():
                 all(not path.is_relative_to(folder) for folder in folders),
                 "refusing indirect path, existing output or change to source")
         path.parent.mkdir(parents=True, exist_ok=True)
-    result = score(folders[0])
+    result = score(folders[0], with_visibility=args.visibility)
     scenes = [(folders[0], result)]
     if args.compare:
         before = time.perf_counter()
