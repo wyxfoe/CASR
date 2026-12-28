@@ -36,6 +36,30 @@ def test_paper_escapes_and_keys(pub):
         pub.indexed([{"k":1},{"k":1}],"k")
 
 
+def test_stage_failure_counts_are_disjoint(pub):
+    no_lift = dict(success="False", correct_lift="0", target_lift_i="", geometry_i="",
+                   released_i="", stable_i="", steps="552")
+    lifted = dict(no_lift, correct_lift="1", target_lift_i="352")
+    inside = dict(lifted, geometry_i="435", target_lift_i="252")
+    released = dict(lifted, geometry_i="475", released_i="481", target_lift_i="452")
+    success = dict(released, stable_i="492", success="True", steps="492")
+    assert pub.failure_counts([success]) == [0, 0, 0, 0, 0, "N/A"]
+    assert pub.failure_counts([no_lift, lifted, inside, released, success]) == [4, 1, 1, 1, 1, "10.00"]
+    for row in (dict(inside, released_i="430"), dict(no_lift, correct_lift="1"),
+                dict(lifted, target_lift_i="553"), dict(released, stable_i="552")):
+        with pytest.raises(ValueError):
+            pub.failure_counts([row])
+
+
+def test_video_links_follow_compression(pub):
+    p = pub.Packet.__new__(pub.Packet)
+    p.files = {"a.csv": {}, "b.csv.gz": {}}
+    assert pub.packet_link(p, "a.csv") == "[a.csv](data/a.csv)"
+    assert pub.packet_link(p, "b.csv") == "[b.csv.gz](data/b.csv.gz)"
+    with pytest.raises(ValueError):
+        pub.packet_link(p, "missing.csv")
+
+
 def test_digest_before_reporting(tmp_path,pub):
     h=lambda b:hashlib.sha256(b).hexdigest()
     data=b"mode,n\nV,4\n"

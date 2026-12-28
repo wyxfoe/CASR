@@ -12,6 +12,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+from statistics import median
 
 
 TM = "recog07"
@@ -185,6 +186,41 @@ class Packet:
                        a["over_deadline"]+"/"+a["n"],fmt(a["maximum"],1)]
 
 
+def packet_link(p, name):
+    actual = name if name in p.files else name+".gz"
+    if actual not in p.files:
+        raise ValueError("missing linked evidence "+name)
+    return f"[{actual}](data/{actual})"
+
+
+def failure_counts(rows):
+    """Partition observed official failures using existing native monitor fields.
+
+    First occurrence is over the whole trace. Do not infer contact loss, a
+    misaligned grasp, or a cause from failure to meet one of the conditions.
+    """
+    bins = [0, 0, 0, 0]
+    remaining = []
+    for row in rows:
+        if row["success"] == "True":
+            continue
+        if row["success"] != "False" or row["stable_i"] != "":
+            raise ValueError("unknown or contradictory terminal outcome")
+        lift, geometry, free = (int(row[k]) if row[k] != "" else None
+                                for k in ("target_lift_i", "geometry_i", "released_i"))
+        end = int(row["steps"])
+        if (any(i is not None and not 0 <= i <= end for i in (lift, geometry, free))
+                or (free is not None and (geometry is None or free < geometry))
+                or int(row["correct_lift"]) != int(lift is not None)):
+            raise ValueError("inconsistent placement fields")
+        if lift is None:
+            bins[0] += 1
+        else:
+            remaining.append((end-lift)/20.)
+            bins[1 if geometry is None else 2 if free is None else 3] += 1
+    return [sum(bins), *bins, fmt(median(remaining)) if remaining else NA]
+
+
 def insights(p):
     table = p.rows("visibility")
     out = []
@@ -240,6 +276,14 @@ def render_results(p):
                ([m, *(fraction(r,k) for k in ("first_probe_target","selection_target","no_clear_selection",
                      "correct_lift","placement","correct_lift_without_success","continuous")),
                  fmt(r["arm_mae_mrad_median"])] for m,r in group)),
+            "### 未成功的回合停在哪一步",
+            "每行按官方失败回合计，四列互斥。未记录到正确提起的回合单列。"
+            "其余按全程最远达到的官方条件分类，依次看目标入碗几何、满足几何时达到释放判据、持续稳定。"
+            "这些状态不能单独确定夹持或放置失败的原因。最后一列仅在提起后未成功的回合上统计，"
+            "给出首个正确提起状态到终止的仿真时间中位数，单位为秒。",
+            md(["策略","失败数","未正确提起","提起但未达几何","达到几何未达释放","已达释放未稳定","提起至终止"],
+               ([m, *failure_counts(v for (g, mode, _, _),v in p.e.items() if g == q and mode == m)]
+                for m in T_MODES)),
             "### 试探后的动作",
             "放弃、再探查、重复触碰与转向均按对应合格事件计，同一回合可贡献多个事件。"
             "统计分母、未满足前提与无法判断的数量见 [summary.csv](data/summary.csv)。",
@@ -286,7 +330,7 @@ def render_results(p):
         "### 运行中记录的请求",
         "每个逻辑请求计一次，按实测请求合并，P50/P95（ms）。工作端只计推理，客户端已包含往返开销，"
         "端到端含打包。分项不可相加。无独立排队与序列化时钟，无法拆分归因。各分项缺数见 "
-        "[online_latency.csv](data/online_latency.csv)。仿真等待动作时暂停物理时间。",
+        +packet_link(p,"online_latency.csv")+"。仿真等待动作时暂停物理时间。",
         md(["组别","总往返数","打包","工作端","客户端","端到端","超预算","最大 ms"],p.online())])
     return "\n\n".join(lines)+"\n"
 
@@ -393,9 +437,9 @@ def render_video_index(p):
     lines = ["# 录像与归档索引",
         "录像保存在授权存储。路径均相对于 §runs/"+p.meta["run"]+"/§。"
         "离线浏览器位于 §analysis/seal_1/videos/gallery.html§，可筛选单场、同步对比及结果。"
-        "单场相对路径和解码记录见 [media_videos.csv](data/media_videos.csv)。"
+        "单场相对路径和解码记录见 "+packet_link(p,"media_videos.csv")+"。"
         "逐场原始档案、无损字节摘要和评分见 [archive_index.csv](data/archive_index.csv)。",
-        "同步视频按仿真时钟对齐，提前结束的画面停留于末帧。T1 每场分两页，U1 固定 8801。"
+        "同步视频按仿真时钟对齐，提前结束的画面停留于末帧。T1 每场分两页，U1 覆盖 8800–8804。"
         "代表案例取冻结序列中每类最早出现的配对，T2 比 Full 和 DPX，U1 比 Full 和 D。"
         "初态按实测记录判断。下表文件相对于 §analysis/seal_1/videos/§。"]
     values=[]
@@ -405,8 +449,8 @@ def render_video_index(p):
         media = "§"+name+"§" if name else ("无此类配对" if it["status"]=="absent" else "未完成")
         values.append([it["queue"],cases[it["kind"]],it.get("scene",NA),it.get("seed",NA),modes or NA,media])
     lines += [md(["组别","选择","场景","种子","模式","文件"],values),
-              "初态对照与视频哈希分别见 [media_selection.json](data/media_selection.json) "
-              "和 [media_comparisons.json](data/media_comparisons.json)。"]
+              "初态对照与视频哈希分别见 "+packet_link(p,"media_selection.json")
+              +" 和 "+packet_link(p,"media_comparisons.json")+"。"]
     return ("\n\n".join(lines)+"\n").replace("§",chr(96))
 
 
