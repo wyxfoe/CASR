@@ -39,7 +39,7 @@ exec 8>>"$root/control/$key.lock"
 flock -n 8 || exit 78
 out=$root/$platform/models
 if [[ $phase == train ]]; then
-    test -s "$root/$platform/preflight/$task/$(printf '%s_s%s' "$arm" "$seed").json"
+    test -s "$root/$platform/preflight/$task/$rev/$(printf '%s_s%s' "$arm" "$seed").json"
     [[ ! -e "$out/$task/$(printf '%s_s%s' "$arm" "$seed")" ]]
 fi
 export CUDA_VISIBLE_DEVICES="$id" CASR_GIT_REVISION="$rev" CASR_ARCHIVE="$tarsha"

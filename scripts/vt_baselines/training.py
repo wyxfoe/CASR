@@ -123,10 +123,25 @@ def _preflight(net, data, arm, meta, directory):
     inverse = net.unnormalize_outputs(net.normalize_targets({"action": act}))["action"]
     torch.testing.assert_close(inverse, act, atol=2e-6, rtol=2e-6)
     start = time.monotonic()
+    # Diffusers 0.33 add_noise moves a non-state_dict tensor to CUDA.
+    # As in the native RGB fit, the deployment EMA has its own scheduler
+    # created *before* training. Exercise exactly this path for reload.
+    if arm == "diffusion":
+        deployment_scheduler = copy.deepcopy(net.diffusion.noise_scheduler)
     evidence = _check_grad(net.train(), data, arm)
     sample = {k: v[:3] for k, v in data.items()}
     torch.manual_seed(1731)
+    if arm == "diffusion":
+        transient = block(net, arm, sample)
+        old = net.diffusion.noise_scheduler
+        torch.testing.assert_close(old.alphas_cumprod.cpu(), deployment_scheduler.alphas_cumprod, rtol=0, atol=0)
+        evidence["scheduler_device_after_loss"] = str(old.alphas_cumprod.device)
+        evidence["scheduler_device_ema"] = str(deployment_scheduler.alphas_cumprod.device)
+        net.diffusion.noise_scheduler = deployment_scheduler
+        torch.manual_seed(1731)
     reference = block(net, arm, sample)
+    if arm == "diffusion":
+        evidence["loss_vs_deployment_scheduler_max"] = float((reference-transient).abs().max())
     check(torch.isfinite(reference).all(), "prediction")
     if arm == "diffusion":
         torch.manual_seed(1731)
@@ -238,7 +253,7 @@ def run(bank, batch, validate, out, task, arm, seed, phase):
     check(0 < bank["nt"] < bank["n"] and (task != UNI or (bank["nt"], bank["n"]) == (515, 580)),
           "window counts")
     folder = out / task / f"{arm}_s{seed}"
-    report = out.parent / "preflight" / task / f"{arm}_s{seed}.json"
+    report = out.parent / "preflight" / task / os.environ["CASR_GIT_REVISION"] / f"{arm}_s{seed}.json"
     dev = torch.device("cuda:0")
     torch.set_float32_matmul_precision("high")
     torch.set_num_threads(3)
