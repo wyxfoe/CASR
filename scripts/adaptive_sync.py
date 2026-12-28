@@ -2,10 +2,6 @@
 from pathlib import Path
 import argparse
 import fcntl
-import json
-import re
-import os
-import shutil
 import tempfile
 import time
 import numpy as np
@@ -14,7 +10,7 @@ from adaptive_audit.core import Evidence, read_plan
 from adaptive_audit.training import conflicts, verify_training
 from adaptive_dispatch import Node, ledger
 from adaptive_fleet import done, inspect, order
-from adaptive_plan import read, require, emit, sha, encoded, FR3, TM, UNI, TASKS
+from adaptive_plan import read, require, sha, encoded, FR3, TM, UNI, TASKS
 from adaptive_release import release
 
 
@@ -50,8 +46,9 @@ def quartet(root,task):
     return dict(verified_by="offline.validate_ids + training.verify_training + episode sums",evidence=evidence)
 
 
-def periodically(root,timeout):
-    h=Node(root,"h200")
+def periodically(root,timeout,working=False):
+    from adaptive_workspace import WorkingSet
+    h=WorkingSet(root) if working else Node(root,"h200")
     c=root/"control"
     last=None
     started=time.monotonic()
@@ -83,7 +80,7 @@ def periodically(root,timeout):
             with tempfile.NamedTemporaryFile("w",dir=c/"tmp") as dl:
                 dl.write("\n".join(transfer)+"\n")
                 dl.flush()
-                h.sync(str(root)+"/",h.r+"/",down=True,extra=["--files-from="+dl.name,"-r","--exclude=*.pt",
+                h.sync(str(root)+"/",h.r+"/",down=True,extra=["--files-from="+dl.name,"-r","--copy-links","--exclude=*.pt",
                         "--exclude=*.lock","--ignore-existing","--bwlimit=22000"])
             for t,m,s in ready:
                 path=root/f"train/{t}/{m}_s{s}"
@@ -95,7 +92,7 @@ def periodically(root,timeout):
         for task in FR3:
             rel=f"control/expand_{task}.json"
             if rel not in files and all((task,m,0) in synced for m in TASKS[task]):
-                release(root,task,quartet(root,task))
+                release(root,task,quartet(root,task),host=h)
         counts=(len(synced),len(list(c.glob("deploy_*.json"))))
         if counts!=last:
             print(time.strftime("%F %T"),counts,"+ ",ready,flush=True)
@@ -110,7 +107,8 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--run",required=True,type=Path)
     p.add_argument("--seconds",type=int,default=43200)
+    p.add_argument("--working",action="store_true")
     a=p.parse_args()
     with (a.run/"control/mirror.lock").open("a") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        periodically(a.run.resolve(),a.seconds)
+        periodically(a.run.resolve(),a.seconds,a.working)

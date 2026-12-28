@@ -77,11 +77,11 @@ def pair(root,key):
     return dict(pair_checks=control,evidence=evidence)
 
 
-def release(root,task,evidence):
+def release(root,task,evidence,host=None):
     src=root/"control"/f"expand_{task}.json"
     gate=dict(task=task,engineering_accepted=True,protocol_sha256=sha(root/"control/protocol.json"),**evidence)
     emit(src,encoded(gate))
-    host=Node(root,"h200")
+    host=host or Node(root,"h200")
     dest=host.r+"/control/"+src.name
     host.sync(src,dest,extra=["--ignore-existing"])
     host.sh(f'echo "{sha(src)}  {dest}"|sha256sum -c -')

@@ -145,6 +145,23 @@ def drive(root,queue,start,stop,shutdown=False):
             ledger(root,"renderer_stop",queue=queue,last=stop-1)
 
 
+def await_slice(root,queue,start,stop,seconds=1800):
+    """Wait for each of the *preordered* releases, without reordering by availability."""
+    platform=queue[0]
+    schedule=jobs(root,platform)
+    require(0<=start<stop<=len(schedule),"invalid release slice")
+    for i in range(start,stop):
+        mode,seed,scene=schedule[i]
+        deploy=f"deploy_{TASKS[platform]}_{mode}_s{seed}.json"
+        before=time.monotonic()
+        while not (root/"control/persistent"/deploy).is_file():
+            if time.monotonic()-before>seconds:
+                raise TimeoutError("deployment receipt "+deploy)
+            time.sleep(3)
+        require(read(root/"control/persistent"/deploy)["sha256"]==sha(root/"control"/deploy),"changed release")
+        drive(root,queue,i,i+1)
+
+
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--run",type=Path,required=True)
@@ -153,8 +170,13 @@ if __name__=="__main__":
     p.add_argument("--attempt",type=int,default=1)
     p.add_argument("--stop",type=int,help="exclusive end for the single-renderer controller")
     p.add_argument("--shutdown",action="store_true")
+    p.add_argument("--await-release",action="store_true")
     args=p.parse_args()
-    if args.stop is None:
+    if args.await_release:
+        if args.stop is None or args.shutdown:
+            p.error("awaited ranges require --stop and separate shutdown")
+        await_slice(args.run.resolve(),args.queue,args.index,args.stop)
+    elif args.stop is None:
         dispatch(args.run.resolve(),args.queue,args.index,args.attempt)
     else:
         drive(args.run.resolve(),args.queue,args.index,args.stop,args.shutdown)

@@ -6,15 +6,13 @@ and receipts on every pass. Unacknowledged requests are never blindly repeated.
 from __future__ import annotations
 
 import argparse
-import collections
 import csv
 import fcntl
 import json
 from pathlib import Path
-import re
 import time
 
-from adaptive_dispatch import Node, ledger
+from adaptive_dispatch import Node
 from adaptive_plan import FR3, TM, UNI, TASKS, authorize, require, read, sha
 
 # Issue in the order the single resident simulator will need these weights.
@@ -24,12 +22,11 @@ FORDER=("draw","dispense","gauze","cap")
 
 
 def order():
-    return ([(UNI,m,s) for s in (0,1,2) for m in UORDER]+
-            [(TM,m,0) for m in TORDER]+
-            [(TM,m,1) for m in TORDER[:3]]+
-            [(t,m,0) for t in FORDER for m in TASKS[t]]+
-            [(TM,m,1) for m in TORDER[3:]]+[(TM,m,2) for m in TORDER]+
-            [(t,m,s) for s in (1,2) for t in FORDER for m in TASKS[t]])
+    return ([(TM,m,0) for m in TORDER]+[(UNI,m,0) for m in UORDER]+
+            [(TM,m,1) for m in ("V","SS","SD","IS","NF","NH","POS","Full","D","DPX")]+
+            [(UNI,m,s) for s in (1,2) for m in UORDER]+
+            [(TM,m,2) for m in ("IS","NF","NH","POS","Full","D","DPX","V","SS","SD")]+
+            [(t,m,s) for s in (0,1,2) for t in FORDER for m in TASKS[t]])
 
 
 def inspect(node):
@@ -94,7 +91,7 @@ def available(root,rows,files,allowed):
             continue
         for s in (1,2):
             # U1 may open before the entire quartet has finished training.
-            groups=[[m] for m in UORDER] if t==UNI else [list(TORDER)]
+            groups=[[m] for m in (UORDER if t==UNI else TORDER)]
             for group in groups:
                 if not all(done(rows,files,t,m,s) for m in group):
                     continue
@@ -121,12 +118,13 @@ def available(root,rows,files,allowed):
     return tasks
 
 
-def run(root,gpus,allowed):
+def run(root,gpus,allowed,working=False):
     with (root/"control/train_plan.csv").open() as f:
         grid={(r["task"],r["mode"],int(r["train_seed"])) for r in csv.DictReader(f)}
     require(len(order())==90 and grid==set(order()),"grid mismatch")
     require(set(gpus)<=set(range(8)) and len(gpus)==len(set(gpus)),"GPU pool")
-    h=Node(root,"h200")
+    from adaptive_workspace import WorkingSet
+    h=WorkingSet(root) if working else Node(root,"h200")
     last=None
     while True:
         rows,files,free=inspect(h)
@@ -161,8 +159,9 @@ if __name__=="__main__":
     p.add_argument("--run",type=Path,required=True)
     p.add_argument("--gpus",type=int,nargs="+",required=True)
     p.add_argument("--tasks",nargs="+",choices=list(TASKS),default=list(TASKS))
+    p.add_argument("--working",action="store_true")
     a=p.parse_args()
     root=a.run.resolve()
     with (root/"control/fleet.lock").open("a") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        run(root,a.gpus,set(a.tasks))
+        run(root,a.gpus,set(a.tasks),a.working)
