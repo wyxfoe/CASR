@@ -168,6 +168,44 @@ def plans(path, ids, z, raw):
     return dict(zip(ticks, records))
 
 
+def journal(path, tr, z, goals, requests):
+    """Cross-check the passive observer's append-only records, including pre-reset snapshots."""
+    frames = read(path / "frames.json")
+    n = len(goals)
+    require(len(frames) == n+1, "missing boundary in frame index")
+    with (path / "events.jsonl").open("rb") as stream:
+        def take(kind, t):
+            data = json.loads(stream.readline())
+            require(data["kind"] == kind and data["t"] == t, f"wrong event {kind} at {t}")
+            return data
+
+        init = take("initialized", 0)["metadata"]
+        require(init["reset"] == tr["reset"] and init["score"] == tr["score"]
+                and all(tr[k] == v for k, v in init.items()), "changed initialization in journal")
+        for t in range(n+1):
+            boundary = take("boundary", t)
+            state = {k: z[k][t].tolist() for k in STATES if k != "time"}
+            if t:
+                state.update({k: z[k][t-1].tolist() for k in ("arm_processed", "finger_processed")})
+            frame = {k: frames[t][k] for k in ("t", "time_s", "sim_step", "sha256")}
+            require(boundary["state"] == state and boundary["frame"] == frame
+                    and boundary["pre_reset"] is (t == n and tr["pre_reset"]), f"wrong boundary {t}")
+            if t:
+                require(take("goal", t)["goal"] == goals[t-1], f"wrong goal at {t}")
+            if t == n:
+                break
+            if t % PREFIX == 0:
+                item = take("prediction", t)
+                # At issuance the prefix has zero executed commands. Recording increments it after each goal.
+                require(item["request"] == dict(requests[t], executed=0)
+                        and item["chunk"] == z["predicted_chunks"][t//PREFIX].tolist(),
+                        f"changed prediction at {t}")
+            command = [z[k][t].tolist() for k in ("raw_targets", "applied_targets", "controller_command")]
+            require(take("command", t)["raw_applied_controller"] == command, f"wrong control at {t}")
+        require(not stream.read(1), "extra events after terminal")
+    return 2+3*n+len(requests)
+
+
 def sensors(path, ids, row, tr, raw, movie):
     n = row["steps"]
     frames = read(path / "frames.json")
@@ -196,6 +234,7 @@ def inspect(path, ids, receipt, model, movie):
     tr, goals, z, geo = trace(path, ids, receipt, report, row)
     raw = raw_arrays(path, row["steps"]+1)
     requests = plans(path, ids, z, raw)
+    event_count = journal(path, tr, z, goals, requests)
     touch, first = sensors(path, ids, row, tr, raw, movie)
     result = stages(aligned(z), goals, ids["mode"], requests, touch)
     episode = result["episode"]
@@ -207,6 +246,7 @@ def inspect(path, ids, receipt, model, movie):
     mismatches = result["checks"]["official_recheck_disagreements"]
     # Keep the native verdict in the summary even if the independent geometry needs review.
     result["checks"].update(frames=len(touch), verified_input_packets=len(requests), pixels_verified=True,
+                            verified_events=event_count, terminal_before_reset=tr["pre_reset"],
                             success_contract_sha256=SUCCESS_CONTRACT, official_recomputed=not any(mismatches.values()))
     return result, dict(target_slot=geo["target_slot"], permutation=geo["permutation"],
                         noise_seed0=requests[0]["rng"], target_lift_i=episode["target_lift_i"],

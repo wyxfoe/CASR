@@ -1,5 +1,6 @@
 """Static Recog evidence fixture. No benchmark runtime, policy, renderer or environment."""
 from copy import deepcopy
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -11,6 +12,7 @@ from four_policy.sim.audit import audit
 from four_policy.sim.runner import seal
 from recog07_freeze_rollout_archive import ACTIONS, STATES
 from recog07_freeze_rollout_io import RawWriter, hashes, publish, raw_arrays, sha_array
+from recog07_freeze_rollout_observer import Recorder
 from tacmind_rollout import read
 
 
@@ -75,6 +77,31 @@ def static_trace(ep, g, record, n):
     return z, raw
 
 
+def write_journal(ep, g, z):
+    frames = read(ep / "frames.json")
+    goals = read(ep / "goals.json")
+    requests = read(ep / "requests.json")
+    observer = Recorder(ep, SimpleNamespace(g=g))
+    with (ep / "events.jsonl").open("xb") as stream:
+        observer.journal = stream
+        observer.event("initialized", 0, metadata=read(ep / "reset.json"))
+        for t, frame in enumerate(frames):
+            state = {k: z[k][t] for k in STATES if k != "time"}
+            if t:
+                state.update(arm_processed=z["arm_processed"][t-1], finger_processed=z["finger_processed"][t-1])
+            frame.pop("scene_seed")
+            frame.pop("request_t")
+            observer.event("boundary", t, state=state, frame=frame, pre_reset=t == len(goals))
+            if t:
+                observer.event("goal", t, goal=goals[t-1])
+            if t < len(goals):
+                if t % 4 == 0:
+                    observer.event("prediction", t, request=dict(requests[t//4], executed=0),
+                                   chunk=z["predicted_chunks"][t//4])
+                observer.event("command", t, raw_applied_controller=[
+                    z[k][t] for k in ("raw_targets", "applied_targets", "controller_command")])
+
+
 def test_recog_t2_archive_stages_and_last_partial_prefix(tmp_path):
     ep, media = tmp_path / "fixture", tmp_path / "media"
     ep.mkdir()
@@ -117,6 +144,7 @@ def test_recog_t2_archive_stages_and_last_partial_prefix(tmp_path):
                   video_mode="none", max_simulation_seconds=27.6, completed_episode_success_rate=0., success_rate=0.)
     publish(ep / "results.json", report)
     publish(ep / "terminal.json", dict(g, success=False, steps=n, reason=row["reason"], official_valid=True))
+    write_journal(ep, g, z)
     seal(ep, full, row, geometry=compare_reset(record, pose))
     before = hashes(ep)
     summary = audit(ep, out=media)
@@ -127,6 +155,7 @@ def test_recog_t2_archive_stages_and_last_partial_prefix(tmp_path):
     assert summary["target_slot"] == 1 and not summary["success"] and summary["correct_lift"] == 0
     score = read(media / "score.json")
     assert score["checks"]["official_recheck_disagreements"] == dict(geometry=[], released=[], stable=[])
+    assert score["checks"]["verified_events"] == 19 and score["checks"]["terminal_before_reset"]
     assert score["planning"]["prefix_start"] == 1 and score["replans"][0]["t"] == 4
     # The request at t=4 must consume frame 3. A stale history may look valid but must fail.
     altered = dict(raw, gsmini_left=raw["gsmini_left"].copy())
@@ -137,3 +166,8 @@ def test_recog_t2_archive_stages_and_last_partial_prefix(tmp_path):
     bad["requests"][1]["actual"][1, 0] = .001
     with pytest.raises(ValueError, match="tolerance"):
         ra.preflight(bad)
+    with (ep / "events.jsonl").open("ab") as stream:
+        stream.write(b"{}\n")
+    with pytest.raises(ValueError, match="extra events"):
+        ra.journal(ep, read(ep / "trace.json"), z, [goal]*n,
+                   {x["t"]: x for x in read(ep / "requests.json")})
