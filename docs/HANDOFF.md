@@ -1,5 +1,14 @@
 # CASR 研究交接
 
+## 2026-12-29 · NF 的开发集证据已收口
+
+[中文简报](results/paper_nf_20261229_210100/README.md) · [数据表](results/paper_nf_20261229_210100/RESULTS.md) · [时间轴](results/paper_nf_20261229_210100/TIMELINE.md) · [复算](results/paper_nf_20261229_210100/REPRODUCE.md)。分支 `research/casr-nf-evidence-20261229_210100`，父提交 `ae61eb8`。旧 Adaptive 终局未改动，不恢复任何旧队列。
+
+- 复用内部 660 场和外部 VT 15 场。仅用原 ACT-Tactile 权重补 55 场。Recog 07 的 ACT-Tactile 为 T1 1/15、T2 1/45。UniVTAC 两种外部 VT 均仅有种子 0，各 5/5。共 730 场已核验、80 个缺模型键不计分。旧 RGB 单列。
+- NF 在 T1、T2、U1 分别为 8/15、20/45、13/15。T2 相对 D 多 2 场，差值区间跨零，V 为 28/45。NF 在 T2 选择前有 78 次位置能由过去补回，不能据此归因转向成功。
+- 用户已完成 NF 离线推理，覆盖待核。使用[导入模板](results/paper_nf_20261229_210100/tables/nf_user_import_template.csv)与私有待审目录，禁止重复推理或用旧 Query、Full 代填。Recog 07 的 NF 独占计时亦待核对。当前不启动新实验。
+- 私有批次 `runs/paper_nf_20261229_210100`。新增录像见 `M/external/media/<book>/video.mp4`，ep195 专家素材见 `D/fr3`。只公开相对索引与摘要。
+
 ## 2026-12-29 · Adaptive 已完成，等待审查
 
 主目录为 [adaptive_20261229_013742](results/adaptive_20261229_013742/README.md)，独立分支 `research/casr-adaptive-adaptive_20261229_013742`。起点 `eddabf03`，训练 `44fef51`，部署 `5dd196e`。未合入默认分支。复算用[只读入口](results/adaptive_20261229_013742/REPRODUCE.md)，不要执行已封存的派发命令。新增预算为零。原 14:46 简报是中途记录，统一使用终局表。
