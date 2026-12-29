@@ -14,7 +14,7 @@ import cv2
 import numpy as np
 
 from casr_movie import AMBER, AQUA, GREEN, Movie, lines, tile, verify
-from four_policy.sim.contract import UNI, key
+from four_policy.sim.contract import NATIVE, UNI, key
 from recog07_freeze_rollout_io import encoded, hashes, publish
 from tacmind_rollout import checksum, read, require
 
@@ -117,8 +117,10 @@ def audit(path, out=None, verify_dir=None, weight=None):
     with Movie(media / "video.mp4", fps=fps, threads=1) if media else nullcontext() as movie:
         score, auxiliary = inspect(path, ids, receipt, model, movie)
     native = "result.json" if uni else "results.json"
-    summary = dict(ids, **{k: receipt[k] for k in ("official_valid", "success", "reason", "steps",
-                                                   "archive_complete", "frames", "requests")},
+    status = ("official_valid", "success", "reason", "steps", "archive_complete", "frames", "requests")
+    summary = dict(ids, **{k: receipt[k] for k in status},
+                   native_task=NATIVE[ids["task"]], reset_sha256=receipt["sha256"]["reset.json"],
+                   prefix_start=int(ids["method"] == "diffusion"), prefix_length=stride,
                    receipt_sha256=receipt_hash, trajectory_sha256=receipt["sha256"]["trajectory.npz"],
                    native_sha256=receipt["sha256"][native], **auxiliary)
     score.update(receipt_sha256=receipt_hash, native_sha256=summary["native_sha256"], official_valid=True)
@@ -139,7 +141,7 @@ def audit(path, out=None, verify_dir=None, weight=None):
     else:
         require(encoded(score) == (media / "score.json").read_bytes(), "changed score")
         require(encoded(video) == (media / "video.json").read_bytes(), "changed video or decode")
-    summary.update(video_sha256=video["sha256"], decoded_frames=video["decoded_frames"],
+    summary.update(video_sha256=video["sha256"], decoded_frames=video["decoded_frames"], video_decodable=True,
                    score_sha256=checksum(media / "score.json"))
     if out is not None:
         publish(media / "summary.json", summary)

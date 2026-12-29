@@ -142,7 +142,8 @@ def inspect(path, ids, receipt, model, movie):
     z, reset, controller, metrics, distance = trace(path, result)
     clock = sensors(path, ids, result, model["stats"], z, distance, movie)
     require(clock == read(path / "request_clock.json"), "U1 request clock mismatch")
-    aux = dict(choice=result["choice"], goal=result["goal"])
+    aux = dict(choice=result["choice"], goal=result["goal"],
+               noise_seed0=clock[0]["rng"] if ids["method"] == "diffusion" else None)
     episode = dict(ids, **aux, **metrics, **{k: result[k] for k in ("steps", "success", "reason")})
     return dict(episode=episode, reset=reset, controller=controller,
                 checks=dict(official_recomputed=True, pixels_verified=True, verified_input_packets=len(clock))), aux

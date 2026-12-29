@@ -146,5 +146,6 @@ def inspect(path, ids, receipt, model, movie):
                   planning=dict(n=len(requests), window_ms=200, synchronous=True, prefix_start=1))
     result["checks"].update(frames=len(touch), verified_input_packets=len(requests), pixels_verified=True)
     return result, dict(target_slot=geo["target_slot"], permutation=geo["permutation"],
+                        noise_seed0=requests[0]["rng"], target_lift_i=episode["target_lift_i"],
                         correct_lift=episode["correct_lift"], placement_den=episode["placement_den"],
                         sensor_index_sha256=receipt["sha256"]["frames.json"])

@@ -36,9 +36,9 @@ def tensors():
                     observation={k: dict(rgb=x) for k, x in zip(CAMERAS, rgb[:2])},
                     tactile={k: dict(rgb_marker=x, press_depth=torch.tensor([0.]))
                              for k, x in zip(TACTILE, rgb[2:])},
-                    actor=dict(plain_prism=pose, green_pad=pose, orange_pad=pose))
+                    actor=dict(rough_prism=pose, green_pad=pose, orange_pad=pose))
 
-    task = SimpleNamespace(_robot_manager=manager, choice="plain", _get_observations=observation,
+    task = SimpleNamespace(_robot_manager=manager, choice="rough", _get_observations=observation,
                            check_success=lambda: False)
     return uni.Observer(task), calls
 
@@ -88,7 +88,7 @@ def test_u1_snapshot_readback_and_early_stop_archive(tmp_path):
             clock.append(dict(t=t, rng=rng, executed=min(8, n-t), request_sha256=book[path.name],
                               rgb_indices=ix, touch_indices=ix))
     assert calls == list(range(10)) and len(wrapped.rows) == n+1
-    publish(ep / "reset.json", dict(states[0], choice="plain"))
+    publish(ep / "reset.json", dict(states[0], choice="rough"))
     publish(ep / "requests.json", book)
     publish(ep / "request_clock.json", clock)
     terminal = dict(ids, success=False, steps=n, reason="early_stop", official_valid=True)
@@ -100,14 +100,16 @@ def test_u1_snapshot_readback_and_early_stop_archive(tmp_path):
     files = ("trajectory.npz", "rgb.zip", "requests.json", "request_clock.json",
              "reset.json", "claimed.json", "terminal.json")
     result = dict(terminal, policy="diffusion_tactile", checkpoint=ids["checkpoint_sha256"], prefix_start=1,
-                  max_steps=300, replans=2, force=False, clock_hz=60, physical_hz=120, goal="green",
-                  choice="plain", contact_initialization="official pre_move", files={k: checksum(ep/k) for k in files})
+                  max_steps=300, replans=2, force=False, clock_hz=60, physical_hz=120, goal="orange",
+                  choice="rough", contact_initialization="official pre_move", files={k: checksum(ep/k) for k in files})
     publish(ep / "result.json", result)
     publish(ep / "controller.json", wrapped.seal(ep, result))
-    uni.seal(ep, ids, result, choice="plain", goal="green")
+    uni.seal(ep, ids, result, choice="rough", goal="orange")
     before = hashes(ep)
     summary = audit(ep, out=media)
     assert summary == audit(ep, verify_dir=media, weight="2"*64)
+    assert summary["native_task"] == c.UNI and summary["noise_seed0"] == 3368463095
+    assert summary["video_decodable"] and summary["prefix_length"] == 8 and summary["prefix_start"] == 1
     assert hashes(ep) == before and summary["official_valid"] and not summary["success"]
     assert summary["reason"] == "early_stop" and summary["decoded_frames"] == 10
     assert read(media / "video.json")["native"]["decoded_frames"] == 9

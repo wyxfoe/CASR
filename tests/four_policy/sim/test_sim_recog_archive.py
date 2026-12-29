@@ -107,6 +107,8 @@ def test_recog_t2_archive_stages_and_last_partial_prefix(tmp_path):
     before = hashes(ep)
     summary = audit(ep, out=media)
     assert summary == audit(ep, verify_dir=media)
+    assert summary["native_task"] == "recog/07" and summary["noise_seed0"] == c.noise_seed(c.RECOG, 9100, 0)
+    assert summary["video_decodable"] and summary["prefix_length"] == 4 and summary["target_lift_i"] is None
     assert hashes(ep) == before and summary["decoded_frames"] == 6 and summary["requests"] == 2
     assert summary["target_slot"] == 1 and not summary["success"] and summary["correct_lift"] == 0
     score = read(media / "score.json")
