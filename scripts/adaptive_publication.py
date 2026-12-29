@@ -240,6 +240,61 @@ def insights(p):
     return out
 
 
+def gate_tables(p):
+    """Separate action-issuing requests, physical events, and failed-only follow-up."""
+    events = {"tactile_readable": "触觉首次可读", "first_clear_choice": "发出首次选择",
+              "withdrawal_confirmed": "确认首次放弃", "reexploration_motion": "发出首次转向（含回访）",
+              "target_root_lift": "正确提起", "placement_geometry": "入碗几何", "first_arrival": "首次到垫"}
+    labels = {"gf": "反馈", "gq": "查询", "gh": "历史"}
+    by_key = {}
+    for c in p.rows("contacts"):
+        if not c["next_motion_request_t"]:
+            continue
+        k = tuple(c[x] for x in ("queue", "mode", "seed", "scene"))
+        if k not in by_key or int(c["event"]) < int(by_key[k]["event"]):
+            by_key[k] = c
+    visits = []
+    for queue in ("T2", "T1"):
+        turned = [k for k in by_key if k[0] == queue]
+        for k in turned:
+            row = by_key[k]
+            if (row["rejection"] != "1" or row["reexploration"] not in ("0","1")
+                    or row["next_motion_request_t"] != p.e[k]["first_next_motion_request_t"]):
+                raise ValueError("first redirection clock mismatch")
+        visits.append([queue, len(turned), sum(by_key[k]["reexploration"]=="1" for k in turned),
+                       sum(by_key[k]["reexploration"]=="0" for k in turned)])
+    axes = []
+    for r in p.rows("online_gate_axes"):
+        if r["mode"] == "Full":
+            axes.append([r["queue"], labels[r["gate"]], r["with_variance"]+"/"+r["episodes"],
+                         *[fmt(r["episode_median_"+v], 3) for v in ("p05","p50","p95")],
+                         *[pct(r["episode_mean_"+v+"_share"]) for v in ("request_t","tau","action","interaction")]])
+    records = []
+    for r in p.rows("event_gate_summary"):
+        if r["mode"] != "Full":
+            continue
+        counts = [int(r[x]) for x in ("missing_event","no_prior","no_follow","paired")]
+        if sum(counts) != int(r["episodes"]):
+            raise ValueError("gate denominator mismatch")
+        records.append([r["queue"], labels[r["gate"]], events[r["event"]], *counts,
+                        fmt(r["median_delta"],4,True), fmt(r["median_abs_delta"],4)])
+    return [
+        "## Full 在闭环请求中的门值",
+        "先按回合计算有效门值的分位数，再跨回合取中位数。方差份额在有变化的回合上等权平均。"
+        "剩余项包括各轴交互。物理控制时刻、积分流时间和未来动作位置是三个不同维度。",
+        md(["组别","门","有变化/总数","P05","P50","P95","请求时刻","流时间","动作位置","剩余"], axes),
+        "### 事件与前一规划请求的差值",
+        "每个回合每种事件至多一次。对选择和转向使用发出动作的请求，其他事件使用不早于标记的首个规划时刻。"
+        "每个请求先平均 20 次速度调用和 16 个动作位置。差值取当前请求减前一个请求，末两列仅汇总有效配对。"
+        "U1 首次正确到垫即终止，首达后的配对全部来自先到错误垫的失败回合。",
+        md(["组别","门","事件","无事件或未知","缺前项","缺当项","配对","差值中位数","绝对差中位数"], records),
+        "下表按回合复核全部策略的首次转向事件。在正确放弃错误瓶盖后，转向另一瓶盖可能是回访。"
+        "门值表按转向时刻取样，前文的再探查指标只把此前未探过的下一瓶盖计为正确再探查。",
+        md(["组别","有转向记录","此前未探过","回访"], visits),
+        "各策略原始分母和请求级差值见 "+packet_link(p,"event_gate_summary.csv")+" 与 "
+        +packet_link(p,"event_gate_pairs.csv")+"。门值与阶段共变不能单独证明行为收益。"]
+
+
 def render_results(p):
     lines = ["# 开发实验完整数字附表",
              "按场景内相同训练种子配对，再对独立初态等权。置信区间使用场景级 10,000 次配对重采样，"
@@ -305,6 +360,7 @@ def render_results(p):
         "可读后为触觉已可读的恢复请求数。选择当次单列。"
         "未知包括当前不可判或过去无法判定。NH 不含过去帧。位置不等于纹理身份，机会也不等于因果使用。",
         md(["组别","可测","不足","无选择","请求","双不可见","合格","恢复","未知","命中回合","可读后","选择当次"], insights(p)),
+        *gate_tables(p),
         "## F1 · FR3 原始指令预测",
         "每个有效窗口全部 16 个未来位置、四份固定噪声、三个训练种子。按元素合并平方误差再开方。"
         "主指标为七轴 RMSE（mrad），第二表为原生开度比例 RMSE。仅用验证分段。",

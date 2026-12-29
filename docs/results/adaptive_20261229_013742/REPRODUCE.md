@@ -72,7 +72,7 @@ bash scripts/adaptive_recompute.sh "$R" "$A"
 
 **训练调用链**　平台缓存入口 → `adaptive_sensors` 编码双路视觉、连续 AE 的双指 Z 和当前 E → `adaptive_bank.Bank` 选择任务与有效窗口 → `adaptive_train.train` → `adaptive_policy.make_policy` → `train_policy.build_policy` 的 `adaptive_v1` 分支 → `train_casr_crossed.bind` → 第一个块后的读出增量 → `openvitac_fm.loss`。每个任务只使用训练窗口统计本体与动作的均值和总体标准差。动作按 8 个通道跨时域统计，分母下限 `1e-5`。统计及精度协议随权重保存。
 
-**部署调用链**　`adaptive_tac_rollout` 或 `adaptive_lab_sim` 收集真实观测 → `adaptive_client` 经专用通道发送当前及真实历史索引 → `adaptive_infer.Worker` 核对任务、模式、种子、模型摘要、缓存、预检凭据，严格载入第 8,000 步模型和归一化参数 → 相同的 `adaptive_sensors` → `adaptive_policy.physical` 与 `openvitac_fm.sample` → 反归一化后返回 16×8 → 原生控制器执行前缀。对一份请求只做一次传感编码。十步中点法每步调用两次速度网络，流时间从 0 到 1，动作、查询与门随速度调用更新。跨机等待暂停物理仿真。
+**部署调用链**　`adaptive_tac_rollout` 或 `adaptive_lab_sim` 收集真实观测 → `adaptive_client` 经专用通道发送决策时刻、状态、历史长度、按指纹去重的图像与适用的触觉观测（V 不传触觉，NH 只传当前视觉，时间索引另存于回合记录） → `adaptive_infer.Worker` 核对任务、模式、种子、模型摘要、缓存、预检凭据，严格载入第 8,000 步模型和归一化参数 → 相同的 `adaptive_sensors` → `adaptive_policy.physical` 与 `openvitac_fm.sample` → 反归一化后返回 16×8 → 原生控制器执行前缀。对一份请求只做一次传感编码。十步中点法每步调用两次速度网络，积分从 0 到 1，网络调用的流时间为 0、0.05、…、0.95，动作、查询与门随速度调用更新。跨机等待暂停物理仿真。
 
 1. **Recog 07** 使用 100 Hz 物理时钟、20 Hz 指令与原生 TaskSuccessMonitor，最多 552 条指令。T1 为 9000–9004，T2 为 9100–9114。取官方场景生成器的命名物体和碗的 XY，先登记名义初态，再按实测状态核对。同物体最大分量差不超过 0.1 mm 时标记重复。配对时还核对关节与物体姿态，分别保留完整样本和严格子集。
 2. **UniVTAC** 沿用 clean51 的预抓持、120 Hz 物理、60 Hz 控制与绝对位置接口。首指输入为物理位置除以 0.04 m，沿用原来的范围处理，目标缩放一次、下发时还原一次。不引入历史本体差分。训练标签是下一步实测值。首个请求没有实际历史画面。
@@ -83,6 +83,8 @@ bash scripts/adaptive_recompute.sh "$R" "$A"
 ## 4　原始执行记录与重新构建条件
 
 唯一运行键、任务版本、完整命令和源码摘要分别见 [frozen.json](data/frozen.json)、[sources.json](data/sources.json)、[commands.csv](data/commands.csv) 及 [models.csv](data/models.csv)。`{R}` 表示节点上的本批目录，`{H}` 表示该授权节点的项目根。命令是实际租约记录，含被隔离的故障启动。不要按行重放至已用目录。每条记录的 `revision` 可在本研究分支历史中检出，`package_sha256` 指向该版本实际分发的 `source.sha256` 清单。
+
+逐场 `revision` 对应推理端，非仿真记录器的版本。记录器按租约及其源码摘要追溯。Recog 最早两场 `T_000` 和 `T_001` 各 138 次请求有总往返与工作端计时，缺少打包和独立客户端时钟，分项统计不补零。新增开发初态按具名瓶盖及碗的复位 XY 最大分量差与先前场景比较，0.1 mm 内记为重复并保留。跨模式严格配对另核对执行首帧。
 
 - `adaptive_plan.py` 根据受控任务书和预先冻结的 `scenes.json` 生成训练、闭环清单。`adaptive_dispatch.py` 打包干净代码，在节点检查文件哈希。私有主机信息通过 `control/hosts.json` 传入。每个别名包含连接参数、目的节点、项目根与批次根。未发布这些连接参数。
 - `adaptive_lease.sh` 锁定逻辑键与物理 GPU UUID，再检查活跃进程和显存。`adaptive_sim.sh` 为原生渲染单独加锁。`adaptive_{recog,uni,fr3}_cache.py` 分段建库，`adaptive_check.py` 分离初始化测试副本与正式初始化。`adaptive_train.py` 的单键参数只有 `--run --task --mode --seed`。`adaptive_infer.py --check` 对齐原生输入、噪声与离线动作。`adaptive_release.py` 在工程验证通过后签发其余种子。

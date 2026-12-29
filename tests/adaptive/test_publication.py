@@ -60,6 +60,27 @@ def test_video_links_follow_compression(pub):
         pub.packet_link(p, "missing.csv")
 
 
+def test_first_turn_can_be_a_revisit_and_no_following_request_is_missing(pub):
+    episode = dict(queue="T1", mode="Full", seed="1", scene="9003")
+    first = dict(episode, next_motion_request_t="36", event="2", rejection="1", reexploration="0")
+    later = dict(first, next_motion_request_t="68", event="3", reexploration="1")
+    gate = dict(queue="U1", mode="Full", gate="gh", event="first_arrival", episodes="1",
+                missing_event="0", no_prior="0", no_follow="1", paired="0", median_delta="", median_abs_delta="")
+    packet = pub.Packet.__new__(pub.Packet)
+    packet.files = {"event_gate_summary.csv":{}, "event_gate_pairs.csv.gz":{}}
+    packet.e = {("T1", "Full", "1", "9003"): dict(first_next_motion_request_t="36")}
+    packet.rows = {"contacts":[later,first], "online_gate_axes":[], "event_gate_summary":[gate]}.__getitem__
+    out = "\n".join(pub.gate_tables(packet))
+    assert "| T1 | 1 | 0 | 1 |" in out
+    assert "| U1 | 历史 | 首次到垫 | 0 | 0 | 1 | 0 | N/A | N/A |" in out
+    gate["paired"] = "1"
+    with pytest.raises(ValueError, match="denominator"):
+        pub.gate_tables(packet)
+    first["next_motion_request_t"] = "40"
+    with pytest.raises(ValueError, match="clock"):
+        pub.gate_tables(packet)
+
+
 def test_digest_before_reporting(tmp_path,pub):
     h=lambda b:hashlib.sha256(b).hexdigest()
     data=b"mode,n\nV,4\n"
