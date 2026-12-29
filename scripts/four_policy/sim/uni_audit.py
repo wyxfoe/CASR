@@ -17,6 +17,14 @@ from univtac_vt_data import RECIPE, executed, resize, scale, start
 from univtac_vt_protocol import check_reply, indices, unpack
 
 
+def check_terminal(result, ok):
+    n, success, reason = (result[k] for k in ("steps", "success", "reason"))
+    require(0 < n <= 300 and len(ok) == n+1 and not ok[:-1].any() and bool(ok[-1]) is success
+            and ((success and reason == "success") or
+                 (not success and (reason == "early_stop" or (reason == "step_limit" and n == 300)))),
+            "wrong official verdict")
+
+
 def trace(path, result):
     n, arm = result["steps"], result["policy"].removesuffix("_tactile")
     require(result["task"] == UNI and result["clock_hz"] == 60 and result["physical_hz"] == 120
@@ -39,7 +47,11 @@ def trace(path, result):
             and np.isfinite(z["predicted"]).all(), "prediction clock")
     np.testing.assert_array_equal(z["target"], executed(z["predicted"], arm).reshape(-1, 8)[:n])
     issued = z["target"][:, [0, 1, 2, 3, 4, 5, 6, 7, 7]]
-    require(pd["adopted"].shape == (n+1, 9), "controller clock")
+    joints = [f"panda_joint{i}" for i in range(1, 8)] + ["panda_finger_joint1", "panda_finger_joint2"]
+    require(pd["joint_names"].tolist() == joints and pd["press_mm"].shape == (n+1, 2),
+            "wrong controller order or clock")
+    for name in ("receiver", "sim_buffer", "adopted", "velocity_target", "stiffness", "damping", "velocity"):
+        require(pd[name].shape == (n+1, 9) and np.isfinite(pd[name]).all(), "bad readback " + name)
     delta = abs(pd["adopted"][1:]-issued)
     np.testing.assert_array_equal([delta[:, :7].max(), delta[:, 7:].max()], [ctrl["arm_rad"], ctrl["finger_m"]])
     goal = result["goal"]
@@ -48,12 +60,10 @@ def trace(path, result):
     other = "orange" if goal == "green" else "green"
     ok, metrics, distance = assess(z["item"], z[goal][0], z[other][0])
     np.testing.assert_array_equal(ok, z["success"])
-    success = result["success"]
-    require(not ok[:-1].any() and bool(ok[-1]) is success and (
-            (success and result["reason"] == "success")
-            or (not success and result["reason"] == "step_limit" and n == 300)), "wrong official verdict")
+    check_terminal(result, ok)
     native = read(path / "native/metadata.json")[str(result["scene"])]
-    require(native["result"] == ("success" if success else "failed"), "wrong native metadata")
+    require(native["result"] == ("success" if result["success"] else "failed")
+            and native["cost_physics_step"] == pd["physics"][-1], "wrong native metadata or last tick")
     metrics.update(tracking_mae_mrad=float(np.mean(abs(z["q"][1:, :7]-issued[:, :7]))*1000))
     return z, reset, ctrl, metrics, distance
 

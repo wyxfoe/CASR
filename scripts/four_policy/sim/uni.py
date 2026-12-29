@@ -37,6 +37,17 @@ def plan(sock, history, case, t, weight):
     return block, prefix, record
 
 
+def terminal_row(task, ids, n):
+    # Preserve the native success -> early stop -> limit order, including on the last tick.
+    # In the pinned clean51 release grasp_classify inherits BaseTask.check_early_stop == False.
+    success = bool(task.eval_success)
+    early = not success and bool(task.check_early_stop())
+    if not (success or early or n == task.cfg.step_lim):
+        return None
+    return dict(ids, official_valid=True, success=success, steps=n,
+                reason="success" if success else "early_stop" if early else "step_limit")
+
+
 def trial(task, path, ids, sock, seen):
     import torch
 
@@ -78,20 +89,14 @@ def trial(task, path, ids, sock, seen):
                 inputs, row = snapshot(task, archive, n)
             finally:
                 # Preserve a native terminal even if the last frame cannot be archived.
-                if task.eval_success or n == 300:
-                    terminal = dict(ids, official_valid=True, success=bool(task.eval_success), steps=n,
-                                    reason="success" if task.eval_success else "step_limit")
+                terminal = terminal_row(task, ids, n)
+                if terminal is not None:
                     publish(path / "terminal.json", terminal)
             history.append(inputs)
             states.append(row)
             require(task.take_action_cnt == n and states[-1]["physical"]-states[-2]["physical"] == 2,
                     "non-native execution cadence")
-            if task.eval_success:
-                break
-            if task.check_early_stop():
-                if n < 300:
-                    terminal = dict(ids, official_valid=True, success=False, steps=n, reason="early_stop")
-                    publish(path / "terminal.json", terminal)
+            if terminal is not None:
                 break
 
     require(terminal["success"] == bool(states[-1]["success"]), "inconsistent terminal state")
