@@ -1,4 +1,4 @@
-"""Five-page Chinese review from the verified numeric packet, CPU only.
+"""Chinese research review from the verified numeric packet, CPU only.
 
 Each number in a table, plot or pairing panel is read from its source record.
 The editorial notes are short interpretations supplied separately after review.
@@ -98,13 +98,13 @@ def page(p,n,label,headline,sub):
     ax.axis("off")
     text(ax,L,25,"CASR    /    ADAPTIVE",10,TEAL,True)
     text(ax,L+126,25,label,10,GRAY)
-    text(ax,R,25,"开发实验    •    2026 年 12 月" if not p.draft else "未完成快照    •    禁止用于论文",10,GRAY if not p.draft else CLAY,True,"right")
+    text(ax,R,25,"开发实验    •    2026 年 12 月" if not p.draft else "开发实验    •    尚未完成",10,GRAY if not p.draft else CLAY,True,"right")
     rule(ax,L,40,R-L)
     text(ax,L,67,headline,21,INK,True,width=R-L)
     text(ax,L,96,sub,10.6,GRAY,width=R-L)
     rule(ax,L,H-37,R-L)
     text(ax,L,H-20,p.meta["run"]+"    /    正常观测    ·    训练种子 0、1、2    ·    未启用正式留出集",8.6,GRAY)
-    text(ax,R,H-20,f"0{n}   /   05",9,TEAL,True,"right")
+    text(ax,R,H-20,f"{n:02d}   /   {len(PAGES):02d}",9,TEAL,True,"right")
     return ax
 
 
@@ -236,8 +236,45 @@ def comparison(p,notes):
     return ax
 
 
+def feedback(p,notes):
+    from adaptive_live import registry, quartet, phase, INTERACTION
+    arms, same=registry(p.rows("rollout_plan"),p.rows("episodes"),p.rows("reset_differences"))
+    coverage, pairs, stats=quartet(arms,same)
+    _, groups, _=phase(arms,pairs)
+    ax=page(p,4,"事后复核    /    同场景、同种子的四组观察","去掉直接反馈后，差异发生在哪一步？",
+            "在查看早期表现后增加的分析。先取 V、D、NF、Full 均有有效结果的键，场景内配对后再按场景等权。")
+    selected={(r["queue"],r["contrast"]):r for r in stats
+              if r["design"]=="quartet" and r["seed"]=="all" and r["subset"]=="all"}
+    names={"NF-V":"无直接反馈时加入查询修正","Full-D":"有直接反馈时加入查询修正",
+           "D-V":"无查询修正时加入直接反馈","Full-NF":"有查询修正时加入直接反馈",INTERACTION:"两种设计的交互差"}
+    rows=[]
+    for name, gloss in names.items():
+        r=selected["T2",name]
+        bounds=("["+fmt(r["low_pp"],1)+", "+fmt(r["high_pp"],1)+"]") if r["low_pp"] is not None else "N/A"
+        vals=[fmt(selected[q,name]["delta_pp"],1,True) for q in ("T2","T1","U1")]
+        rows.append([name.replace("-","−"), gloss,vals[0],bounds,*vals[1:]])
+    table(ax,118,["差值","改变","T2","T2 场景 95% 区间","T1","U1"],rows,[150,216,84,148,84,86],23,focus=())
+    keys=[sum(r["queue"]==q and r["common"] for r in coverage) for q in ("T2","T1","U1")]
+    text(ax,L,278,f"单位为百分点。T2、T1、U1 共同键分别有 {keys[0]}、{keys[1]}、{keys[2]} 组。U1 只匹配场景编号和种子，严格配对为空。",10,GRAY,width=R-L)
+    text(ax,L,312,"T2   /   按两两有效键核对正确提起与完整成功",12.5,TEAL,True)
+    details={(r["contrast"],r["direction"]):r for r in groups if r["queue"]=="T2" and r["subset"]=="all"}
+    rows=[]
+    for partner in ("Full","V"):
+        name="NF-"+partner
+        row=details[name,"all"]
+        parts=[details[name,k]["both"] for k in ("left","right","both","neither")]
+        rows.append(["NF 对 "+partner,row["n"],row["left"],row["right"],row["both"],*parts])
+    table(ax,335,["对照","总对数","仅 NF 提对","仅对照提对","都提对","仅 NF 成功","仅对照成功","均成功","均失败"],
+          rows,[104,67,93,103,70,97,103,65,66],25,focus=())
+    text(ax,L,428,"最后四列只拆分双方都提对的配对。其余单方提起后能否完成，见逐键分歧表。",10,GRAY,width=R-L)
+    paragraph(ax,461,["NF 首次请求没有有效过去，即便 UniVTAC 已预抓且双指有触觉输入，查询修正也不能改变首块输出。",
+                      "Full 与 NH 的差异只能说明 Full 对过去画面的依赖。NF 没有只读当前视觉的匹配对照。",
+                      "各策略的参数量与训练过程不同。观察到交互差不能据此断定触觉干扰或梯度竞争。"])
+    return ax
+
+
 def transfer(p,notes):
-    ax=page(p,4,"跨任务核对    /    UniVTAC 与 FR3",notes["transfer_title"],
+    ax=page(p,5,"跨任务核对    /    UniVTAC 与 FR3",notes["transfer_title"],
             "UniVTAC 按五场预抓持开发场景统计。FR3 为四段独立示范预测。两种指标的单位和实验含义不同。")
     text(ax,L,128,"UniVTAC    /    Grasp Classify",12.4,TEAL,True)
     text(ax,R,128,"连续性按整段判断。右侧三列为回合中位数，单位 mrad。",9.8,GRAY,ha="right")
@@ -253,12 +290,12 @@ def transfer(p,notes):
           vals,[92,169,169,169,169],22)
     paragraph(ax,476,["纯视觉四段的七轴误差均最低。Full 相对 D 在滴碘伏低 0.321 mrad，在拧瓶盖高 0.338 mrad。",
         "同时对独立示范与训练种子重采样时，四项 Full − D 关节误差差值区间都包含零。",
-        "仅使用训练和验证示范。未评估真机成功率。不同分段来自同一批机器人示范。"])
+        "仅使用训练和验证示范。F1 未评估 NF。未执行真机任务。不同分段来自同一批机器人示范。"])
     return ax
 
 
 def deploy(p,notes):
-    ax=page(p,5,"部署开销    /    本地规划与跨机等待",notes["timing_title"],
+    ax=page(p,6,"部署开销    /    本地规划与跨机等待",notes["timing_title"],
             "独占 H200，每组 batch 1、预热 20 次、同步计时 100 次。成对时间为 P50 / P95，单位 ms。分项独立计时，不能直接相加。")
     rows=[r[:8] + [r[8]] for r in p.timing()]
     table(ax,118,["策略","参数 M","当前图","历史图","双指","速度 ×20","完整规划","超预算","峰值 MiB"],
@@ -277,7 +314,7 @@ def deploy(p,notes):
     return ax
 
 
-PAGES=(intro,stages,comparison,transfer,deploy)
+PAGES=(intro,stages,comparison,feedback,transfer,deploy)
 EXAMPLES=dict(headline="触觉调制历史视觉查询能否提升完整成功率",primary="主比较尚未完成。",
               counterexample="待全部场景完成后按冻结顺序核对胜、负及持平案例。",
               decision="保留所有已执行回合。",stage_title="从选择到提起，再到放置",stage="阶段数据尚未完整。",

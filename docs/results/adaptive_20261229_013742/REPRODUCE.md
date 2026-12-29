@@ -13,6 +13,8 @@ D="$PWD/docs/results/$RID"
 python scripts/adaptive_packet_check.py --data "$D/data"
 TMP="$(mktemp -d)"
 python scripts/adaptive_publication.py --data "$D/data" --out "$TMP/tables"
+python scripts/adaptive_live.py --data "$D/data" --out "$TMP/comparison"
+diff -r "$D/comparison" "$TMP/comparison"
 for f in RESULTS.md video_index.md; do
     cmp "$TMP/tables/$f" "$D/$f"
 done
@@ -29,6 +31,7 @@ MPLBACKEND=Agg python scripts/adaptive_figures.py --audit "$D/data" --out "$TMP/
 中文简报中的数值来自同一份数据，短评另存于 [interpretation_zh.json](interpretation_zh.json)。生成器使用 fontTools 4.65.0、Matplotlib 3.10.9 及 Noto Sans CJK 字体合集中的简体中文常规和粗体字形。本机字体包为 `fonts-noto-cjk 1:20220127+repack1-1`。其他系统可以用 `--font-dir` 指定放置 `NotoSansCJK-Regular.ttc` 与 `NotoSansCJK-Bold.ttc` 的目录。生成时只把所用字形嵌入 PDF。
 
 ```bash
+python scripts/adaptive_diagram.py --out "$TMP/layout"
 python scripts/adaptive_brief.py --data "$D/data" --notes "$D/interpretation_zh.json" \
     --out "$TMP/report_zh.pdf"
 ```

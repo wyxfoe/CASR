@@ -1,5 +1,7 @@
 # 当前视觉、触觉反馈与历史视觉检索
 
+[单主干简图及三种观测时钟](FORWARD.md) · [NF 的实际路径](FORWARD.md#nf-的三种时刻)
+
 本轮模型由 `build_policy` 的 `architecture="adaptive_v1"` 分支构造。训练、缓存、部署和计时均使用同一套传感器表示。既往权重仍走原分支。下面给出 Full 的一次速度计算，评测比较见[研究报告](README.md)。
 
 ![Full 模型的查询、反馈和历史读取](figures/model.png)
