@@ -65,3 +65,31 @@ python -B -m "$audit" --evidence "$work/independent/evidence.json" --compare "$w
 ```
 
 已采集的正常请求由 [索引适配器](../../../scripts/casr_st/controller/read_index.py) 对照 `D/schedule01`、`M/verified`、`M/attention_inputs` 建立 `M/index.csv`。NF、V、D 新读出数依次为 272、317、281，另有 6 个既有 NF 请求。870 份传输包的两份原件位于 H20 和 H200 的 `old/packets`，按相对路径排序的哈希清单摘要为 `10544907197ff9034134e898044bd6e233a28a543d6c30e225cf512b37a8f92f`。输入覆盖复核从原始连续画面读取同一组请求，未从 Long 外推缺失偶数帧。完整 CLI 见[分析入口](../../../scripts/casr_st/analysis/README.md)与[独立核验](../../../scripts/casr_st/inventory/acceptance/README.md)。
+
+## 核验双副本原始帧
+
+[归档复读表](archive_readback.csv) 逐场列出两个存储位置共用的相对路径、字节数、成员数量、帧数、终局哈希和整包 SHA-256。表中时间是本批次两份归档都复读通过的时间。先验证发布清单，再在每个有权限的存储端各做一次下面的检查。`RUN_ROOT` 设为该存储上本批次私有目录，`INDEX` 指向已核验表格的绝对路径。检查不解包也不写入实验文件。完整成员校验已由接收端在迁移原图前执行。
+
+```bash
+ionice -c3 nice -n 19 python - "$RUN_ROOT" "$INDEX" <<'PY'
+import csv, hashlib, sys
+from pathlib import Path
+
+root = Path(sys.argv[1]).resolve(strict=True)
+with Path(sys.argv[2]).open(newline="") as stream:
+    rows = list(csv.DictReader(stream))
+assert len(rows) == 300
+assert len({(r["mode"], r["seed"], r["scene"]) for r in rows}) == len(rows)
+for order, row in enumerate(rows):
+    assert int(row["order"]) == order
+    path = (root / row["archive"]).resolve(strict=True)
+    assert path.is_relative_to(root / "evidence" / "recog07")
+    assert path.stat().st_size == int(row["bytes"])
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1 << 20), b""):
+            digest.update(block)
+    assert digest.hexdigest() == row["archive_sha256"], path.name
+print(len(rows), "archive hashes verified on this store")
+PY
+```
