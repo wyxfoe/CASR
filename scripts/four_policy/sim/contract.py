@@ -74,6 +74,11 @@ def output(root, task, revision, job):
     require(ids["task"] == task and re.fullmatch("[0-9a-f]{64}", weight)
             and re.fullmatch("[0-9a-f]{40}", revision), "wrong task or deployment identity")
     ids.update(checkpoint_sha256=weight, revision=revision)
+    require(job.get("queue", ids["group"]) == ids["group"], "wrong queue")
+    for k in ("completed_sha256", "manifest_sha256"):
+        if k in job:
+            require(re.fullmatch("[0-9a-f]{64}", job[k]), "invalid " + k)
+            ids[k] = job[k]
     for name, value in ids.items():
         require(name not in job or (type(job[name]) is type(value) and job[name] == value),
                 "conflicting field " + name)

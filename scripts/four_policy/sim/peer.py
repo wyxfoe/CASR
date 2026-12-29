@@ -95,7 +95,11 @@ def begin(sock, ids):
     reply = receive(sock)
     report = json.loads(reply.pop("report").tobytes())
     match(reply, packet)
-    require(report["checkpoint_sha256"] == ids["checkpoint_sha256"], "worker checkpoint mismatch")
+    # Check all digests supplied by the controller before allowing either native reset.
+    for name in ("checkpoint_sha256", "completed_sha256", "manifest_sha256"):
+        if name in ids:
+            require(report[name] == ids[name], "worker mismatch " + name)
+    require(report["train_seed"] == ids["seed"], "worker training seed mismatch")
     return report
 
 

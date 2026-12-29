@@ -52,3 +52,26 @@ def test_reject_missing_peer(monkeypatch, tmp_path):
     with pytest.raises(ValueError):
         with peer.local_worker(SimpleNamespace(root=tmp_path)):
             pytest.fail("failed relay must not fall back")
+
+
+@pytest.mark.parametrize("mismatch", ["completed_sha256", "manifest_sha256", "checkpoint_sha256", "train_seed", None])
+def test_check_permit_before_entering_scene(tmp_path, mismatch):
+    from four_policy.sim import contract
+
+    job = dict(task=contract.UNI, method="act", seed=2, scene=8801, queue="U1",
+               out=str(tmp_path / "rollout/grasp_classify/act_s2/8801"),
+               checkpoint_sha256="1"*64, completed_sha256="2"*64, manifest_sha256="3"*64)
+    _, ids = contract.output(tmp_path, job["task"], "a"*40, job)
+    ids["job_sha256"] = "4"*64
+    report = {k: ids[k] for k in ("completed_sha256", "manifest_sha256", "checkpoint_sha256", "train_seed")}
+    if mismatch:
+        report[mismatch] = 1 if mismatch == "train_seed" else "b"*64
+    send, recv = socket.socketpair()
+    with send, recv:
+        peer.send(send, **peer.binding(ids), report=np.frombuffer(peer.encoded(report), "u1"))
+        if mismatch:
+            with pytest.raises(ValueError, match="mismatch"):
+                peer.begin(recv, ids)
+        else:
+            assert peer.begin(recv, ids) == report
+        peer.match(peer.receive(send), peer.binding(ids))
