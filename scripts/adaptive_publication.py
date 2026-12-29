@@ -295,6 +295,37 @@ def gate_tables(p):
         +packet_link(p,"event_gate_pairs.csv")+"。门值与阶段共变不能单独证明行为收益。"]
 
 
+def split_lifts(keys, counts):
+    """Split official outcome differences by paired lift evidence, never re-score a trial."""
+    # Four lift states by three official outcomes (left win, tie, right win).
+    grid = [[0, 0, 0] for _ in range(4)]
+    for left, right in keys:
+        for trial in (left, right):
+            if trial["success"] not in ("True","False") or trial["correct_lift"] not in ("1","0"):
+                raise ValueError("unobserved lift or task outcome")
+        lift = 2*int(left["correct_lift"]) + int(right["correct_lift"])
+        outcome = (left["success"]=="True") - (right["success"]=="True")
+        grid[lift][1-outcome] += 1
+    values = tuple(sum(column) for column in zip(*grid))
+    if values != tuple(int(counts[k]) for k in ("wins","ties","losses")) or sum(values)!=int(counts["pairs"]):
+        raise ValueError("lift partition differs from official pairs")
+    # A success with no lift evidence, if present, must not count as a successful lift.
+    return [int(counts["pairs"]), sum(grid[2]), sum(grid[1]), sum(grid[3]), sum(grid[0]),
+            grid[2][0], grid[1][2], grid[3][0], grid[3][2],
+            grid[1][0]+grid[0][0], grid[2][2]+grid[0][2]]
+
+
+def lift_contrasts(p, group):
+    for c in p.contrasts(group):
+        if c.startswith("("):
+            continue
+        left, right = c.split("-")
+        matched = [(row, p.e[group,right,seed,scene])
+                   for (q,mode,seed,scene),row in p.e.items()
+                   if q==group and mode==left and (group,right,seed,scene) in p.e]
+        yield [c, *split_lifts(matched, p.pair(group,c))]
+
+
 def render_results(p):
     lines = ["# 开发实验完整数字附表",
              "按场景内相同训练种子配对，再对独立初态等权。置信区间使用场景级 10,000 次配对重采样，"
@@ -331,6 +362,13 @@ def render_results(p):
                ([m, *(fraction(r,k) for k in ("first_probe_target","selection_target","no_clear_selection",
                      "correct_lift","placement","correct_lift_without_success","continuous")),
                  fmt(r["arm_mae_mrad_median"])] for m,r in group)),
+            "### 两边的正确提起与官方胜负",
+            "每对按两边是否提对目标划入四类。后六列按胜方提起证据拆分同一批官方胜负。"
+            "单提胜表示只有胜方提对，双提胜表示双方都提对但只有一方完成。"
+            "无提胜表示胜方未记录到正确提起。每侧三列之和应等于该侧完整任务的单独胜出数。"
+            "这项事后核对保留全部成败，不能将进入某一阶段后的比较解释为因果效应。",
+            md(["对照","配对","仅左提","仅右提","均提","均未提","左单提胜","右单提胜",
+                "左双提胜","右双提胜","左无提胜","右无提胜"],lift_contrasts(p,q)),
             "### 未成功的回合停在哪一步",
             "每行按官方失败回合计，四列互斥。未记录到正确提起的回合单列。"
             "其余按全程最远达到的官方条件分类，依次看目标入碗几何、满足几何时达到释放判据、持续稳定。"
