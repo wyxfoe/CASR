@@ -57,7 +57,7 @@ def estimate(values):
         keep = den > 0
         delta = 100 * (weights @ x)[keep] / den[keep]
         lo, hi = np.percentile(delta, (2.5, 97.5), method="linear")
-        result.update(ci95_low_pp=float(lo), ci95_high_pp=float(hi), valid_draws=int(keep.sum()))
+        result.update(ci95_low_pp=round(float(lo), 12), ci95_high_pp=round(float(hi), 12), valid_draws=int(keep.sum()))
     return result
 
 

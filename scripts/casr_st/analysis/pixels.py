@@ -12,7 +12,7 @@ from scripts.paper_nf.C.extract import geometry_for_clip
 from scripts.paper_nf.C.frozen import Final, binocular, verify_requests
 
 from .core import (ADAPTIVE, RESULTS, check, digest, fraction, group_by, ident, ints, joined, key,
-                   new_output, request_key, rows, seal, short_indices, unique, verified, verify_sums, write)
+                   new_output, read_json, request_key, rows, seal, short_indices, unique, verified, verify_sums, write)
 from .history import find_raw, outcome
 
 VIEWS = ("agentview", "wristview")
@@ -125,6 +125,12 @@ def extract(history, roots, out, results=RESULTS, adaptive_run=None):
     verify_sums(history)
     items = fixed(history)
     final = Final(results / ADAPTIVE)
+    signed = {}
+    for root in roots:
+        if (root / "manifest.json").is_file():
+            records = unique(read_json(root / "manifest.json"), lambda r: r["key"])
+            check(set(records) == {r["key"] for r in items}, "incomplete sparse archive manifest")
+            signed[root] = records
     frames, needed = [], []
     for (m, seed, scene), group in sorted(group_by(items, key).items()):
         e, a = final.episodes[scene, seed, m], final.archive[scene, seed, m]
@@ -133,6 +139,10 @@ def extract(history, roots, out, results=RESULTS, adaptive_run=None):
                        if p.is_file()), None)
         needed.append(dict(**ident(key(e)), key=a["key"], archive=a["archive"], archive_sha256=a["archive_sha256"],
                            frames=joined(source_frames(group)), requests=len(group), available=int(bool(folder or sparse))))
+        if sparse and sparse.parent in signed:
+            meta = signed[sparse.parent][a["key"]]
+            check(meta["sha256"] == digest(sparse) and meta["source"] == a["archive_sha256"]
+                  and meta["frames"] == len(source_frames(group)), "unexpected sparse archive")
         if folder or sparse:
             check(folder or adaptive_run, "sparse snapshots need the signed native logs")
             native = adaptive_run / a["native"] if adaptive_run else None
