@@ -8,8 +8,8 @@ import pytest
 from scripts.table3.audit.common import digest, encoded, index, sha, suffix
 from scripts.table3.audit.media import check_video
 from scripts.table3.audit.native import SUCCESS, TIMEOUT, episode, rollout_binding, score_lift, terminal
-from scripts.table3.audit.trace import lift_time, noise_sha, pose_hashes
-from scripts.table3.audit.training import check_weight, readout, training
+from scripts.table3.audit.trace import lift_time, noise_bytes, noise_sha, pose_hashes
+from scripts.table3.audit.training import check_weight, deployment, readout, training
 
 HASH = "0" * 64
 ID = dict(task="recog07", mode="NF_POST", seed=0, scene=9000,
@@ -171,10 +171,46 @@ def test_video_probe_cache_bound_to_bytes_and_actual_count(tmp_path, monkeypatch
     assert len(calls) == 1 and "-count_frames" in calls[0]
     path.write_bytes(b"two")
     assert check_video(path, 6, cache=cache)["video_status"] == "decoded" and len(calls) == 2
+    trial = dict(mode="NF_POST", scene=9000, seed=0, steps=6, receipt_sha256=HASH)
+    expected = dict(sha256=sha(path), decoded_frames=7, width=1280, height=720, panels=[trial])
+    assert check_video(path, 6, expected, cache, trial=trial)["video_status"] == "decoded"
+    for changed in (dict(panels=[dict(trial, mode="NF_CUR")]), dict(fps=30), dict(last_state=5),
+                    dict(pts_checked=False), dict(codec="other"), dict(bytes=4)):
+        assert check_video(path, 6, dict(expected, **changed), cache, trial=trial)["video_status"] == "mismatch"
 
 
 def test_noise_matches_original_recog_key():
     assert noise_sha(9114, 4) == "0963cb4ff3c5f25f46cbc36e1336681fe35a675d8f7f4668d694c3244b56871c"
+
+
+def test_mixed_deployment_identity_noise_and_units(tmp_path):
+    path = tmp_path / "control" / "deploy_recog07_NF_CUR_s0.json"
+    path.parent.mkdir()
+    cases = [dict(t=t, episode=1201007, valid=True, exact_singleton=True, noise=noise_sha(1201007, t),
+                  arm_max_mrad=5., grip_max=.05) for t in (0, 4, 52)]
+    errors = dict(arm_max_rad=.005, grip_max=.05)
+    mixed = dict(calls=20, fields=["current", "length", "touch"], observer_exact=True, valid=True,
+                 length=[0, 4, 31], keys=[[1201007, t] for t in (0, 4, 52)],
+                 noise_sha256=digest(b"".join(noise_bytes(1201007, t) for t in (0, 4, 52))),
+                 raw_vs_stored=errors, raw_vs_validation=errors, stored_vs_validation=errors)
+    proof = dict(task="recog07", mode="NF_CUR", seed=0, revision="b"*40, valid=True, ablation_id="NF_CUR",
+                 protocol_sha256=HASH, parent_mode="NF", checkpoint_sha256=HASH, train_revision=MODEL["git"],
+                 bank_sha256=HASH, rows=cases, mixed=mixed)
+    model = dict(MODEL, mode="NF_CUR")
+    path.write_bytes(encoded(proof))
+    assert deployment(tmp_path, "NF_CUR", 0, model)["inference_git"] == proof["revision"]
+    for error in (dict(fields=["current", "length", "past", "touch"]), dict(observer_exact=False),
+                  dict(calls=19), dict(keys=[]), dict(noise_sha256=HASH), dict(length=[0, 0, 0]),
+                  dict(raw_vs_stored=dict(errors, arm_max_rad=.00501)),
+                  dict(raw_vs_validation=dict(errors, grip_max=.0501))):
+        path.write_bytes(encoded(dict(proof, mixed=dict(mixed, **error))))
+        with pytest.raises(ValueError):
+            deployment(tmp_path, "NF_CUR", 0, model)
+    for error in (dict(parent_mode="V"), dict(train_revision="b"*40), dict(ablation_id="NF_SHARED"),
+                  dict(rows=[dict(cases[0], arm_max_mrad=5.01), *cases[1:]])):
+        path.write_bytes(encoded(dict(proof, **error)))
+        with pytest.raises(ValueError):
+            deployment(tmp_path, "NF_CUR", 0, model)
 
 
 @pytest.mark.parametrize("mode", ["V_CUR", "NF_CUR", "NF_SHARED", "NF_POST"])

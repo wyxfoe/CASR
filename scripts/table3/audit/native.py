@@ -188,7 +188,8 @@ def episode(root, model, scene, video_cache=None):
               "score" if score else "unknown")
     row.update(lift_source=source, target_lift_i=lift,
                correct_lift=int(lift is not None) if source != "unknown" else None)
-    row.update(check_video(media / "video.mp4", row["steps"], score and score.get("video"), video_cache))
+    row.update(check_video(media / "video.mp4", row["steps"], score and score.get("video"),
+                           video_cache, trial=row))
     return row
 
 

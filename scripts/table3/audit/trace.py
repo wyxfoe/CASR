@@ -68,15 +68,19 @@ def geometry(reset):
     return values
 
 
-@lru_cache(maxsize=20 * 138)
-def noise_sha(scene, t):
+def noise_bytes(scene, t):
     import torch
 
     key = json.dumps([0, "recog/07", scene, t, "sample"]).encode()
     seed = int.from_bytes(hashlib.sha256(key).digest()[:8], "big")
     rng = torch.Generator(device="cpu").manual_seed(seed)
     sample = torch.randn((16, 8), device="cpu", dtype=torch.float32, generator=rng)
-    return digest(sample.numpy().tobytes())
+    return sample.numpy().tobytes()
+
+
+@lru_cache(maxsize=20 * 138)
+def noise_sha(scene, t):
+    return digest(noise_bytes(scene, t))
 
 
 def verify_plans(requests, plans, trajectory, identity, steps):

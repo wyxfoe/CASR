@@ -1,9 +1,10 @@
-"""Reconcile endpoint training receipts, sample streams and the old deployment evidence."""
+"""Reconcile endpoint training receipts, sample streams and deployment evidence."""
 import numpy as np
 
 from .common import (
     INFER_REV, OLD, TASK, TRAIN_REV, digest, encoded, hex_id, match, parent, read, require, sha, suffix,
 )
+from .trace import noise_bytes
 
 
 def readout(mode):
@@ -41,14 +42,32 @@ def deployment(root, mode, seed, model):
         return {}
     proof = read(path)
     match(proof, valid=True, task=TASK, mode=mode, seed=seed,
+          train_revision=model["git"], bank_sha256=model["cache_sha256"],
           checkpoint_sha256=model["checkpoint_sha256"])
     if mode in OLD:
-        match(proof, train_revision=TRAIN_REV, revision=INFER_REV, bank_sha256=model["cache_sha256"])
+        match(proof, train_revision=TRAIN_REV, revision=INFER_REV)
     cases = proof["rows"]
     require({0, 4, 52} <= {v["t"] for v in cases}, "missing deployment checks")
+    noises = []
     for row in cases:
-        match(row, valid=True, exact_singleton=True)
+        noises.append(noise_bytes(row["episode"], row["t"]))
+        match(row, valid=True, exact_singleton=True, noise=digest(noises[-1]))
         require(0 <= row["arm_max_mrad"] <= 5 and 0 <= row["grip_max"] <= .05, "deployment tolerance")
+    if mode not in OLD:
+        match(proof, parent_mode=parent(mode), ablation_id=mode, protocol_sha256=model["protocol_sha256"])
+        fields = ["current", "length"]
+        if mode in ("NF_POST", "NF_SHARED"):
+            fields.append("past")
+        if parent(mode) == "NF":
+            fields.append("touch")
+        mixed = proof["mixed"]
+        match(mixed, valid=True, observer_exact=True, calls=20, fields=fields,
+              keys=[[r["episode"], r["t"]] for r in cases], length=[min(31, r["t"]) for r in cases],
+              noise_sha256=digest(b"".join(noises)))
+        for pair in ("raw_vs_stored", "raw_vs_validation", "stored_vs_validation"):
+            errors = mixed[pair]
+            require(0 <= errors["arm_max_rad"] <= .005 and 0 <= errors["grip_max"] <= .05,
+                    f"mixed batch tolerance {pair}")
     return dict(deploy_receipt_sha256=sha(path), inference_git=hex_id(proof["revision"], 40))
 
 

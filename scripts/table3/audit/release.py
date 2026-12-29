@@ -151,6 +151,8 @@ def build(data, out, *, latex=False):
             record.update(row)
             if row["weight_evidence"] == "receipt":
                 issue(mode, seed, None, "weight", "receipt_only", "no_local_weight_claim")
+            if "deploy_receipt_sha256" not in row:
+                issue(mode, seed, None, "deployment", "receipt_not_local", "scores_retained")
         else:
             reason = gaps.get((mode, seed, None), {}).get("reason", "training_receipt_not_local")
             issue(mode, seed, None, "model", reason, "missing")
@@ -201,7 +203,10 @@ def build(data, out, *, latex=False):
     decoded = sum(r["video_status"] == "decoded" for r in videos)
     audit = dict(planned_models=len(MODELS), planned_episodes=len(KEYS),
                  models=len(models), terminals=len(episodes), new_models=len(models)-6,
+                 deployment_receipts=sum("deploy_receipt_sha256" in m for m in models.values()),
                  new_terminals=len(episodes)-120, reused_models=6, reused_terminals=120,
+                 terminal_receipts=sum(bool(v.get("receipt_sha256")) for v in episodes.values()),
+                 trajectory_and_score=sum(v["lift_source"] == "trajectory+score" for v in episodes.values()),
                  correct_lift_coverage=sum(v["correct_lift"] is not None for v in episodes.values()),
                  decoded=decoded, decoded_frames=sum(r["frames"] for r in videos if r["video_status"] == "decoded"),
                  verified_plans=sum(v.get("requests", 0) for v in episodes.values()),
