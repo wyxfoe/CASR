@@ -78,6 +78,18 @@ def test_cached_training_path_block1_and_gradients(row, activate):
             assert grad[[0, 2]].norm(dim=-1).min() > 0
     model.zero_grad(set_to_none=True)
 
+    # CPU autocast exercises gate promotion and observer neutrality with the
+    # training dtype. The host-specific deployment check runs separately.
+    with torch.no_grad(), torch.autocast("cpu", dtype=torch.bfloat16):
+        mixed = {}
+        observed = velocity(model, f, mixed)(eps, tau, c)
+        plain = velocity(model, f)(eps, tau, c)
+        assert torch.equal(observed, plain) and torch.isfinite(observed).all()
+        assert torch.equal(mixed["y"][1], mixed["c"][1])
+        for gate in ("gh", "gq"):
+            if gate in mixed:
+                assert mixed[gate].dtype == torch.float32
+
     # The actual diagnostic must identify the variant and its second route.
     record = probe(model, f, c, target, eps, tau)
     assert record["mode"] == row
