@@ -44,3 +44,31 @@ python -m table3.audit --evidence "$out/proof/evidence.json" --out "$out/rebuilt
 - 80 条训练示范和 10 条验证示范分别产生 20,933、2,318 个窗口。动作是当前时刻起的 16 条绝对指令，当前本体 9 维。批量 128，8,000 次优化更新。命名初始化逐张量与父模式对齐。每个种子的样本、初始噪声、流时间随机流分别偏移 1,000、2,000、3,000。AdamW 学习率 0.0002，衰减 0.01，预热 250 步，余弦下限 0.05，梯度裁剪 1。训练为 BF16，原生验证采用 FP32。每次决策 10 个中点积分步，发前四条。20 Hz 控制、100 Hz 物理、最多 552 条指令，噪声按任务、场景、控制步与 draw 0 定位。
 - 正确提起要求横纹瓶盖的根位置相对初态升高至少 15 mm、距 TCP 不超过 60 mm、夹指对该物体有载荷，三个条件同时连续保持三次观测。起点记录第一帧。官方成功来自原生任务监视器逐步结果。提起后超时计提起、计任务失败。严格配对要求 reset 及 initial 的九维关节、三物体与碗的位置和姿态完全匹配，四元数允许整体反号。首帧哈希另核对。保留所有有效终局。
 - 以场景为单位，使用 NumPy `default_rng(20261230)` 同时抽取 20 个场景，共 10,000 组。每次保留相应场景中的三个训练种子和全部对照，先在同键内计算差值或交互，再计算抽中键的平均百分点差。报告 2.5% 和 97.5% 分位数。抽样索引的小端 int64 摘要为 `0584efab83399ba8e2a1ea1bb31007ddf8cba9a1f43c4b96a553adca16be2031`。
+
+## 核验双副本原始帧
+
+[归档复读表](archive_readback.csv) 逐场列出两个存储位置共用的相对路径、字节数、成员数量、帧数、终局哈希和整包 SHA-256。表中时间是本批次两份归档都复读通过的时间。先验证发布清单，再在每个有权限的存储端各做一次下面的检查。`RUN_ROOT` 设为该存储上本批次私有目录，`INDEX` 指向已核验表格的绝对路径。检查不解包也不写入实验文件。完整成员校验已由接收端在迁移原图前执行。
+
+```bash
+ionice -c3 nice -n 19 python - "$RUN_ROOT" "$INDEX" <<'PY'
+import csv, hashlib, sys
+from pathlib import Path
+
+root = Path(sys.argv[1]).resolve(strict=True)
+with Path(sys.argv[2]).open(newline="") as stream:
+    rows = list(csv.DictReader(stream))
+assert len(rows) == 240
+assert len({(r["mode"], r["seed"], r["scene"]) for r in rows}) == len(rows)
+for order, row in enumerate(rows):
+    assert int(row["order"]) == order
+    path = (root / row["archive"]).resolve(strict=True)
+    assert path.is_relative_to(root / "evidence" / "recog07")
+    assert path.stat().st_size == int(row["bytes"])
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1 << 20), b""):
+            digest.update(block)
+    assert digest.hexdigest() == row["archive_sha256"], path.name
+print(len(rows), "archive hashes verified on this store")
+PY
+```
