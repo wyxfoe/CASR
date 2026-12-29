@@ -9,7 +9,7 @@ from scripts.table3.audit.common import digest, encoded, index, sha, suffix
 from scripts.table3.audit.media import check_video
 from scripts.table3.audit.native import SUCCESS, TIMEOUT, episode, score_lift, terminal
 from scripts.table3.audit.trace import lift_time, noise_sha, pose_hashes
-from scripts.table3.audit.training import training
+from scripts.table3.audit.training import check_weight, readout, training
 
 HASH = "0" * 64
 ID = dict(task="recog07", mode="NF_POST", seed=0, scene=9000,
@@ -132,9 +132,10 @@ def test_duplicate_and_wrong_mode_rejected(tmp_path):
                  params=24124170, trainable=24124170, git="a" * 40, config_hash=HASH, cache_sha256=HASH,
                  init_sha256=digest(encoded({"example": HASH})), split_sha256=HASH,
                  stats_sha256={k: HASH for k in ("cm", "cs", "ym", "ys")})
-    metadata = dict(model, batch=128, rng=[1000, 2000, 3000], parent_mode="NF", ablation_id="NF_POST",
-                    init_tensors={"example": HASH}, sensor_sha256=HASH, protocol_sha256=HASH,
-                    source_manifest=HASH)
+    model.update(parent_mode="NF", ablation_id="NF_POST", readout=readout("NF_POST"), sensor_sha256=HASH,
+                 protocol_sha256=HASH, source_manifest=HASH, source_sha256={})
+    metadata = dict(model, batch=128, rng=[1000, 2000, 3000], run_id=tmp_path.name,
+                    architecture="adaptive_v1", init_tensors={"example": HASH})
     (folder / "manifest.json").write_bytes(encoded(metadata))
     receipt = dict(model, optimizer_steps=8000, streams={k: HASH for k in ("noise", "tau", "order")},
                    sha256={"model.pt": HASH, "manifest.json": sha(folder/"manifest.json"), "order.npy": HASH})
@@ -247,3 +248,27 @@ def test_missing_score_metric_recovered_identity_mismatch_rejected(tmp_path):
     (media / "score.json").write_bytes(encoded(dict(partial, receipt_sha256=HASH)))
     with pytest.raises(ValueError, match="receipt_sha256"):
         episode(tmp_path, MODEL, 9000)
+
+
+def test_checkpoint_metadata_is_checked_even_for_matching_shapes(tmp_path):
+    import torch
+
+    metadata = dict(task="recog07", mode="NF_SHARED", parent_mode="NF", ablation_id="NF_SHARED",
+                    readout=readout("NF_SHARED"), seed=2, config_hash=HASH, git="a"*40,
+                    cache_sha256=HASH, sensor_sha256=HASH, architecture="adaptive_v1", source_sha256={},
+                    protocol_sha256=HASH, cond_dim=9)
+    one = torch.ones(1, device="cpu")
+    stats = {"ym": digest(one.numpy().tobytes())}
+    m = dict(metadata, params=1, init_tensors={"w": HASH}, stats_sha256=stats)
+    test_file = tmp_path / "test-weights.pt"
+    ck = dict(metadata, state_dict={"w": one}, step=8000, norm={"ym": one})
+    torch.save(ck, test_file)
+    check_weight(test_file, m)
+    for change, error in (({"readout": readout("NF_POST")}, "readout"),
+                          ({"ablation_id": "NF_CUR"}, "ablation_id"),
+                          ({"norm": {"ym": one*2}}, "normalization"),
+                          ({"state_dict": {"w": one*float("nan")}}, "nonfinite"),
+                          ({"state_dict": {"v": one}}, "parameter names")):
+        torch.save(dict(ck, **change), test_file)
+        with pytest.raises(ValueError, match=error):
+            check_weight(test_file, m)

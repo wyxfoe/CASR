@@ -10,7 +10,7 @@ from .latex import check_width, render
 from .native import END, LIMIT, SUCCESS, TIMEOUT
 from .reference import check_old
 from .statistics import POSE, paired, totals
-from .training import check_training
+from .training import check_training, readout
 
 MODEL_FIELDS = (
     "task mode seed parent_mode steps batch params git inference_git weight_evidence checkpoint_sha256 "
@@ -142,6 +142,8 @@ def build(data, out, *, latex=False):
         row = models.get((mode, seed))
         record = dict(task=TASK, mode=mode, seed=seed, parent_mode=parent(mode), source=source(mode),
                       status="reused" if mode in OLD else "completed" if row else "missing")
+        routes = readout(mode)
+        record.update({k: routes[k] for k in ("read_second", "tactile", "injection", "direct", "instant")})
         if row:
             record.update(row)
             if row["weight_evidence"] == "receipt":
@@ -183,7 +185,8 @@ def build(data, out, *, latex=False):
         issue(contrast, seed, scene, "strict_pair", reason, "all_retained_strict_excluded")
 
     (out / "evidence.json").write_bytes(encoded(data))
-    write_csv(out / "models.csv", model_rows, ["source", "status", *MODEL_FIELDS])
+    write_csv(out / "models.csv", model_rows, ["source", "status", *MODEL_FIELDS,
+                                              "read_second", "tactile", "injection", "direct", "instant"])
     write_csv(out / "per_episode.csv", trial_rows, ["source", "status", *TRIAL_FIELDS])
     write_csv(out / "video_index.csv", videos,
               ["source", "task", "mode", "seed", "scene", "queue", "relative_path", *VIDEO_FIELDS])
