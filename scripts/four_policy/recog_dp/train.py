@@ -25,7 +25,7 @@ from .bank import batch, load_bank
 from .checks import preflight, validate
 from .model import CONFIG, array_sha, build, runtime_sources
 from .protocol import METHOD, NTRAIN, NVAL, ORDERS, STEPS, TASK, check
-from .recovery import restore_rng, resume_boundary, rng_state, save_boundary, seed_all
+from .recovery import check_steps, restore_rng, resume_boundary, rng_state, save_boundary, seed_all
 from .worker import check_manifest, restore
 
 TRAIN_STATS = "330e21094c535b1497e1c1ee4eefc269dbf0a1ee59af081341c167eac1064e8d"
@@ -150,7 +150,9 @@ def optimize(folder, net, generator, order, meta, bank, device):
                            peak_mib=round(torch.cuda.max_memory_allocated()/2**20))
                 log.append(row)
                 print(json.dumps(row, allow_nan=False), flush=True)
-            if step == 1 or step % 500 == 0 or pause:
+            if step == 1:
+                check_steps(step, opt, sched)
+            if step % 2000 == 0 or pause:
                 save_boundary(recovery, identity, step, net, ema, opt, sched, generator, losses[:step], log)
                 if pause and step < STEPS:
                     print("PAUSED", step, flush=True)
