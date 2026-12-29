@@ -1,0 +1,123 @@
+"""Static Recog evidence fixture. No benchmark runtime, policy, renderer or environment."""
+from copy import deepcopy
+
+import numpy as np
+import pytest
+
+from adaptive_tac_archive import write_plans
+from adaptive_tac_scenes import OBJECTS, compare_reset
+from four_policy.sim import contract as c, recog_audit as ra, recog_io as wire
+from four_policy.sim.audit import audit
+from four_policy.sim.runner import seal
+from recog07_freeze_rollout_archive import ACTIONS, STATES
+from recog07_freeze_rollout_io import RawWriter, hashes, publish, raw_arrays, sha_array
+from tacmind_rollout import read
+
+
+def worker_record(seed):
+    return dict(noise_seed=seed, input_sha256={k: "a"*64 for k in ("observation.state", *wire.IMAGE_KEYS)},
+                feature_var={k: [1., 1.] for k in wire.IMAGE_KEYS})
+
+
+def probe():
+    checks = []
+    for t in (0, 4):
+        rng = c.noise_seed(c.RECOG, ra.VAL, t)
+        x = np.zeros((16, 8), "f")
+        checks.append(dict(t=t, indices=[max(0, t-1), t], noise_seed=rng, noise_equal=True, inputs_equal=True,
+                           native_close=True, expected=x, actual=x.copy(), evidence=worker_record(rng)))
+    return dict(episode=ra.VAL, passed=True, requests=checks)
+
+
+def static_trace(ep, g, record, n):
+    z = {k: np.zeros((n+1, *s), "f") for k, s in STATES.items()}
+    z.update({k: np.zeros((n, *s), "f") for k, s in ACTIONS.items()})
+    for k in ("robot_base", "ee", "objects", "destination"):
+        z[k][..., 3] = 1
+    z["objects"][..., :3] = [record["poses"][k]["position"] for k in OBJECTS[:3]]
+    z["destination"][:, :3] = record["poses"]["bowl"]["position"]
+    z.update(success=np.zeros(n, bool), sim_step=np.arange(n+1)+3, time=np.arange(n+1)*.05)
+    chunks = np.arange(2*16*8, dtype="f").reshape(2, 16, 8)/512
+    z["predicted_chunks"] = chunks
+    z["raw_targets"] = chunks[:, 1:5].reshape(-1, 8)[:n].copy()
+    z["applied_targets"] = z["controller_command"] = z["raw_targets"].copy()
+    z["arm_processed"] = z["raw_targets"][:, :7]
+    z["finger_processed"][:] = (z["raw_targets"][:, 7:]+1)*.02
+    np.savez(ep / "trajectory.npz", **z)
+    writer = RawWriter(ep)
+    for t in range(n+1):
+        writer.append(t, t+3, {k: np.full(s, 10*t+j, "u1") for j, (k, s) in enumerate(ra.SHAPES.items())})
+    writer.close()
+    publish(ep / "frames.json", writer.index(g["scene"], n))
+    raw = raw_arrays(ep, n+1)
+    plans, requests = [], []
+    for i, t in enumerate((0, 4)):
+        ix = [max(0, t-1), t]
+        rng = c.noise_seed(c.RECOG, g["scene"], t)
+        data = dict(state=z["joints"][ix], **{k: x[ix] for k, x in raw.items()})
+        clocks = dict(t=t, rng=rng, latency_ms=1., roundtrip_ms=2.)
+        plans.append(dict(clocks, target=chunks[i]))
+        requests.append(dict(g, **clocks, time_s=t*.05, executed=min(4, n-t), uses_touch=True,
+                             rgb_indices=ix, touch_indices=ix, input_sha256=wire.check_inputs(data, t),
+                             prediction_sha256=sha_array(chunks[i]), worker=worker_record(rng)))
+    publish(ep / "requests.json", requests)
+    write_plans(ep, plans)
+    return z, raw
+
+
+def test_recog_t2_archive_stages_and_last_partial_prefix(tmp_path):
+    ep, media = tmp_path / "fixture", tmp_path / "media"
+    ep.mkdir()
+    n = 5
+    g = dict(c.key(c.RECOG, "diffusion", 0, 9100), revision="1"*40, checkpoint_sha256="2"*64,
+             job_sha256="3"*64, completed_sha256="4"*64, manifest_sha256="5"*64)
+    reg = read(c.SCRIPTS.parent / "docs/results/adaptive_20261229_013742/data/scenes.json")
+    record = next(x for x in reg["scenes"] if x["scene"] == g["scene"])
+    full = dict(g, layout=record, upstream=reg["source"], scenes_sha256=ra.REGISTRY,
+                split_sha256=reg["split_sha256"])
+    z, raw = static_trace(ep, g, record, n)
+    publish(ep / "worker.json", dict(g, preflight=probe()))
+    publish(ep / "reset_entered.json", dict(g, consumed=True))
+    pose = {k: z[k][0] for k in ("objects", "destination", "joints", "velocity", "robot_base", "ee")}
+    limits = [[-1., 1.]]*7
+    joint = dict(arm_joint_names=ra.JOINTS[:7], state_names=ra.JOINTS, observations="pre-action",
+                 arm_position_limits=limits, arm_scale=[1.]*7, arm_offset=[0.]*7)
+    gripper = dict(joint_names=ra.JOINTS[7:], open=[.04]*2, closed=[0.]*2)
+    align = dict(matching_control_and_camera_episodes=80)
+    reset = dict(full, first_counter=3, reset=pose, initial=pose, dt=.05, physics_dt=.01,
+                 decimation=5, joint_names=ra.JOINTS, object_names=OBJECTS[:3], filters=OBJECTS[:3],
+                 quaternion="wxyz", destination="bowl", scene_keys=ra.SCENE_KEYS, shapes=ra.SHAPES,
+                 arm_limits=limits, alignment=align, contract=dict(joint_action=joint, gripper_action=gripper),
+                 score=dict(task_id=7))
+    publish(ep / "reset.json", reset)
+    goal = dict(success=False)
+    publish(ep / "goals.json", [goal]*n)
+    publish(ep / "trace.json", dict(reset, pre_reset=True, steps=n, goal=goal))
+    row = dict(success=False, steps=n, reason="environment termination", goal_status=goal, terminated=True,
+               truncated=False, seed=g["scene"], status="completed", recording_alignment=align,
+               perturbation=dict(enabled=False), action_clipping=dict(clipped_steps=0, arm_steps=0, gripper_steps=0))
+    report = dict(episodes=[row], episodes_requested=1, episodes_completed=1, score_complete=True, successes=0,
+                  status="completed", control_hz=20, replan_hz=5, suite="tac_recog", task_id=7, backend="gsmini",
+                  seeds=[g["scene"]], seed_start=g["scene"], train_seed=g["seed"], scene_reset="fresh_per_seed",
+                  checkpoint_sha256=g["checkpoint_sha256"], model=g["method"], revision=g["revision"],
+                  replan_every_steps=4, max_steps=552, score_type="nominal", success_contract=reset["score"])
+    publish(ep / "results.json", report)
+    publish(ep / "terminal.json", dict(g, success=False, steps=n, reason=row["reason"], official_valid=True))
+    seal(ep, full, row, geometry=compare_reset(record, pose))
+    before = hashes(ep)
+    summary = audit(ep, out=media)
+    assert summary == audit(ep, verify_dir=media)
+    assert hashes(ep) == before and summary["decoded_frames"] == 6 and summary["requests"] == 2
+    assert summary["target_slot"] == 1 and not summary["success"] and summary["correct_lift"] == 0
+    score = read(media / "score.json")
+    assert score["checks"]["official_recheck_disagreements"] == dict(geometry=[], released=[], stable=[])
+    assert score["planning"]["prefix_start"] == 1 and score["replans"][0]["t"] == 4
+    # The request at t=4 must consume frame 3. A stale history may look valid but must fail.
+    altered = dict(raw, gsmini_left=raw["gsmini_left"].copy())
+    altered["gsmini_left"][3] = 0
+    with pytest.raises(ValueError, match="history"):
+        ra.plans(ep, g, z, altered)
+    bad = deepcopy(probe())
+    bad["requests"][1]["actual"][1, 0] = .001
+    with pytest.raises(ValueError, match="tolerance"):
+        ra.preflight(bad)
