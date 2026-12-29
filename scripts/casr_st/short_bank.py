@@ -100,8 +100,10 @@ def build(root, run):
     require(not (folder/"complete.json").exists(), "sealed bank")
     plan = short_plan(source)
     long = read(source/"complete.json")
-    catalogue, rows, spec, _ = data.sources(root, root/"extras/runs/tactile_ae_v3.pt")
-    require(rows == read(source/"plan.json")["rows"] and len(rows)==90 and
+    catalogue, rows, legacy, _ = data.sources(root, root/"extras/runs/tactile_ae_v3.pt")
+    spec = catalogue["spec"]
+    require(spec == read(source/"plan.json")["spec"] == legacy["spec"] and
+            rows == read(source/"plan.json")["rows"] and len(rows)==90 and
             (plan["ntrain"],plan["nval"]) == (20933,2318) and
             sha(source/"sensor.pt")==plan["sensor_sha256"] and jepa_sha()==plan["jepa"],"source identities")
     plan.update(revision=os.environ["CASR_GIT_REVISION"], package=os.environ["CASR_PACKAGE_SHA256"],
