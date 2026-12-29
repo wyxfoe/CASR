@@ -65,6 +65,7 @@ python scripts/adaptive_packet.py --run "$R" --audit "$A/audit" --provenance "$A
 python scripts/adaptive_packet_check.py --data "$A/data" | tee "$A/logs/independent.json"
 python scripts/adaptive_publication.py --data "$A/data" --out "$A/tables"
 python scripts/adaptive_live.py --data "$A/data" --out "$A/comparison"
+python scripts/adaptive_reselection.py --data "$A/data" --run "$R" --out "$A/after"
 python scripts/adaptive_history_viewer.py --run "$R" --data "$A/data" --out "$A/videos/history.html"
 (
     cd "$A/videos"

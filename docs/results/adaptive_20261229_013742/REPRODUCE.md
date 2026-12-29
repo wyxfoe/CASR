@@ -15,6 +15,8 @@ TMP="$(mktemp -d)"
 python scripts/adaptive_publication.py --data "$D/data" --out "$TMP/tables"
 python scripts/adaptive_live.py --data "$D/data" --out "$TMP/comparison"
 diff -r "$D/comparison" "$TMP/comparison"
+python scripts/adaptive_reselection.py --data "$D/data" --lifts "$D/after/object_lifts.csv" --out "$TMP/after"
+diff -r "$D/after" "$TMP/after"
 for f in RESULTS.md video_index.md; do
     cmp "$TMP/tables/$f" "$D/$f"
 done
