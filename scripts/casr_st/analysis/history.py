@@ -9,7 +9,7 @@ from scripts.paper_nf.C.events import check_events
 from scripts.paper_nf.C.frozen import Final, binocular
 
 from .core import (ADAPTIVE, OLD, PAPER, PLAN, RESULTS, check, digest, fraction, group_by, ident,
-                   ints, joined, key, new_output, optional, request_key, rows, seal, short_indices,
+                   ints, joined, key, new_output, optional, request_key, rows, seal,
                    unique, write, write_json)
 from .events import reference, schedule
 
@@ -47,7 +47,7 @@ def spans(records):
                 scenes=len({int(r["scene"]) for r in records}))
 
 
-def archive_rows(results, out, raw_roots=()):
+def archive_rows(results, out, raw_roots=(), frame_manifest=None):
     episodes, clocks = reference(results)
     final = Final(results / ADAPTIVE)
     archive = {(m, i, s): a for (s, i, m), a in final.archive.items() if m in OLD}
@@ -60,11 +60,18 @@ def archive_rows(results, out, raw_roots=()):
     before = [q for q in nf if q["phase"] == "before" and q["after_read"] == "1"]
     eligible = [q for q in before if q["current"] == "0" and q["position"] in ("history_only", "neither")]
     manifests = []
+    sparse = unique(rows(frame_manifest), key) if frame_manifest else {}
     for k, items in sorted(group_by(eligible, key).items()):
         a = archive[k]
         folder = find_raw(raw_roots, a)
+        status = "present" if folder else "missing_local"
+        if frame_manifest:
+            snapshot = sparse[k]
+            check(snapshot["key"] == a["key"] and snapshot["archive_sha256"] == a["archive_sha256"]
+                  and snapshot["available"] == "1" and int(snapshot["requests"]) == len(items), "sparse manifest")
+            status = "verified_frame_votes"
         manifests.append(dict(**ident(k), key=a["key"], requests=len(items), t=joined(r["t"] for r in items),
-                              raw_status="present" if folder else "missing_local", archive=a["archive"],
+                              raw_status=status, archive=a["archive"],
                               archive_sha256=a["archive_sha256"], receipt_sha256=a["receipt_sha256"]))
     write(out / "coverage_archives.csv", manifests)
     return nf, before, eligible, selection, active, final
@@ -78,6 +85,7 @@ def find_raw(roots, record):
             if all((folder / f"raw/{c}.rgb").is_file() for c in ("agentview", "wristview")):
                 return folder
     return None
+
 
 def cross_events(hist, nf, final):
     all_requests = unique(nf, request_key)
@@ -115,10 +123,12 @@ def phase_summary(scope, data):
     counts = Counter(r["position"] for r in data)
     hits = [r for r in data if r["position"] == "history_only"]
     eligible = len(hits) + counts["neither"]
+    # The unannotated post-choice tail cannot be counted as a negative.
+    den = len(data) - counts["unannotated"]
     return dict(scope=scope, **spans(data), current=counts["current"], history_only=len(hits),
                 neither=counts["neither"], unknown=counts["unknown"], no_past=counts["no_past"],
                 unannotated=counts["unannotated"], hit_episodes=spans(hits)["episodes"],
-                hit_scenes=spans(hits)["scenes"], **fraction(len(hits), len(data)),
+                hit_scenes=spans(hits)["scenes"], **fraction(len(hits), den),
                 conditional_num=len(hits), conditional_den=eligible,
                 conditional_pct=100 * len(hits) / eligible if eligible else None)
 
@@ -147,8 +157,8 @@ def summarize_windows(windows):
     return summary
 
 
-def analyze(out, results=RESULTS, raw_roots=()):
-    nf, before, eligible, selection, active, final = archive_rows(results, out, raw_roots)
+def analyze(out, results=RESULTS, raw_roots=(), *, frame_manifest=None):
+    nf, before, eligible, selection, active, final = archive_rows(results, out, raw_roots, frame_manifest)
     for r in nf:
         check(classified(r) == r["position"], f"visibility mismatch {request_key(r)}")
     selected, delays = cross_events(results / PAPER / "timeline/history", nf, final)

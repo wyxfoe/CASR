@@ -12,7 +12,7 @@ from scripts.paper_nf.C.extract import geometry_for_clip
 from scripts.paper_nf.C.frozen import Final, binocular, verify_requests
 
 from .core import (ADAPTIVE, RESULTS, check, digest, fraction, group_by, ident, ints, joined, key,
-                   new_output, request_key, rows, seal, short_indices, unique, verified, verify_sums, write)
+                   new_output, read_json, request_key, rows, seal, sha, short_indices, unique, verified, verify_sums, write)
 from .history import find_raw, outcome
 
 VIEWS = ("agentview", "wristview")
@@ -125,6 +125,12 @@ def extract(history, roots, out, results=RESULTS, adaptive_run=None):
     verify_sums(history)
     items = fixed(history)
     final = Final(results / ADAPTIVE)
+    signed = {}
+    for root in roots:
+        if (root / "manifest.json").is_file():
+            records = unique(read_json(root / "manifest.json"), lambda r: r["key"])
+            check(set(records) == {r["key"] for r in items}, "incomplete sparse archive manifest")
+            signed[root] = records
     frames, needed = [], []
     for (m, seed, scene), group in sorted(group_by(items, key).items()):
         e, a = final.episodes[scene, seed, m], final.archive[scene, seed, m]
@@ -133,6 +139,10 @@ def extract(history, roots, out, results=RESULTS, adaptive_run=None):
                        if p.is_file()), None)
         needed.append(dict(**ident(key(e)), key=a["key"], archive=a["archive"], archive_sha256=a["archive_sha256"],
                            frames=joined(source_frames(group)), requests=len(group), available=int(bool(folder or sparse))))
+        if sparse and sparse.parent in signed:
+            meta = signed[sparse.parent][a["key"]]
+            check(meta["sha256"] == digest(sparse) and meta["source"] == a["archive_sha256"]
+                  and meta["frames"] == len(source_frames(group)), "unexpected sparse archive")
         if folder or sparse:
             check(folder or adaptive_run, "sparse snapshots need the signed native logs")
             native = adaptive_run / a["native"] if adaptive_run else None
@@ -142,6 +152,44 @@ def extract(history, roots, out, results=RESULTS, adaptive_run=None):
     data = compare(items, frames)
     write(out / "same_input_requests.csv", data)
     write(out / "same_input_coverage.csv", summarize(data))
+
+
+def build(history, same, out):
+    """Reconstruct both windows from the controller's sealed dual-view votes."""
+    verify_sums(same)
+    items = fixed(history)
+    groups = group_by(items, key)
+    manifest = unique(rows(same / "frame_manifest.csv"), key)
+    votes = list(rows(same / "frame_votes.csv"))
+    check(groups.keys() == manifest.keys() and len(votes) == 757, "incomplete frame inventory")
+    for k, frame_rows in groups.items():
+        m = manifest[k]
+        check(m["key"] == frame_rows[0]["key"] and m["available"] == "1"
+              and ints(m["frames"]) == source_frames(frame_rows)
+              and int(m["requests"]) == len(frame_rows), "changed source frames")
+    check(all(sha(r[view + "_sha256"]) and r[view] in ("-1", "0", "1")
+              for r in votes for view in VIEWS), "invalid frame vote")
+    data = compare(items, votes)
+    check(all(r["status"] == "verified" for r in data), "missing same-input raw")
+    write(out / "same_input_requests.csv", data)
+    write(out / "same_input_coverage.csv", summarize(data))
+    for name in ("same_input_requests.csv", "same_input_coverage.csv"):
+        check(digest(out / name) == digest(same / name), f"source vote mismatch {name}")
+    eight = unique((r for r in rows(history / "history_by_request.csv") if r["frames"] == "8"), request_key)
+    transitions = []
+    for label in ("long", "long_last8"):
+        labels = [(r, r["long"] if label == "long" else eight[request_key(r)]["result"]) for r in data]
+        for observed in ("visible", "unknown", "absent"):
+            for short in ("visible", "unknown", "absent"):
+                subset = [r for r, state in labels if state == observed and r["short"] == short]
+                transitions.append(dict(reference=label, result=observed, short=short,
+                                        episodes=len({r["key"] for r in subset}),
+                                        scenes=len({r["scene"] for r in subset}), **fraction(len(subset), len(data))))
+    write(out / "same_input_pairs.csv", transitions)
+    write(out / "short_vs_last8.csv",
+          (dict(**ident(key(r)), t=r["t"], long_last8=eight[request_key(r)]["result"], short=r["short"],
+                short_visible=r["short_visible"], short_unknown=r["short_unknown"])
+           for r in data if eight[request_key(r)]["result"] != r["short"]))
 
 
 if __name__ == "__main__":
