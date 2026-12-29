@@ -109,8 +109,10 @@ def build_policy(norm, policy_kwargs):
             keys.add("ablation")
         if norm is not None or set(policy_kwargs) != keys:
             raise ValueError("unexpected adaptive factory inputs")
+        if "ablation" not in policy_kwargs:
+            return _assemble(policy_kwargs["task"], policy_kwargs["mode"], policy_kwargs["seed"])
         return _assemble(policy_kwargs["task"], policy_kwargs["mode"], policy_kwargs["seed"],
-                         ablation=policy_kwargs.get("ablation"))
+                         ablation=policy_kwargs["ablation"])
     # VisuoTactileFlowPolicy owns the backbone; the old code built a policy and then
     # overwrote policy.model with a second, subtly different class. That is how
     # slot_emb went missing. There is now exactly one construction path.
