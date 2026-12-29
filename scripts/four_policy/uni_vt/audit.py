@@ -155,6 +155,11 @@ def audit(root, results, out):
                           z["images_sha"].tobytes().hex() == ref["images_sha256"] and
                           z["normalized_sha"].tobytes().hex() == ref["input_sha256"] and
                           np.all(z["features_var"] > 0), "incorrect noise or sensor evidence")
+                    check(int(ref["observation_frames"]) == len(z["raw"]) == 1+start(method) and
+                          float(ref["left_feature_var_min"]) == float(z["features_var"][:, 2].min()) and
+                          float(ref["right_feature_var_min"]) == float(z["features_var"][:, 3].min()) and
+                          float(ref["compute_ms"]) == float(z["compute_ms"]) and
+                          float(ref["rtt_ms"]) == float(z["worker_ms"]), "s0 packet ledger mismatch")
                     requests.append(dict(method=method, train_seed=0, scene=scene, t=t,
                                          observation_indices="|".join(map(str, indices(method, t))),
                                          prefix_start=start(method), rng=rng, draw=int(method == "diffusion"),
