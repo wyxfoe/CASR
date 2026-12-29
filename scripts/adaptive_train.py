@@ -19,6 +19,7 @@ from adaptive_plan import (TM, UNI, FR3, TASKS, authorize, digest, emit, encoded
                            read, require, sha)
 from adaptive_policy import make_policy, velocity, tensor_hashes, physical, check_backbone
 from adaptive_probe import PROBE_STEPS, capture_initial, probe
+from scripts.casr_st.spec import PARENT, cache_root, SAMPLING, config as casr_st_config
 from openvitac_fm import ROOT, loss
 from recog07_freeze_train_data import atomic
 from recog07_freeze_train_resume import lr, schedule, restore_rng, rng_state, check_optimizer
@@ -57,9 +58,13 @@ def registration(run, task, mode, seed, bank, model, idx):
     g=run/"control"
     pre=g/f"preflight_{task}.json"
     report=read(pre)
-    require(report["cache_sha256"]==bank.cache_sha and set(report["modes"])==set(TASKS[task])
+    casr_st=mode in PARENT
+    require((report["banks"][SAMPLING[mode]] if casr_st else report["cache_sha256"])==bank.cache_sha and set(report["modes"])==set(PARENT if casr_st else TASKS[task])
             and read(g/"synthetic_gpu.json")["task"]==TM, "missing forward gate")
     hashes=tensor_hashes(model.state_dict())
+    if casr_st:
+        from scripts.casr_st.gates import check_initial
+        check_initial(run, model, seed, bank, hashes, report)
     if seed==0:
         require(report["modes"][mode]["init_sha"]==digest(hashes),"check initialization changed")
     if seed:
@@ -80,6 +85,10 @@ def registration(run, task, mode, seed, bank, model, idx):
             optimizer="AdamW, fused, wd=.01, lr=2e-4, warmup=250, cosine floor .05, clip=1",
             precision="BF16 autocast train, FP32 high validation",horizon=16,midpoint=10,draws=4,
             observation="native",cond_dim=bank.c.size(1),site="block1",architecture="adaptive_v1")
+    if casr_st:
+        from scripts.casr_st.gates import extra_sources
+        registration.update(**casr_st_config(mode),readout=casr_st_config(mode))
+        registration["source_sha256"].update(extra_sources())
     return json.loads(encoded(registration))
 
 
@@ -198,7 +207,7 @@ def train(a):
     require(not (out/"completed.json").exists(),"finished keys are immutable")
     if (out/"train.jsonl").exists() and not (out/"resume.pt").exists():
         raise RuntimeError("review interrupted optimizer with no snapshot")
-    bank=Bank(run/"cache",task,device,mode=mode)
+    bank=Bank(cache_root(run,mode),task,device,mode=mode)
     model=make_policy(mode,task,seed,device)
     check_backbone(model)
     initial=capture_initial(model)
@@ -208,13 +217,20 @@ def train(a):
     put(out/"manifest.json",info)
     print("TRAIN",task,mode,seed,bank.nt,info["init_sha256"],flush=True)
     audit=run_updates(out,info,bank,model,rows,initial)
+    if mode in PARENT:
+        from scripts.casr_st.gates import check_terminal
+        check_terminal(run,info,audit)
     payload={k:info[k] for k in ("task","mode","seed","config_hash","git","cache_sha256","sensor_sha256",
                                  "architecture","source_sha256","protocol_sha256","cond_dim")}
     payload.update(step=STEPS,state_dict=model.state_dict(),norm=norm_to_cpu(bank))
+    if mode in PARENT:
+        payload.update(**casr_st_config(mode),readout=info["readout"])
     if not (out/"model.pt").exists():
         save_pt(out/"model.pt",payload)
     fresh=make_policy(mode,task,seed,device)
     ck=torch.load(out/"model.pt",map_location="cpu",weights_only=True)
+    if mode in PARENT:
+        require(all(ck[k]==payload[k] for k in payload if k not in ("state_dict","norm")), "ablation ID")
     require(ck["step"]==STEPS and ck["config_hash"]==info["config_hash"] and
             tensor_hashes(ck["state_dict"])==tensor_hashes(model.state_dict()) and
             tensor_hashes(ck["norm"])==info["stats_sha256"],"checkpoint round trip")
@@ -237,6 +253,9 @@ def train(a):
                                   "trainable","train","val","init_sha256","stats_sha256","split_sha256")}
     receipt.update(**audit,steps=STEPS,optimizer_steps=STEPS,windows=STEPS*BATCH,
                    gpu=os.environ["CASR_GPU_UUID"],sha256={k:sha(out/k) for k in files})
+    if mode in PARENT:
+        receipt.update(**{k:info[k] for k in ("parent_mode","ablation_id","readout","visual_sampling","spatial_rule","protocol_sha256",
+                       "source_manifest","source_sha256","sensor_sha256")})
     put(out/"completed.json",receipt)
     print("VERIFIED",task,mode,seed,sha(out/"completed.json"),flush=True)
 

@@ -101,9 +101,18 @@ def build_policy(norm, policy_kwargs):
     # call, including both measured fingers on Recog. Do not apply FR3 transforms.
     if policy_kwargs.get("architecture") == "adaptive_v1":
         from scripts.adaptive_policy import _assemble
-        if norm is not None or set(policy_kwargs) != {"architecture", "task", "mode", "seed"}:
+        keys = {"architecture", "task", "mode", "seed"}
+        if "ablation" in policy_kwargs:
+            from scripts.casr_st.spec import PARENT
+            if policy_kwargs["ablation"] not in PARENT:
+                raise ValueError("unknown Sections 4.4 and 4.5 ablation")
+            keys.add("ablation")
+        if norm is not None or set(policy_kwargs) != keys:
             raise ValueError("unexpected adaptive factory inputs")
-        return _assemble(policy_kwargs["task"], policy_kwargs["mode"], policy_kwargs["seed"])
+        if "ablation" not in policy_kwargs:
+            return _assemble(policy_kwargs["task"], policy_kwargs["mode"], policy_kwargs["seed"])
+        return _assemble(policy_kwargs["task"], policy_kwargs["mode"], policy_kwargs["seed"],
+                         ablation=policy_kwargs["ablation"])
     # VisuoTactileFlowPolicy owns the backbone; the old code built a policy and then
     # overwrote policy.model with a second, subtly different class. That is how
     # slot_emb went missing. There is now exactly one construction path.

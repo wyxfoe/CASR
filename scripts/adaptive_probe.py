@@ -324,7 +324,7 @@ def probe(model, features, cond, x1, noise, tau, *, velocity_fn=None, ids=None,
         gates, norms = _forward_record(obs, read.mode)
         gradients = _gradients(read, obs, loss, pre[0])
         record = dict(
-            schema="adaptive_probe_v1", mode=read.mode, step=None if step is None else int(step),
+            schema="adaptive_probe_v1", mode=getattr(model,"mode",read.mode), step=None if step is None else int(step),
             precision="fp32_matmul_high", batch=b,
             ids=None if ids is None else ids.tolist(), length=data["length"].tolist(),
             tau=tau.tolist(), action_index=list(range(16)),

@@ -33,6 +33,8 @@ def active(model):
 
 
 def routes(mode,obs):
+    from scripts.casr_st.spec import parent
+    mode = parent(mode)
     names=set(obs)
     present=names.intersection({"a","u","f","gf","gq","gh","z"})
     expect={"gh"}
@@ -51,7 +53,10 @@ def routes(mode,obs):
     return sorted(present)
 
 
-def check_modes(task, device, bank=None):
+def check_modes(task, device, bank=None, *, casr_st=False):
+    from scripts.casr_st.spec import PARENT, parent
+    if casr_st:
+        require(task==TM, "Sections 4.4 and 4.5 is restricted to Recog 07")
     torch.set_float32_matmul_precision("high")
     torch.manual_seed(1)
     if bank is None:
@@ -66,7 +71,7 @@ def check_modes(task, device, bank=None):
                 "degenerate sensor data")
     reference={}
     output={}
-    for mode in TASKS[task]:
+    for mode in ((PARENT if casr_st is True else casr_st) if casr_st else TASKS[task]):
         model=make_policy(mode,task,0,device)
         check_backbone(model)
         shared=tensor_hashes(model.state_dict())
@@ -103,10 +108,10 @@ def check_modes(task, device, bank=None):
             model.zero_grad(set_to_none=True)
             obs={}
             value=fm.loss(velocity(model,f,obs),c,x1,eps,t)
-            if mode in ("D","DPX"):
+            if parent(mode) in ("D","DPX"):
                 require(torch.autograd.grad(obs["q"].sum(),f["touch"],allow_unused=True,retain_graph=True)[0] is None,
                         "current-call query leak")
-            if mode!="V":
+            if parent(mode)!="V":
                 require(torch.autograd.grad(obs["gh"].sum(),f["touch"],allow_unused=True,retain_graph=True)[0] is None,
                         "touch reached history gate")
             value.backward()

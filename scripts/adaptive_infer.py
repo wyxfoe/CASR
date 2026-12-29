@@ -20,6 +20,7 @@ import adaptive_client as wire
 from adaptive_plan import TM, UNI, TASKS, authorize, encoded, emit, read, require, sha
 from adaptive_policy import make_policy, check_backbone, physical, keyed_noise, tensor_hashes
 import adaptive_sensors as sensors
+from scripts.casr_st.spec import PARENT, parent, SAMPLING, config, cache_root
 from adaptive_timing import replay
 
 
@@ -39,10 +40,21 @@ class Worker:
                 and jepa_sha()==self.meta["metadata"]["jepa"],"different calibration or JEPA")
         self.vm=VideoMemory(t_slots=2).eval().requires_grad_(False).to(self.device)
         self.net,self.rest,self.scale=sensors.load_sensor(self.folder/"sensor.pt",self.device)
+        self.calibration=(self.meta["sensor_sha256"], self.meta["metadata"]["jepa"])
         self.loaded={}
 
     def select(self,mode,seed):
         plan=authorize(self.run,self.task,mode,seed)
+        if mode in PARENT:
+            self.folder = cache_root(self.run, mode) / self.task
+            self.meta = read(self.folder/"complete.json")
+            self.bank_sha = sha(self.folder/"complete.json")
+            profile = read(self.run/"control/protocol.json")
+            require(profile["banks"][SAMPLING[mode]] == self.bank_sha and
+                    self.meta["split_sha256"] == profile["split_sha256"] and
+                    self.meta["task"] == self.task and self.meta["sensor_sha256"] == sha(self.folder/"sensor.pt")
+                    and self.calibration == (self.meta["sensor_sha256"], self.meta["metadata"]["jepa"]),
+                    "deployment bank or calibration mismatch")
         folder=self.run/"train"/self.task/f"{mode}_s{seed}"
         done=read(folder/"completed.json")
         require(done["steps"]==done["optimizer_steps"]==8000 and
@@ -63,6 +75,9 @@ class Worker:
                     and payload["protocol_sha256"]==sha(self.run/"control/protocol.json")
                     and tensor_hashes(payload["norm"])==done["stats_sha256"], "checkpoint contract")
             root=Path(__file__).resolve().parents[1]
+            if mode in PARENT:
+                from scripts.casr_st.gates import check_payload
+                check_payload(self.run, mode, seed, plan, done, payload)
             for path,h in payload["source_sha256"].items():
                 if path in ("scripts/train_policy.py","scripts/adaptive_policy.py","scripts/adaptive_sensors.py",
                             "tacloop/adaptive_readout.py","scripts/openvitac_fm.py","scripts/train_casr_crossed.py"):
@@ -84,7 +99,7 @@ class Worker:
                 and packed["state"].dtype==np.float32 and np.isfinite(packed["state"]).all(), "observation")
         state=cast("state")
         features=sensors.encode(self.vm,self.net,self.rest,self.scale,cast("rgb"),
-                                None if self.mode=="V" else cast("touch"),cast("length"),mode=self.mode)
+                                None if parent(self.mode)=="V" else cast("touch"),cast("length"),mode=self.mode)
         noise=keyed_noise(self.task,scene,t,0)
         spans=[]
         def observe(record):
@@ -143,7 +158,12 @@ def validate(worker,mode,seed):
                          grip_max=float(error[:,7].max()),valid=ok,noise=wire.fingerprint(result["noise"]),
                          exact_singleton=True,target=wire.fingerprint(result["target"]),
                          latency_ms=result["latency_ms"]))
-    return dict(task=task,mode=mode,seed=seed,checkpoint_sha256=weight,device=torch.cuda.get_device_name(),
+    extra={}
+    if mode in PARENT:
+        from scripts.casr_st.replay import mixed
+        extra["mixed"]=mixed(worker,mode,ids,ref)
+        extra.update(**config(mode),protocol_sha256=sha(run/"control/protocol.json"))
+    return dict(task=task,mode=mode,seed=seed,checkpoint_sha256=weight,device=torch.cuda.get_device_name(),**extra,
                 train_revision=done["git"],revision=os.environ["CASR_GIT_REVISION"],
                 bank_sha256=worker.bank_sha,rows=rows,valid=all(r["valid"] for r in rows))
 
@@ -161,8 +181,13 @@ def handshake(worker,request):
     require(release["valid"] and release["checkpoint_sha256"]==weight
             and release["bank_sha256"]==worker.bank_sha and release["device"]==torch.cuda.get_device_name(),
             "unvalidated deployment")
+    if mode in PARENT:
+        from scripts.casr_st.gates import check_release
+        check_release(worker.run,mode,seed,release)
+        require(release["revision"] == os.environ["CASR_GIT_REVISION"], "different worker revision")
     return dict(task=task,mode=mode,seed=seed,scene=scene,checkpoint_sha256=weight,
-                revision=os.environ["CASR_GIT_REVISION"])
+                revision=os.environ["CASR_GIT_REVISION"],
+                **(dict(**config(mode),bank_sha256=worker.bank_sha) if mode in PARENT else {}))
 
 
 def service(worker,path):
