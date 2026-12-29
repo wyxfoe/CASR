@@ -11,8 +11,9 @@ from scripts.adaptive_audit.core import array_sha, matches
 from scripts.adaptive_audit.rollouts import noise_digest
 from scripts.adaptive_audit.stages import stages
 
+from .current import POSE as POSE_FIELDS, verified_rows
 from .core import (ADAPTIVE, CURRENT, NEW, OLD, PAPER, PARAMS, PLAN, RESULTS, SCENES, SEEDS, TASK,
-                   check, digest, fingerprint, ident, key, long_indices, new_output, parent, queue,
+                   check, digest, ident, key, long_indices, new_output, parent, queue,
                    read_json, rows, seal, sha, short_indices, unique, verified, write, write_json)
 
 CATEGORIES = ("rejection", "reexploration", "repeated", "new_motion_after_read")
@@ -26,8 +27,6 @@ STAGE_FIELDS = NUM_FIELDS + ["first_probe", "selection", "selection_source", "se
 CONTACT_FIELDS = ("event cap ambiguous first_touch_tick confirm_tick last_tick image_status touch_frame "
                   "touch_confirm_frame read_request_t withdrawal_i withdrawal_confirm_i withdrawal_request_t "
                   "next_cap next_motion_t next_motion_request_t attempt_t lift_i").split() + list(CATEGORIES)
-POSE_FIELDS = tuple(f"{when}_{name}_sha256" for when in ("reset", "initial")
-                    for name in ("joints", "objects", "destination"))
 
 
 def variant(mode):
@@ -45,6 +44,8 @@ def validate_variant(r, mode, *, require=False):
         target = dict(ablation_id=mode, **variant(mode))
         if require or target.keys() & r.keys():
             matches(r, target, "ablation identity")
+    if mode in CURRENT and "ablation_id" in r:
+        check(r["ablation_id"] == mode, "wrong Current ablation")
     if "parent_mode" in r:
         check(r["parent_mode"] == parent(mode), "wrong parent")
 
@@ -67,7 +68,7 @@ def poses(tr):
     return result
 
 
-def model(root, mode, seed):
+def model(root, mode, seed, deploy_root=None):
     identity = dict(task=TASK, mode=mode, seed=seed)
     folder = root / "train" / TASK / f"{mode}_s{seed}"
     complete = folder / "completed.json"
@@ -77,10 +78,18 @@ def model(root, mode, seed):
     for d in (done, manifest):
         matches(d, {**identity, "steps": 8000, "params": PARAMS[parent(mode)],
                     "train": 20933, "val": 2318}, "training endpoint")
-        validate_variant(d, mode)
+        validate_variant(d, mode, require=True)
+    if mode in NEW:
+        check(done["protocol_sha256"] == manifest["protocol_sha256"]
+              and done["sensor_sha256"] == manifest["sensor_sha256"], "ST protocol or sensor changed")
     check(done["optimizer_steps"] == 8000 and manifest["batch"] == 128, "wrong training budget")
     fields = ("git", "config_hash", "split_sha256", "cache_sha256", "init_sha256")
     matches(done, {k: manifest[k] for k in fields + ("stats_sha256",)}, "training identity")
+    if mode in NEW and (root / "control/protocol.json").is_file():
+        protocol = verified(root / "control/protocol.json", done["protocol_sha256"])
+        check(done["git"] == protocol["training_revision"] and done["split_sha256"] == protocol["split_sha256"]
+              and done["cache_sha256"] == protocol["banks"][variant(mode)["visual_sampling"]],
+              "ST training protocol changed")
     result = dict(**identity, **variant(mode), source=origin(mode), steps=done["steps"], batch=manifest["batch"],
                   params=done["params"], **{k: done[k] for k in fields}, checkpoint_sha256=hashes["model.pt"],
                   receipt_sha256=digest(complete), manifest_sha256=hashes["manifest.json"],
@@ -92,18 +101,24 @@ def model(root, mode, seed):
     check(all(sha(v) for k, v in result.items() if v is not None and
               (k.endswith(("_sha256", "_digest")) or k.startswith("stats_") or k == "config_hash")),
           "invalid model digest")
-    path = root / "control" / f"deploy_{TASK}_{mode}_s{seed}.json"
+    path = (deploy_root or root / "control") / f"deploy_{TASK}_{mode}_s{seed}.json"
     if path.is_file():
         replay = read_json(path)
         matches(replay, dict(**identity, valid=True, bank_sha256=result["cache_sha256"],
                              checkpoint_sha256=result["checkpoint_sha256"], train_revision=done["git"]),
                 "deployment identity")
-        validate_variant(replay, mode)
+        validate_variant(replay, mode, require=True)
+        if mode in NEW:
+            check(replay["revision"] == done["git"] and replay["mixed"]["observer_exact"]
+                  and replay["mixed"]["valid"] and replay["protocol_sha256"] == result["protocol_sha256"],
+                  "unverified ST deployment")
+        if "protocol_sha256" in replay:
+            check(replay["protocol_sha256"] == result["protocol_sha256"], "deployment protocol changed")
         check([r["t"] for r in replay["rows"]] == [0, 4, 52], "deployment replay set")
         for r in replay["rows"]:
             matches(r, dict(episode=1201007, valid=True, exact_singleton=True,
                             noise=noise_digest(TASK, 1201007, r["t"])), "deployment verification")
-            check(0 <= r["arm_max_mrad"] <= 5 and 0 <= r["grip_max"] <= .05, "deployment tolerance")
+            check(sha(r["target"]) and 0 <= r["arm_max_mrad"] <= 5 and 0 <= r["grip_max"] <= .05, "deployment tolerance")
         result.update(deploy_receipt_sha256=digest(path), inference_git=replay["revision"],
                       arm_max_mrad=max(r["arm_max_mrad"] for r in replay["rows"]),
                       grip_max=max(r["grip_max"] for r in replay["rows"]))
@@ -153,6 +168,7 @@ def packet_rows(packets, z, plans, identity, n):
             check(value is not None and 0 <= value == plans[name][i] and np.isfinite(value), "request clock")
         yield dict(**ident(key(identity)), t=t, executed=r["executed"], **clocks)
 
+
 def episode(root, trained, scene):
     from adaptive_tac_archive import official
     from recog07_freeze_report_trace import arrays, trace_checks
@@ -187,6 +203,10 @@ def episode(root, trained, scene):
     matches(score["episode"], dict(**identity, group=queue(scene), steps=n, success=row["success"],
                                    reason=row["reason"]), "scored episode")
     validate_variant(score["episode"], mode, require=True)
+    if mode in NEW:
+        check(score["pixels_verified"] is True, "full native score required")
+        matches(score["episode"], {k: done[k] for k in ("run_id", "config_hash", "cache_sha256",
+                "train_hash", "train_revision", "split_sha256", "protocol_sha256")}, "score provenance")
     matches(score["checks"], dict(verified_input_packets=len(packets), frames=n+1, decoded_per_stream=n+1),
             "sensor verification")
     matches(tr, dict(**identity, goal=row["goal_status"], score=report["success_contract"], dt=.05,
@@ -233,6 +253,7 @@ def episode(root, trained, scene):
     events = [dict(**ident(k), **{field: c[field] for field in CONTACT_FIELDS}) for c in contacts]
     return e, events, clocks
 
+
 def verify_old(results, models, episodes):
     frozen = unique((r for r in rows(results / PAPER / "tables/per_episode.csv")
                      if r["task"] == TASK and r["mode"] in OLD), key)
@@ -262,12 +283,15 @@ def current_index(path, expected):
 
 
 def collect(out, adaptive_run, results=RESULTS, new_run=None, current_run=None, current_csv=None,
-            current_sha256=None):
+            current_sha256=None, current_release=None, deploy_root=None):
     inputs = [(adaptive_run, OLD)]
+    check(not deploy_root or (new_run and deploy_root.is_dir()), "ST deployment directory requires --new-run")
     if new_run:
         inputs.append((new_run, NEW))
     current = {}
-    if current_run or current_csv or current_sha256:
+    if current_release:
+        check(current_run and not current_csv and current_sha256, "provide Current run and approved release hash")
+    elif current_run or current_csv or current_sha256:
         check(current_run is not None, "Table 3 native records required")
         current = current_index(current_csv, current_sha256)
         inputs.append((current_run, CURRENT))
@@ -280,7 +304,7 @@ def collect(out, adaptive_run, results=RESULTS, new_run=None, current_run=None, 
                     check(mode in NEW and not any((root / "rollout" / sub).glob("*/completed.json")),
                           f"no training endpoint for {mode} s{seed}")
                     continue
-                trained = model(root, mode, seed)
+                trained = model(root, mode, seed, deploy_root if mode in NEW else None)
                 models.append(trained)
                 for scene in SCENES:
                     if mode in NEW and not (root / "media" / sub / str(scene) / "score.json").exists():
@@ -295,6 +319,10 @@ def collect(out, adaptive_run, results=RESULTS, new_run=None, current_run=None, 
                     events.extend(contacts)
                     requests.extend(clocks)
                 print(f"{mode} s{seed} checked, cumulative {len(episodes)} episodes", flush=True)
+    if current_release:
+        trained = {(m, s): model(current_run, m, s) for m in CURRENT for s in SEEDS}
+        episodes.extend(verified_rows(current_release, current_sha256, trained))
+        models.extend(trained.values())
     verify_old(results, models, episodes)
     write(out / "models.csv", models)
     write(out / "per_episode.csv", episodes)
@@ -308,7 +336,7 @@ def collect(out, adaptive_run, results=RESULTS, new_run=None, current_run=None, 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    for name in ("out", "adaptive-run", "new-run", "current-run", "current-csv"):
+    for name in ("out", "adaptive-run", "new-run", "deploy-root", "current-run", "current-csv", "current-release"):
         p.add_argument("--" + name, type=Path, required=name in ("out", "adaptive-run"))
     p.add_argument("--results", type=Path, default=RESULTS)
     p.add_argument("--current-sha256")

@@ -9,6 +9,7 @@ import numpy as np
 from .core import (ADAPTIVE, CURRENT, MODES, OLD, PAPER, PARAMS, RESULTS, TASK, check, digest, fingerprint,
                    group_by, key, new_output, parent, read_json, rows, seal, sha, under, unique, verify_sums,
                    write)
+from .current import SCOPE
 from .native import validate_variant
 
 LOCAL = ("V", "D", "NF_CUR", "V_SHORT", "NF_SHORT", "NF")
@@ -145,8 +146,9 @@ def fixed_rows(timing, models):
         result.append(distribution_row(mode, "local_plan", "fixed_input", "verified", **attributes))
     return result, components
 
+
 def online(source):
-    episodes = unique(rows(source / "per_episode.csv"), key)
+    episodes = unique((r for r in rows(source / "per_episode.csv") if r["stage"] != SCOPE), key)
     streams = group_by(rows(source / "clocks.csv.gz"), key)
     check(streams.keys() == episodes.keys(), "missing request times")
     for k, data in streams.items():

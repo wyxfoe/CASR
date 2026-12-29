@@ -10,6 +10,7 @@ from statistics import median
 from .core import (CURRENT, MODES, NEW, OLD, PARAMS, PLAN, SCENES, SEEDS, TASK, check, digest, fraction,
                    group_by, ident, key, new_output, optional, parent, read_json, rows, seal, sha,
                    unique, verify_sums, write, write_json)
+from .current import SCOPE
 from .native import CATEGORIES, POSE_FIELDS, origin, variant
 from .paired import METRICS, estimate, paired
 
@@ -54,6 +55,15 @@ def validate(models, episodes, contacts, *, complete=False):
         check(all(sha(r[f]) for f in (*POSE_FIELDS, "score_sha256", "receipt_sha256", "results_sha256",
                                       "trajectory_sha256", "requests_sha256", "first_noise_sha256")),
               f"missing evidence {k}")
+        if r["stage"] == SCOPE:
+            check(m in CURRENT and not contacts.get(k) and not any(r[f] for f in
+                  ("first_read_request_t", "continuous", "placement", "arm_mae_mrad", "stable_i", "probes"))
+                  and r["success"] in ("0", "1") and r["correct_lift"] in ("0", "1")
+                  and int(r["success"]) == int(r["reason"] == "shared task success monitor")
+                  and int(r["correct_lift"]) == bool(r["target_lift_i"])
+                  and int(r["success"]) <= int(r["correct_lift"]) and int(r["requests"]) == (int(r["steps"])+3)//4,
+                  f"invalid terminal-only reference {k}")
+            continue
         check(r["success"] in ("0", "1") and r["correct_lift"] in ("0", "1")
               and int(r["success"]) == int(r["reason"] == "shared task success monitor")
               and int(r["correct_lift"]) == bool(r["target_lift_i"])
@@ -70,6 +80,7 @@ def validate(models, episodes, contacts, *, complete=False):
         data = [e for e in episodes.values() if e["mode"] == mode]
         check(len(data) == 60 and tuple(sum(int(e[k]) for e in data) for k in METRICS) == totals,
               f"baseline anchors changed {mode}")
+    check(sum(e["stage"] == SCOPE for e in episodes.values()) in (0, 120), "mixed Current sources")
     count = sum(k[0] in CURRENT for k in episodes)
     check(count in (0, 120), "incomplete Table 3 import")
     if complete:
@@ -77,10 +88,13 @@ def validate(models, episodes, contacts, *, complete=False):
 
 
 def metrics(data, contacts):
-    for name in (*METRICS, *EVENT_METRICS):
+    limited = all(r["stage"] == SCOPE for r in data)
+    for name in (METRICS if limited else (*METRICS, *EVENT_METRICS)):
         vals = event_counts(data, name)
         yield dict(metric=name, basis="episode", **fraction(vals["num"], vals["den"]),
                    unknown=vals["unknown"], ineligible=vals["ineligible"], median=None, unit="percent")
+    if limited:
+        return
     for name in CATEGORIES:
         vals = event_counts(contacts, name)
         yield dict(metric=name, basis="contact_event", **fraction(vals["num"], vals["den"]),
@@ -122,6 +136,10 @@ def scores(episodes, events):
 
 
 def gaps(models, episodes):
+    for k, e in episodes.items():
+        if e["stage"] == SCOPE:
+            yield dict(task=TASK, mode=k[0], seed=k[1], scene=k[2], kind="event_and_timing",
+                       status="outside_current_export")
     for mode in MODES:
         for seed in SEEDS:
             missing = (mode, seed) not in models
@@ -161,6 +179,8 @@ def build_tables(source, out, complete=False):
     contacts = group_by(rows(source / "contacts.csv"), key)
     check(len(models) == meta["models"] and len(episodes) == meta["episodes"] and
           sum(map(len, contacts.values())) == meta["contacts"], "collection incomplete")
+    if any(m in CURRENT for m, _ in models):
+        check(sha(meta["current_sha256"]), "Table 3 seal missing")
     validate(models, episodes, contacts, complete=complete)
     per_seed, stages = scores(episodes, contacts)
     effects, cells, per_key = paired(episodes)

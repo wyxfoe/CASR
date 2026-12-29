@@ -178,11 +178,10 @@ def build(history, same, out):
     eight = unique((r for r in rows(history / "history_by_request.csv") if r["frames"] == "8"), request_key)
     transitions = []
     for label in ("long", "long_last8"):
+        labels = [(r, r["long"] if label == "long" else eight[request_key(r)]["result"]) for r in data]
         for observed in ("visible", "unknown", "absent"):
             for short in ("visible", "unknown", "absent"):
-                def first(r):
-                    return r["long"] if label == "long" else eight[request_key(r)]["result"]
-                subset = [r for r in data if first(r) == observed and r["short"] == short]
+                subset = [r for r, state in labels if state == observed and r["short"] == short]
                 transitions.append(dict(reference=label, result=observed, short=short,
                                         episodes=len({r["key"] for r in subset}),
                                         scenes=len({r["scene"] for r in subset}), **fraction(len(subset), len(data))))

@@ -9,7 +9,7 @@ from scripts.paper_nf.C.events import check_events
 from scripts.paper_nf.C.frozen import Final, binocular
 
 from .core import (ADAPTIVE, OLD, PAPER, PLAN, RESULTS, check, digest, fraction, group_by, ident,
-                   ints, joined, key, new_output, optional, request_key, rows, seal, short_indices,
+                   ints, joined, key, new_output, optional, request_key, rows, seal,
                    unique, write, write_json)
 from .events import reference, schedule
 
