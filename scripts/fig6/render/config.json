@@ -1,0 +1,21 @@
+{
+  "main_track": "T_353",
+  "scenes": [],
+  "tracks": [],
+  "early_reference": 27,
+  "late_reference": 43,
+  "crop_xyxy": [0, 0, 256, 256],
+  "annotations": true,
+  "panel_order": ["a", "b", "c"],
+  "formats": ["svg", "pdf", "png"],
+  "dpi": 600,
+  "font_scale": 1.0,
+  "heat_opacity": 0.65,
+  "limits_percent": {
+    "weights": null,
+    "difference": null
+  },
+  "raw_palette": ["#440154", "#472d7b", "#3b528b", "#2c728e", "#21918c", "#28ae80", "#5ec962", "#addc30", "#fde725"],
+  "difference_palette": ["#174882", "#428fbc", "#93cbdc", "#f6f6f1", "#f6c787", "#da722c", "#a53b16"],
+  "source_colors": {"V": "#145a91", "NF": "#b44a12"}
+}

@@ -1,0 +1,6 @@
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig/spatiotemporal_retrieval.pdf}
+\caption{Visual retrieval around first contact with a non-target cap. (a) A single recorded CASR trajectory (T\_353, scene 9106, seed 1) at 20 Hz. Where visible, a diamond marks the first cap touched and a circle marks the target. (b) The external camera's early slot pools eight input positions at stride two. Frame 27 is a common visual reference as the window moves. The 4 $\times$ 4 grid shows each cell's share of attention over 64 historical tokens. Colour uses a square-root scale. E sums the 16 cells. Maps weight 20 velocity evaluations, eight heads and the first four predicted positions equally. Fractions indicate stored positions (4/16 or 16/16). N/A marks missing or unverified data. The source gates at t = 56 are available without an attention trace. (c) No trajectory has a paired change (0/13). Each point shows the source policy's own change in E from t = 48 to 52. The same-input model contrast remains unavailable. Attention alone cannot establish a causal effect of touch or a behavioural benefit.}
+\label{fig:spatial_retrieval}
+\end{figure*}

@@ -1,0 +1,24 @@
+{
+  "collector": "b144742ecb8ded30718e2156298496971e9f5ee0",
+  "deployment": "5dd196eb02bfe2a350563ba02daa27f597ebdcae",
+  "model_calls": 0,
+  "original_checkpoint_files_checked_here": 0,
+  "raw_assets_assessed_separately": true,
+  "requests": 39,
+  "scheduled_keys": 78,
+  "snapshot": "c9a37c55810116ac5284dec0be8b436d319578cc",
+  "training_and_prior_weight_receipts": 6,
+  "trajectories": 13,
+  "verified_manifests": {
+    "increment": 3,
+    "live": 1982,
+    "paper": 31,
+    "public": 188,
+    "timeline": 13
+  },
+  "verified_sources": {
+    "deploy": 411,
+    "sim2": 417,
+    "train": 398
+  }
+}

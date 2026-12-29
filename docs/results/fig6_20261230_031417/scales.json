@@ -1,0 +1,14 @@
+{
+  "cohort_size": 13,
+  "difference_transfer": "0.5 + 0.5 * value/difference_limit",
+  "heat_opacity": 0.65,
+  "limits_percent": {
+    "difference": null,
+    "weights": 49.5
+  },
+  "observed_max_percent": {
+    "difference": null,
+    "weights": 49.218365211943826
+  },
+  "raw_transfer": "sqrt(value/weight_limit)"
+}

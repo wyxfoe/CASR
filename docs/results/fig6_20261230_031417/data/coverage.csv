@@ -1,0 +1,14 @@
+archive_key,scene,train_seed,source_mode,tick,model_png,native_png,native_archive,roi_masks,input_self,input_both,roi_reason,V_positions_48,NF_positions_48,pair_48,V_positions_52,NF_positions_52,pair_52,V_positions_56,NF_positions_56,pair_56
+T_101,9003,1,NF,244,142,58,0,69,3,3,unstable_or_incomplete_window,0,4,0,0,4,0,0,0,0
+T_107,9003,1,V,243,44,0,0,51,2,0,unstable_or_incomplete_window,4,0,0,4,0,0,0,0,0
+T_266,9103,1,NF,245,142,58,0,70,3,3,distinct_stable_cells,0,4,0,0,4,0,0,0,0
+T_274,9104,0,V,250,44,0,0,52,2,0,same_cell,4,0,0,4,0,0,0,0,0
+T_281,9104,1,V,249,44,0,0,52,2,0,same_cell,4,0,0,4,0,0,0,0,0
+T_285,9104,1,NF,250,160,160,1,95,3,3,same_cell,0,4,0,0,16,0,0,0,0
+T_330,9106,2,NF,241,160,160,1,95,3,3,same_cell,0,4,0,0,4,0,0,0,0
+T_346,9106,0,NF,245,142,58,0,70,3,3,same_cell,0,4,0,0,4,0,0,0,0
+T_353,9106,1,NF,244,160,160,1,95,3,3,same_cell,0,4,0,0,16,0,0,0,0
+T_359,9106,1,V,244,44,0,0,52,2,0,same_cell,4,0,0,4,0,0,0,0,0
+T_465,9110,1,V,241,44,0,0,51,2,0,distinct_stable_cells,4,0,0,4,0,0,0,0,0
+T_469,9110,1,NF,246,142,58,0,69,3,3,distinct_stable_cells,0,4,0,0,4,0,0,0,0
+T_472,9110,2,V,243,44,0,0,52,2,0,unstable_or_incomplete_window,4,0,0,4,0,0,0,0,0

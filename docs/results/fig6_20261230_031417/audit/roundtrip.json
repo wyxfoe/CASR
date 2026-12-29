@@ -1,0 +1,87 @@
+{
+  "blind_roi_masks": 873,
+  "cuda_visible_devices": "",
+  "device": "CPU",
+  "editions": {
+    "edit": {
+      "package": {
+        "archive": "CASR_Fig6_Edit_20261230_031417.zip",
+        "archive_bytes": 150644238,
+        "archive_sha256": "f4fba2dfa5a40ffc94207165b16d215f0986a00ad2b6f1169876ec5475dea5b9",
+        "bytes": 181527673,
+        "files": 1585,
+        "manifest_sha256": "ebf2096800b10678ead0742d51461c21a129656c94272621fed63706dab84af3",
+        "relative_html_links": 137,
+        "sealed_native_archives": 0,
+        "text_files": 674,
+        "zip64": false
+      },
+      "roundtrip": {
+        "archive": "CASR_Fig6_Edit_20261230_031417.zip",
+        "by_type_and_pixels": {
+          "csv": 340,
+          "html": 1,
+          "json": 3,
+          "marker": 1,
+          "md": 2,
+          "pdf": 54,
+          "pixels": 962427562,
+          "png": 601,
+          "svg": 272,
+          "tex": 2,
+          "txt": 1
+        },
+        "clean_environment": true,
+        "execution": "CPU",
+        "identical_files": 1277,
+        "sha256": "f4fba2dfa5a40ffc94207165b16d215f0986a00ad2b6f1169876ec5475dea5b9"
+      }
+    },
+    "source": {
+      "package": {
+        "archive": "CASR_Fig6_Source_20261230_031417.zip",
+        "archive_bytes": 1819799343,
+        "archive_sha256": "37b3159f591ae0ab64540d9bb7561fc1c9aacd69fc574a1afb8f5fbf127f0251",
+        "bytes": 1913656918,
+        "files": 5694,
+        "manifest_sha256": "d571c8559309c5d51730299160620bc933f354105c637d64e6c46cf628e2fb13",
+        "relative_html_links": 267,
+        "sealed_native_archives": 3,
+        "text_files": 1545,
+        "zip64": true
+      },
+      "roundtrip": {
+        "archive": "CASR_Fig6_Source_20261230_031417.zip",
+        "by_type_and_pixels": {
+          "csv": 340,
+          "html": 1,
+          "json": 3,
+          "marker": 1,
+          "md": 2,
+          "pdf": 54,
+          "pixels": 962427562,
+          "png": 601,
+          "svg": 272,
+          "tex": 2,
+          "txt": 1
+        },
+        "clean_environment": true,
+        "execution": "CPU",
+        "identical_files": 1277,
+        "sha256": "37b3159f591ae0ab64540d9bb7561fc1c9aacd69fc574a1afb8f5fbf127f0251"
+      }
+    }
+  },
+  "independent_checks_from_extracted_source": true,
+  "model_calls": 0,
+  "raw_archive_originals": 3,
+  "requirements": {
+    "Pillow": "9.0.1",
+    "numpy": "1.26.4",
+    "python": "3.10.12",
+    "reportlab": "3.6.8"
+  },
+  "run_id": "20261230_031417",
+  "system_unzip_test": "passed on both files",
+  "use_of_user_site_packages_for_redraw": false
+}

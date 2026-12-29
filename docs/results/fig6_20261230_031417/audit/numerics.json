@@ -1,0 +1,77 @@
+{
+  "accepted_source_trace_max_abs": {
+    "gates": 0,
+    "noise": 0,
+    "prediction": 0
+  },
+  "all_readouts": {
+    "banks": 66,
+    "max_abs": 3.1704993022074746e-06,
+    "max_bound_ratio": 0.026776949724987214,
+    "probability_abs_error": 1.787459069646502e-14,
+    "readout_elements": 3440640,
+    "row_sum_error": 1.8540724511240114e-14,
+    "weights": 2170880
+  },
+  "complete_only": {
+    "banks": 6,
+    "max_abs": 3.1704993022074746e-06,
+    "max_bound_ratio": 0.015855881660731094,
+    "probability_abs_error": 9.547918011776346e-15,
+    "readout_elements": 983040,
+    "row_sum_error": 1.0658141036401503e-14,
+    "weights": 573440
+  },
+  "counts": {
+    "cache": 2,
+    "complete": 2,
+    "forward": 0,
+    "input_both": 21,
+    "input_self": 33,
+    "missing": 76,
+    "model_png": 1312,
+    "native_archive": 3,
+    "native_png": 712,
+    "paired": 0,
+    "paired_tracks": 0,
+    "planned_keys": 78,
+    "prefix": 24,
+    "recorded_gate_positions": 12480,
+    "requests": 39,
+    "roi_masks": 873,
+    "tracks": 13
+  },
+  "jobs_by_state": {
+    "awaiting_h200": 31,
+    "awaiting_original_h200": 2,
+    "awaiting_source": 19,
+    "complete": 2,
+    "missing_input": 24
+  },
+  "model_calls_by_audit": 0,
+  "paired_unit": "one recorded trajectory",
+  "prefix_only": {
+    "banks": 60,
+    "max_abs": 3.102240444086135e-06,
+    "max_bound_ratio": 0.026776949724987214,
+    "probability_abs_error": 1.787459069646502e-14,
+    "readout_elements": 2457600,
+    "row_sum_error": 1.8540724511240114e-14,
+    "weights": 1597440
+  },
+  "source_actions_checked": "byte-identical stored predictions for verified source traces",
+  "tables_checked": {
+    "all16_changes": 26,
+    "all16_requests": 39,
+    "all16_source": 13,
+    "cells": 5184,
+    "gates": 780,
+    "main_changes": 26,
+    "main_requests": 39,
+    "main_source": 13,
+    "summary_rows": 8670,
+    "tau0_changes": 26,
+    "tau0_requests": 39,
+    "tau0_source": 13
+  }
+}

@@ -1,0 +1,4 @@
+# Frozen desktop environment, CPython 3.10.12 (x86-64), FreeType 2.11.1.
+numpy==1.26.4
+Pillow==9.0.1
+reportlab==3.6.8
