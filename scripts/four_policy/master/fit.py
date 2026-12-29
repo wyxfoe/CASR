@@ -29,10 +29,27 @@ def check_folder(d, phase, receipts):
         if phase == "validate":
             require((d/"trained.json").is_file(), "missing terminal training stamp")
         else:
-            require(not (d/"trained.json").is_file() and list((d/"resume").glob("step*.pt")),
+            require(not (d/"trained.json").is_file() and
+                    (list((d/"resume").glob("step*.pt")) or (d/"recovery/latest.json").is_file()),
                     "missing resume or sealed weights")
     require(not any((p/"entered.json").exists() and not (p/"exit.json").exists()
+                    and not (p/"interruption.json").is_file()
                     for p in receipts.iterdir() if p.is_dir()), "unresolved prior attempt")
+
+
+def command(root, base, job, phase):
+    if job["task"] == U:
+        module = "four_policy.uni_vt.train"
+        cache = base/"vt_baselines_20261228_173154/uni/cache"
+        args = ["--root", str(root), "--cache", str(cache), "--method", job["method"], "--phase", phase]
+    else:
+        require(job["task"] == T and job["method"] == "diffusion" and phase != "check",
+                "Recog has a mandatory inline preflight and RNG restoration")
+        module = "four_policy.recog_dp.train"
+        args = ["--out", str(root/"train"), "--cache", str(root/"cache/recog07")]
+        if phase in ("resume", "validate"):
+            args.append("--resume")
+    return [sys.executable, "-u", "-m", module, *args, "--seed", str(job["seed"])]
 
 
 def run(key, phase, digest):
@@ -57,14 +74,7 @@ def run(key, phase, digest):
         info = dict(job=job, phase=phase, lease=lease.name, plan_sha256=digest,
                     uuid=os.environ["CASR_GPU_UUID"], revision=os.environ["CASR_GIT_REVISION"],
                     archive=os.environ["CASR_ARCHIVE"], start=datetime.now(timezone.utc).isoformat())
-        if job["task"] == U:
-            module = "four_policy.uni_vt.train"
-            cache = base/"vt_baselines_20261228_173154/uni/cache"
-            args = ["--root", str(root), "--cache", str(cache), "--method", job["method"]]
-        else:
-            module = "four_policy.recog_dp.train"
-            args = ["--root", str(root), "--cache", str(root/"cache/recog07")]
-        cmd = [sys.executable, "-u", "-m", module, *args, "--seed", str(job["seed"]), "--phase", phase]
+        cmd = command(root, base, job, phase)
         publish(attempt/"entered.json", info)
         rc = subprocess.run(cmd).returncode
         publish(attempt/"exit.json", dict(exitcode=rc, end=datetime.now(timezone.utc).isoformat()))
