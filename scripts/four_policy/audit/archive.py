@@ -9,13 +9,13 @@ import numpy as np
 
 from . import media, native, source
 from .common import (ADAPT, ALL, HISTORY, NA, NEW, NF, PAPER, QUEUE, ROOT, T, U, digest,
-                     expect, index, require, save_json, write)
+                     expect, index, read, require, save_json, write)
 from .history import episodes, historical, layouts
 from .packets import load
 from .receipts import combine, key, public, supplement, weights
 from .sim import CONTROLS
 
-DETAILS = ("terminal_recomputed", "goal", "target_lift_i", "initial_pose_sha256", "reset_linf_mm",
+DETAILS = ("terminal_recomputed", "stage", "diagnostic", "goal", "target_lift_i", "initial_pose_sha256", "reset_linf_mm",
            "frames", "requests", "prefix_start", "prefix_length", "requests_checked", "noise_requests",
            "noise_sha256", "sensor_evidence", "decoded_frames", "native_video_sha256", "native_decoded_frames",
            "ready_sha256", "summary_sha256", "revision", "manifest_sha256", "completed_sha256", "job_sha256")
@@ -88,12 +88,26 @@ def new_record(run, k, book, geometry, deep):
     return proof(row, raw), pose
 
 
-def collect(runs, run=None, *, root=ROOT, deep=True, decode_history=False):
+def decoded_prior(prior, rows):
+    """The actual MP4 is still rehashed. Only the expensive decode can be reused."""
+    verified = index(rows, key)
+    require(verified.keys() == HISTORY, "expected 220 historical movie rows")
+    counts = {}
+    for k, r in prior.items():
+        n = str(r["steps"]+1) if r["video"] != NA else NA
+        expect(verified[k], book=r["source_id"], video_sha256=r["video_sha256"], decoded_frames=n,
+               receipt_sha256=r["receipt_sha256"], trajectory_sha256=r["trajectory_sha256"])
+        counts[k] = int(n) if n != NA else NA
+    return counts
+
+
+def collect(runs, run=None, *, root=ROOT, deep=True, decode_history=False, prior_movies=None):
     geometry = layouts(root/ADAPT/"data")
     frozen = episodes(root/NF/"tables/per_episode.csv")
     ledger = episodes(root/NF/"tables/job_ledger.csv", "policy")
     books = {k: row["book"] for k, row in ledger.items()}
     priors = index(historical(root), key)
+    counts = decoded_prior(priors, prior_movies) if prior_movies is not None else {}
     pending = set()
     if run is not None:
         # Take a fixed key snapshot. A later atomic arrival belongs to the next pass.
@@ -106,6 +120,8 @@ def collect(runs, run=None, *, root=ROOT, deep=True, decode_history=False):
                 row = priors[k]
                 raw, pose = source.prior(runs, k, row, geometry.get(k[3]), frozen[k])
                 raw["terminal_recomputed"] = 1
+                if counts:
+                    raw["decoded_frames"] = counts[k]
                 if decode_history and row["video"] != NA:
                     raw["decoded_frames"] = media.decode(runs/row["video"], raw["frames"], 60 if k[0] == U else 20)
                 verified = proof(row, raw)
@@ -156,14 +172,16 @@ def main():
     p.add_argument("--run", type=Path, help="current run root with rollout, train, media and packed")
     p.add_argument("--results", type=Path, default=ROOT, help="historical docs/results root")
     p.add_argument("--out", type=Path, required=True, help="new directory for sanitized inputs")
-    p.add_argument("--decode-history", action="store_true", help="also decode all available historical movies")
+    decode = p.add_mutually_exclusive_group()
+    decode.add_argument("--decode-history", action="store_true", help="also decode available historical movies")
+    decode.add_argument("--prior-movies", type=Path, help="prior-only native_checks.csv from --decode-history")
     p.add_argument("--quick-streams", action="store_true", help="preview only, skip large raw Recog payloads")
     p.add_argument("--require-complete", action="store_true")
     args = p.parse_args()
     require(not args.out.exists(), "choose a fresh output directory")
     require(not (args.quick_streams and args.require_complete), "final audit requires raw streams")
     data = collect(args.runs, args.run, root=args.results, deep=not args.quick_streams,
-                   decode_history=args.decode_history)
+                   decode_history=args.decode_history, prior_movies=read(args.prior_movies) if args.prior_movies else None)
     export(args.out, *data)
     summary = data[-1]
     print(json.dumps(summary, sort_keys=True))

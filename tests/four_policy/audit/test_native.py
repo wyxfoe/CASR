@@ -65,3 +65,13 @@ def test_layout_horizontal_target_and_shift():
     reset["objects"][0][0] += .0002
     with pytest.raises(ValueError, match="layout"):
         layout(reset, ref)
+
+
+def test_wrong_pad_is_a_diagnostic_even_if_goal_reached_later():
+    from four_policy.audit.native import uni_stage
+    data = dict(orange=np.array([[0, 0, 0, 1, 0, 0, 0]]), green=np.array([[1, 0, 0, 1, 0, 0, 0]]),
+                item=np.array([[1., 0, .015, 1, 0, 0, 0]]))
+    assert uni_stage(data, "orange", False)[0] == "other_pad_pose_reached"
+    assert uni_stage(data, "orange", True)[0] == "success"
+    data["item"][0, 0] = .9
+    assert uni_stage(data, "orange", False) == ("no_valid_pad_pose", "ended_closer_to_other_pad")

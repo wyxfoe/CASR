@@ -69,11 +69,34 @@ def uni_report(k, report, checkpoint):
     return dict(**status, choice=surface, goal=goal)
 
 
-def uni_gate(item, pad):
+def local_pose(item, pad):
     frame = rotation(pad[3:7])[0]
     local = frame.inv().apply(item[:, :3].astype(float)-pad[:3])
     aligned = rotation(item[:, 3:7]).apply([0, 0, 1]) @ frame.apply([0, 0, 1])
-    return (np.abs(local-[0, 0, .015]) < [.02, .02, .01]).all(axis=1) & (aligned > .965)
+    return local-[0, 0, .015], aligned
+
+
+def uni_gate(item, pad):
+    local, aligned = local_pose(item, pad)
+    return (np.abs(local) < [.02, .02, .01]).all(axis=1) & (aligned > .965)
+
+
+def uni_stage(data, goal, success):
+    if success:
+        return "success", "success"
+    other = "orange" if goal == "green" else "green"
+    item = data["item"]
+    if uni_gate(item, data[other][0]).any():
+        return "other_pad_pose_reached", "other_pad_pose_reached"
+    xy = local_pose(item, data[goal][0])[0][:, :2]
+    opposite = local_pose(item, data[other][0])[0][-1, :2]
+    if (np.abs(xy) < .02).all(axis=1).any():
+        detail = "above_or_near_target_without_valid_pose"
+    elif np.linalg.norm(opposite) < np.linalg.norm(xy[-1]):
+        detail = "ended_closer_to_other_pad"
+    else:
+        detail = "outside_target_xy"
+    return "no_valid_pad_pose", detail
 
 
 def uni_states(data, initial, result, metadata, controller, log):
@@ -89,7 +112,9 @@ def uni_states(data, initial, result, metadata, controller, log):
             and controller["adopted"].shape == (n+1, 9), "U1 controller clock")
     err = np.abs(controller["adopted"][1:]-data["target"][:, [0, 1, 2, 3, 4, 5, 6, 7, 7]])
     expect(log, arm_rad=float(err[:, :7].max()), finger_m=float(err[:, 7:].max()))
-    return dict(target_lift_i=NA, correct_lift=NA, target_slot=NA, permutation=NA, reset_linf_mm=NA)
+    stage, diagnostic = uni_stage(data, result["goal"], reached[-1])
+    return dict(target_lift_i=NA, correct_lift=NA, target_slot=NA, permutation=NA, reset_linf_mm=NA,
+                stage=stage, diagnostic=diagnostic)
 
 
 def legacy(k):
@@ -186,7 +211,9 @@ def recog_gates(data, goals):
     held = first_stable(free, xyz[:, 1], rotation(caps[:, 1, 3:7]))
     require(held == (n if goals[-1]["success"] else None), "Recog stability mismatch")
     lift = first_lift(xyz[:, 1], data["ee"], loaded)
-    return dict(target_lift_i=lift if lift is not None else NA, correct_lift=int(lift is not None))
+    stage = "success" if held is not None else "no_correct_lift" if lift is None else "lift_not_completed"
+    return dict(target_lift_i=lift if lift is not None else NA, correct_lift=int(lift is not None),
+                stage=stage, diagnostic=stage)
 
 
 def recog_states(k, data, initial, trace, report, row, goals, reference):
