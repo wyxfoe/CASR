@@ -17,8 +17,8 @@ if [[ -n ${CASR_ISAAC_LOCK_FD:-} ]]; then
     [[ "$CASR_ISAAC_LOCK_FD" =~ ^[0-9]+$ && "/proc/$$/fd/$CASR_ISAAC_LOCK_FD" -ef "$lock" ]]
     flock -n "$CASR_ISAAC_LOCK_FD" || exit 77
 else
-    exec 9>>"$lock"
-    flock -n 9 || exit 77
+    exec 7>>"$lock"
+    flock -n 7 || exit 77
 fi
 export CUDA_VISIBLE_DEVICES=0 OMNI_KIT_ACCEPT_EULA=YES HEADLESS=1 LIVESTREAM=0
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1

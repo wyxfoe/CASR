@@ -8,7 +8,7 @@ import re
 import sys
 
 from four_policy.sim.contract import RECOG, SCRIPTS, UNI, queue
-from four_policy.sim.peer import begin, local_worker
+from four_policy.sim.peer import begin, external_peer, local_worker
 from recog07_freeze_rollout_io import hashes, now, publish
 from tacmind_rollout import checksum, require
 
@@ -63,6 +63,9 @@ def arguments(argv):
     args.base = Path(os.environ["CASR_BASE"]).resolve(strict=True)
     args.revision = os.environ["CASR_GIT_REVISION"]
     require(re.fullmatch("[a-f0-9]{40}", args.revision), "invalid deployment revision")
+    require(args.queue.is_absolute(), "absolute queue path required")
+    if external_peer(args.root) is not None:
+        return args
     runtime = args.root / "runtime/pi01"
     args.worker = args.worker or runtime / "env/bin/python"
     args.worker_path = args.worker_path or str(runtime / "lerobot-src")

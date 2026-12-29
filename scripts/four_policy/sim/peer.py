@@ -42,8 +42,28 @@ def environment(python, extra):
     return env
 
 
+def external_peer(root):
+    name = os.environ.get("CASR_SIM_PEER")
+    if not name:
+        return None
+    path = Path(name)
+    require(path.is_absolute() and path.is_relative_to(root) and path.resolve() == path
+            and path.is_socket(), "CASR_SIM_PEER must be a UNIX socket inside the run")
+    return path
+
+
 @contextmanager
 def local_worker(args):
+    endpoint = external_peer(args.root)
+    if endpoint is not None:
+        # The controller owns the relay and the remote peer. Never spawn a fallback.
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as channel:
+            channel.settimeout(900)
+            channel.connect(str(endpoint))
+            match(receive(channel), dict(ready=np.int64(1)))
+            yield channel
+            send(channel)
+        return
     server, client = socket.socketpair()
     with server, client:
         python = args.worker.absolute()
@@ -129,7 +149,7 @@ def episode(sock, ids, policy, predict):
             check_packet(packet, f'{scene}_{ids["method"]}_tactile', t)
             response = predict(policy, scene, t, packet["raw"], packet["images"])
         else:
-            from four_policy.sim.recog import infer
+            from four_policy.sim.recog_io import infer
 
             response = infer(ids, t, packet, policy, predict)
         send(sock, **response)
@@ -167,7 +187,8 @@ if __name__ == "__main__":
     parser.add_argument("--fd", type=int, required=True)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--task", choices=[UNI, RECOG], required=True)
-    parser.add_argument("--cache", type=Path, required=True)
+    parser.add_argument("--cache", type=Path)
     opts = parser.parse_args()
+    opts.cache = opts.cache or opts.root / "cache" / UNI
     with socket.socket(fileno=opts.fd) as endpoint:
         serve(opts, endpoint)
