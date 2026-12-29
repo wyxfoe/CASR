@@ -156,6 +156,9 @@ def freeze(run):
 
 def authorize(run, task, mode, seed, scene=None):
     c = Path(run)/"control"
+    if c.parent.name.startswith("table3_"):
+        from scripts.table3.protocol import check
+        check(c, task, mode, seed, scene)
     stamp = read(c/"frozen.json")
     require(all(sha(c/k)==v for k,v in stamp.items()) and read(c/"protocol.json")["run_id"]==Path(run).name,
             "changed signed plan")

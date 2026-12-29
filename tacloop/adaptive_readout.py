@@ -78,11 +78,17 @@ class AdaptiveReadout(nn.Module):
     readout's input derivative from the caller's identity connection.
     """
 
-    def __init__(self, mode):
+    def __init__(self, mode, *, ablation=None):
         super().__init__()
         if mode not in MODES:
             raise ValueError(f"expected one of {MODES}, got {mode!r}")
         self.mode = mode
+        if ablation is not None:
+            from scripts.table3.spec import PARENT
+            if PARENT.get(ablation) != mode:
+                raise ValueError("wrong parent for Table 3")
+        self.ablation = ablation
+        self.post_retrieval = mode == "DPX" or ablation == "NF_POST"
         self.observer = None
         self.shared = mode in ("SS", "SD")
         self.static = mode in ("SS", "IS")
@@ -158,11 +164,14 @@ class AdaptiveReadout(nn.Module):
 
         query_input = x
         if self.correction:
-            u = a if self.shared else self.attn_q(x, zn)
+            if self.ablation == "NF_SHARED":
+                u = self.attn_q(x.mean(dim=1, keepdim=True), zn).expand(-1, SLOTS, -1)
+            else:
+                u = a if self.shared else self.attn_q(x, zn)
             route_q = u.view_as(u) if sink is not None else u
             gq = self.gate_q(action, current, z_summary)
             correction = gq * route_q
-            if self.mode != "DPX":
+            if not self.post_retrieval:
                 query_input = x + correction
 
         q = self.norm_q(query_input)
@@ -170,7 +179,7 @@ class AdaptiveReadout(nn.Module):
         invalid = ~valid[:, None, None]
         safe = history.masked_fill(invalid, 0)
         r = self.attn_hist(q, self.norm_m(safe))
-        extra = r + correction if self.mode == "DPX" else r
+        extra = r + correction if self.post_retrieval else r
         y = y + (gh * extra).masked_fill(invalid, 0)
         delta = self.out(y + self.ff(self.norm_out(y)))
 

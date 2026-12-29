@@ -220,7 +220,7 @@ def _forward_record(obs, mode):
         terms["direct"] = obs["gf"] * obs["f"]
     if "gq" in obs:
         weighted = obs["gq"] * obs["u"]
-        if mode == "DPX":
+        if mode in ("DPX", "NF_POST"):
             terms["extra_direct"] = mask * obs["gh"] * weighted
         else:
             terms["query_correction"] = weighted
@@ -246,13 +246,8 @@ def _updates(model, initial):
 
 def _features(features, mode, b, device):
     # Preserve the native cache dtypes up to the policy's own conversion.
-    required = {"current", "length"}
-    if mode != "NH":
-        required.add("past")
-    if mode != "V":
-        required.add("touch")
-    if mode not in ("V", "NF"):
-        required.add("instant")
+    from scripts.adaptive_policy import fields
+    required = set(fields(mode))
     if not required.issubset(features):
         raise ValueError(f"missing features {sorted(required - features.keys())}")
     out = {}
@@ -295,7 +290,8 @@ def probe(model, features, cond, x1, noise, tau, *, velocity_fn=None, ids=None,
         if ids.shape != (b, 2) or ids.is_floating_point():
             raise ValueError("expected integer [B,2] episode and decision t")
     with _diagnostic_mode(model, read, device):
-        data = _features(features, read.mode, b, device)
+        variant = read.ablation or read.mode
+        data = _features(features, variant, b, device)
         cond, x1, noise = (v.detach().to(device).clone() for v in (cond, x1, noise))
         tau = torch.as_tensor(tau, dtype=torch.float32, device=device).detach().clone()
         if tau.ndim == 0:
@@ -321,16 +317,16 @@ def probe(model, features, cond, x1, noise, tau, *, velocity_fn=None, ids=None,
         if not torch.isfinite(loss):
             raise FloatingPointError("nonfinite probe loss")
 
-        gates, norms = _forward_record(obs, read.mode)
+        gates, norms = _forward_record(obs, variant)
         gradients = _gradients(read, obs, loss, pre[0])
         record = dict(
-            schema="adaptive_probe_v1", mode=read.mode, step=None if step is None else int(step),
+            schema="adaptive_probe_v1", mode=variant, step=None if step is None else int(step),
             precision="fp32_matmul_high", batch=b,
             ids=None if ids is None else ids.tolist(), length=data["length"].tolist(),
             tau=tau.tolist(), action_index=list(range(16)),
             sha256={k: _digest(t) for k, t in dict(data, cond=cond, x1=x1, noise=noise, tau=tau).items()},
             loss=loss.item(), mse_per_action=sq.detach().mean(-1).tolist(),
-            second_route=("extra_direct" if read.mode == "DPX" else "query" if read.correction else None),
+            second_route=("extra_direct" if read.post_retrieval else "query" if read.correction else None),
             gates=gates, norms=norms, gradients=gradients,
         )
         if initial is not None:

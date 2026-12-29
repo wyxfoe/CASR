@@ -10,6 +10,7 @@ from functools import lru_cache
 import math
 
 import numpy as np
+from scripts.table3.spec import PARENT, current_only, parent
 
 
 PAST_OFFSETS = tuple(range(-31, 0, 2))
@@ -133,14 +134,14 @@ def encode(vm, net, rest, scale, rgb, touch, length, *, mode=None):
     import torch
 
     b = len(rgb)
-    _require(mode is None or mode in MODES, "unknown adaptive mode")
+    _require(mode is None or mode in MODES or mode in PARENT, "unknown adaptive mode")
     _require(b > 0 and rgb.shape == (b, 17, 2, 256, 256, 3) and rgb.dtype == torch.uint8
              and length.shape == (b,) and length.dtype == torch.int64
              and length.device == rgb.device, "incorrect RGB packet or length")
     _require(((length >= 0) & (length <= 31)).all(), "history length outside 0..31")
     current = visual_tokens(vm, rgb[:, -1:].expand(-1, 4, -1, -1, -1, -1))
     out = dict(current=current, length=length)
-    if mode != "NH":
+    if not current_only(mode):
         valid = (length > 0).nonzero(as_tuple=True)[0]
         if len(valid) == b:
             past = visual_tokens(vm, rgb[:, :-1])
@@ -149,10 +150,12 @@ def encode(vm, net, rest, scale, rgb, touch, length, *, mode=None):
             if len(valid):
                 past[valid] = visual_tokens(vm, rgb[valid, :-1])
         out["past"] = past
-    if mode != "V":
+    if parent(mode) != "V":
         _require(len(touch) == b and touch.device == rest.device == rgb.device,
                  "mismatched tactile batch or device")
-        out["touch"], out["instant"] = tactile_tokens(net, rest, scale, touch)
+        out["touch"], instant = tactile_tokens(net, rest, scale, touch)
+        if mode not in PARENT:
+            out["instant"] = instant
     return out
 
 
@@ -163,10 +166,10 @@ def encode_sequence(vm, net, rest, scale, rgb, touch, t, *, start=0, mode=None):
     vi, ti, length = window_indices(t, start)
     _require(vi.ndim == 2 and len(vi) and vi[:, -1].max() < len(rgb),
              "invalid sequence indices")
-    if mode == "NH":
+    if current_only(mode):
         vi = np.broadcast_to(vi[:, -1:], vi.shape).copy()
     pads = None
-    if mode != "V":
+    if parent(mode) != "V":
         _require(len(touch) == len(rgb), "unaligned streams")
         pads = touch[torch.as_tensor(ti, device=touch.device)]
     clips = rgb[torch.as_tensor(vi, device=rgb.device)]

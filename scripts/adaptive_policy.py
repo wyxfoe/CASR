@@ -12,6 +12,7 @@ import torch
 from torch import nn
 
 import openvitac_fm as fm
+from scripts.table3.spec import PARENT, current_only, parent
 
 TM = "recog07"
 UNI = "univtac_grasp_classify"
@@ -43,12 +44,14 @@ class Projector(nn.Module):
         return m[:, :, 2].reshape(n, 32, 512), m[:, :, :2].reshape(n, 64, 512)
 
 
-def _assemble(task, mode, seed):
+def _assemble(task, mode, seed, *, ablation=None):
     # Called only from the existing policy factory. All random module initialization
     # is local to CPU; a canonical Full state fixes *named* shared parameters.
     from tacloop.adaptive_readout import AdaptiveReadout
     if task not in TASK_MODES or mode not in MODES or type(seed) is not int or seed not in (0, 1, 2):
         raise ValueError((task, mode, seed))
+    if ablation is not None and (task != TM or PARENT.get(ablation) != mode):
+        raise ValueError("mismatched task or ablation parent")
     with torch.random.fork_rng(devices=[]):
         torch.random.default_generator.manual_seed(seed)
         net = fm.build(9 if task == TM else 8)
@@ -57,7 +60,7 @@ def _assemble(task, mode, seed):
         if mode == "Full":
             read = template
         else:
-            read = AdaptiveReadout(mode)
+            read = AdaptiveReadout(mode, ablation=ablation)
             canonical = template.state_dict()
             own = read.state_dict()
             for k, p in own.items():
@@ -65,19 +68,24 @@ def _assemble(task, mode, seed):
                     own[k] = canonical[k]
             read.load_state_dict(own, strict=True)
         parts = nn.ModuleDict({"net": net, "casr": read, "memory": memory})
-    parts.mode, parts.task, parts.train_seed = mode, task, seed
+    parts.mode, parts.task, parts.train_seed = ablation or mode, task, seed
+    parts.parent_mode, parts.ablation = mode, ablation
     return parts
 
 
 def make_policy(mode, task, seed, device):
     from scripts.train_policy import build_policy
-    return build_policy(None, dict(architecture="adaptive_v1", mode=mode, task=task, seed=seed)).to(device)
+    cfg = dict(architecture="adaptive_v1", mode=parent(mode), task=task, seed=seed)
+    if mode in PARENT:
+        cfg["ablation"] = mode
+    return build_policy(None, cfg).to(device)
 
 
 def fields(mode):
     names = ["current", "length"]
-    if mode != "NH":
+    if not current_only(mode):
         names.append("past")
+    mode = parent(mode)
     if mode != "V":
         names.append("touch")
         if mode != "NF":
@@ -89,10 +97,13 @@ def velocity(model, features, observer=None):
     """Build memory once per plan. Every call retains the native RoPE and one addition."""
     from train_casr_crossed import bind
     mode = model.mode
-    if mode == "NH" and "past" in features:
-        raise ValueError("NH accepts only the current-frame clip")
+    if current_only(mode) and "past" in features:
+        raise ValueError(f"{mode} accepts only the current-frame clip")
+    if mode in PARENT and (set(features) != set(fields(mode)) or model["casr"].ablation != mode):
+        raise ValueError("wrong ablation or input channels")
     present = features["current"]
-    now, past = model["memory"](present, present if mode == "NH" else features["past"])
+    now, past = model["memory"](present, present if current_only(mode) else features["past"])
+    mode = parent(mode)
     valid = features["length"].gt(0)
     if valid.shape != (len(present),):
         raise ValueError("expected per-window history length")

@@ -33,6 +33,8 @@ def active(model):
 
 
 def routes(mode,obs):
+    from scripts.table3.spec import parent
+    mode = parent(mode)
     names=set(obs)
     present=names.intersection({"a","u","f","gf","gq","gh","z"})
     expect={"gh"}
@@ -51,7 +53,10 @@ def routes(mode,obs):
     return sorted(present)
 
 
-def check_modes(task, device, bank=None):
+def check_modes(task, device, bank=None, *, table3=False):
+    from scripts.table3.spec import PARENT, current_only, parent
+    if table3:
+        require(task==TM, "Table 3 is restricted to Recog 07")
     torch.set_float32_matmul_precision("high")
     torch.manual_seed(1)
     if bank is None:
@@ -66,7 +71,7 @@ def check_modes(task, device, bank=None):
                 "degenerate sensor data")
     reference={}
     output={}
-    for mode in TASKS[task]:
+    for mode in (PARENT if table3 else TASKS[task]):
         model=make_policy(mode,task,0,device)
         check_backbone(model)
         shared=tensor_hashes(model.state_dict())
@@ -103,10 +108,10 @@ def check_modes(task, device, bank=None):
             model.zero_grad(set_to_none=True)
             obs={}
             value=fm.loss(velocity(model,f,obs),c,x1,eps,t)
-            if mode in ("D","DPX"):
+            if mode in ("D","DPX","NF_POST"):
                 require(torch.autograd.grad(obs["q"].sum(),f["touch"],allow_unused=True,retain_graph=True)[0] is None,
                         "current-call query leak")
-            if mode!="V":
+            if parent(mode)!="V":
                 require(torch.autograd.grad(obs["gh"].sum(),f["touch"],allow_unused=True,retain_graph=True)[0] is None,
                         "touch reached history gate")
             value.backward()
@@ -114,7 +119,7 @@ def check_modes(task, device, bank=None):
             m=active(model)
             require(not m["no_signal"] if stage==2 else all("mlp.0." in k for k in m["no_signal"]),
                     f"{mode} inactive {m['no_signal']}")
-            if mode!="NH":
+            if not current_only(mode):
                 invalid=~obs["valid"]
                 require((f["past"].grad[invalid]==0).all(),"invalid history gradient")
             metrics[f"stage{stage}"]=m

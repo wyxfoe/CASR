@@ -20,6 +20,7 @@ import adaptive_client as wire
 from adaptive_plan import TM, UNI, TASKS, authorize, encoded, emit, read, require, sha
 from adaptive_policy import make_policy, check_backbone, physical, keyed_noise, tensor_hashes
 import adaptive_sensors as sensors
+from scripts.table3.spec import PARENT, parent
 from adaptive_timing import replay
 
 
@@ -63,6 +64,9 @@ class Worker:
                     and payload["protocol_sha256"]==sha(self.run/"control/protocol.json")
                     and tensor_hashes(payload["norm"])==done["stats_sha256"], "checkpoint contract")
             root=Path(__file__).resolve().parents[1]
+            if mode in PARENT:
+                from scripts.table3.gates import check_payload
+                check_payload(self.run, mode, seed, plan, done, payload)
             for path,h in payload["source_sha256"].items():
                 if path in ("scripts/train_policy.py","scripts/adaptive_policy.py","scripts/adaptive_sensors.py",
                             "tacloop/adaptive_readout.py","scripts/openvitac_fm.py","scripts/train_casr_crossed.py"):
@@ -84,7 +88,7 @@ class Worker:
                 and packed["state"].dtype==np.float32 and np.isfinite(packed["state"]).all(), "observation")
         state=cast("state")
         features=sensors.encode(self.vm,self.net,self.rest,self.scale,cast("rgb"),
-                                None if self.mode=="V" else cast("touch"),cast("length"),mode=self.mode)
+                                None if parent(self.mode)=="V" else cast("touch"),cast("length"),mode=self.mode)
         noise=keyed_noise(self.task,scene,t,0)
         spans=[]
         def observe(record):
@@ -143,7 +147,12 @@ def validate(worker,mode,seed):
                          grip_max=float(error[:,7].max()),valid=ok,noise=wire.fingerprint(result["noise"]),
                          exact_singleton=True,target=wire.fingerprint(result["target"]),
                          latency_ms=result["latency_ms"]))
-    return dict(task=task,mode=mode,seed=seed,checkpoint_sha256=weight,device=torch.cuda.get_device_name(),
+    extra={}
+    if mode in PARENT:
+        from scripts.table3.replay import mixed
+        extra["mixed"]=mixed(worker,mode,ids,ref)
+        extra.update(ablation_id=mode,parent_mode=PARENT[mode],protocol_sha256=sha(run/"control/protocol.json"))
+    return dict(task=task,mode=mode,seed=seed,checkpoint_sha256=weight,device=torch.cuda.get_device_name(),**extra,
                 train_revision=done["git"],revision=os.environ["CASR_GIT_REVISION"],
                 bank_sha256=worker.bank_sha,rows=rows,valid=all(r["valid"] for r in rows))
 
@@ -161,6 +170,9 @@ def handshake(worker,request):
     require(release["valid"] and release["checkpoint_sha256"]==weight
             and release["bank_sha256"]==worker.bank_sha and release["device"]==torch.cuda.get_device_name(),
             "unvalidated deployment")
+    if mode in PARENT:
+        from scripts.table3.gates import check_release
+        check_release(worker.run,mode,seed,release)
     return dict(task=task,mode=mode,seed=seed,scene=scene,checkpoint_sha256=weight,
                 revision=os.environ["CASR_GIT_REVISION"])
 
