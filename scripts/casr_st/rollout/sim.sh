@@ -27,6 +27,11 @@ if [[ -e /proc/$$/fd/9 ]]; then
 fi
 exec 7>>"$locks/$(hostname)_isaac.lock"
 flock -n 7 || exit 77
+if [[ -n "${CASR_PRIOR_LOCK:-}" ]]; then
+    [[ -f "$CASR_PRIOR_LOCK" && -s "$CASR_LEASE/kit.sha256" ]]
+    exec 8>>"$CASR_PRIOR_LOCK"
+    flock -n 8 || exit 77
+fi
 export OMNI_KIT_ACCEPT_EULA=YES HEADLESS=1 LIVESTREAM=0
 export PYTHONDONTWRITEBYTECODE=1
 export XDG_CACHE_HOME="$CASR_RUN/tmp/kit" CUDA_CACHE_PATH="$CASR_RUN/tmp/kit/cuda"

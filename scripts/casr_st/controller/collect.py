@@ -61,15 +61,16 @@ def migrate(root, node, relative, record):
             "raw manifest")
     for p,h in files.items():
         require(not (base/p).is_symlink() and (not (base/p).exists() or sha(base/p)==h), "scratch changed")
-    directory = node.path/relative
-    args = [f'test "$(realpath {directory})" = "{directory}"', f'cd {directory}',
-            f'echo "{record["receipt_sha256"]}  completed.json" | sha256sum --quiet -c -',
-            f'echo "{record["archive_sha256"]}  {node.path/record["archive"]}" | sha256sum --quiet -c -']
-    for p,h in files.items():
-        args.append(f'test ! -L {p}; if test -f {p}; then echo "{h}  {p}" | sha256sum --quiet -c -; fi')
-    for p in files:
-        args.append(f'if test -f {p}; then unlink {p}; fi')
-    node.command(";".join(args))
+    if node is not None:
+        directory = node.path/relative
+        args = [f'test "$(realpath {directory})" = "{directory}"', f'cd {directory}',
+                f'echo "{record["receipt_sha256"]}  completed.json" | sha256sum --quiet -c -',
+                f'echo "{record["archive_sha256"]}  {node.path/record["archive"]}" | sha256sum --quiet -c -']
+        for p,h in files.items():
+            args.append(f'test ! -L {p}; if test -f {p}; then echo "{h}  {p}" | sha256sum --quiet -c -; fi')
+        for p in files:
+            args.append(f'if test -f {p}; then unlink {p}; fi')
+        node.command(";".join(args))
     for p in files:
         (base/p).unlink(missing_ok=True)
     package = root/record["archive"]
@@ -78,7 +79,7 @@ def migrate(root, node, relative, record):
         package.unlink()
 
 
-def collect(root, job, source, store, migrate_scratch=True):
+def collect(root, job, source, store, migrate_scratch=True, *, local_render=False):
     from scripts.casr_st.rollout.score import media,archive
     token = key(job["mode"],job["seed"],job["scene"])
     receipt_dir = root/"control"/"collected"
@@ -97,15 +98,21 @@ def collect(root, job, source, store, migrate_scratch=True):
     terminal=Path("control/finals")/(token+".json")
     start=time.monotonic()
     while True:
-        code=source.command("test -s "+str(source.path/terminal),attempt=True)
+        if local_render:
+            code = int(not (root/terminal).is_file())
+        else:
+            code=source.command("test -s "+str(source.path/terminal),attempt=True)
         if not code:
             break
         require(code==1 and time.monotonic()-start<2100, "inspect publisher before continuing")
         time.sleep(6)
-    source.fetch(terminal,root/terminal)
+    if not local_render:
+        source.fetch(terminal,root/terminal)
     final=read(root/terminal)
-    require(final["job"]==dict(job,out=str(source.path/relative)), "unexpected issue identity")
-    source.fetch(relative, folder, True)
+    expected = root if local_render else source.path
+    require(final["job"]==dict(job,out=str(expected/relative)), "unexpected issue identity")
+    if not local_render:
+        source.fetch(relative, folder, True)
     require(sha(folder/"completed.json")==final["receipt"] and sha(folder/"results.json")==final["native"],
             "changed result")
     result=media(folder,target)
@@ -128,19 +135,20 @@ def collect(root, job, source, store, migrate_scratch=True):
     publish(mark,record)
     print("VERIFIED", token, ep["success"],ep["correct_lift"],ep["steps"],info["bytes"],flush=True)
     if migrate_scratch and job["order"] >= len(PARENT):
-        migrate(root,source,relative,record)
+        migrate(root,None if local_render else source,relative,record)
         publish(receipt_dir/(token+".migrated.json"),dict(sha256=sha(mark),time=time.time()))
 
 
-def main(root,registry,start,end):
-    source,store=Destination("RENDER",root.name),Destination("ARCHIVE",root.name)
+def main(root,registry,start,end,local_render=False):
+    source = Destination("SECOND_STORE" if local_render else "RENDER",root.name)
+    store = Destination("ARCHIVE",root.name)
     require(source.host!=store.host and root.resolve()==root, "need separate stores")
     f=(root/"control"/"collect.lock").open("a")
     fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
     jobs=schedule(root,registry)
     require(0<=start<end<=len(jobs), "wrong range")
     for job in jobs[start:end]:
-        collect(root,job,source,store)
+        collect(root,job,source,store,local_render=local_render)
 
 
 if __name__=="__main__":
@@ -149,4 +157,6 @@ if __name__=="__main__":
     parser.add_argument("registry")
     parser.add_argument("start",type=int)
     parser.add_argument("end",type=int)
+    parser.add_argument("--local-render", action="store_true",
+                        help="Use local terminal files and send to two independent remote archives")
     main(**vars(parser.parse_args()))

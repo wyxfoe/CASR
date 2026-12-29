@@ -6,6 +6,7 @@ import csv
 import fcntl
 import os
 from pathlib import Path
+import shutil
 import socket
 import time
 
@@ -112,7 +113,25 @@ def acknowledge(run, job, directory, claim, issued):
     print("FINAL", claim.name, final["success"],final["steps"], final["reason"], final["time"],flush=True)
 
 
-def issue(run, session, signature, start, end, stop):
+def room_for_next(run, jobs, order):
+    """Bound the local RGB backlog. Only pause between episodes, prior to a claim."""
+    if shutil.disk_usage(run).free < (10 << 30):
+        return False
+    if order < 3:
+        return True
+    earlier = jobs[order-3]
+    token = key(earlier["mode"], earlier["seed"], earlier["scene"])
+    mark = run/"control"/"collected"/(token+".json")
+    if not mark.exists():
+        return False
+    rec = read(mark)
+    require(rec["verified"] and rec["mirrors"] == 2 and rec["members_verified"] and
+            rec["key"] == token and rec["receipt_sha256"] == read(
+                run/"control"/"finals"/(token+".json"))["receipt"], "unverified archive")
+    return True
+
+
+def issue(run, session, signature, start, end, stop, local_render=False):
     c = run/"control"
     lease = Path(os.environ["CASR_LEASE"])
     lock = (c/"locks"/"dispatcher.lock").open("a")
@@ -132,6 +151,11 @@ def issue(run, session, signature, start, end, stop):
     else:
         require(end <= len(PARENT), "unaccepted expansion")
     for job in jobs[start:end]:
+        if local_render:
+            require((c/"leases"/session/"kit.sha256").is_file(), "missing desktop renderer provenance")
+            while not room_for_next(run, jobs, job["order"]):
+                alive(c, session)
+                time.sleep(4)
         device = alive(c,session)
         token = key(job["mode"],job["seed"],job["scene"])
         claim = c/"claims"/token
@@ -178,6 +202,7 @@ if __name__ == "__main__":
     for arg,typ in (("session",str),("signature",str),("start",int),("end",int)):
         a.add_argument(arg,type=typ)
     a.add_argument("--stop",action="store_true")
+    a.add_argument("--local-render", action="store_true")
     args=vars(cli.parse_args())
     operation=args.pop("action")
     (registry if operation=="bind" else issue)(Path(os.environ["CASR_RUN"]),**args)
