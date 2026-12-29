@@ -1,0 +1,7 @@
+kind,queue,planned,executed_evidence,completion_receipts,valid,control_receipts,native_success,native_failure,invalid,partial,missing,unfinished
+train,T1,30,30,30,30,0,0,0,0,0,0,0
+train,U1,12,12,12,12,0,0,0,0,0,0,0
+train,F1,48,48,48,48,0,0,0,0,0,0,0
+rollout,T1,150,150,150,150,150,47,103,0,0,0,0
+rollout,T2,450,300,300,300,300,112,188,0,1,149,150
+rollout,U1,60,60,60,60,60,43,17,0,0,0,0

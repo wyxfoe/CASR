@@ -1,0 +1,2 @@
+gpu,role,leases,failed,devices,max_concurrent,start_epoch,end_epoch,gpu_hours,leases_with_samples,seconds_with_samples,weighted_gpu_util_pct
+H200,training,90,0,8,8,1798480526,1798484380,4.666111111111111,90,16798.0,38.58175461364448

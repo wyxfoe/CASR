@@ -1,0 +1,511 @@
+queue,task,mode,scene,seed,steps,requests,success,correct_lift,correct_lift_without_success,reason,receipt_sha256
+T1,recog07,Full,9000,0,552,138,False,0,0,policy time limit,eaf26667ab85fcca943e59264b05123b58ded5cbc8c940f5f82c4926913bdb34
+T1,recog07,D,9000,0,552,138,False,0,0,policy time limit,1e6621cb5500d5bae48639fe2bdb1329ee18d1b0d5ea8879c344004eff64064d
+T1,recog07,DPX,9000,0,245,62,True,1,0,shared task success monitor,653f946c1713fb5d07e0a98121c84c71ef60df3aba6e20a7a54944fb8614f1d1
+T1,recog07,V,9000,0,246,62,True,1,0,shared task success monitor,4c7775da4adffaff82f3ce15cf0e44fe99d0558fac1bc4bd6c516ca2c3fa7843
+T1,recog07,SS,9000,0,552,138,False,1,1,policy time limit,7b077c597c5ad3df3911d89afa32698cf4f8578b7fb1717a26eeeed60a6185c2
+T1,recog07,SD,9000,0,244,61,True,1,0,shared task success monitor,daa3a815a34c617ce8b15d147c24264af947157718c4fdb64a173fd82e7fcc06
+T1,recog07,IS,9000,0,552,138,False,1,1,policy time limit,16ba861ce25434884e1f382022e0ce07a5c890092d087e9e9bb13973aff6abf5
+T1,recog07,NF,9000,0,552,138,False,0,0,policy time limit,bbc84fadaed1086b229f74dead3d3059d463abe5557295307e42585d4ac71283
+T1,recog07,NH,9000,0,552,138,False,0,0,policy time limit,150ca5f71016cf2f5ec625359de34de5755cb37c3f9b1e692bed954e51fd6fff
+T1,recog07,POS,9000,0,552,138,False,0,0,policy time limit,e88b0f7089d094b5fbeeffa2fd472f70c9342a0f1fb704ebfcfb814c390a4946
+T1,recog07,V,9000,1,242,61,True,1,0,shared task success monitor,ba895ad8b4725627c3866c52db8d9dd54067b64963613c9a3d0f32478080e3c9
+T1,recog07,SS,9000,1,552,138,False,0,0,policy time limit,03b26fcae02d7e2640ac6820f72986cfa54f3c794b4cc422ed238a1b545e1045
+T1,recog07,SD,9000,1,552,138,False,1,1,policy time limit,8292f07a809f5f481808217361ac1df2d823ed22ab97b2571b63c4fcd76b7aff
+T1,recog07,IS,9000,1,552,138,False,0,0,policy time limit,29df5ed97942723419575962ce50313e5af279f1873db3f6340c29c611014f52
+T1,recog07,NF,9000,1,552,138,False,0,0,policy time limit,b0b269b431b4407b4ba3ab8db81b33eb94c7c2d8827784794c447787dc1bd75d
+T1,recog07,NH,9000,1,552,138,False,0,0,policy time limit,6e9e3b9ac4588c10424db99f07d01c96594908e27d3b768ed34572448d502631
+T1,recog07,POS,9000,1,552,138,False,0,0,policy time limit,48014177499762405a269196c6c8f81ab2fcc3279201ad1172138ddb4321e92e
+T1,recog07,Full,9000,1,552,138,False,0,0,policy time limit,0c57f9dceeb091975e304c28b464365509e8c3add6ed25bd8d584bec579f5ed0
+T1,recog07,D,9000,1,552,138,False,0,0,policy time limit,f457db28b35279ba58595e1491c397cc219fe0ba2bffa242649de2df0bbc612a
+T1,recog07,DPX,9000,1,552,138,False,0,0,policy time limit,0ce89207c83f2a4332896d9b2bac163658db729e1fde3edee486a96e1df1d8dc
+T1,recog07,IS,9000,2,552,138,False,1,1,policy time limit,4c9fa76081c47084b7b8ea9f155b26132ed23e4c2a8903498c9c83ce97bcc294
+T1,recog07,NF,9000,2,455,114,True,1,0,shared task success monitor,02770599671bfdde93af125dc045185d6b6273c0f86f2110a449b1e1d3d02db6
+T1,recog07,NH,9000,2,552,138,False,0,0,policy time limit,837c4099aafd22089f3d26ecd0564252487d7100fdaa1351e58bc2efee89011d
+T1,recog07,POS,9000,2,552,138,False,1,1,policy time limit,23ad877e74c593e69daedb0310a81002e73f24c281bd25c12902cdd5be8e7022
+T1,recog07,Full,9000,2,552,138,False,1,1,policy time limit,65b65831e9791d2ac924e82250b1ba3c0cddafe796d768dc26ec7ebcb1b976ff
+T1,recog07,D,9000,2,552,138,False,0,0,policy time limit,22f6f726eefc5afaa6f1005a7a78e6f88b127d79ce5f21f3aec6255215b986a1
+T1,recog07,DPX,9000,2,552,138,False,1,1,policy time limit,3004ceb3c742fcb6e161b574cab55d416e40dcb443bf4be5de15fb7838029434
+T1,recog07,V,9000,2,552,138,False,0,0,policy time limit,498dea0c95fc9eee58c95f45f90f135a47d8a770b3aaaf3abb50586c9f352f11
+T1,recog07,SS,9000,2,552,138,False,0,0,policy time limit,e0018d5672ed7a3b2cef199ef3bd52ee3ccfe19d6e91c8682af07b793322ca0e
+T1,recog07,SD,9000,2,552,138,False,0,0,policy time limit,8319a78a9babc8531fb7da7c8365b15ce462fc1e79fc4ba208d300bb082774f0
+T1,recog07,SS,9001,1,552,138,False,0,0,policy time limit,fd0f32f40e17a4906f3f5cd9ef9beaf3cda24fd1805b9b2cba17e3032e83f6b9
+T1,recog07,SD,9001,1,552,138,False,0,0,policy time limit,a22d9cf1c6a0d15f0729f11c76cc52d271a7152b31c5dcb1738704b548fb87cc
+T1,recog07,IS,9001,1,552,138,False,0,0,policy time limit,727cbcbf879733972c78fed7d8b30ef96bb9ea92c11a3e7f6822b0a874059952
+T1,recog07,NF,9001,1,552,138,False,0,0,policy time limit,3b90d578d09b8446531ecea01f6298873fab0569a44888eafb01c91b67dc3725
+T1,recog07,NH,9001,1,331,83,True,1,0,shared task success monitor,cfac938c4e7bb8a4b61e8e9bf5d0f4c676ac25ab30cc57569f3d56cb30ace1ea
+T1,recog07,POS,9001,1,158,40,True,1,0,shared task success monitor,f36ea7da57f45a6e3235601cd486afcfb94f342f3c9b149c5bd7f1e3ac0e0ff0
+T1,recog07,Full,9001,1,142,36,True,1,0,shared task success monitor,1168ae05773f13e75e346a5bf47adae3293726318170a80856ddcd4682b292b5
+T1,recog07,D,9001,1,552,138,False,0,0,policy time limit,0b22d95322e803131a977e45c8fe18c3784bfb519837365d7123702119a358b9
+T1,recog07,DPX,9001,1,552,138,False,1,1,policy time limit,408c31193a4db48397d5165b66de39765ca492ac50ceca7550b210a02c1551b8
+T1,recog07,V,9001,1,151,38,True,1,0,shared task success monitor,73e7a7b86fa1748e80a007a80a5338e5aedfab9ddca5c48c21fce3dfc68f9cf3
+T1,recog07,NF,9001,2,552,138,False,0,0,policy time limit,a206c63977a78d247a317bad6de4095e21cffec5761e13741e394b8d91abde68
+T1,recog07,NH,9001,2,552,138,False,0,0,policy time limit,0e289bf8d0ad5e282bae247819a263ab587b01b9698f9e2a308c4a0ef57e504f
+T1,recog07,POS,9001,2,552,138,False,0,0,policy time limit,4d0c80eb7deea268dfbfe8408c79f9ec03dd1c2163226f167eebd79cd8b241ff
+T1,recog07,Full,9001,2,552,138,False,1,1,policy time limit,edad1ac9ecdcc1bfdbc996c15e64959d2aaa6923df06cb109ead0a5351433aa5
+T1,recog07,D,9001,2,145,37,True,1,0,shared task success monitor,6aba80021b0b7450e842d1e98d7f2ae95f3f2777c82e3856f2ac76b6862fc384
+T1,recog07,DPX,9001,2,242,61,True,1,0,shared task success monitor,d69bc3175557241fc1ab3515e5615b6b736cd1bae28ccddbb51c5927139fcc8d
+T1,recog07,V,9001,2,426,107,True,1,0,shared task success monitor,a3152705229c385e4c5f0fe82fae75388c9b64b0b1350e6140444f20176ddd2d
+T1,recog07,SS,9001,2,142,36,True,1,0,shared task success monitor,3d62f7fdc6677e3e7ea51cd04df066b14cffcee8918d56b8c725d561eab5c806
+T1,recog07,SD,9001,2,552,138,False,1,1,policy time limit,7d40219bb5da4d4a36d87c00ba087a88f40a9e13bdfa3cc60c6c9f0d6067e0a4
+T1,recog07,IS,9001,2,552,138,False,1,1,policy time limit,f5506221a685a1a6e81f2f234d511f17dd99780bca3ed9107a60c31b279769a2
+T1,recog07,D,9001,0,552,138,False,0,0,policy time limit,1f24b47dd123e61fca273d07d72fe4ad315e41c04c6f19cbf240068a17310b2c
+T1,recog07,DPX,9001,0,149,38,True,1,0,shared task success monitor,322f0880195d0682c101a38cc41649974a381d6511c401754b5c7a0426cc29a9
+T1,recog07,V,9001,0,137,35,True,1,0,shared task success monitor,dca937d66cc02fc056290e7a2d4cca46b2ef9aa9edc5c719f808ce79e1482f86
+T1,recog07,SS,9001,0,552,138,False,1,1,policy time limit,cf95d2f06ee6e3051547f5d698af6084b19550b8f8c32b89371a671b980d112d
+T1,recog07,SD,9001,0,338,85,True,1,0,shared task success monitor,3b009850686e92e96ad3f11c8ef2c39590d248077a3d09a98a07ad5c7f2411b2
+T1,recog07,IS,9001,0,552,138,False,1,1,policy time limit,6b248f473bd430aa35b1dbe7abd3d7da99c79d647ba97e08f1f2615e92f6c94b
+T1,recog07,NF,9001,0,154,39,True,1,0,shared task success monitor,53e631c2fa04f98fa859d2aaaaeb23ec6d58fafe85b7f6a2ca2c6c3f2ae1ec42
+T1,recog07,NH,9001,0,140,35,True,1,0,shared task success monitor,875eb5a087d05ddf052aec53f9315fc0748e3d74c4babd7269b606dc363fa85b
+T1,recog07,POS,9001,0,552,138,False,1,1,policy time limit,8bb7eb3d8f27fb2fab458ea138b31b9ab22f9a19b57fe5e557445452740f7c7c
+T1,recog07,Full,9001,0,552,138,False,1,1,policy time limit,bc6a0d7cf0ab0a5ab3ace322880982b12e2d9f40e1eb6d60e3ccadd1582d27eb
+T1,recog07,NH,9002,2,552,138,False,0,0,policy time limit,e17853f46caf385017ab22632ec62652eb232b5b63c8e4712d374916e8a7878a
+T1,recog07,POS,9002,2,552,138,False,0,0,policy time limit,ef3000e65d41420e70b0402a800cf9a87c692e4aef7021030b2f6aa00dfa5a15
+T1,recog07,Full,9002,2,249,63,True,1,0,shared task success monitor,c3fcf2894029bf7faeaee9ba81f86332698d144421fbe15fee03ed2781c018b7
+T1,recog07,D,9002,2,552,138,False,1,1,policy time limit,1a0d061a52018fb52b09bb42341bac01bdfa479d86f65b808278531cf071dbf2
+T1,recog07,DPX,9002,2,552,138,False,1,1,policy time limit,4393dd3079da96e4f1adfee748ef200d99835067e25ea0299644ff3ee4d96b9e
+T1,recog07,V,9002,2,552,138,False,1,1,policy time limit,34470beca32e0a9086da201baa950d5425c4a4a15d42f980640ab44b8ab9d544
+T1,recog07,SS,9002,2,552,138,False,0,0,policy time limit,922184a65e0d6010677d8c06ddf729ebf75d96d75959317d61f384db241dfd85
+T1,recog07,SD,9002,2,552,138,False,0,0,policy time limit,060e4235221ed3fb35a0e691465afbb401942ee223186a7b4f474397921a9e11
+T1,recog07,IS,9002,2,552,138,False,0,0,policy time limit,d7415794b0b90017e18baff9e32a7740dd2a3b3bff6726ed8272732f5bd9899e
+T1,recog07,NF,9002,2,552,138,False,0,0,policy time limit,004e2bd2e84ae0ae22f0f7cecfd95f95d25691c8ddc6e6422f0fd5bae444dd50
+T1,recog07,DPX,9002,0,552,138,False,0,0,policy time limit,afd57f2a4e124c5648d11cceb2d06636454f3e30dc3533712f63375c5df6b317
+T1,recog07,V,9002,0,552,138,False,1,1,policy time limit,d2dde34f04f36b060102f6a7c9b7efb6a204884d11fb4bdf3c0efda6068b64d0
+T1,recog07,SS,9002,0,552,138,False,1,1,policy time limit,851adc3f08f45de75b4c7ef7b5e0bba6ae43fd1ccca527db85156e70f583e242
+T1,recog07,SD,9002,0,552,138,False,1,1,policy time limit,5033b2c55d4ca099df82a92192c467f917c6e81f4a94e7bf78c78d964c71e07b
+T1,recog07,IS,9002,0,552,138,False,1,1,policy time limit,96c90093c3ca915a8f3bb47a8453aac3419dc25d2a0f802d7dcf123e758b2be6
+T1,recog07,NF,9002,0,516,129,True,1,0,shared task success monitor,e5d33ec2033117cc880df71222a1b8137ae07b4a3aa1c04ac429779ea7b79da1
+T1,recog07,NH,9002,0,552,138,False,0,0,policy time limit,66d56722c450a56e4de0f389ee6f97a4ab45ef3a0eb3da0de37c179ffdd25e88
+T1,recog07,POS,9002,0,552,138,False,0,0,policy time limit,c618a97fe0bb5969d5073198881868b70a8958acaef2b8f41e225bf23ec0a8e7
+T1,recog07,Full,9002,0,552,138,False,1,1,policy time limit,56d5295893a0ae28342e10336ba4608f6b90f2ddf824262ed22704306a4f8a52
+T1,recog07,D,9002,0,552,138,False,1,1,policy time limit,9983be070a818019f95040fda62abe86f00a521dacbc257f9b3f7ea04bef274c
+T1,recog07,SD,9002,1,252,63,True,1,0,shared task success monitor,c1099556fb8e5cf31d6d71d4b1e3f1a63cbe64393bbe9511b771f0f9239c40e3
+T1,recog07,IS,9002,1,552,138,False,1,1,policy time limit,ac84c881e9e5f627128b79c088e11ac0bb904dd884f5ec4952926a5d76ed774a
+T1,recog07,NF,9002,1,333,84,True,1,0,shared task success monitor,d8a95d3697ea218c2543be7fac7daa754c51e8923182d66cadf16e33bca5c364
+T1,recog07,NH,9002,1,158,40,True,1,0,shared task success monitor,923ad7657ba2d2beb4318ad7e375ce721dc59a91226c93376192793a8cf721b5
+T1,recog07,POS,9002,1,552,138,False,0,0,policy time limit,8a25ab5fa439aa5a9846ad9ef775b4881fee4b17de1621037410db3845f0bb72
+T1,recog07,Full,9002,1,552,138,False,1,1,policy time limit,22da9e42de3450c16f7dcb01a7bba73cb92dd5e9b79d305f69776240eb14d26d
+T1,recog07,D,9002,1,552,138,False,1,1,policy time limit,28663de5592418eccd40081abbe5dfef8b6ed0910e70c8a9011d56220bba380d
+T1,recog07,DPX,9002,1,552,138,False,0,0,policy time limit,578a97546a27dbad22f66ddabaf15c5a807083e83b4db5e738d40bd1e6ab6b70
+T1,recog07,V,9002,1,552,138,False,0,0,policy time limit,c6d0d0109a4c0b4ce00768e2e9f1745ad16da3e2c58d44c5c88d851ee6ca48da
+T1,recog07,SS,9002,1,552,138,False,0,0,policy time limit,fffc35512a82c422915dd55296062461e9160f3e3d230f1a7a1a17ec042d5a8a
+T1,recog07,V,9003,0,153,39,True,1,0,shared task success monitor,4ace984970fe9f5dd178852485550e6951d99168248d5f054a1f8a42ca5b7d03
+T1,recog07,SS,9003,0,245,62,True,1,0,shared task success monitor,adfaf799a2c352abb7940506f5829bf0ed5d4d8e5dcdbe86c5eaa61861fbd6a2
+T1,recog07,SD,9003,0,552,138,False,1,1,policy time limit,b29a8c484ab6c7a5be539098eec6cb9ec5cdf3f1a9b3f03a04f2ea4e775fe190
+T1,recog07,IS,9003,0,552,138,False,0,0,policy time limit,8f2ade52a6d896741e8cfed9070da2845608572976dc20ced1438957d548a051
+T1,recog07,NF,9003,0,552,138,False,0,0,policy time limit,a7a41666cdcfb7b63014c6338fe2ef10dee2a488491f94a8ee086b75870a8786
+T1,recog07,NH,9003,0,552,138,False,0,0,policy time limit,0ec631cd8dedca26b274cbb46d663a58fd6e476787690c7c8fab3d560f2ca843
+T1,recog07,POS,9003,0,552,138,False,0,0,policy time limit,d0b1d83a19ff79efa7f6cf728cadd7695086f92708da37d92b0c925523d6aa64
+T1,recog07,Full,9003,0,334,84,True,1,0,shared task success monitor,2a7a4da7f41d3f87276a25b0c915e2aaad3ce52ef87a525124e3f20d9512ea5e
+T1,recog07,D,9003,0,152,38,True,1,0,shared task success monitor,ad263a1294104dbf3d85713f9fb6e007479bd6726064b856cb00ac99bbc1bdb2
+T1,recog07,DPX,9003,0,552,138,False,1,1,policy time limit,b61879f09d419d069fd96095aa570fc30496c0da4c412fd9ac6cc44977973293
+T1,recog07,IS,9003,1,552,138,False,1,1,policy time limit,4295722bdb1f58d02bddd64c85537137584c78f1de755f5b54d41f5ffefb932e
+T1,recog07,NF,9003,1,248,62,True,1,0,shared task success monitor,afc540851494e774d465765c8178d568758f4babba66d36a611dcc5421f5cd68
+T1,recog07,NH,9003,1,552,138,False,0,0,policy time limit,179dd0edb46280d8f92d544ed6a5bd1ee8bb301b3192c1934d9e75524a2f8045
+T1,recog07,POS,9003,1,231,58,True,1,0,shared task success monitor,38d1cf502d39608abe5dbdc4a56e68d541f3fd7512a21e54107fb2593ec5a7e7
+T1,recog07,Full,9003,1,552,138,False,1,1,policy time limit,813e4d9b4c79b6f8257179a17253e020ed99b0fc08d45c1f1be0ba253ef687f7
+T1,recog07,D,9003,1,496,124,True,1,0,shared task success monitor,3944325b8a304dd975bfb2cab754bf3afd50664b27b96c58cf13ae506cafd7dd
+T1,recog07,DPX,9003,1,234,59,True,1,0,shared task success monitor,9579e51655197c22a2eb8423edbcc9fd6aec353954ff94c439501755aa56e4af
+T1,recog07,V,9003,1,333,84,True,1,0,shared task success monitor,bb1b9c5a3a0eb7a99b8452d245465005d61f714e5a0d4d188f05386ef54cdd1b
+T1,recog07,SS,9003,1,552,138,False,0,0,policy time limit,d8f500df7aeb2c8a5e27746907e20fcfd5de4b0c9e897188677efe5e177e883e
+T1,recog07,SD,9003,1,552,138,False,0,0,policy time limit,c2c6e90249ad87dd52836cca3625060d0c580096ee817151351cff641172e844
+T1,recog07,POS,9003,2,552,138,False,0,0,policy time limit,e6c2bcc1dc6c259961cb94e3965c2aa7866f01c880e87ee6598ab0382ea39261
+T1,recog07,Full,9003,2,153,39,True,1,0,shared task success monitor,48d3e5ca7f5ec2f3df3bd0d3384eda87e4fbd80e8958312d2aebdb41613e251f
+T1,recog07,D,9003,2,155,39,True,1,0,shared task success monitor,01c98733c413855040b2ceefee62a995c202a3f8c03807bc4dc91adb56e3ac71
+T1,recog07,DPX,9003,2,157,40,True,1,0,shared task success monitor,6ddd537f9c8546ad3aa94fb01f978bb12ac56c0eb6a9b5658808863a9ddb0a7e
+T1,recog07,V,9003,2,552,138,False,1,1,policy time limit,7a475cd4f2ff9151c2cd70e77cfdd78e9c6146736065dd487eeb1e53e2249166
+T1,recog07,SS,9003,2,191,48,True,1,0,shared task success monitor,f735563017c41264462b9ea6b91543cb1136f324645624cbc8db572dd11f8c2a
+T1,recog07,SD,9003,2,149,38,True,1,0,shared task success monitor,737f55b4966d5a8c508cb5d1c527852d65df1a8b2b92940679ca6ee1feefb94d
+T1,recog07,IS,9003,2,190,48,True,1,0,shared task success monitor,4767ffe50052fcffd6a5e5f264d49aeb77086559a0ad6c063a657b13181b5952
+T1,recog07,NF,9003,2,145,37,True,1,0,shared task success monitor,bd19cd1f0ce228bff75870120e9e3f0fcc22405d357cef38c9187e47e6f201bd
+T1,recog07,NH,9003,2,552,138,False,0,0,policy time limit,c46ad765ecb0b9fa212e27fd3aef8b2c7f7796f265c4f43fb50fe562643b2cb2
+T1,recog07,NF,9004,1,552,138,False,0,0,policy time limit,c856b7af59977a61da798e0448f086c874dcdc88e9cb5f7b95007e4c24623da3
+T1,recog07,NH,9004,1,552,138,False,0,0,policy time limit,d2aa5874177ab2f7ce0cf843daf1f9fda9be0994d1eeb508da7387f6f579ab05
+T1,recog07,POS,9004,1,552,138,False,0,0,policy time limit,6fe6e4e52b6944a0e5fefbc52f8aae56fa326e90592d7bb778adb9c574d645bc
+T1,recog07,Full,9004,1,552,138,False,0,0,policy time limit,55c1264a9c43ba4532212209794ae033118afc5b1755caf963f5968450a8e77b
+T1,recog07,D,9004,1,235,59,True,1,0,shared task success monitor,6a0ff37946f33a7e0b5ec93094ac7b61405feceab94eb66d7f9b152d42b9306e
+T1,recog07,DPX,9004,1,552,138,False,0,0,policy time limit,0aa2faaf6cf92eb34dc2235a9c508386a08359ec3c17c14af5bb27e7ae4c0f71
+T1,recog07,V,9004,1,410,103,True,1,0,shared task success monitor,574a59a2730fd1cd1a72354cedc2feaf4f0a5eabd5d8f421656e13cdbf9509f0
+T1,recog07,SS,9004,1,552,138,False,0,0,policy time limit,21914ac211debfe5bf0e399d709946e31f59f13b43f69d6436b909ac956e7bc2
+T1,recog07,SD,9004,1,552,138,False,1,1,policy time limit,af1b07358fec24075b16199f0f6ccdca610d9ddfb05d670d4d3964cadce3d861
+T1,recog07,IS,9004,1,552,138,False,0,0,policy time limit,6e62152077b76dd2f88422101ef5c77ce870ce99a2c5e66e50a89b26a1bcd588
+T1,recog07,Full,9004,2,552,138,False,0,0,policy time limit,581358c1af89bffc370495f6da290e2370c6f640da0dd442a451934216185885
+T1,recog07,D,9004,2,141,36,True,1,0,shared task success monitor,bcd48ba636af68a5000c50c1a04647a6bd01b2ea5fb20876ed56fa415eb9de9b
+T1,recog07,DPX,9004,2,552,138,False,0,0,policy time limit,a0977f36c15b7d517f149074c88b57869c82873f65c995b4842b51d1812d90b0
+T1,recog07,V,9004,2,248,62,True,1,0,shared task success monitor,32cad85ec2d5c8e04808cea6169fe2b64270e17f0bd7617f335644717614372f
+T1,recog07,SS,9004,2,552,138,False,1,1,policy time limit,109beb57f91d7f9682079c68275e0bc2c2cb12dbd1cd34824d4a036f56f6a2f1
+T1,recog07,SD,9004,2,552,138,False,1,1,policy time limit,ca787863c7aad8b1d6f8aa8d04db9e4b7245ec1eff486d218aef3a4051f0563f
+T1,recog07,IS,9004,2,552,138,False,0,0,policy time limit,907b6997913921091c2c8ed28c10c45e36a253d4123a62c29ef1bef2c3dbcc9b
+T1,recog07,NF,9004,2,242,61,True,1,0,shared task success monitor,43d7184943229071db421b3dc1786252c7cd31014c9f3a856d0d7d1d874e1ea6
+T1,recog07,NH,9004,2,552,138,False,0,0,policy time limit,22ce303c977e1a1daf3fc420ee08743fb8c1ce4e1c397d9f83de8260c78a0e81
+T1,recog07,POS,9004,2,320,80,True,1,0,shared task success monitor,c994bf642b20108178f3ebcd39b1726ee73215f215bf636094fbaa5d70785295
+T1,recog07,SS,9004,0,552,138,False,1,1,policy time limit,12b8c5aa5602c60ebcb939af7da2dd6437de30a31f516635d6f15b97273299c7
+T1,recog07,SD,9004,0,552,138,False,1,1,policy time limit,c0c15416fbd60fed697e1f22a05767be4b7ec5992a78f4862074e48a949f1b60
+T1,recog07,IS,9004,0,552,138,False,1,1,policy time limit,6f78f2735963cb9e5f8b245ccaf740bd994e153140739a9f0c2e84c17536cd60
+T1,recog07,NF,9004,0,335,84,True,1,0,shared task success monitor,3844201bdebe2c649b8b07a6441c223b874ab5dd050afdaf165827e860d95b75
+T1,recog07,NH,9004,0,552,138,False,0,0,policy time limit,451befbadb1ada833168ea3134f247142c32d60c78d967c5f1cb5364f987c7c4
+T1,recog07,POS,9004,0,552,138,False,0,0,policy time limit,59c305a2d68b470491069ab9a27ddedbfe4df661a943796f472b912ce92fbf40
+T1,recog07,Full,9004,0,552,138,False,1,1,policy time limit,9586e922167a4653b4e2cf0f993ca9a0e9cf157dc96dd250009c2f3b44c56d95
+T1,recog07,D,9004,0,552,138,False,1,1,policy time limit,98f29abd9f0d8c9150cb26aa3a28bc488049ce0fb1c93e498cfe09e7fca5c5d1
+T1,recog07,DPX,9004,0,552,138,False,0,0,policy time limit,ce841f2c8ab902bed215d4fec16ac6a2f462aa2a9a1322df67d6b0add85180a2
+T1,recog07,V,9004,0,235,59,True,1,0,shared task success monitor,8182889e99e4eb40b7fe18e0f4479ee2cbe915fa509b7c5c87f1eecefb6d7215
+T2,recog07,D,9100,2,252,63,True,1,0,shared task success monitor,1ca1589cec6699f94e0ed29c3bf52bb514e149661f109a9384af233f24a35e5b
+T2,recog07,DPX,9100,2,552,138,False,0,0,policy time limit,fdf7b77cefe8b6fcb1ab47234b5e5aac08744da2f463faced99d58ee546d02bc
+T2,recog07,V,9100,2,248,62,True,1,0,shared task success monitor,b85feca24081e50a134b969adcde642ac10e71ffcccbcc0f01d18c8fa615440d
+T2,recog07,SS,9100,2,552,138,False,0,0,policy time limit,3a4a8ce301570b2e55d1735b80630c51e9c931d00274fc7a7e1a04bad7cf3b94
+T2,recog07,SD,9100,2,552,138,False,0,0,policy time limit,fdbac909405674733dabd674f60ade193810abf71a408dafde2102b52ecc4034
+T2,recog07,IS,9100,2,552,138,False,1,1,policy time limit,2e32712d7a35b226288224c58135a8444698801489ed2c309cc5777bc96f3b97
+T2,recog07,NF,9100,2,552,138,False,0,0,policy time limit,cd578d97efd63d556005f92c83420d093ab19396fef019d816b87ce391bc32c6
+T2,recog07,NH,9100,2,552,138,False,0,0,policy time limit,c733b0270ab1c3ce574eeb6a3c3b6e822b6ec6d20df63a6292f60e724d5070cb
+T2,recog07,POS,9100,2,552,138,False,0,0,policy time limit,0cc8bca3f84250b8e6ad185278bf4e0a0a00b2eabdcbe6e6d96258480e79e94c
+T2,recog07,Full,9100,2,552,138,False,0,0,policy time limit,43c3de7d07635fdb7542c42c3b1072d41c12a50db3df8fb610d10ed2fbda8394
+T2,recog07,SD,9100,0,552,138,False,0,0,policy time limit,ff449049e250f2a0c1caddeaf6a37585b794a7da9b42c7757d98e64cabdb455e
+T2,recog07,IS,9100,0,552,138,False,0,0,policy time limit,ddb1394772117edf3084ed0b582b8b60b5394ae89a0c3f1e12c4cca59a3af61c
+T2,recog07,NF,9100,0,334,84,True,1,0,shared task success monitor,3422b5715205afc09a6a3e018ee17202c134efed4c03bb29b5868365cd995de6
+T2,recog07,NH,9100,0,292,73,True,1,0,shared task success monitor,2a1b0495e13421da40de63c791702126dd9428bc0b93d684441044f7308956e2
+T2,recog07,POS,9100,0,247,62,True,1,0,shared task success monitor,e0a86ecad2039b3b2d5424958d30efc2d7e0c4d49c94fc34985e78545a798aba
+T2,recog07,Full,9100,0,552,138,False,1,1,policy time limit,450755c14cdabbbd63acbea0a13c6bc83802b5ed5d05502b2a8810a1279fdda8
+T2,recog07,D,9100,0,316,79,True,1,0,shared task success monitor,3ef622abcea957428b0660804abb6f73e8589b191f2c1b9cca4d260c49289470
+T2,recog07,DPX,9100,0,552,138,False,1,1,policy time limit,ac5589a46eecde06591272a599d8016977fa2e09e7ff05205813c3ad9eb088b9
+T2,recog07,V,9100,0,319,80,True,1,0,shared task success monitor,f2be93525470a0efc853c7f48c1f9612ce5e6816b86a28e6a235f38862883873
+T2,recog07,SS,9100,0,552,138,False,1,1,policy time limit,ceb33dcb102ac7810356e0952e0c70bd563fb2e9d455c145cab6e9bec934bf28
+T2,recog07,NH,9100,1,552,138,False,0,0,policy time limit,7d4e84f660c4f968e70770c518e6a03195efe3947196d716cf78f3960d00ab74
+T2,recog07,POS,9100,1,339,85,True,1,0,shared task success monitor,9d8da5043adfc026b053c7600d05d71ae9de9f1b20840aeede9bc2247d206ad7
+T2,recog07,Full,9100,1,552,138,False,0,0,policy time limit,82a0620190cc6a69a73f838d9662f2f4894a4476583395d69bd65a240577b510
+T2,recog07,D,9100,1,552,138,False,0,0,policy time limit,4a143a4cadcf542476f5669e9a2bae1773c9f7137f72c4d9defc0bf5467f5ccd
+T2,recog07,DPX,9100,1,552,138,False,0,0,policy time limit,b9517005145faccf7cd07282ef570fef55cda810c63f7a1d626cbbbcd5f7641a
+T2,recog07,V,9100,1,144,36,True,1,0,shared task success monitor,244002ae9a884cdacbb09eea556f9825094323f2f30287bbd6b91297ef173ed1
+T2,recog07,SS,9100,1,552,138,False,1,1,policy time limit,b599960c5d56978ccaa8a8fe658e21b8193a74f1433de0d4d98e0737d98de2ff
+T2,recog07,SD,9100,1,140,35,True,1,0,shared task success monitor,be9376443a7453ca74d3beab5e6f33541d61df3f25885d63e2564a8f4c36f1d1
+T2,recog07,IS,9100,1,552,138,False,0,0,policy time limit,7c3b9e275ec34a92cac5ea281e93c1067cd0ed790fd823af43305854679dec20
+T2,recog07,NF,9100,1,239,60,True,1,0,shared task success monitor,b0bd3dc971a2723577938c4b072a1efb0ebbfa17c246cb5ba52c8075d859279e
+T2,recog07,IS,9101,0,135,34,True,1,0,shared task success monitor,ffac67cfa3bd6a3b583c36329e3034d2cd56f12f83fc9ba56cc7910a92faf121
+T2,recog07,NF,9101,0,142,36,True,1,0,shared task success monitor,64ba5416af634374442ef730b27562cd6ed6da65e4295869d9d845fdd2a630e2
+T2,recog07,NH,9101,0,552,138,False,1,1,policy time limit,3a6ccbee09033b8785361e4a82944cc5c85d496284cd3c30ccbabe301dd3f76a
+T2,recog07,POS,9101,0,552,138,False,1,1,policy time limit,d218dc1091f3282b1ca0bf0e6ae0c71ef29819f12e74b5b7d39e15ec87ba1044
+T2,recog07,Full,9101,0,552,138,False,1,1,policy time limit,5421d1cf0308aa2e38165a8060df7fc7bfdf12791b07027b6500289a24290ae3
+T2,recog07,D,9101,0,139,35,True,1,0,shared task success monitor,179ec6538552646e34104a707a73fd77daca918f0fec204868557a026fffdc7c
+T2,recog07,DPX,9101,0,152,38,True,1,0,shared task success monitor,78a74219ce446cbfd3d5ecbb0bcd6a74dddbb27bb3c5fb5f1e91faf1ea1d8f3f
+T2,recog07,V,9101,0,162,41,True,1,0,shared task success monitor,823fc06bc6e07e4b48f69e3dc9c7751dc858a40be487fe031e1192514652d0cf
+T2,recog07,SS,9101,0,552,138,False,1,1,policy time limit,52afe1389537fc0ea4eb91452ba103ed1b4463020a594e9d6b6d2780b99e0c85
+T2,recog07,SD,9101,0,552,138,False,1,1,policy time limit,f4ceadbfcfe43343861013bbceff87d243d3c6aad1fb4c79276d64f7952a5c93
+T2,recog07,POS,9101,1,325,82,True,1,0,shared task success monitor,b6d3e3edb3b60dd649f2d9d8fd0838f3c1ebf7bfb27c0f98db1d8e2e4c01f1c0
+T2,recog07,Full,9101,1,552,138,False,0,0,policy time limit,191cee5645e169c068c28619298e1edd0462ee0fc0909340797287b735815535
+T2,recog07,D,9101,1,151,38,True,1,0,shared task success monitor,c575de80f23124312a51644926a6ed15f8cf04fcf9aae5e7dae0284efe86d48d
+T2,recog07,DPX,9101,1,552,138,False,0,0,policy time limit,061419e27c940156133127dd239e9a40bcf3e2cc3e6c8bab3a4acc9ec64cff9b
+T2,recog07,V,9101,1,157,40,True,1,0,shared task success monitor,df3466a8987b463c25bb33d0053cef747994ed5ff87123c0797255d05858fceb
+T2,recog07,SS,9101,1,552,138,False,1,1,policy time limit,c33b420530c24ca9f55190b9cd9e1d28ab18595b8ee84362fe67f9043acb306f
+T2,recog07,SD,9101,1,552,138,False,0,0,policy time limit,6bcc37d246cd793cc32a49cc919f1381747ac5fd6fa47da1567aaebb00b1b633
+T2,recog07,IS,9101,1,552,138,False,0,0,policy time limit,c854487b48a4a1b98e75103c5bbeb63b8747b55c00b707b0e63b56c74a171960
+T2,recog07,NF,9101,1,314,79,True,1,0,shared task success monitor,a1d2a1b2130ed1332c84e164a7ae5b3c8c7dbd934bb8ca5c441f001121894204
+T2,recog07,NH,9101,1,552,138,False,0,0,policy time limit,0a9a9d0a4f7c6e6e467de4bc4b74b2bf0be9ddedd214e0e8feb90b978b48e5ca
+T2,recog07,DPX,9101,2,552,138,False,1,1,policy time limit,e67be6b6e77fbfc7a34d0a530479ce54c544fdd9e57965bc008dc2d8045163c3
+T2,recog07,V,9101,2,149,38,True,1,0,shared task success monitor,a87d3029583fbaddf95bf291a471f50365dedd0e788b657fb3f0836137034f9e
+T2,recog07,SS,9101,2,154,39,True,1,0,shared task success monitor,19b36ec9079281cbd2a8735da73058b02b9c6663bf38a52d2e6062bf2ea514e1
+T2,recog07,SD,9101,2,552,138,False,1,1,policy time limit,f561d40dc5bd4877d6e86d199ad991e972895864b93b059a5bf2d8ba2b54a1d7
+T2,recog07,IS,9101,2,153,39,True,1,0,shared task success monitor,ed9b1e7dac549c4e246d7e800fda03de52aed93cbd205df93664ec3dc796e095
+T2,recog07,NF,9101,2,552,138,False,1,1,policy time limit,b654345c8d7e38f1de593bfe0a9f75638c841619a22217902cff6d6937143ab8
+T2,recog07,NH,9101,2,475,119,True,1,0,shared task success monitor,837d9127e1b07bb51aec90ab2d29af0c82daabca12d2fc210df0214a9e069bf3
+T2,recog07,POS,9101,2,332,83,True,1,0,shared task success monitor,909e700c1a1547f591f51e2112cd5946794988bebf043639e330191e40dba940
+T2,recog07,Full,9101,2,155,39,True,1,0,shared task success monitor,30eee6921dd286ff28b5aaac4d42d08a16d51f6217f860f148d5bb3bcfda5df1
+T2,recog07,D,9101,2,156,39,True,1,0,shared task success monitor,0d8da03d4e89a2295974c9a4dd024f5ab16f761382e56d0003346c418536dbb6
+T2,recog07,Full,9102,1,552,138,False,0,0,policy time limit,2ecdaabfc3b3603c679445786aaeb65c864d5a8321fb6424b545d4669bab3686
+T2,recog07,D,9102,1,552,138,False,1,1,policy time limit,1b09dafd3e0d38f7840e268faa06445a75809cabc5536e98d32c27bdc5557ab6
+T2,recog07,DPX,9102,1,140,35,True,1,0,shared task success monitor,46dc616a41fc9b48bd69f262b57d5760d36dfa182b2a79a02a1c47cd64f9f8e7
+T2,recog07,V,9102,1,139,35,True,1,0,shared task success monitor,282987d0efc3d5a4f9997327a93b897ad4b5d730e7e77c0398ca2d89e9a3a509
+T2,recog07,SS,9102,1,163,41,True,1,0,shared task success monitor,52a5247f4a1bd48a4d1fc0b1f83a0c85ab7ed1fe6a49f320323dde4de7703a75
+T2,recog07,SD,9102,1,147,37,True,1,0,shared task success monitor,77522b7e50e4d0feecc6da7b528233cbd0a8f3c53ca7de2e65ea5078c275169b
+T2,recog07,IS,9102,1,552,138,False,0,0,policy time limit,809c7c2ab5d328a62f4b4f286c7158f4e49400885b6c428f1c8279b500643ffe
+T2,recog07,NF,9102,1,138,35,True,1,0,shared task success monitor,26a3b29e5b57c2ec1057219f2bd50ab91d298cf587e92dac29793dc11ee0a9a3
+T2,recog07,NH,9102,1,552,138,False,0,0,policy time limit,6a0f0d76b1660d13dd03df325db834dc70737515ca5cdb61f312983e870f31a6
+T2,recog07,POS,9102,1,552,138,False,1,1,policy time limit,9997caab0ccb692261337b0f3a3a03d954970733ba1d627fd88cc8bd5884d4f4
+T2,recog07,V,9102,2,552,138,False,0,0,policy time limit,33c06217fc1b81165d1273411eaa43b9923236bede73b9854366cdc2ec077fa7
+T2,recog07,SS,9102,2,552,138,False,1,1,policy time limit,66b7a9a0e3c9b6318ddae57d6a82447c95027631cbf903991c2fbd9f0112c740
+T2,recog07,SD,9102,2,552,138,False,1,1,policy time limit,ffdaaaf027b6e577b0139bfb5db43e2982648f3b71e97b81b530e1e0d161f1b2
+T2,recog07,IS,9102,2,552,138,False,1,1,policy time limit,7b0dc28e2c9eab30cb395c1d93049bce9d1b96a50ba8d2194eebc608a6fdadf5
+T2,recog07,NF,9102,2,145,37,True,1,0,shared task success monitor,4d29306901b0bb7a08640f9da5126ae1983db1b4cdaa90f9ba112e4d991c9842
+T2,recog07,NH,9102,2,552,138,False,1,1,policy time limit,6edef02a4e32d1ec3bb619d012b6453515d0baaac6baebbbeac4acd17c40043a
+T2,recog07,POS,9102,2,140,35,True,1,0,shared task success monitor,50d0322e717a36abc5815a00863d0c2f57d9925c2c481112b8befd7c83c8cc24
+T2,recog07,Full,9102,2,481,121,True,1,0,shared task success monitor,6314bd839ba19743f5dbf09238842cc14e9f7cdc7277586698b121aa6625beef
+T2,recog07,D,9102,2,552,138,False,0,0,policy time limit,ffd0315660fe2504011283002ceabf9176b0de7e9b01a46eacd9e0643dcb5b6b
+T2,recog07,DPX,9102,2,552,138,False,1,1,policy time limit,410d37d947732a39dc03a500f2126aca6e1a18c21104043093cd904c087eb256
+T2,recog07,NF,9102,0,144,36,True,1,0,shared task success monitor,8a7390a219e702790ea7138b226019d383182d811a6b8ece14c4b1a72b474c93
+T2,recog07,NH,9102,0,552,138,False,0,0,policy time limit,b35b748e9f19ba8f2610425f2607e5ccb51a6050751a3ce3d69891ee221b2236
+T2,recog07,POS,9102,0,552,138,False,1,1,policy time limit,507dff93f55902e10c0573635aad0e37be3b80f065a737f782b0d7cce26a4779
+T2,recog07,Full,9102,0,552,138,False,1,1,policy time limit,6f1bc70edc854f5dca6e1d96c9b11004c0d65e0b8c91f189380e6ad817db4f9d
+T2,recog07,D,9102,0,148,37,True,1,0,shared task success monitor,88840c4d10d4ff189dbc66404e85a32286a04a4ff43e5f33d66e02ced1eda172
+T2,recog07,DPX,9102,0,140,35,True,1,0,shared task success monitor,6b699ab73027d67a0308b845ae64e6eb3fdcfcaefd447f68aefcb94b1ebf35e0
+T2,recog07,V,9102,0,552,138,False,0,0,policy time limit,dbb650175a1ec5043aa38b6e01c1077e1f9fda65136ad5383d863ebba4b69bc9
+T2,recog07,SS,9102,0,139,35,True,1,0,shared task success monitor,937094fb40bb843b0dac7dda9d9d38a1f6bec6beef3e8b232e0dd1df860c3659
+T2,recog07,SD,9102,0,552,138,False,1,1,policy time limit,a7b0c872047314c6a10dc27aafa3114084a008c005959d8b541033da3db106b1
+T2,recog07,IS,9102,0,552,138,False,0,0,policy time limit,fd58127b577b65c8e6ac8ebb1658742aec4989e974721bc0903b42f771af9182
+T2,recog07,SS,9103,2,552,138,False,0,0,policy time limit,a34ed2136f29727032f5f679d4fc7bb7a743222110552851f50f7e8bfa2a9765
+T2,recog07,SD,9103,2,158,40,True,1,0,shared task success monitor,c72587a70fc12dcd8f48d154b9084afcc527c5401c660662ee42197a0accf214
+T2,recog07,IS,9103,2,155,39,True,1,0,shared task success monitor,1ee094362bc38fb61328765379c4c96046edac014f0da5aff29ff0b8ca3ff2c0
+T2,recog07,NF,9103,2,519,130,True,1,0,shared task success monitor,8c7fbafa6e71805e348e3dc8ea14706ba35762a480af0db27b54b75418f5d8cb
+T2,recog07,NH,9103,2,552,138,False,0,0,policy time limit,5923b4510e0898742da7c3be19695e3770000bf2ab5a752f22d3de867abc5ad1
+T2,recog07,POS,9103,2,319,80,True,1,0,shared task success monitor,af4ad72377ccab48120dd22f5d057d65788b7c7f9fe17fe8eeff762a27b4a1ed
+T2,recog07,Full,9103,2,155,39,True,1,0,shared task success monitor,47514a0589fc1bbc57f6944552b983a548aed5c27efb64a5589863f4feecafa5
+T2,recog07,D,9103,2,552,138,False,1,1,policy time limit,251191326ec184349b0c340940f5eee48e108c493eb152c00952d8cf4d7a55a2
+T2,recog07,DPX,9103,2,335,84,True,1,0,shared task success monitor,f547d287274fd18581310ea24b810f8a8b1eac278694d965f2883bc6eaea5c69
+T2,recog07,V,9103,2,151,38,True,1,0,shared task success monitor,c45d09d97f1a5c73f99eb52b1f0af81494a3fdf3af64cc0d7e2bc281a4931636
+T2,recog07,NH,9103,0,552,138,False,0,0,policy time limit,4329f438692e622db945b4103ca5ae860c1120dda36928ba60d293d1939187dd
+T2,recog07,POS,9103,0,552,138,False,0,0,policy time limit,5d8c34ead12c72081361fff4de95c996cd999c551b06f345558a04f3363f1006
+T2,recog07,Full,9103,0,552,138,False,0,0,policy time limit,c27ae77a9cd175a036caf38fb45015a3c3fd724e1740e03a908200d531d353d7
+T2,recog07,D,9103,0,552,138,False,1,1,policy time limit,81d24ffc6d96f8c4ebe38fe585af29d3a7898e63800acfb85b984a523031bb06
+T2,recog07,DPX,9103,0,552,138,False,0,0,policy time limit,1db184065ac3d89318bc6fa7984015ddfb77348dea9cbf3dfcfd51e34939c8e6
+T2,recog07,V,9103,0,136,34,True,1,0,shared task success monitor,ebdaaf1324c7784128537df2ac4a788140d179eedf124baf907afab2a946d4d7
+T2,recog07,SS,9103,0,552,138,False,1,1,policy time limit,f6f0b55321ab9cd215a062d5d052a4d46810b093da2e9089317f0849be0826ee
+T2,recog07,SD,9103,0,552,138,False,0,0,policy time limit,3fc7d51f7c4d2f3c1e83867cc9a1c3835b0338c4d1d5ac52d66381bcb8751f0a
+T2,recog07,IS,9103,0,552,138,False,1,1,policy time limit,adb24ca53f94d8028c63b904ef3f0f213ad19b3bd26b7d817dad7973a0b4c5e5
+T2,recog07,NF,9103,0,552,138,False,1,1,policy time limit,62e477aba98af565574fb4b5b0b88e60d82a3f20f782c950df61f097ed90a807
+T2,recog07,D,9103,1,552,138,False,0,0,policy time limit,1bd8a39ae8ad198f9c77b072b8e45defb7189ea31fdc56e8dd9ad04223f9a87f
+T2,recog07,DPX,9103,1,552,138,False,1,1,policy time limit,b562c296edaa9e524765ccb7d993acd1911287498187f4907218bf534a1d60db
+T2,recog07,V,9103,1,552,138,False,0,0,policy time limit,7b2f0b5e503e913d59c37e5d2648124ba1fcc0092a2e32840500aae63e8f73f3
+T2,recog07,SS,9103,1,552,138,False,0,0,policy time limit,286c8ce17f4fd9fad569c6595386122f948c8218027f4569918436e4e1e0d0a9
+T2,recog07,SD,9103,1,552,138,False,1,1,policy time limit,e1de7b5f04ae3a108236e8740423a97d77f4c8d7f280769db96c25ddadd0ef97
+T2,recog07,IS,9103,1,552,138,False,0,0,policy time limit,0ac68cdc41911e30eae8bf15dd005851dd8b9e4fb48279e61c34c2d07ead1818
+T2,recog07,NF,9103,1,358,90,True,1,0,shared task success monitor,1184ad68df94ca317d9f0c8d7d45d7ad04d23d46164290152fb39ce581213c24
+T2,recog07,NH,9103,1,552,138,False,0,0,policy time limit,6f8126450278af0887b7197f8916fde0a4b5bcb7648df0e1df2523316b88b0f0
+T2,recog07,POS,9103,1,552,138,False,1,1,policy time limit,061ea538b42526a5fff337d864999b4f3e5245a635ee5ade8185a6a4a11c1198
+T2,recog07,Full,9103,1,552,138,False,1,1,policy time limit,decd0c4e01c66e1da7eac483d32059d54fd95c79d88cd4f766873c02d36effe3
+T2,recog07,POS,9104,0,552,138,False,1,1,policy time limit,d6f412469ee92f3bec0c6d35ba3ab3d538d236cfca5862ebffc607a4b241ee1b
+T2,recog07,Full,9104,0,552,138,False,0,0,policy time limit,f9eb1b3d585a95690b2fb6969befab104bb3b29e409edebcf2ecce233753920d
+T2,recog07,D,9104,0,143,36,True,1,0,shared task success monitor,05be1b96e6ad7b8980b071a52d826d7091f28c5b6773c4acd6890bd291f9b315
+T2,recog07,DPX,9104,0,149,38,True,1,0,shared task success monitor,fb25c51f00d6b4f612ac8796db0088ea06476d53c353ec0961905413cffadd58
+T2,recog07,V,9104,0,552,138,False,1,1,policy time limit,d347adeaf7fed184592a9088e36fdc070104a47d555c6d16c78338ccf3f4cc41
+T2,recog07,SS,9104,0,552,138,False,0,0,policy time limit,e51fde85d6ceeb4e904228a9899c46e177cbd29c40aa426dc7af34cba1a07557
+T2,recog07,SD,9104,0,552,138,False,0,0,policy time limit,e78d362419a9956701b67a880740d13e4e0d0024a3f358fa26318a305f3e490b
+T2,recog07,IS,9104,0,552,138,False,0,0,policy time limit,d6336eaa88711c0b6d2ced432d779edb3d71f43f59a627d036858bb4ffb22c74
+T2,recog07,NF,9104,0,552,138,False,0,0,policy time limit,5bfc3a635717ec9ccf18ee4a097b0e97c8c7c412aab8105c31430627110b02fe
+T2,recog07,NH,9104,0,552,138,False,0,0,policy time limit,9617e88c29ef7f5b2fc6d1c5326fde1efe8193184c9e63490738cf2f351a6a28
+T2,recog07,DPX,9104,1,552,138,False,0,0,policy time limit,b431b066d4593400240dfba5a4eee0572f0184d8986b24c3a0b1f9dce218a853
+T2,recog07,V,9104,1,552,138,False,0,0,policy time limit,7bc0001edf772c25bc18fb9de73d639d3cb8f84c39f2c91fd1756975b6618af6
+T2,recog07,SS,9104,1,552,138,False,1,1,policy time limit,d4d0028d1d66ab45defa532f2802a0ef389b6b479345d2f60f107c3295520e74
+T2,recog07,SD,9104,1,552,138,False,0,0,policy time limit,753372ac4c006069bdce95bd2ffbb9241b169ca32ed43dd5a06425de137a6325
+T2,recog07,IS,9104,1,552,138,False,0,0,policy time limit,02f01d984b6c543e7ac5b6d7e70e85ec34dc3e6830e1ce5b41e8a9cb389498b4
+T2,recog07,NF,9104,1,552,138,False,0,0,policy time limit,585c05c90565eebb8049c312790bd6fb09aa5d6e7c946fa02a5456a838e74e54
+T2,recog07,NH,9104,1,552,138,False,0,0,policy time limit,0e7b9c3fe522597467b405055958a1d46ab1c8324026df9a7cc4348255a926b0
+T2,recog07,POS,9104,1,552,138,False,0,0,policy time limit,180728c49704fc38c071163103e78c22e54c7377abb0490d7ac7ee26015b6fff
+T2,recog07,Full,9104,1,552,138,False,0,0,policy time limit,061aa9b699aca994cf2d45b2fd9e5f54d668f561ff4b0f9563c54afec0534368
+T2,recog07,D,9104,1,552,138,False,0,0,policy time limit,13106a0fdf5b868db077c8167836e96586010b503761b8c42fb7c02592a9a9d2
+T2,recog07,SD,9104,2,552,138,False,0,0,policy time limit,ed21ceeb7306f5dd6c6f0a858bbcaea65d973d9d52649a4ea68808987af98b0c
+T2,recog07,IS,9104,2,136,34,True,1,0,shared task success monitor,579301552f93178f105e013ad345571db562410792fdeba14e81a01f2b42dd3d
+T2,recog07,NF,9104,2,162,41,True,1,0,shared task success monitor,8bd71c59f379b110553b1ed7b0f225a9ac50725386a5576744c2789dffaad8b0
+T2,recog07,NH,9104,2,544,136,True,1,0,shared task success monitor,1b078cc832d1a37a54b19acb7286d826e0d06e2a7c7e5e7be632a0d3bba00a99
+T2,recog07,POS,9104,2,155,39,True,1,0,shared task success monitor,334cac63ee82c61b3595ec0edc7592bf36fc3c0c16de533eb0b7a7ef7b6bfa53
+T2,recog07,Full,9104,2,150,38,True,1,0,shared task success monitor,485b1e5a08e79895fdccbfdb33100b459fa91c796b82b9a8d77d6b0f0360a707
+T2,recog07,D,9104,2,552,138,False,1,1,policy time limit,0041a930c1b99ef3f52a8522cdcaa8449eafb9bbce9d70620fede01ee65f1518
+T2,recog07,DPX,9104,2,161,41,True,1,0,shared task success monitor,6e45baec090b540d65423f8d566038eb0169a7f74cf3f9a986108736efb9c7da
+T2,recog07,V,9104,2,552,138,False,0,0,policy time limit,8efd3eb88467d0d23359ca44d99cf29204aa997dccfb95a48afb05429fb075c5
+T2,recog07,SS,9104,2,163,41,True,1,0,shared task success monitor,cf7ca6f7a0729d2aac649b7f2cdd227f0e545afd30dd1e04ce36c1c1a4d09764
+T2,recog07,V,9105,1,240,60,True,1,0,shared task success monitor,b91de5f292c36b8e81f519a1012f686e50a17af19fbf787a4675da9d483a5acb
+T2,recog07,SS,9105,1,552,138,False,0,0,policy time limit,36a56851f65f98b95e1831ae8ed358cbe73a6e670f5a644a590e81af90b6314f
+T2,recog07,SD,9105,1,242,61,True,1,0,shared task success monitor,265b4a8eb71207305b60a5bf745f08bad12114a6518dfd2c96ffe1e93021e70b
+T2,recog07,IS,9105,1,552,138,False,0,0,policy time limit,5cef6c5e1736888f47c1951ceed2113a7dd3b181801b2241bc2685e33c061034
+T2,recog07,NF,9105,1,234,59,True,1,0,shared task success monitor,21dcfa46896c1e72bd68380309c80bea1ab6204083435f29d646eaef2f88745e
+T2,recog07,NH,9105,1,552,138,False,1,1,policy time limit,8c8f175611e26a46f8b477489c69874260b5b26c0f84354cc6470c03cfc83f85
+T2,recog07,POS,9105,1,246,62,True,1,0,shared task success monitor,3bafbfc1f0428f26c8523bacfcc7f2572c2533c7fda9ac5ce4a1aa59692fccf8
+T2,recog07,Full,9105,1,494,124,True,1,0,shared task success monitor,f24a309850f0d8c07a058a0414fe15249952ec441da081152bd7a3d8a21c2830
+T2,recog07,D,9105,1,552,138,False,1,1,policy time limit,cc279e59b02d2fa4a838879f9b90ee0d3eae76a3ab326e4fd4cdef1b79d35f6c
+T2,recog07,DPX,9105,1,420,105,True,1,0,shared task success monitor,2a944015eb229437ce450a9bb2d5be698b722808e806e4f8431084cd597d5ee0
+T2,recog07,IS,9105,2,155,39,True,1,0,shared task success monitor,77faa934dbec0efa51ffed60608fb329e0ab3e613c2488a8581fe6d305dfa6a7
+T2,recog07,NF,9105,2,552,138,False,0,0,policy time limit,bb28cda9519e7cb6e519246177e2287f6d340d3503b74955f253fb0ac051f2cb
+T2,recog07,NH,9105,2,552,138,False,1,1,policy time limit,cd5e250cba7c2b4d1755376c410e378d1adf5b8737329048576322f94aabb7c6
+T2,recog07,POS,9105,2,255,64,True,1,0,shared task success monitor,a24402cd2f3366469a835455bb50ff54a5297f509d90bae6ab99ccc562a26182
+T2,recog07,Full,9105,2,247,62,True,1,0,shared task success monitor,27ec5b1d0cefeb27ae9359d209ee2238b685a8594a1a340994094dea3d8a49c8
+T2,recog07,D,9105,2,160,40,True,1,0,shared task success monitor,0949a31ed0e4d626ac83bbb774639660df934dbcde60350292306c9dbaca329f
+T2,recog07,DPX,9105,2,552,138,False,1,1,policy time limit,3c8e1988b134bb5f38f3f7858b78426d70332146e7a61c1cedbe7816bd7444ba
+T2,recog07,V,9105,2,552,138,False,1,1,policy time limit,8a9082d547002626d140a05402e5cc902f811d6968c60fdb7265df1c8ec66b1e
+T2,recog07,SS,9105,2,247,62,True,1,0,shared task success monitor,56b2152ba9c80a7ebc77ec2ab94025edade11ce15e589ddac534c175285ed952
+T2,recog07,SD,9105,2,159,40,True,1,0,shared task success monitor,c21082d0d18302272ae78b6ce2a826b863ec6c60f441c8298b3df3c109d24a85
+T2,recog07,Full,9105,0,552,138,False,0,0,policy time limit,668f38bc61443b6a3c0f428971782015c531979e09ce3fc7d079ffe2b43a1df0
+T2,recog07,D,9105,0,240,60,True,1,0,shared task success monitor,faebf51ecb973b7a9f98aefa6956a7464bfc645e01e5595b74dd024014d5f6ae
+T2,recog07,DPX,9105,0,243,61,True,1,0,shared task success monitor,2dcc717e1fc07a095d2d2909bbde8a16f1aa8c95581d9be6a672442c88490fe0
+T2,recog07,V,9105,0,240,60,True,1,0,shared task success monitor,477262a8b220ad744f20615756cbc22a67591665f4c296d8454f89684849cb38
+T2,recog07,SS,9105,0,552,138,False,1,1,policy time limit,4e7df1b59b51f72370ba8e0edcf1b37aea68469845aaaa0de8f28d32116eb680
+T2,recog07,SD,9105,0,552,138,False,0,0,policy time limit,60bff725a06f104d0ecd33fe1ca04d48286cba7ceb431c4137c91c4554ef9a08
+T2,recog07,IS,9105,0,222,56,True,1,0,shared task success monitor,16f3d67a96275bb38237d29d23ed5e78da3573a054a7cbe2c96f783210bbb5cc
+T2,recog07,NF,9105,0,241,61,True,1,0,shared task success monitor,90de1d78b8613d1cf4a9e086b853c8b165e74f70d151c7f086d4d663ad1a7d46
+T2,recog07,NH,9105,0,552,138,False,0,0,policy time limit,eab886f1ee125ec7a5b0c32ba06e8632e764ec56e2f064808f6d82a31cce0555
+T2,recog07,POS,9105,0,254,64,True,1,0,shared task success monitor,1ff0324c0f46b807c7041060c847b908fc2096fede483b5a711e3aeb27293859
+T2,recog07,NF,9106,2,552,138,False,0,0,policy time limit,4d2d2caf572544d50013514ce7fd3e2bd8aac71912df44e3468643e44324522a
+T2,recog07,NH,9106,2,163,41,True,1,0,shared task success monitor,f611a90454f7ff844225199c27dce1f1794c8b7f9da03f392f2aad8ddb1661b2
+T2,recog07,POS,9106,2,552,138,False,0,0,policy time limit,64795971beb70e8ac9d2ff1c5774be656ee3376575d2f74baa3c0da27c9cc3c7
+T2,recog07,Full,9106,2,155,39,True,1,0,shared task success monitor,4b8fdea4feb19e2ecd6fb5cc3a4ab75aed71f185d0c3a554d1fcd13e782a1377
+T2,recog07,D,9106,2,552,138,False,0,0,policy time limit,596f4652c99e20f002ec389f22352ba5caa694e16f66b9a8d349da4b5b262eea
+T2,recog07,DPX,9106,2,552,138,False,0,0,policy time limit,771831e55e14cb5fbad80fbb8d9f0de17b5c8a001665b3a625c1d7ea15c3bb48
+T2,recog07,V,9106,2,552,138,False,0,0,policy time limit,c868825894b97585092e1114df606693d0e727abe4ede4ab7838f20cb8663fd3
+T2,recog07,SS,9106,2,505,127,True,1,0,shared task success monitor,9a67aa32434dacd16a7067367f86987ca82dbb90d62153ed76500afdd045fe0d
+T2,recog07,SD,9106,2,154,39,True,1,0,shared task success monitor,f268076330c6ec379390121659ab3af1f8974ce6916f421973ff8d555d61071a
+T2,recog07,IS,9106,2,155,39,True,1,0,shared task success monitor,77f1c1e9e362dfd4210ddae5b274e52daee77874581e84e253a3b6d536bddd5c
+T2,recog07,D,9106,0,552,138,False,1,1,policy time limit,231ddd019eb8c33929a1b352cf0971fcebe9574ccec264a7e1bcec94fefd0831
+T2,recog07,DPX,9106,0,552,138,False,0,0,policy time limit,d23494cf03fecd20c1300ec73f8968c4701c47b6f85ece78c92821d11defb257
+T2,recog07,V,9106,0,141,36,True,1,0,shared task success monitor,b51a66ed34ffc74696e0192ba7c7ded0c214a5da2825437d147fc85139a58bd0
+T2,recog07,SS,9106,0,552,138,False,0,0,policy time limit,f807a25e8c3b7da2c67094a679e85ea5e10aa7aa7e990133ab8b3fb825228109
+T2,recog07,SD,9106,0,552,138,False,0,0,policy time limit,b28a1b8dab8d33f42f16f58c7fc0061b970557b19e85fff7ef5bfcf8498e52e9
+T2,recog07,IS,9106,0,552,138,False,0,0,policy time limit,251510ac54e25923d0a68fb6290f4cccc4a7ae91da2d7a2c487801644c596e7c
+T2,recog07,NF,9106,0,552,138,False,0,0,policy time limit,3efd50c62ffe4d97facd98af6257a67948dbd255439ef081a49597a1992729d0
+T2,recog07,NH,9106,0,552,138,False,0,0,policy time limit,f30393fada5eded80b8b57580aa21684a05ce80e005447cc85941600c2af8d11
+T2,recog07,POS,9106,0,552,138,False,0,0,policy time limit,e781431a66c918ccdd1bee83eb11cfc0a72c1893a2da7c112da4ce78cfc616ac
+T2,recog07,Full,9106,0,552,138,False,0,0,policy time limit,1aaf2b81dadb2a2f26c59f3a2fe42549efdc1d9a0fc9815473bd2635e9259cae
+T2,recog07,SS,9106,1,552,138,False,0,0,policy time limit,ae38c01a07e49e601353f46fb692792af52f88119a3601777b81fcd2cabb944f
+T2,recog07,SD,9106,1,552,138,False,0,0,policy time limit,a77d87f53dd72eb9bde6efab24ecacbe90219a3f7ef660313c901b699bd95e54
+T2,recog07,IS,9106,1,552,138,False,0,0,policy time limit,9be66b11e706ff997fa1a595a945358e69faf0dd8bc176a35139d4ad10206d07
+T2,recog07,NF,9106,1,244,61,True,1,0,shared task success monitor,826d5e4d7598e054765f2d3fb7c912b77e96a9f029a95f8f3472eede998f69f2
+T2,recog07,NH,9106,1,276,69,True,1,0,shared task success monitor,74c276b8930146298e8441ff5a333f6727fcf40883126f2d0f29d7a0057e2e65
+T2,recog07,POS,9106,1,552,138,False,0,0,policy time limit,6596ba93ab84504222a9955fa352a6a287f7ab341e9f945fcbcf107a908114e2
+T2,recog07,Full,9106,1,552,138,False,0,0,policy time limit,cd7de154f1d6b2b5b7f37fd6f4c58ea7a01cf5ea704a5e885a5c1a19155dda33
+T2,recog07,D,9106,1,552,138,False,0,0,policy time limit,f57507454ed06a3801f4b4c8bbb614ae154df3e99138fc472bd8614795144ad6
+T2,recog07,DPX,9106,1,552,138,False,0,0,policy time limit,23cb44c65dc7bdb1914f5607cf5d612d921f795422d0cc89f12228ce77f64e99
+T2,recog07,V,9106,1,244,61,True,1,0,shared task success monitor,d148f92e0a7a81b193df83c4dbdfa3063a6a48aba7357b5a4a2b366970c4d18a
+T2,recog07,DPX,9107,0,552,138,False,0,0,policy time limit,be0e3344e03687aa4a3106da6ecfc10ed2d47c3bc7ba4d9e811a255e65c25a6f
+T2,recog07,V,9107,0,175,44,True,1,0,shared task success monitor,9029a76f9713c61630ee7853f73c9e6685cf2f8bbd75b8c9023f63965abd884d
+T2,recog07,SS,9107,0,136,34,True,1,0,shared task success monitor,d8e87ee0929ed71782564f24ab18b05ccc5d5d9902d721b5ba01d572d79b9698
+T2,recog07,SD,9107,0,339,85,True,1,0,shared task success monitor,f15e26a536315e043972069da31ab4ce97acbc3808f92fac5614763d4541030d
+T2,recog07,IS,9107,0,552,138,False,0,0,policy time limit,1520a73fcb6e39bd63574d6463e7d654b650562c86a4fd7737a39b1f3d832d9f
+T2,recog07,NF,9107,0,552,138,False,0,0,policy time limit,793cb3b51f40f992c8ae8d00621e497072170f60e79d09cb1176cda422c69e8b
+T2,recog07,NH,9107,0,552,138,False,0,0,policy time limit,3a032325c50018471001093629a68e6bbbca092852eb69a3dbf11becae23f4dc
+T2,recog07,POS,9107,0,552,138,False,0,0,policy time limit,ffc59f42572a83f14bdebe8803dc78767d87db327b4175dc328b8fb951f78f6f
+T2,recog07,Full,9107,0,162,41,True,1,0,shared task success monitor,bbc2318ff8b2412190c867fd9277b6f3f3b2a6fed3d28a1a5c350222e611eaf8
+T2,recog07,D,9107,0,141,36,True,1,0,shared task success monitor,799cc1bad19e2c7f9c3c43c1190d8addbd7bc8bb747519f55f230b7460379ce5
+T2,recog07,SD,9107,1,552,138,False,0,0,policy time limit,783311f976670bb650189a68cfbb1b8a80693ffce7fb5ecbcc73f38e788345e9
+T2,recog07,IS,9107,1,552,138,False,0,0,policy time limit,387dcb1f1d1c4615ea0508741d1e77c02a94f49c18dcfc65d49ee28b7053bce1
+T2,recog07,NF,9107,1,552,138,False,0,0,policy time limit,c90eab1b4ef1184d005a2be79306ed0d8d384deca94c6d8d8cdac3bba487c83c
+T2,recog07,NH,9107,1,552,138,False,1,1,policy time limit,61fd164ae86ac27c3b1e1793862cfe108132225ed82054ba3311c192ff9bd60f
+T2,recog07,POS,9107,1,552,138,False,1,1,policy time limit,95d3dbdc934a066a1df213679973702441c78b5a06390ce453b4be471af91b53
+T2,recog07,Full,9107,1,552,138,False,0,0,policy time limit,8f47a27acb5d30915e83de8fa9dbd32c279fc2f7fbf9634bc5fdfb2319dc04eb
+T2,recog07,D,9107,1,552,138,False,0,0,policy time limit,0a44a9fc58c753841d0286f3efeb9a4e0fdc9b818bb362cf1c09335051f5c454
+T2,recog07,DPX,9107,1,552,138,False,0,0,policy time limit,09c7af9f12b192b4ac8cb618a9c659f7b5a55c0c2a24605ddd6b6a54a5c11ef5
+T2,recog07,V,9107,1,228,57,True,1,0,shared task success monitor,3aed0c08d1c4461771a6f919146ce792532d93a6d9776784b4960b967c68a698
+T2,recog07,SS,9107,1,552,138,False,0,0,policy time limit,37f3927ba5a4b895d2f7a19ba3f26f230aaaec21e7914b4dc63fc8a70c11021d
+T2,recog07,NH,9107,2,158,40,True,1,0,shared task success monitor,a2d1cdd76b9fedf6d027ff2e2712c0af8baee538d1467ed778fb3913b58969e3
+T2,recog07,POS,9107,2,159,40,True,1,0,shared task success monitor,67390960e08720f88c0e64f1dea1411254912b9225caeec2b42dc31f8e95ed63
+T2,recog07,Full,9107,2,152,38,True,1,0,shared task success monitor,4e03577f5044cd3a6fb29afc6836c62968545f9c48d2b7c5c0eb52a265949087
+T2,recog07,D,9107,2,144,36,True,1,0,shared task success monitor,306605ae3dbdaa1f4b47206bb30a4e2316ba3ee748fdf13703215c6e59be9a0e
+T2,recog07,DPX,9107,2,150,38,True,1,0,shared task success monitor,a273d9b161ca209e7b5f3d58c5dba4fa154701c5a4079d9099b9fb0e32442dfb
+T2,recog07,V,9107,2,552,138,False,1,1,policy time limit,b600d78a4b6a5a1a2ffcb236c4f140b09079542a6c0040a6cf37e7a3a29ed6f8
+T2,recog07,SS,9107,2,552,138,False,1,1,policy time limit,72bc051a4c4fd4c1a965125a7c054561d435c732ecc841edb91b837c0281dc24
+T2,recog07,SD,9107,2,552,138,False,1,1,policy time limit,5ee101297bd17acc6c80312bae745a19f87315b9f2c0fcd1a5ba0bc0e55ac72e
+T2,recog07,IS,9107,2,146,37,True,1,0,shared task success monitor,9e7bd93fe942bf24b1925e64553b1b94711e2812e919b76d97759ab6dcff0093
+T2,recog07,NF,9107,2,552,138,False,1,1,policy time limit,59911709ef943340d310f333a32d46ae4ff8888b522d696139bf457db9b2b24b
+T2,recog07,IS,9108,1,552,138,False,1,1,policy time limit,5d777e742ced51cf0a0d2167673b4975e875ed57a79692974862ad016918ca58
+T2,recog07,NF,9108,1,308,77,True,1,0,shared task success monitor,5016ff0ae0d94bd1b6ccd363b9ec7cec83124e1a662a3b8c8b84c9f2aec0a221
+T2,recog07,NH,9108,1,552,138,False,0,0,policy time limit,fffc04de6be213c68c740cf45ef050495ff08b3909acab21525f06aceb8b265c
+T2,recog07,POS,9108,1,552,138,False,0,0,policy time limit,3c2ef8f5bf3df29e1dd340685a7cca6d0f2bd737e236be58be5aabd03912b4f1
+T2,recog07,Full,9108,1,552,138,False,1,1,policy time limit,00f0f036a88deaba6555a3854f4e6e0f3536788153b31aab1944e6398426fa6e
+T2,recog07,D,9108,1,142,36,True,1,0,shared task success monitor,29fad4845f3ad1d11ff96275699eb2dfb58f86ed70930eb84cfb07cef8114227
+T2,recog07,DPX,9108,1,552,138,False,1,1,policy time limit,3e1f17dc28da848c4355dca2e6deab9931cd78a45c6120e089eff7ed644d4258
+T2,recog07,V,9108,1,154,39,True,1,0,shared task success monitor,c0f06595c752519b27a925ac1aafeb42860b519838170c6f0024f22e6bba4188
+T2,recog07,SS,9108,1,552,138,False,0,0,policy time limit,af5852b8724ab90d92bb028ffe2d4067dd78acb75c46b0bbf36d5f27d19b37b4
+T2,recog07,SD,9108,1,552,138,False,1,1,policy time limit,e186e3e652c8ad32ae4aaadc06c58fbbb08878479c75e16fd5d41b2b9dbf8f19
+T2,recog07,POS,9108,2,552,138,False,0,0,policy time limit,76bef6668db98f46bbe134a2ea8e3ccd3885b46fa16055dc746a884e2fe1070a
+T2,recog07,Full,9108,2,552,138,False,0,0,policy time limit,7e7545d3e7d4f2ea7d2f30f830cbf5790e097e087d6d66c7f039b3960c392b6d
+T2,recog07,D,9108,2,552,138,False,1,1,policy time limit,0b05e126c503b22a197cb4f2a8047bfb40d352fefb594eaa0e698f12a3b2a100
+T2,recog07,DPX,9108,2,552,138,False,0,0,policy time limit,1ce174eeca065b0a20c33b0556b41358b7fed1ec4ef65d04871b711183116885
+T2,recog07,V,9108,2,552,138,False,1,1,policy time limit,0ad133bae920fda9d270fd9842f07ec1c41b621373ce0ebe53dc3bdc15b7f18c
+T2,recog07,SS,9108,2,552,138,False,0,0,policy time limit,9e16092b91ad52edf22a4650359e1e8a3e6e7430055c9ccb978f4261a432fc8e
+T2,recog07,SD,9108,2,552,138,False,0,0,policy time limit,7f5e2a6821465b28dac2eca11ba4b8655f25ec5970b9074f2cb53334e0af5fcc
+T2,recog07,IS,9108,2,552,138,False,1,1,policy time limit,38a7740492e51c6ea037d4ef43ed858a06fac856f7e7ace1f030702809bfe6d5
+T2,recog07,NF,9108,2,552,138,False,0,0,policy time limit,f08408ad5649c64ee681c986806342b505875ee34cf5085adad9adef98ee6a55
+T2,recog07,NH,9108,2,552,138,False,0,0,policy time limit,b46661a1292016f124c96897b22323800ca650e9b33c4ca3f76a83d54b191518
+T2,recog07,V,9108,0,552,138,False,1,1,policy time limit,1492c7439432fbc61556931bcfec2f28c26cd109b766a4b0378cf891861d9b51
+T2,recog07,SS,9108,0,552,138,False,0,0,policy time limit,7656dd4bfc238f721cc27fdfcaabe4efc1102e0e8d6bbe3eea3cf95db939c797
+T2,recog07,SD,9108,0,552,138,False,0,0,policy time limit,211a456c15f818562e7bfc442415da4013eacc892a0f9ad5ac256ef29865ac79
+T2,recog07,IS,9108,0,552,138,False,0,0,policy time limit,b3eac751a05efd993a91cb334a7533b2e86f3a801a05a676ff0fcefcd6065da7
+T2,recog07,NF,9108,0,552,138,False,0,0,policy time limit,346162ada871bfe4fc848c715c6f8fdd93c51db2403a46220d160f2a729b63df
+T2,recog07,NH,9108,0,552,138,False,1,1,policy time limit,d9a3e49a7b6e30cc2b700c51ab484a306e6d662cdef32c841aa9ed02b1065f5d
+T2,recog07,POS,9108,0,552,138,False,0,0,policy time limit,52730f3d54a748f181ac72d54e815e87e5542c4d6963696dd1e3083aac7d1e46
+T2,recog07,Full,9108,0,552,138,False,1,1,policy time limit,7937d2394506a672e0b71f1bbbb2550729b3394ab61a37ec955ca5ad3ca19326
+T2,recog07,D,9108,0,552,138,False,1,1,policy time limit,6291d92f86809a824f6755426be916a3112c0d1eb6b47304383535aea685eeb5
+T2,recog07,DPX,9108,0,552,138,False,0,0,policy time limit,e4fca8ea8e767a00cb304c6de863eb6f6e5e37e4511823632fa2bae4b9921552
+T2,recog07,Full,9109,2,552,138,False,0,0,policy time limit,1cfbe71e9cb6ccf449da1453390b5ac603a6337c6a596564322842e8ecf71ea1
+T2,recog07,D,9109,2,552,138,False,0,0,policy time limit,0055a9b3624c981aca6edc4398dd3c78c985daf0e38f0a7f4925ddc7474a37b1
+T2,recog07,DPX,9109,2,552,138,False,0,0,policy time limit,1e5c76bd046b927e182d57d2bf640083cb7176634e14ac012a8ae684ee95e380
+T2,recog07,V,9109,2,333,84,True,1,0,shared task success monitor,73cdfd389599729fc1b5e7d9c9c179f7331e749df65abf957b8c16b6fb577e05
+T2,recog07,SS,9109,2,552,138,False,0,0,policy time limit,4f8885531580751427a5831b78a949ac56b6580637dd9deba28e961fa069f92f
+T2,recog07,SD,9109,2,552,138,False,0,0,policy time limit,2d4376fdc7a14da6bd0933e1f9f88ff9caf441dd307623cabc8a68c38e3e9ff8
+T2,recog07,IS,9109,2,552,138,False,0,0,policy time limit,ab311e7e52914f940e1ce1d3806dd16fa10489f1980d9010faab6ebd5358cf90
+T2,recog07,NF,9109,2,552,138,False,0,0,policy time limit,e6172074960ca859b55c357713bf172a5fce77d18310ec1fe4398e2997d46530
+T2,recog07,NH,9109,2,552,138,False,0,0,policy time limit,4087b77b084b02b13e41248a1acf727437afe669ac02dc12d1e071a44f766721
+T2,recog07,POS,9109,2,508,127,True,1,0,shared task success monitor,b303dcd3e4514813d5b6b4ba5816e8f7079de5468c04ce4a4db57fc1e1917389
+T2,recog07,SS,9109,0,141,36,True,1,0,shared task success monitor,69f9f11c15ec2b0b4cd7d7bf60d65428ef7395d0593a1e25e58bff6eec1fcc3b
+T2,recog07,SD,9109,0,552,138,False,1,1,policy time limit,4c0c8ac7f06287738e84732735c1ec93f4b00017035e8284e8ad8dacb47ba20b
+T2,recog07,IS,9109,0,552,138,False,0,0,policy time limit,60a6b2a80d533ba15122ee634cc88374106d2d812f5d581c81ad4c2d2b248a83
+T2,recog07,NF,9109,0,142,36,True,1,0,shared task success monitor,579ba871d668144f3c92a05366fa61fbd377256e7d87a6636aaba816f4d3f68c
+T2,recog07,NH,9109,0,420,105,True,1,0,shared task success monitor,94a0d4cd1b258b9a0eb57b9dbebc953c24e387c3042f8f0c0bbef1d4a44f16fc
+T2,recog07,POS,9109,0,552,138,False,1,1,policy time limit,2a631f7090e4427f78f0a35f67ca616b5cb576bbd9b44904ac315ae8124ff994
+T2,recog07,Full,9109,0,147,37,True,1,0,shared task success monitor,7ded5461250217a9e46eca8289d7861eba67e3b0329121a4d4b7683350405c34
+T2,recog07,D,9109,0,148,37,True,1,0,shared task success monitor,7c84c5cde867c62237a8eef7ad05c4c10e4733e0252659ea63a1fc027b6d8166
+T2,recog07,DPX,9109,0,143,36,True,1,0,shared task success monitor,cee05163f67ff1accd3bc9ff92bdc9518e2936e503cdc1185ec9a15d7014e969
+T2,recog07,V,9109,0,312,78,True,1,0,shared task success monitor,3c721f71740ffdf6ced2ffcba916dc91d7a2679a541b171413e6e1db1dbb4b05
+T2,recog07,NF,9109,1,142,36,True,1,0,shared task success monitor,c13d899505ffea78a3b9f44dff8210bc0944a6492a18d62dc6e2bad5de0dcf22
+T2,recog07,NH,9109,1,151,38,True,1,0,shared task success monitor,c97ff59330864c7a0c59f9ab03e4809be57f55b5f3e740cdb341c9f36d2ab078
+T2,recog07,POS,9109,1,552,138,False,1,1,policy time limit,f02ca5c21de6c2ccdb31f9f2b7f1bfc3c636295f6928a040c7df18f101ef6d88
+T2,recog07,Full,9109,1,552,138,False,0,0,policy time limit,b6c5cbd06994d890ea8790314ea7920c6e46bcde9dea42ce8862395d912621e7
+T2,recog07,D,9109,1,552,138,False,1,1,policy time limit,175eae95697fa4f2cca7025393fbab16cef594bbe3359cbb4b24196890ecdec3
+T2,recog07,DPX,9109,1,552,138,False,1,1,policy time limit,7892d4d7aa2545e848a89fa6228563dc068212cdb9323e16cf6974083d9d3837
+T2,recog07,V,9109,1,161,41,True,1,0,shared task success monitor,299159c3309485d225a8f5934f7fbd714ecd3b71b6dbcab935653761a407ac5f
+T2,recog07,SS,9109,1,142,36,True,1,0,shared task success monitor,4757dd82055efb0ce0f3013c46b2f162876254f34965cdc4cf2c78a1c7648d88
+T2,recog07,SD,9109,1,552,138,False,0,0,policy time limit,0d39b8ef9b84d13ef10a3a9faca5076816fc926fa65e092e2e13716ffb8479de
+T2,recog07,IS,9109,1,552,138,False,0,0,policy time limit,52f96db3c44fc24e2599f4433008ef33d5b4502dbfa16ee7015e4ff8fd45e38b
+U1,univtac_grasp_classify,Full,8801,0,300,38,False,,,step_limit,4c0ac26fcf77f39751fc57d2ebccb572ce402fc2886a3133f23deaa86f85c73b
+U1,univtac_grasp_classify,D,8801,0,73,10,True,,,success,51b8993424f4adebd9d3ab085018fddd55c08d7c275ecb950c837666e04ab246
+U1,univtac_grasp_classify,V,8801,0,300,38,False,,,step_limit,1dd77faa22e5791cf48841472dfb281ebe2c35c6efedbd6a5352365d3b8758fd
+U1,univtac_grasp_classify,NF,8801,0,35,5,True,,,success,22d52f1a8bdd4b2e80dfdd042d915c7c1e1c7e58efff6522ae94d8ebc26112e4
+U1,univtac_grasp_classify,D,8801,1,113,15,True,,,success,041540d75f196af71174f5e22609ad484cd6b862bf43c2a3e95726db08854a39
+U1,univtac_grasp_classify,V,8801,1,300,38,False,,,step_limit,a1ae7e16937357e006e471482c411ec1c5cfaf49a9f4fe1403bd0c392bb7d513
+U1,univtac_grasp_classify,NF,8801,1,35,5,True,,,success,3bf841119700e43bfd50528f20a9d9869cba1c7746717cf6b20f52b4d8373ff0
+U1,univtac_grasp_classify,Full,8801,1,114,15,True,,,success,5ac5822106b9ac368003a11401c038568022caeec35e4a2806d3567477943fde
+U1,univtac_grasp_classify,V,8801,2,300,38,False,,,step_limit,11fa78877cce7667c4080d07b4545b3e4d62a7ed036f1ee518c9d33444421452
+U1,univtac_grasp_classify,NF,8801,2,35,5,True,,,success,719622f84bc26ec74ed1541d0b2dc449d432e7511a87d7e75089eea133edba30
+U1,univtac_grasp_classify,Full,8801,2,122,16,True,,,success,fbf61b7fa11c5d8c32e2a29954869779d38897653b0af380ab7de8c750364750
+U1,univtac_grasp_classify,D,8801,2,35,5,True,,,success,fbf78fb22e3d44a1a2968198a32a9546d3bd3b5146b4dcde888f71b460ebf7d1
+U1,univtac_grasp_classify,V,8800,1,34,5,True,,,success,649ce6aaf45a44485886660dd2cafba4e5784a925e8f4ebcd4412beaf2f12891
+U1,univtac_grasp_classify,NF,8800,1,300,38,False,,,step_limit,a090708b771630463993e4a8261bcb206dcd7da88caf7f6b93d24b4bd9cbaf59
+U1,univtac_grasp_classify,Full,8800,1,300,38,False,,,step_limit,cba4fa07f992cfae026e9e4a98c5e61512c8c7dffddff91df2404213e24b6e95
+U1,univtac_grasp_classify,D,8800,1,300,38,False,,,step_limit,5cb146be5aea86a34941c10fa60a0e81a444db3a38f3a9b1e83375a23ba2313a
+U1,univtac_grasp_classify,NF,8800,2,34,5,True,,,success,af0aacb620b7a6fa4a302623f59072b1edb63ae7b0a37b976f93f27ce7e53b6c
+U1,univtac_grasp_classify,Full,8800,2,130,17,True,,,success,8c22dab371b2c871d71ddeae7caa4598c020ba03210f23024f0c9a4a02bd543b
+U1,univtac_grasp_classify,D,8800,2,300,38,False,,,step_limit,22d0faa97e526e1ac162621e7a28de2436a8fe087404e5e39fd4745269f94d9f
+U1,univtac_grasp_classify,V,8800,2,34,5,True,,,success,24f7ba9502560f883ceb5b4bfc787780c6439972adcfb538687274a8a591591b
+U1,univtac_grasp_classify,D,8800,0,300,38,False,,,step_limit,591bcf522b80f3bc77b049ad40e004045edea7c4124971024a6d52e190782e42
+U1,univtac_grasp_classify,V,8800,0,34,5,True,,,success,cf1f79e22b19f7ae226469d5f7b094c7e6624fa8f66ee26aae67f43f390cef3f
+U1,univtac_grasp_classify,NF,8800,0,300,38,False,,,step_limit,fa5b6c739b5610a709f19660842cf5241448e12801532b3b52a7331030b69eae
+U1,univtac_grasp_classify,Full,8800,0,300,38,False,,,step_limit,a1862d57e41dc522bc1c86c1b5f795b8fc26ea4cb873a2f4808c6183589ff848
+U1,univtac_grasp_classify,Full,8802,2,32,4,True,,,success,fdc2c1d3e3f3124829714d44ef682d5dc06e99f54b92e9e5236fe52df302d40d
+U1,univtac_grasp_classify,D,8802,2,32,4,True,,,success,8877f13ebb06fdeaa981c918756ec7976fbe4fe0b71c89d0470c806c9c6d4341
+U1,univtac_grasp_classify,V,8802,2,32,4,True,,,success,eb3b8934605effe1626170e7d013f95e27aca14422bac2dfd439bf52469c24f0
+U1,univtac_grasp_classify,NF,8802,2,31,4,True,,,success,4e1b26ba5093448a041a57385c05cf3211865ab93b17513e01c3ed25b4f2fb73
+U1,univtac_grasp_classify,V,8802,0,32,4,True,,,success,a5c071800b520facc085a2259408dbcde1016c66cd4e7d4deaefe2c54c26fb25
+U1,univtac_grasp_classify,NF,8802,0,32,4,True,,,success,4c9ad9cd31f3aec108d8a1616614d55280a9b70a6b0fa9adf771f34607c1c1ab
+U1,univtac_grasp_classify,Full,8802,0,31,4,True,,,success,e8da2fdfadfc74d7a6d19e715dfd9e563553dd698d23480dc61320fc391303b4
+U1,univtac_grasp_classify,D,8802,0,31,4,True,,,success,b4c83cc0a3208773bc983d4c03fbaf97a3f94fb5b6c7244e944ad8716915d683
+U1,univtac_grasp_classify,NF,8802,1,32,4,True,,,success,132f347f3c1a46c0c602739409202bd0b7d80a840cd5c917a2636843af9ff3e8
+U1,univtac_grasp_classify,Full,8802,1,32,4,True,,,success,fcce6e8a7a56921f72ce494d63d94c4fafc6a36d562650561b124868b2b8354f
+U1,univtac_grasp_classify,D,8802,1,32,4,True,,,success,2ebdcba1c8399695bf423657bb0c3aac4eb38733263193c400778d1359159c82
+U1,univtac_grasp_classify,V,8802,1,32,4,True,,,success,4f74c62ceb431494779b3d670b468aecea6ef8b3566ee5d08c83042fb6c8912f
+U1,univtac_grasp_classify,NF,8803,0,31,4,True,,,success,e9d1bc9e3de8cc444a9e1c23bcd929f9df8f4f45e9b0602f581090519878752e
+U1,univtac_grasp_classify,Full,8803,0,300,38,False,,,step_limit,356c56ad3a8464ef46199cdd6fff6b06d326bbac3c6b2c3d0165d96603aaf41c
+U1,univtac_grasp_classify,D,8803,0,300,38,False,,,step_limit,54fa4328414b848f5d88dd6410f74403e75a1b669c06c538694e3a316170242b
+U1,univtac_grasp_classify,V,8803,0,31,4,True,,,success,8a76ef24d6dc7711aa9b2c0ac50288319a4e29adffc52f149f2a4ed5904b5967
+U1,univtac_grasp_classify,Full,8803,1,300,38,False,,,step_limit,1082d9f2b628a28d1b432f284f7fe65b9e592cb3cd01ba19e32eb5bf58ee84b3
+U1,univtac_grasp_classify,D,8803,1,300,38,False,,,step_limit,6bee7e810ba81aa565932950c2f1917a2bd19f82362056e200a8fdb941532726
+U1,univtac_grasp_classify,V,8803,1,31,4,True,,,success,2ebe671131856a092a0fd35328dda4a0b8f4dfade0969a55aecf80dcc5d009c6
+U1,univtac_grasp_classify,NF,8803,1,31,4,True,,,success,82f232efbec86b81d2a867a8cf66dd883844bf0c0ca210fcb8d8fa0d1e78dd93
+U1,univtac_grasp_classify,D,8803,2,300,38,False,,,step_limit,e5851032246e19614f8daca06d3644dbe1b14dcf52fc73adb7ffd5f74cc5f6d6
+U1,univtac_grasp_classify,V,8803,2,31,4,True,,,success,65d587205e41b1e899679e5164ffa8574e48435391d945aabb6ab84ddb4eced5
+U1,univtac_grasp_classify,NF,8803,2,31,4,True,,,success,465757045a9c1f2a98467015ad06bece0552c21a1431704fe8af5cb9fbccfb57
+U1,univtac_grasp_classify,Full,8803,2,300,38,False,,,step_limit,371a28efd95bf34ceb2fdeedb643860e5e00706d6fc5ca0daa10e21cb26133ee
+U1,univtac_grasp_classify,D,8804,1,32,4,True,,,success,3e6ffb9d2f1a3cd96b929a16f9dbbc50aa140c9d00a298ef09b96023c75fa9cb
+U1,univtac_grasp_classify,V,8804,1,32,4,True,,,success,d578760746291681b41fee4f71047945beadf1f26d39ebef8eabd748ea220b45
+U1,univtac_grasp_classify,NF,8804,1,32,4,True,,,success,df953d0a46988b4d694b76299a252207f5e08086d30b2210c6c5fa12a7095886
+U1,univtac_grasp_classify,Full,8804,1,32,4,True,,,success,a6b33761c0e57c7d5e9d9ff163dc418fc5edf5d36169102bd6bfee3ecc7e25f0
+U1,univtac_grasp_classify,V,8804,2,32,4,True,,,success,153dec0634c75ee3b5523fec3c63ef120166982728f51abb753eb702128122ac
+U1,univtac_grasp_classify,NF,8804,2,32,4,True,,,success,b83c2fe0bb55bd3769b9ee106fb9872b4acec53b528331a19238e3e6d1b9c5f7
+U1,univtac_grasp_classify,Full,8804,2,32,4,True,,,success,3a6b66085cc5ed30d5a21b2b437fe610268dd0ad8986215a2ab2bf704f98f4ab
+U1,univtac_grasp_classify,D,8804,2,32,4,True,,,success,d384642f05fce46e26fd9cb01be3794e78aabd506e7308c3ac65d17d3f26a9aa
+U1,univtac_grasp_classify,Full,8804,0,32,4,True,,,success,17c7bdefccd48eea403820cd65c2ff440c24c21b743f671f0daee0d16a4893f3
+U1,univtac_grasp_classify,D,8804,0,32,4,True,,,success,3d76f38ce57d31ee6798a641c21c34e59a0149cb37df00cdf47727b89dd864af
+U1,univtac_grasp_classify,V,8804,0,32,4,True,,,success,45cbe85b9581803ae0ebf914f72f33670a034d3e9cf793a78cd71efdfe0e457a
+U1,univtac_grasp_classify,NF,8804,0,32,4,True,,,success,4b3e1fce80efa598ac4bbe7f022886615e2237d3b814beb34613b85022efc1c7
