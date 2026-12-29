@@ -1,0 +1,21 @@
+{
+  "action_rows": 1920,
+  "actions_exact": 768,
+  "files": {
+    "attention.csv.gz": "a6cf2297b0ac884d61d7e6f86075168a3cf8757ad1393c028142ba62a6e45b23",
+    "checks.csv": "ac1573e60c50a5636346e4f8faa61df1fe86d168bfeff8dd86ee183d78e23235",
+    "sources.csv": "4bc9be55bdf34c7ce700a347a0500485e56b03f5b4095765dc89913fcc2325a7",
+    "summary.csv": "d852abbe9f61406055a03137844e3559cd40563229262b232fd4766ddd15901e",
+    "tokens.csv": "9042441d8c1bac23fbc5e15b70fb89a1249aa1fd38464ca6f0d596aae1ed9641"
+  },
+  "gates_exact_including_sentinel": 5760,
+  "inputs_exact": 24,
+  "kind": "NF attention tables",
+  "max_abs": 3.923014267215308e-06,
+  "max_bound_fraction": 0.027002265350056783,
+  "noise_exact": 768,
+  "probe_sha256": "01fe40b2ee3a5a5fed5da35889aac0814b135b1b139946e5406f0528e78f3089",
+  "requests": 6,
+  "sdpa_calls": 360,
+  "selection_sha256": "27493b462f2a8814f9e01e2b7a661c9c246d3916342604a1d554469e326e8dc6"
+}

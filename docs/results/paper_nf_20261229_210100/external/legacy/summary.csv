@@ -1,0 +1,2 @@
+episodes,successes,steps,requests,probes,contacted_episodes,first_probe_correct,selections,selected_correct,correct_lift,lift_without_success,placement_num,placement_den,available_pad_episodes,first_read_observed,clipped_steps,arm_clipped_steps,gripper_clipped_steps,rejection_num,rejection_den,rejection_unknown,rejection_ineligible,reexploration_num,reexploration_den,reexploration_unknown,reexploration_ineligible,repeated_num,repeated_den,repeated_unknown,repeated_ineligible
+5,0,2760,690,5,4,1,1,1,1,1,0,1,1,1,1263,0,1263,2,4,0,1,0,2,0,3,1,1,0,4

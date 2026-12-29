@@ -1,0 +1,4 @@
+episode,split,kind,role,file,sha256,keyframes,media,access
+ep195,val,expert_demonstration,editable,fr3_ep195.svg,9193bf82f933f2137e5401b12ec2b6e9a7b7cabc39a9761c1030ae2d97a06212,fr3_keyframes.csv,fr3_media.csv,private
+ep195,val,expert_demonstration,vector_labels_original_pixels,fr3_ep195.pdf,623b1f09e98ab61daeb306ba35f056199f8d65c84859ddd0045a9bfd20713374,fr3_keyframes.csv,fr3_media.csv,private
+ep195,val,expert_demonstration,preview,fr3_ep195.png,b4b58b332ea32b25cd590bbd373870d724129008a8041ef3e9dc8d01eed45d33,fr3_keyframes.csv,fr3_media.csv,private

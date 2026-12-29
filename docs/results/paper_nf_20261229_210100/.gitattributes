@@ -1,0 +1,6 @@
+# Preserve the byte-identical seals. Matplotlib emits spaces in multiline path data.
+*.svg -text linguist-generated=true whitespace=-blank-at-eol
+*.csv -text whitespace=cr-at-eol
+*.gz binary
+*.pdf binary
+*.png binary

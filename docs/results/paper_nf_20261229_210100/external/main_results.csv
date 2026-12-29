@@ -1,0 +1,8 @@
+queue,method,cohort,seed,successes,n,success_rate,scenes,success_scenes,rough_n,rough_success,rough_first_correct,plain_n,plain_success,plain_first_correct,balanced_first,strict_all,mae_median_mrad
+T1,ACT-RGB,RGB,0,2,5,0.4,5,9002 9004,,,,,,,,,
+T1,ACT-Tactile,VT,0,0,5,0.0,5,,,,,,,,,,
+T1,DP-RGB,RGB,0,3,5,0.6,5,9000 9002 9004,,,,,,,,,
+U1,ACT-RGB,RGB,0,5,5,1.0,5,8800 8801 8802 8803 8804,3,3,3,2,2,2,1.0,4,0.6060176802209902
+U1,ACT-Tactile,VT,0,5,5,1.0,5,8800 8801 8802 8803 8804,3,3,3,2,2,2,1.0,4,0.5608113887276324
+U1,DP-RGB,RGB,0,4,5,0.8,5,8800 8802 8803 8804,3,2,1,2,2,2,0.6666666666666666,4,0.38242748668116916
+U1,DP-Tactile,VT,0,5,5,1.0,5,8800 8801 8802 8803 8804,3,3,3,2,2,2,1.0,5,0.40334930865938706

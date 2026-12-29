@@ -1,0 +1,51 @@
+{
+  "T2_NF": {
+    "episodes": 45,
+    "quantiles": "statistics.median and statistics.quantiles inclusive",
+    "roundtrip": {
+      "n": 4627,
+      "over_200_ms": 805,
+      "p50_ms": 187.72944621741772,
+      "p95_ms": 216.76967656239867
+    },
+    "source": "plans.npz timing fields checked against terminal receipts",
+    "worker": {
+      "n": 4627,
+      "over_200_ms": 16,
+      "p50_ms": 137.7246491611004,
+      "p95_ms": 145.19793260842562
+    }
+  },
+  "baseline": "ae61eb877813e4ac85a1f6383f8962d1ec564b39",
+  "checksums": {
+    "fr3/SHA256SUMS": "b7901fa3f1a251abfb95b810ac6daf3e6c93b328db1f63c24dacad2246b5c020",
+    "timing/SHA256SUMS": "7c260c068fdebc18cdfd172317f2bdef7dd456d3f66328bc64ddc25d420f177c",
+    "timing/efficiency.csv": "25ff4108e96ea15bf3eab17b98948df3aee7d8f708d42b5f10389726e6b895fb"
+  },
+  "clean_output_matches": [
+    "timing",
+    "fr3",
+    "redraw",
+    "public/efficiency.csv",
+    "public/timing_sources.csv"
+  ],
+  "commit": "a3fff4beb3e20bd21178f1911f6c666fe277da16",
+  "fr3": {
+    "embedded_svg_equal_jpeg": 48,
+    "pdf_embedded_fonts": 2,
+    "pdf_images": {
+      "400x700": 24,
+      "640x480": 24
+    },
+    "pdf_text_frame_times": 12,
+    "png_dpi": [
+      300,
+      300
+    ],
+    "png_pixels": [
+      2200,
+      2150
+    ]
+  },
+  "tests_passed": 40
+}

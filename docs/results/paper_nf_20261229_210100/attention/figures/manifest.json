@@ -1,0 +1,15 @@
+{
+  "files": {
+    "action_maps.pdf": "b1c8f251fdab81a554b01b031d316d02807e9433649853e11335c66fef7e433e",
+    "action_maps.png": "833f23cb6b7c7fe39dd7e1013dee63eed13e50f99ef3c1b3c5f1d4a3f31df393",
+    "action_maps.svg": "6537ff6ae10744ffc0a892421ca7981eca6107e1a36d94816ee95b3ff9f39d5d",
+    "overview.pdf": "dce03f695fe9c492617ee3e404e518197ac2419d1edd005be89f61b814ca2891",
+    "overview.png": "89684dc933dfade39e68ec78cf0d09ece22e5395f41a8ff4aeb2dd66f11b574e",
+    "overview.svg": "59382a41a9d12c8668f6d965d578b3830f6861c45d118c58b00be9ebb97d650e",
+    "spatial.pdf": "e0db43f86da0935833b439728958c022afc9fc9c89e2dc9dfe48550258560d9d",
+    "spatial.png": "601336e56f6ca6ded3fe042771c6bbefe094ba5eed3f1d0ff6f2d5168e6a5d04",
+    "spatial.svg": "116d4cc58ce4ed2abde51d31746e5007f77e69386a395a88a8a045cfb411b29f"
+  },
+  "kind": "NF attention figures",
+  "source_sha256": "b637b6618023891d11c0be45d85802f7e907bca3e457848d89022f9bd75a489e"
+}

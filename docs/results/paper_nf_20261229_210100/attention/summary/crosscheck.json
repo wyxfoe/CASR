@@ -1,0 +1,7 @@
+{
+  "weights": 1720320,
+  "max_weight_error": 6.661338147750939e-16,
+  "max_mean_error": 0.0,
+  "max_native_sdpa_error": 3.9230142663271295e-06,
+  "gate_pairs": 1920
+}

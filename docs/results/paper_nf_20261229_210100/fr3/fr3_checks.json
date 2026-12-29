@@ -1,0 +1,53 @@
+{
+  "acquisition_duration_s": 112.74590492248535,
+  "acquisition_hz": 29.801525849741992,
+  "bounds": [
+    0,
+    1480,
+    2302,
+    2921,
+    3361
+  ],
+  "episode": "ep195",
+  "event_proxies": {
+    "bottle_arrival": 2094,
+    "box_release": 3251,
+    "cap_grasp": 229,
+    "cap_release": 1468,
+    "dropper_grasp": 1709,
+    "gauze_grasp": 3145,
+    "over_gauze": 2390,
+    "stand_release": 2909,
+    "withdrawal": 2302
+  },
+  "frame_count": 3361,
+  "frames": [
+    280,
+    1390,
+    1477,
+    1744,
+    1900,
+    2179,
+    2449,
+    2578,
+    2920,
+    3163,
+    3238,
+    3316
+  ],
+  "index_sha256": "0834bfc531eb9a550c7133a831010ba208aa74278ee66d107bb1bb964743e53f",
+  "nominal_hz": 30,
+  "original_episode": 175,
+  "original_file": "data/chunk-000/episode_000175.parquet",
+  "original_sha256": "09bcafa7168751395572880a5a7b73c04ca694d310fc0154aa456d6bfe1422aa",
+  "repeated_adjacent_jpeg": {
+    "tactile_left": 2240,
+    "tactile_right": 2240
+  },
+  "segmenter_sha256": "fcfc5be7c3ac5a4e6a0cfb9b66da921629a32a8a7805ddd4bf4a6ba367052ccc",
+  "segments_sha256": "c1ce1ff356ef776bac901e48cd2ad35955ca2b65f68b76d64a8e79e482e1fcee",
+  "selected_cache_matches": 48,
+  "selection": "three manually reviewed frames per segment, both pad JPEGs differ from previous row",
+  "split": "val",
+  "synchronization": "same record row, no independent sensor exposure timestamps"
+}

@@ -1,0 +1,8 @@
+{
+  "files": {
+    "heads.csv.gz": "480792b783844636aa8e0743a3607d394006deafbd210eb803934a56288e3c3a",
+    "issued_by_head.csv": "7b37df1573eb714e73292f998d0653d5dcb8fd3588292b72a7fbeadf1fd7401f"
+  },
+  "kind": "NF individual heads",
+  "selection_sha256": "27493b462f2a8814f9e01e2b7a661c9c246d3916342604a1d554469e326e8dc6"
+}

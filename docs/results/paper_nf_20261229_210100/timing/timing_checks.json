@@ -1,0 +1,22 @@
+{
+  "isolated_input_files": 9,
+  "new_measurements": 0,
+  "private_inputs": {
+    "deployment_checks_excluded": 126,
+    "external_episodes": 35,
+    "external_requests": 1910,
+    "final_manifest_sha256": "f2f7b43eb03b94b23d7be3548b18569bbae12633636f72e653072c3a334ad85a",
+    "isolated_receipts": 9,
+    "online_clock_groups": 384,
+    "pack_client_missing": 276,
+    "receipts": 660,
+    "requests": {
+      "T1": 17066,
+      "T2": 49847,
+      "U1": 879
+    }
+  },
+  "recog07_nf_local": "pending_user_timing_scope",
+  "snapshot": "63762af565f8e7c3496900bc349adbed9b69a38a69dc6c250cfb24ec87ca35b8",
+  "user_nf_offline": "user_completed_pending_import"
+}
