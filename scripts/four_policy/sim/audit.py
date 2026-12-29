@@ -30,7 +30,7 @@ def identity(receipt):
     return ids
 
 
-def accepted(path, weight=None):
+def accepted(path, weight=None, pixels=None):
     r = read(path / "completed.json")
     ids = identity(r)
     require(weight is None or weight == ids["checkpoint_sha256"], "wrong checkpoint")
@@ -39,6 +39,10 @@ def accepted(path, weight=None):
             "incomplete execution evidence")
     actual = hashes(path)
     receipt_hash = actual.pop("completed.json")
+    if pixels is not None:
+        restored = hashes(pixels)
+        require(actual.keys().isdisjoint(restored), "ambiguous raw sensor sources")
+        actual.update(restored)
     require(actual == r["sha256"], "changed or missing episode artifacts")
     model = read(path / "worker.json")
     require(all(model[k] == ids[k] for k in ("train_seed", "checkpoint_sha256", "completed_sha256",
@@ -94,10 +98,19 @@ def decode_video(path, count, fps):
     return dict(report, decoded_frames=report["decoded"], bytes=path.stat().st_size, fps=fps)
 
 
-def audit(path, out=None, verify_dir=None, weight=None):
+def audit(path, out=None, verify_dir=None, weight=None, *, packed=None):
     cv2.setNumThreads(1)
     path = Path(path).resolve(strict=True)
-    ids, receipt, model, receipt_hash = accepted(path, weight)
+    if packed is None:
+        return _audit(path, out, verify_dir, weight)
+    from four_policy.sim.packed import packed_pixels
+
+    with packed_pixels(path, packed) as pixels:
+        return _audit(path, out, verify_dir, weight, pixels)
+
+
+def _audit(path, out, verify_dir, weight, pixels=None):
+    ids, receipt, model, receipt_hash = accepted(path, weight, pixels)
     require(out is None or verify_dir is None, "choose export or read-only verification")
     uni = ids["task"] == UNI
     fps, stride, limit = (60, 8, 300) if uni else (20, 4, 552)
@@ -120,7 +133,8 @@ def audit(path, out=None, verify_dir=None, weight=None):
                         for d in media.parents), "cannot add files below another sealed archive")
         media.mkdir(parents=True, exist_ok=False)
     with Movie(media / "video.mp4", fps=fps, threads=1) if media else nullcontext() as movie:
-        score, auxiliary = inspect(path, ids, receipt, model, movie)
+        options = {} if pixels is None else {"pixels": pixels}
+        score, auxiliary = inspect(path, ids, receipt, model, movie, **options)
     native = "result.json" if uni else "results.json"
     status = ("official_valid", "success", "reason", "steps", "archive_complete", "frames", "requests")
     summary = dict(ids, **{k: receipt[k] for k in status},
@@ -160,11 +174,12 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     p.add_argument("--episode", type=Path, required=True)
     p.add_argument("--checkpoint-sha256")
+    p.add_argument("--packed", type=Path, help="Recog raw/*.rgb tar.zst when stored separately")
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--out", type=Path, help="create new media outside the episode")
     mode.add_argument("--verify", type=Path, help="recompute and fully decode an existing media directory")
     args = p.parse_args()
-    print(json.dumps(audit(args.episode, args.out, args.verify, args.checkpoint_sha256),
+    print(json.dumps(audit(args.episode, args.out, args.verify, args.checkpoint_sha256, packed=args.packed),
                      sort_keys=True, allow_nan=False))
 
 

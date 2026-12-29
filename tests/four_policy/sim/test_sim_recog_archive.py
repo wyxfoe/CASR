@@ -1,5 +1,7 @@
 """Static Recog evidence fixture. No benchmark runtime, policy, renderer or environment."""
 from copy import deepcopy
+import shutil
+import subprocess
 from types import SimpleNamespace
 
 import numpy as np
@@ -157,6 +159,18 @@ def test_recog_t2_archive_stages_and_last_partial_prefix(tmp_path):
     assert score["checks"]["official_recheck_disagreements"] == dict(geometry=[], released=[], stable=[])
     assert score["checks"]["verified_events"] == 19 and score["checks"]["terminal_before_reset"]
     assert score["planning"]["prefix_start"] == 1 and score["replans"][0]["t"] == 4
+    local = tmp_path / "packed-copy"
+    shutil.copytree(ep, local, ignore=shutil.ignore_patterns("raw"))
+    packed = tmp_path / "scene.tar.zst"
+    subprocess.run(["tar", "-C", str(ep), "--zstd", "-cf", str(packed),
+                    *[f"raw/{k}.rgb" for k in sorted(ra.SENSORS)]], check=True)
+    packed_seal, media_seal = hashes(local), hashes(media)
+    assert audit(local, verify_dir=media, packed=packed) == summary
+    assert hashes(local) == packed_seal and hashes(media) == media_seal and not (local / "raw").exists()
+    with pytest.raises(ValueError, match="only for a packed Recog copy"):
+        audit(ep, packed=packed)
+    with pytest.raises(ValueError, match="changed or missing"):
+        audit(local)
     # The request at t=4 must consume frame 3. A stale history may look valid but must fail.
     altered = dict(raw, gsmini_left=raw["gsmini_left"].copy())
     altered["gsmini_left"][3] = 0

@@ -226,13 +226,13 @@ def sensors(path, ids, row, tr, raw, movie):
     return np.stack(touch), frames[0]["sha256"]
 
 
-def inspect(path, ids, receipt, model, movie):
+def inspect(path, ids, receipt, model, movie, *, pixels=None):
     preflight(model["preflight"])
     report = read(path / "results.json")
     row = official(report, ids)
     native_checks(report, row)
     tr, goals, z, geo = trace(path, ids, receipt, report, row)
-    raw = raw_arrays(path, row["steps"]+1)
+    raw = raw_arrays(pixels if pixels is not None else path, row["steps"]+1)
     requests = plans(path, ids, z, raw)
     event_count = journal(path, tr, z, goals, requests)
     touch, first = sensors(path, ids, row, tr, raw, movie)
