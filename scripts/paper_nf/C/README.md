@@ -66,3 +66,35 @@ diff -r "$B/increment" "$O/increment"
 ```
 
 各输出目录要求未占用。使用同一版本依赖时复算可逐字节比较。跨版本压缩、字体和绘图后端会影响文件摘要，应另比解压后表格、图源和布局。
+
+## 可选补录全部无选择回合和选择后转向
+
+上文描述原交付。不传 `--supplement` 时保留原报告和图。补录计划由封存的回合及接触表确定，按发出动作的规划请求计数。下表为覆盖目标，实际位置判读以补录后的表为准。
+
+| 来源 `source` | 范围 | 回合 | 请求 | 转向 |
+|---|---|---:|---:|---:|
+| `original` | 原明确选择至首选当次 | 510 | 21,358 | 424 |
+| `increment` | 原 NF 无明确选择 | 12 | 1,656 | 38 |
+| `non_nf_no_choice` | 其余策略无明确选择 | 78 | 10,764 | 169 |
+| `post_choice_turn` | 首选之后仅取已记录转向当次 | 18 | 21 | 21 |
+| `unannotated` | 其余选择后请求 | — | 33,114 | 0 |
+
+最后一组转向的 18 场已有首选前记录，回合数不跨行相加。完整标注范围包括 33,799 个请求及 652 次转向。90 个无选择回合的 12,420 个请求均与首选前的 20,848 个请求分列。NH 的历史投影重复当前帧，V 的传感器读数与策略触觉输入分开。选择后仅能追踪已标注时刻曾出现的线索，未标注时段是否出现线索未知。连续命中窗口不会跨越缺口。
+
+主控按清单验证归档 SHA256 并逐场解压。PLAN 为新 TSV 文件，PARTS 为只含本次各键输出目录的根目录，KEY 为清单中的终局键。RAW 直接含 `completed.json`、`requests.json`、`trace.json`、`trajectory.npz` 和 `raw/{agentview,wristview}.rgb`。单场接口为 `scripts.paper_nf.C.supplement.annotate_one(source, rawscene_dir, key, out)`，路径可传字符串或 Path。返回写好 READY 的新目录。几何配准使用固定相机首帧，逐请求仅判当前两路和需要核对的实选过去帧。对照原生回执验证文件 SHA256，校验整场实际请求和执行前缀。归档摘要字段为终局索引记录，单场函数不读取压缩包。
+
+```bash
+python -m scripts.paper_nf.C.supplement plan --source "$D" > "$PLAN"
+python -m scripts.paper_nf.C.supplement one --source "$D" --rawscene-dir "$RAW" --key "$KEY" --out "$PARTS/$KEY"
+```
+
+96 个键写好后合并到新目录 S。合并核对单场摘要、原请求审计、双尺度判读和补录时点。S 只含 `audit.csv`、`views.csv.gz`、`visibility.csv.gz` 及校验文件。重建表格和图只用 D、B 下的 inputs 与 increment、S，不依赖单场目录或原图。O 为新的输出根目录。
+
+```bash
+python -m scripts.paper_nf.C.supplement merge --source "$D" --inputs "$B/inputs" --parts "$PARTS" --out "$S"
+python -m scripts.paper_nf.C.report --source "$D" --inputs "$B/inputs" --increment "$B/increment" --supplement "$S" --out "$O/history"
+MPLCONFIGDIR="$O/mpl" python -m scripts.paper_nf.C.figures --tables "$O/history" --out "$O/figures"
+python tests/paper_nf/C/check_bundle.py --base "$B" --supplement "$S" --root "$O"
+```
+
+扩充版 `history_scope.csv` 按来源及阶段汇总全体覆盖，按策略和队列拆分见 `history_coverage.csv`，其中 `turn_after_choice` 单列。逐请求、转向、首选表中 `t` 和 `time_s` 是发出时刻，`visible_past`、`visible_past_s`、`displacement_mm` 以竖线分隔并逐项对应源帧号、源图时刻（秒）、该帧至发出请求时横纹盖中心的三维位移模长（毫米）。未检出历史独有位置时三列留空。位置在历史中可见不保证其后未移动。

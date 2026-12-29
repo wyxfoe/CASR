@@ -24,24 +24,38 @@ def scene_path(root, k):
 
 
 def annotate(folder, e, key):
+    check(e["mode"] == "NF" and e["selection"] == "none" and not e["selection_request_t"],
+          "increment is limited to NF without a choice")
+    return measure_positions(folder, e, key, "no_choice", range(0, int(e["steps"]), 4))
+
+
+def measure_positions(folder, e, key, phase, times):
+    """Verify the whole request clock, then measure just the specified issued requests."""
     import cv2
     import numpy as np
     import adaptive_tac_visibility as original
+    from recog07_freeze_rollout_io import SHAPES
 
     cv2.setNumThreads(1)
-    check(e["mode"] == "NF" and e["selection"] == "none" and not e["selection_request_t"],
-          "increment is limited to NF without a choice")
     receipt = verified(folder / "completed.json", e["receipt_sha256"])
     check(identity(receipt) == identity(e) and receipt["official_valid"] and receipt["archive_complete"]
           and str(receipt["success"]) == e["success"] and receipt["steps"] == int(e["steps"]), "wrong raw episode")
+    check(receipt["group"] == e["queue"] and receipt["consumed"] and not receipt["gaps"]
+          and receipt["checkpoint_sha256"] == e["checkpoint_sha256"], "receipt mismatch")
     hashes = receipt["sha256"]
+    check(hashes["trajectory.npz"] == e["trajectory_sha256"], "wrong trajectory digest")
     requests = verified(folder / "requests.json", hashes["requests.json"])
     verify_requests(e, requests)
     steps, slot = int(e["steps"]), int(e["target_slot"])
-    images = original.raw_arrays(folder, steps + 1)
+    # Only the two camera files are needed. Keep the original native byte layout.
+    images = {}
     for name in original.CAMERAS:
         path = f"raw/{name}.rgb"
-        check(digest(folder / path) == hashes[path], f"camera checksum {key}/{name}")
+        raw = folder / path
+        shape = (steps + 1, *SHAPES[name])
+        check(not raw.is_symlink() and raw.stat().st_size == int(np.prod(shape))
+              and digest(raw) == hashes[path], f"camera checksum {key}/{name}")
+        images[name] = np.memmap(raw, mode="r", dtype=np.uint8, shape=shape)
     fk = geometry_for_clip(folder, hashes, images["agentview"][0], steps, slot)
     check(receipt["layout"]["target_slot"] == slot, "slot disagreement")
     with np.load(folder / "trajectory.npz", allow_pickle=False) as trajectory:
@@ -62,18 +76,19 @@ def annotate(folder, e, key):
             frames[i] = row
         return frames[i]["either"]
 
-    # The original wrapper ends at a selection. Here there is no endpoint event.
+    # The original wrapper ends at a selection. Never impute a selection for these rows.
     read_t = number(e["first_fusion_read_t"])
     records = []
-    for req in requests:
-        t = req["t"]
+    for t in times:
+        req = requests[t // 4]
+        check(req["t"] == t, "not an issued request")
         past = sorted({j for j in req["history_source_indices"] if j < t})
         current = measure(t)
         seen = [i for i in past if current == 0 and measure(i) == 1]
         unknown = [i for i in past if current == 0 and measure(i) == -1]
         available = True if seen else False if current == 0 and past and not unknown else None
-        records.append(dict(key=key, queue=e["queue"], mode="NF", scene=e["scene"], seed=e["seed"],
-                            phase="no_choice", selection_request=False, t=t, current=current,
+        records.append(dict(key=key, queue=e["queue"], mode=e["mode"], scene=e["scene"], seed=e["seed"],
+                            phase=phase, selection_request=False, t=t, current=current,
                             hidden_both=current == 0, past=past, visible_past=seen, unknown_past=unknown,
                             history_supplies_position=available, at_or_after_read=None if read_t is None else t >= read_t,
                             displacement_mm=[float(np.linalg.norm(xyz[t] - xyz[i]) * 1000) for i in seen]))

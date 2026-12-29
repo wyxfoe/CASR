@@ -6,12 +6,13 @@ from collections import Counter
 from itertools import chain, groupby
 from pathlib import Path
 
+from . import supplement as supp
 from .cases import case_frames, cases, diagnostic_rows
 from .events import requests, summarize
 from .extract import review_times
 from .increment import missing
-from .frozen import (MODES, SCENES, TARGET, Final, check, checksums, digest, group_by, identity,
-                     joined, number, rows, seal, unique, write)
+from .frozen import (MODES, SCENES, TARGET, Final, check, group_by, identity,
+                     joined, number, read_inputs, rows, seal, unique, write)
 
 
 def strata(episode, req):
@@ -60,7 +61,7 @@ def counts(records):
                 from_turn_pair_in_window=sum(r["turn_pair_in_window"] == 1 for r in records))
 
 
-def coverage(episodes, req):
+def coverage(episodes, req, *, extended=False):
     for g, scenes in SCENES.items():
         for mode in MODES:
             keys = [(s, i, mode) for s in scenes for i in range(3)]
@@ -68,6 +69,8 @@ def coverage(episodes, req):
             for k in keys:
                 for name, items in strata(episodes[k], req[k]):
                     groups.setdefault(name, []).extend(items)
+            if extended:
+                groups["turn_after_choice"] = [r for r in groups["turn"] if r["phase"] == "after"]
             for name, items in groups.items():
                 applicable = not (mode == "V" and ("read" in name or "pair" in name))
                 yield dict(queue=g, mode=mode, stratum=name, total_episodes=len(keys),
@@ -91,6 +94,27 @@ def scene_coverage(episodes, req):
                 yield record
 
 
+def scope_summary(req):
+    """Coverage denominators across all modes, with overlapping stages listed separately."""
+    all_rows = list(chain.from_iterable(req.values()))
+    turns = [r for r in all_rows if r["turn_event"]]
+    sources = Counter(r["source"] for r in all_rows)
+    check(sources == {"original": 21358, "increment": 1656, supp.NO_CHOICE: 10764,
+                      supp.AFTER_TURN: 21, "unannotated": 33114}, "release coverage mismatch")
+    check(all((r["source"] == "unannotated") == (r["phase"] == "after" and not r["turn_event"])
+              for r in all_rows), "wrong annotation boundary")
+    check(Counter(r["phase"] for r in turns) == {"before": 424, "no_choice": 207, "after": 21},
+          "wrong turn coverage")
+    yield dict(stratum="all", **counts(all_rows))
+    for name in ("original", "increment", supp.NO_CHOICE, supp.AFTER_TURN, "unannotated"):
+        yield dict(stratum=name, **counts([r for r in all_rows if r["source"] == name]))
+    for phase in ("before", "choice", "no_choice", "after"):
+        yield dict(stratum=phase, **counts([r for r in all_rows if r["phase"] == phase]))
+    yield dict(stratum="turn", **counts(turns))
+    for phase, label in (("before", "turn_before"), ("no_choice", "turn_no_choice"), ("after", "turn_after_choice")):
+        yield dict(stratum=label, **counts([r for r in turns if r["phase"] == phase]))
+
+
 def windows(req):
     """Maximal consecutive runs of history-only position. Adjacent votes are not independent."""
     for items in req.values():
@@ -103,7 +127,7 @@ def windows(req):
             latest = max(r["latest_visible"] for r in span)
             previous = [r for r in items if r["turn_event"] and r["t"] < start]
             later = [r for r in items if r["turn_event"] and r["t"] > end]
-            choice = next((r for r in items if r["phase"] == "choice"), {})
+            choice = next((r for r in items if r["phase"] == "choice" and r["t"] >= start), {})
             overlap = [r for r in span if r["turn_event"]]
             turn = later[0] if later else {}
             paired = {i for r in span for i in r["matched_in_window"].split("|") if i}
@@ -181,28 +205,17 @@ def segment_summary(videos, req):
                       for state in ("current", "history_only", "neither", "unknown")})
 
 
-def read_inputs(folder, files):
-    manifest = folder / "SHA256SUMS"
-    check(checksums(folder / "READY") == {"SHA256SUMS": digest(manifest)}, "unsealed inputs")
-    sums = checksums(manifest)
-    check(set(sums) == files,
-          "wrong evidence set")
-    for name, sha in sums.items():
-        check(digest(folder / name) == sha, f"changed {name}")
-    return sums
-
-
-def build(source, inputs, increment, out):
+def build(source, inputs, increment, out, supplement=None):
     final = Final(source)
-    sums = read_inputs(inputs, {"views.csv.gz", "request_audit.csv", "diagnostic_hashes.csv", "video_review.csv"})
+    sums = read_inputs(inputs, supp.INPUTS)
     added = read_inputs(increment, {"no_choice_audit.csv", "no_choice_views.csv.gz", "no_choice_visibility.csv.gz"})
     audits = unique(rows(inputs / "request_audit.csv"), lambda r: r["key"])
     raw = group_by(rows(inputs / "views.csv.gz"), lambda r: r["key"])
     extra = unique(rows(increment / "no_choice_audit.csv"), lambda r: r["key"])
-    supplement = group_by(rows(increment / "no_choice_visibility.csv.gz"), identity)
+    nf = group_by(rows(increment / "no_choice_visibility.csv.gz"), identity)
     additional_views = group_by(rows(increment / "no_choice_views.csv.gz"), lambda r: r["key"])
-    check(set(supplement) == set(missing(final)) and not raw.keys() & additional_views.keys()
-          and set(extra) == set(additional_views) == {final.archive[k]["key"] for k in supplement},
+    check(set(nf) == set(missing(final)) and not raw.keys() & additional_views.keys()
+          and set(extra) == set(additional_views) == {final.archive[k]["key"] for k in nf},
           "unexpected or overlapping incremental annotations")
     views = {}
     for key, items in (raw | additional_views).items():
@@ -211,6 +224,16 @@ def build(source, inputs, increment, out):
     videos = unique(rows(inputs / "video_review.csv"), lambda r: (r["key"], int(r["t"])))
     check(set(audits) == {a["key"] for a in final.archive.values()} and set(views) <= set(audits),
           "evidence keys")
+    provenance = [("source", final.sources), ("inputs", sums), ("increment", added)]
+    more = {}
+    if supplement is not None:
+        checks, (_, images, more) = supp.load(supplement, final, audits, supp.plans(final))
+        provenance.append(("supplement", checks))
+        for key, items in images.items():
+            target = views.setdefault(key, {})
+            for row in items:
+                i, pair = int(row["frame"]), (int(row["agent"]), int(row["wrist"]))
+                check(target.setdefault(i, pair) == pair, f"overlapping frame mismatch {key}/{i}")
     episodes, req = {}, {}
     for k, e in sorted(final.episodes.items()):
         key = final.archive[k]["key"]
@@ -218,17 +241,18 @@ def build(source, inputs, increment, out):
         v = views.get(key, {})
         check(a["requests"] == e["requests"] and a["score_sha256"] == e["score_sha256"]
               and len(raw.get(key, [])) == int(a["frames_annotated"]), f"wrong audit {key}")
-        if k in supplement:
+        if k in nf:
             b = extra[key]
             check(b["registration_valid"] == "1" and len(v) == int(b["frames_annotated"])
                   and b["requests_sha256"] == a["requests_sha256"]
                   and all(b[n] == e[n] for n in ("receipt_sha256", "target_slot", "requests", "trajectory_sha256"))
-                  and all(r["phase"] == "no_choice" and r["key"] == key for r in supplement[k]),
+                  and all(r["phase"] == "no_choice" and r["key"] == key for r in nf[k]),
                   f"wrong no-choice audit {key}")
-        annotations = supplement.get(k, final.annotations[k])
-        if k in supplement:
+        annotations = nf.get(k, final.annotations[k])
+        if k in nf:
             check(len(annotations) == int(e["requests"]), f"missing incremental requests {key}")
-        req[k] = list(requests(e, key, final.contacts[k], annotations, v, increment=k in supplement))
+        req[k] = list(requests(e, key, final.contacts[k], annotations, v, increment=k in nf,
+                               additional=more.get(key, ()), with_distances=supplement is not None))
         episodes[k] = summarize(e, key, final.contacts[k], req[k])
     expected = {(final.archive[k]["key"], t): why for k, e in final.episodes.items()
                 for t, why in review_times(e, final.contacts[k], final.annotations[k]).items()}
@@ -239,17 +263,17 @@ def build(source, inputs, increment, out):
     write(out / "history_turns.csv", decisions(final, req, videos, "turn_event"))
     write(out / "history_choices.csv", decisions(final, req, videos, "choice"))
     write(out / "history_windows.csv", windows(req))
-    write(out / "history_coverage.csv", coverage(episodes, req))
+    write(out / "history_coverage.csv", coverage(episodes, req, extended=supplement is not None))
     write(out / "history_scenes.csv", scene_coverage(episodes, req))
     write(out / "history_video_check.csv", segment_summary(videos, req))
     write(out / "case_selection.csv", cases(final, episodes, req))
     write(out / "case_9106.csv", case_frames(final, episodes, req, views))
     write(out / "representative_requests.csv", diagnostic_rows(
         final, episodes, req, rows(inputs / "diagnostic_hashes.csv")))
+    if supplement is not None:
+        write(out / "history_scope.csv", scope_summary(req))
     write(out / "history_sources.csv",
-          (dict(root=root, path=path, sha256=sha) for root, files in
-           (("source", final.sources), ("inputs", sums), ("increment", added))
-           for path, sha in files.items()))
+          (dict(root=root, path=path, sha256=sha) for root, files in provenance for path, sha in files.items()))
     seal(out)
     print(f"{len(episodes)} episodes, {sum(map(len, req.values()))} issued requests")
 
@@ -258,4 +282,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("source", "inputs", "increment", "out"):
         parser.add_argument(f"--{name}", required=True, type=Path)
+    parser.add_argument("--supplement", type=Path, help="sealed 96-episode position supplement")
     build(**vars(parser.parse_args()))
