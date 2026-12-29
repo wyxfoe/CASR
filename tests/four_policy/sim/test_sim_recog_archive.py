@@ -1,5 +1,6 @@
 """Static Recog evidence fixture. No benchmark runtime, policy, renderer or environment."""
 from copy import deepcopy
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -11,7 +12,18 @@ from four_policy.sim.audit import audit
 from four_policy.sim.runner import seal
 from recog07_freeze_rollout_archive import ACTIONS, STATES
 from recog07_freeze_rollout_io import RawWriter, hashes, publish, raw_arrays, sha_array
+from recog07_freeze_rollout_observer import Recorder
 from tacmind_rollout import read
+
+
+def success_contract():
+    goals = [dict(ref_obj="cap_horizontal", relationship="in", target="bowl",
+                  xy_threshold=.018, require_released=True)]
+    goals.extend(dict(ref_obj=obj, relationship="not_in", target="bowl", xy_threshold=.018)
+                 for obj in ("cap_smooth", "cap_crosshatch"))
+    return dict(backend="gsmini", floor_tolerance_m=.003, format="tacmind.task-goals", frame="world",
+                goals=goals, max_orientation_drift_rad=.1, max_position_drift_m=.005, pose_window_s=.5,
+                stable_steps=1, suite="tac_recog", support_tolerance_m=.001, task_id=7)
 
 
 def worker_record(seed):
@@ -65,6 +77,31 @@ def static_trace(ep, g, record, n):
     return z, raw
 
 
+def write_journal(ep, g, z):
+    frames = read(ep / "frames.json")
+    goals = read(ep / "goals.json")
+    requests = read(ep / "requests.json")
+    observer = Recorder(ep, SimpleNamespace(g=g))
+    with (ep / "events.jsonl").open("xb") as stream:
+        observer.journal = stream
+        observer.event("initialized", 0, metadata=read(ep / "reset.json"))
+        for t, frame in enumerate(frames):
+            state = {k: z[k][t] for k in STATES if k != "time"}
+            if t:
+                state.update(arm_processed=z["arm_processed"][t-1], finger_processed=z["finger_processed"][t-1])
+            frame.pop("scene_seed")
+            frame.pop("request_t")
+            observer.event("boundary", t, state=state, frame=frame, pre_reset=t == len(goals))
+            if t:
+                observer.event("goal", t, goal=goals[t-1])
+            if t < len(goals):
+                if t % 4 == 0:
+                    observer.event("prediction", t, request=dict(requests[t//4], executed=0),
+                                   chunk=z["predicted_chunks"][t//4])
+                observer.event("command", t, raw_applied_controller=[
+                    z[k][t] for k in ("raw_targets", "applied_targets", "controller_command")])
+
+
 def test_recog_t2_archive_stages_and_last_partial_prefix(tmp_path):
     ep, media = tmp_path / "fixture", tmp_path / "media"
     ep.mkdir()
@@ -88,21 +125,26 @@ def test_recog_t2_archive_stages_and_last_partial_prefix(tmp_path):
                  decimation=5, joint_names=ra.JOINTS, object_names=OBJECTS[:3], filters=OBJECTS[:3],
                  quaternion="wxyz", destination="bowl", scene_keys=ra.SCENE_KEYS, shapes=ra.SHAPES,
                  arm_limits=limits, alignment=align, contract=dict(joint_action=joint, gripper_action=gripper),
-                 score=dict(task_id=7))
+                 score=success_contract())
     publish(ep / "reset.json", reset)
     goal = dict(success=False)
     publish(ep / "goals.json", [goal]*n)
     publish(ep / "trace.json", dict(reset, pre_reset=True, steps=n, goal=goal))
     row = dict(success=False, steps=n, reason="environment termination", goal_status=goal, terminated=True,
                truncated=False, seed=g["scene"], status="completed", recording_alignment=align,
-               perturbation=dict(enabled=False), action_clipping=dict(clipped_steps=0, arm_steps=0, gripper_steps=0))
+               perturbation=dict(enabled=False, kinds=[], object_scale=1.), simulation_seconds=n*.05,
+               action_clipping=dict(clipped_steps=0, arm_steps=0, gripper_steps=0,
+                                    max_arm_excess_rad=0., max_gripper_excess=0.))
     report = dict(episodes=[row], episodes_requested=1, episodes_completed=1, score_complete=True, successes=0,
                   status="completed", control_hz=20, replan_hz=5, suite="tac_recog", task_id=7, backend="gsmini",
                   seeds=[g["scene"]], seed_start=g["scene"], train_seed=g["seed"], scene_reset="fresh_per_seed",
                   checkpoint_sha256=g["checkpoint_sha256"], model=g["method"], revision=g["revision"],
-                  replan_every_steps=4, max_steps=552, score_type="nominal", success_contract=reset["score"])
+                  replan_every_steps=4, max_steps=552, score_type="nominal", success_contract=reset["score"],
+                  catalog_max_steps=552, development_only=True, success_timing="first_satisfied_control_step",
+                  video_mode="none", max_simulation_seconds=27.6, completed_episode_success_rate=0., success_rate=0.)
     publish(ep / "results.json", report)
     publish(ep / "terminal.json", dict(g, success=False, steps=n, reason=row["reason"], official_valid=True))
+    write_journal(ep, g, z)
     seal(ep, full, row, geometry=compare_reset(record, pose))
     before = hashes(ep)
     summary = audit(ep, out=media)
@@ -113,6 +155,7 @@ def test_recog_t2_archive_stages_and_last_partial_prefix(tmp_path):
     assert summary["target_slot"] == 1 and not summary["success"] and summary["correct_lift"] == 0
     score = read(media / "score.json")
     assert score["checks"]["official_recheck_disagreements"] == dict(geometry=[], released=[], stable=[])
+    assert score["checks"]["verified_events"] == 19 and score["checks"]["terminal_before_reset"]
     assert score["planning"]["prefix_start"] == 1 and score["replans"][0]["t"] == 4
     # The request at t=4 must consume frame 3. A stale history may look valid but must fail.
     altered = dict(raw, gsmini_left=raw["gsmini_left"].copy())
@@ -123,3 +166,8 @@ def test_recog_t2_archive_stages_and_last_partial_prefix(tmp_path):
     bad["requests"][1]["actual"][1, 0] = .001
     with pytest.raises(ValueError, match="tolerance"):
         ra.preflight(bad)
+    with (ep / "events.jsonl").open("ab") as stream:
+        stream.write(b"{}\n")
+    with pytest.raises(ValueError, match="extra events"):
+        ra.journal(ep, read(ep / "trace.json"), z, [goal]*n,
+                   {x["t"]: x for x in read(ep / "requests.json")})
