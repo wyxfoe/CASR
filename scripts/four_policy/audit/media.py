@@ -34,6 +34,8 @@ def crosscheck(summary, score, task, identity, raw):
     expect(summary, trajectory_sha256=raw["trajectory_sha256"])
     expect(score["checks"], verified_input_packets=raw["requests_checked"], pixels_verified=True)
     if task == U:
+        if "diagnostic" in raw:
+            expect(score["episode"], stage=raw["diagnostic"])
         for r in (summary, score["episode"]):
             expect(r, choice=raw["choice"], goal=raw["goal"])
     else:
