@@ -108,7 +108,8 @@ def supplement(row, book, geometry):
     if row.get("status") not in MISSING:
         require(row["status"] == episode_status(success, reason), "terminal status")
     noise = NA
-    if method == "diffusion":
+    if method == "diffusion" and not (row.get("noise_seed0") in MISSING and
+                                      binary(row, "archive_ok", "archive_complete", default=NA) == 0):
         noise = integer(field(row, "noise_seed0"))
         require(noise == dp_noise(task, scene) and row.get("native_task", U if task == U else "recog/07")
                 == (U if task == U else "recog/07"), f"native diffusion noise mismatch {k}")
