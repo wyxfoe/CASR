@@ -1,0 +1,7 @@
+variant,parent,second_visual,touch_read,fusion,direct,gates,route_sha256
+V_CUR,V,present_before_pool_64,none,R(X),False,dynamic_per_action,cc2cfee448e70ee5f1d0a6958e2a6f0eea74301e079e3e01e2990b3ff9c4713c
+V,V,strict_past_64,none,R(X),False,dynamic_per_action,d78d928b3c54480e1316f6213b1aeea298cd219ee606f4a5eac61da26193cbe7
+NF_CUR,NF,present_before_pool_64,"attention(X_i,Z)",R(X+gq*U),False,dynamic_per_action,1335283dc3d0a247c898a5d75ff0578c41d30592658caaae84c38129d02cebb7
+NF_SHARED,NF,strict_past_64,"broadcast(attention(mean_i(X_i),Z))",R(X+gq*U),False,dynamic_per_action,824a69e2c2f23dbc6d1c57174f9edd2ad4facaa7e9f5513bc04f99c38b5285ca
+NF_POST,NF,strict_past_64,"attention(X_i,Z)",R(X)+gq*U,False,dynamic_per_action,7b19677b730161dc81e870dac55b6517bf38a7d3c49c625b95665c05ffc58d58
+NF,NF,strict_past_64,"attention(X_i,Z)",R(X+gq*U),False,dynamic_per_action,dea010c178ccab001dd665348e632d4ab66e424b9dc6957ecf191d4a18ed5436

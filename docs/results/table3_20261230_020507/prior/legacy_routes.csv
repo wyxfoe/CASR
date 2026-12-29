@@ -1,0 +1,11 @@
+mode,parent,second_visual,touch_read,fusion,direct,gates,variant,disposition
+V,V,strict_past_64,none,R(X),False,dynamic_per_action,V,reuse
+NF,NF,strict_past_64,"attention(X_i,Z)",R(X+gq*U),False,dynamic_per_action,NF,reuse
+D,D,strict_past_64,none,R(X),True,dynamic_per_action,,excluded_direct_feedback
+SS,Full,strict_past_64,U_i=A_i,R(X+gq*U),True,static,,excluded_direct_feedback
+SD,Full,strict_past_64,U_i=A_i,R(X+gq*U),True,dynamic_per_action,,excluded_direct_feedback
+IS,Full,strict_past_64,"attention(X_i,Z)",R(X+gq*U),True,static,,excluded_direct_feedback
+Full,Full,strict_past_64,"attention(X_i,Z)",R(X+gq*U),True,dynamic_per_action,,excluded_direct_feedback
+NH,Full,present_before_pool_64,"attention(X_i,Z)",R(X+gq*U),True,dynamic_per_action,,excluded_direct_feedback
+DPX,Full,strict_past_64,"attention(X_i,Z)",R(X)+gq*U,True,dynamic_per_action,,excluded_direct_feedback
+POS,Full,strict_past_64,"attention(X_i,Z)",R(X+gq*U),True,fixed_position,,excluded_direct_feedback

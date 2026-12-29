@@ -1,0 +1,109 @@
+{
+  "adaptive_plan": {
+    "protocol.json": "6268ba40dd8d7c7f91b49be8d6d877818b3f1796096016a1ae72c47790d26a30",
+    "rollout_plan.csv": "1fc39619a9e2d00035ea19e08761bf7b963bbffbc5345473dd5b686c270d0642",
+    "scenes.json": "dfdcd1d8b82cf52f8e37b889a7c99699844cddf0b7ffd0f871637fda44941bc3",
+    "train_plan.csv": "9330c9553f4dad5f1b2444d7c3d3b6da0c1fe4350e372031e11425c5dd5f02a0"
+  },
+  "archive": {
+    "limits": "Archived hashes for raw sensor streams, cache shards and optimizer states. Video bytes checked against the sealed decode record.",
+    "matched_media_and_receipts": 120,
+    "requests": 11596,
+    "scene_time_keys": 2760,
+    "training_records": 6
+  },
+  "counts": {
+    "NF": {
+      "correct_lift": 33,
+      "episodes": 60,
+      "success": 28
+    },
+    "V": {
+      "correct_lift": 48,
+      "episodes": 60,
+      "success": 38
+    }
+  },
+  "episode_keys": 360,
+  "evidence_revision": "c9a37c55810116ac5284dec0be8b436d319578cc",
+  "inputs": {
+    "adaptive_20261229_013742/checks/snapshot.json": "63762af565f8e7c3496900bc349adbed9b69a38a69dc6c250cfb24ec87ca35b8",
+    "adaptive_20261229_013742/data/archive_index.csv": "dd9b65deabccf392eca123ec48bf543c5d61d8bd20e9e949a00e39f7395fe9d3",
+    "adaptive_20261229_013742/data/data_splits.csv": "b8fc44e2b136230a1c495d3fc268e6a2b21377d59ad4531436371576522e6504",
+    "adaptive_20261229_013742/data/deployment.csv": "c36649ba11ab86d5dcf8bbc63a26b773086e00b44447f088758eeb8a74f499a1",
+    "adaptive_20261229_013742/data/episodes.csv": "b90805860059371ccf3bd69c1d7eef11f916752de4072265eb3a4cbdb21207da",
+    "adaptive_20261229_013742/data/frozen.json": "f79fa8d1dfc78e10999d785479e8be73c1bfd719d7f015baa71f44c6d8c41bdc",
+    "adaptive_20261229_013742/data/models.csv": "7f039c399f444524b03cd895627e2f1f7662dfe8c851c8d6cef35c06fc47bbea",
+    "adaptive_20261229_013742/data/pathway_check.csv": "fda8a830c75691eb7c5c42718b9c5184236b3a5b6fb5fe71ff87ef65e2896940",
+    "adaptive_20261229_013742/data/scene_geometry.csv": "52364595030eac373a3b19607fdd94defb23ca545f1e5fda2d38ebf7bcc02e37",
+    "adaptive_20261229_013742/data/sources.json": "ab0f5a2673fcabdf602fd1f51ab4e77e2a9eb49f553803997856c230ebf07376",
+    "adaptive_20261229_013742/data/training.csv": "dc43e2940fae59b01d5c31290ce67ebd24f872f5cfd54ee639d4514bdc3a26a6",
+    "paper_nf_20261229_210100/tables/checkpoint_manifest.csv": "224b821d1a0e28dc8c633e5335a5006a32b3438cc6eb5190a2024f061029cb6b",
+    "paper_nf_20261229_210100/tables/per_episode.csv": "7d482c92eda1c7a325d14b3a37c7df036df279686f124c152d3ddabbb886f02e"
+  },
+  "model_keys": 18,
+  "outputs": {
+    "inventory.csv": "9d14bb5ebec7bc1c00400e4f2f5b2302c8e28048f01f502764096ac45788cfe9",
+    "legacy_routes.csv": "d81404ab12e95b1075e6fac7c034c15848a44e66aa4b9956ba1a84efc5a5ccb9",
+    "native_evidence.csv": "375e29478dd2d77fd5ddbdbe5eace1620cfc9dbe7a32c9a28825fcb570da6aef",
+    "reuse_episodes.csv": "9666ae54f4dd15eb2db0bf90c9de091d1bc2ca9a6d454161c168265cdec0407d",
+    "reuse_models.csv": "583498a299dc08b69e871340050a10452ea8bfbe00611a007b3fbbc37be2de14",
+    "routes.csv": "232ab6996b68afff4e5bad132a50a49508b7f88d6172469b3b8d1abb7723a830"
+  },
+  "reused_episodes": 120,
+  "reused_models": 6,
+  "scope": "Frozen evidence only. Missing from these exports does not authorize dispatch.",
+  "split": {
+    "cache_plan_sha256": "7b8fa282706c160591c01ddfcf81f31521fc69a27429fd0aa4c2a31ad261a6c8",
+    "condition_dim": "9",
+    "index_sha256": "9d56c76fe47561df98f6d7191a0d6ad7599e9efa4bbef39c75dc72d3fe34a5bc",
+    "label_origin": "A[t]",
+    "nominal_hz": "20",
+    "replay_sha256": "45c48acd29644d712def7bbfb91451ffea15aab379bb8692dbfb4f90be2ddcc6",
+    "sensor_sha256": "dad17329237ab8a8615ce025ea059c2f5c1a08f38987552ffef942e3230fa26c",
+    "split_sha256": "384229da40904e6cd08b8b94a522a74c64c9c613fd8f99d36467085d8b7483ae",
+    "task": "recog07",
+    "train_demos": "80",
+    "train_windows": "20933",
+    "val_demos": "10",
+    "val_windows": "2318"
+  },
+  "survey": {
+    "additional_signed_copies": 378,
+    "excluded_hits": {
+      "legacy_protocol_or_copy": 38,
+      "openvitac_multitask": 54,
+      "other_benchmark": 4,
+      "package_name": 110,
+      "timeline_protocol": 2
+    },
+    "scope": "Controller survey only. No matching additional run or active lease identified. Unlisted files and truncated process arguments cannot be ruled out.",
+    "snapshot_sha256": [
+      "202b3092df7af8b395b5a25d457a38b4ca7c74cba5f634e2c10477fb9bbc7a61",
+      "21795e28efc8aeb27ac86942c8021556a218a3f1e57498126b04862b6c6ca750",
+      "428db2ca3b8d0fd8b0db7b8822895509f776567018c1e3e84222d6ded722bae7",
+      "b994e98aa9cf4c2744cc66cedf734cc4f32f9c3ad328e7eb37c6a235ba21d9c0"
+    ],
+    "surveyed_files": 9244,
+    "verified_model_files": 6,
+    "verified_native_terminals": 120
+  },
+  "versions": {
+    "deploy": {
+      "package_sha256": "d6f254104c84c627b86c030aa0ef6170233af0b7e0b51f07500778a44f2aeb89",
+      "revision": "5dd196eb02bfe2a350563ba02daa27f597ebdcae"
+    },
+    "sim": {
+      "package_sha256": "b3ac0965a9dfd97aaa706d884ec514b2e15c50d227b9e8738f7b0c4a53201204",
+      "revision": "57214475747cce98578ccee00af76ecd94f44cf8"
+    },
+    "sim2": {
+      "package_sha256": "625b3248ef8cf57bb0dbd28bdf79861effdcbf249ec637c439446b951104a307",
+      "revision": "b144742ecb8ded30718e2156298496971e9f5ee0"
+    },
+    "train": {
+      "package_sha256": "a8afecf3f5863a32d457ccd43de5a75ecb6ad68e6757135ee197ddeef2953309",
+      "revision": "44fef51c16a0753d9e8ed9154fb02f2c0fae1c47"
+    }
+  }
+}
