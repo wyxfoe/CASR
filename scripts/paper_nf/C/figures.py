@@ -143,7 +143,8 @@ def pairs(table, out):
             p.line(26, y-21, 1114)
         won = r["success"] == "1"
         name = CAP[r["first_probe"]]
-        state = {"current": "Visible", "unannotated": "No annotation"}[r["sensor_clock_position"]]
+        state = {"current": "Visible", "unannotated": "No annotation", "unknown": "Uncertain",
+                 "history_only": "History only", "neither": "Neither", "no_past": "No past"}[r["sensor_clock_position"]]
         labels = (r["scene"] if start else "", r["seed"] if start else "", r["mode"],
                   f"{name}  {int(r['first_touch_tick']) / 100:.2f} s", f"{state}  {r['first_read_request']}",
                   stage(r, "turn_to"), stage(r, "choice"), r["target_lift"] or "—", "Success" if won else "Timeout")

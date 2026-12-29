@@ -113,7 +113,7 @@ def actions(e, contacts):
     return sorted(events)
 
 
-def requests(e, key, contacts, annotations, views, *, increment=False):
+def requests(e, key, contacts, annotations, views, *, increment=False, additional=(), with_distances=False):
     turns = check_events(e, contacts)
     ann = unique(annotations, lambda r: int(r["t"]))
     sel = number(e["selection_request_t"])
@@ -121,14 +121,19 @@ def requests(e, key, contacts, annotations, views, *, increment=False):
     check(not increment or (sel is None and e["mode"] == "NF"), "unexpected no-choice increment")
     expected = range(0, int(e["steps"]), 4) if increment else range(0, sel + 1 if sel is not None else 0, 4)
     check(sorted(ann) == list(expected), f"unexpected annotation times {key}")
+    more = unique(additional, lambda r: int(r["t"]))
+    if more:
+        times = range(0, int(e["steps"]), 4) if sel is None else sorted(t for t in turns if t > sel)
+        check(e["mode"] != "NF" and not increment and not more.keys() & ann.keys()
+              and sorted(more) == list(times), f"wrong additional coverage {key}")
     behaviour = actions(e, contacts)
     previous_pairs = set()
     latest = last_hit = None
     for q in clock(e["mode"], int(e["steps"])):
         t = q["t"]
         phase = ("no_choice" if sel is None else "before" if t < sel else "choice" if t == sel else "after")
-        row = ann.get(t)
-        check((row is not None) == (increment or phase in ("before", "choice"))
+        row = ann.get(t, more.get(t))
+        check((row is not None) == (increment or phase in ("before", "choice") or t in more)
               and (not row or row["selection_request"] == str(t == sel)), f"bad coverage {key}/{t}")
         after = None if read is None else int(t >= read)
         obs = evidence(q, views, row, after)
@@ -144,7 +149,8 @@ def requests(e, key, contacts, annotations, views, *, increment=False):
         command, label, cap = next((a for a in behaviour if a[0] >= t), (None, "", ""))
         result = dict(key=key, queue=e["queue"], scene=e["scene"], seed=e["seed"], mode=e["mode"],
                       t=t, executed=q["executed"], phase=phase,
-                      source="increment" if increment else "original" if row else "unannotated",
+                      source=(more[t]["source"] if t in more else "increment" if increment else
+                              "original" if row else "unannotated"),
                       length=q["length"], mask=int(q["length"] > 0),
                       history_source_indices=joined(q["history_source_indices"]), **obs,
                       uses_touch=int(q["uses_touch"]), after_read=after, read_events=joined(c["event"] for c in reads),
@@ -160,6 +166,12 @@ def requests(e, key, contacts, annotations, views, *, increment=False):
                       choice=e["selection"] if t == sel else "", prior_hit=last_hit, prior_frame=latest,
                       prior_status=prior, next_event=label, next_command=command, next_object=cap,
                       issued_here=int(command < t + q["executed"]) if command is not None else None)
+        if with_distances:
+            frames = json.loads(row["visible_past"]) if row else []
+            distances = json.loads(row["displacement_mm"]) if row else []
+            check(len(frames) == len(distances), f"source alignment {key}/{t}")
+            result.update(time_s=t / 20, visible_past_s=joined(i / 20 for i in frames),
+                          displacement_mm=joined(distances))
         if obs["position"] == "history_only":
             latest = max(obs["latest_visible"], latest if latest is not None else -1)
             last_hit = t
@@ -182,7 +194,7 @@ def summarize(e, key, contacts, req):
     chosen = by_t.get(number(e["selection_request_t"]), {})
     turn = turns[0] if turns else {}
     read = by_t.get(number(e["first_fusion_read_t"]), {})
-    extra = [r for r in req if r["source"] == "increment"]
+    extra = [r for r in req if r["phase"] == "no_choice" and r["source"] != "unannotated"]
     extra_hits = [r for r in extra if r["position"] == "history_only"]
     return dict(key=key, queue=e["queue"], scene=e["scene"], seed=e["seed"], mode=e["mode"],
                 target_slot=e["target_slot"], target_object=TARGET, target_texture="horizontal",

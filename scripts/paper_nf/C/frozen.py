@@ -61,6 +61,16 @@ def checksums(path):
             (line.split("  ", 1) for line in path.read_text().splitlines())}
 
 
+def read_inputs(folder, files):
+    manifest = folder / "SHA256SUMS"
+    check(checksums(folder / "READY") == {"SHA256SUMS": digest(manifest)}, "unsealed inputs")
+    sums = checksums(manifest)
+    check(set(sums) == files, "wrong evidence set")
+    for name, sha in sums.items():
+        check(digest(folder / name) == sha, f"changed {name}")
+    return sums
+
+
 def seal(folder):
     manifest = folder / "SHA256SUMS"
     items = sorted(p for p in folder.rglob("*") if p.is_file())
