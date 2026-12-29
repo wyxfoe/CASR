@@ -106,7 +106,7 @@ def load_policy(args, ids, device):
     else:
         from four_policy.recog_dp.worker import load_model, predict
 
-        policy = load_model(folder, device)
+        policy = load_model(folder, device, expected_sha256=weight, seed=ids["seed"])
         require(checksum(folder / "model.safetensors") == weight, "wrong Recog checkpoint")
     print("MODEL_READY", args.task, folder.name, weight, flush=True)
     return policy, predict, report
