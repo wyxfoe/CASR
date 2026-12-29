@@ -14,6 +14,16 @@ from recog07_freeze_rollout_io import RawWriter, hashes, publish, raw_arrays, sh
 from tacmind_rollout import read
 
 
+def success_contract():
+    goals = [dict(ref_obj="cap_horizontal", relationship="in", target="bowl",
+                  xy_threshold=.018, require_released=True)]
+    goals.extend(dict(ref_obj=obj, relationship="not_in", target="bowl", xy_threshold=.018)
+                 for obj in ("cap_smooth", "cap_crosshatch"))
+    return dict(backend="gsmini", floor_tolerance_m=.003, format="tacmind.task-goals", frame="world",
+                goals=goals, max_orientation_drift_rad=.1, max_position_drift_m=.005, pose_window_s=.5,
+                stable_steps=1, suite="tac_recog", support_tolerance_m=.001, task_id=7)
+
+
 def worker_record(seed):
     return dict(noise_seed=seed, input_sha256={k: "a"*64 for k in ("observation.state", *wire.IMAGE_KEYS)},
                 feature_var={k: [1., 1.] for k in wire.IMAGE_KEYS})
@@ -88,19 +98,23 @@ def test_recog_t2_archive_stages_and_last_partial_prefix(tmp_path):
                  decimation=5, joint_names=ra.JOINTS, object_names=OBJECTS[:3], filters=OBJECTS[:3],
                  quaternion="wxyz", destination="bowl", scene_keys=ra.SCENE_KEYS, shapes=ra.SHAPES,
                  arm_limits=limits, alignment=align, contract=dict(joint_action=joint, gripper_action=gripper),
-                 score=dict(task_id=7))
+                 score=success_contract())
     publish(ep / "reset.json", reset)
     goal = dict(success=False)
     publish(ep / "goals.json", [goal]*n)
     publish(ep / "trace.json", dict(reset, pre_reset=True, steps=n, goal=goal))
     row = dict(success=False, steps=n, reason="environment termination", goal_status=goal, terminated=True,
                truncated=False, seed=g["scene"], status="completed", recording_alignment=align,
-               perturbation=dict(enabled=False), action_clipping=dict(clipped_steps=0, arm_steps=0, gripper_steps=0))
+               perturbation=dict(enabled=False, kinds=[], object_scale=1.), simulation_seconds=n*.05,
+               action_clipping=dict(clipped_steps=0, arm_steps=0, gripper_steps=0,
+                                    max_arm_excess_rad=0., max_gripper_excess=0.))
     report = dict(episodes=[row], episodes_requested=1, episodes_completed=1, score_complete=True, successes=0,
                   status="completed", control_hz=20, replan_hz=5, suite="tac_recog", task_id=7, backend="gsmini",
                   seeds=[g["scene"]], seed_start=g["scene"], train_seed=g["seed"], scene_reset="fresh_per_seed",
                   checkpoint_sha256=g["checkpoint_sha256"], model=g["method"], revision=g["revision"],
-                  replan_every_steps=4, max_steps=552, score_type="nominal", success_contract=reset["score"])
+                  replan_every_steps=4, max_steps=552, score_type="nominal", success_contract=reset["score"],
+                  catalog_max_steps=552, development_only=True, success_timing="first_satisfied_control_step",
+                  video_mode="none", max_simulation_seconds=27.6, completed_episode_success_rate=0., success_rate=0.)
     publish(ep / "results.json", report)
     publish(ep / "terminal.json", dict(g, success=False, steps=n, reason=row["reason"], official_valid=True))
     seal(ep, full, row, geometry=compare_reset(record, pose))
