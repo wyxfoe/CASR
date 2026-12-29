@@ -124,10 +124,15 @@ def load_policy(args, ids, device):
         require(policy.weight == weight, "wrong UniVTAC checkpoint")
         report.update(preflight=policy.report, stats=meta["config"]["stats"])
     else:
+        from four_policy.recog_dp.deploy_check import replay
         from four_policy.recog_dp.worker import load_model, predict
 
         policy = load_model(folder, device, expected_sha256=weight, seed=ids["seed"])
-        require(checksum(folder / "model.safetensors") == weight, "wrong Recog checkpoint")
+        probe = dict(episode=1201007, requests=[])
+        with np.load(folder / "probe.npz", allow_pickle=False) as z:
+            probe["passed"] = replay(policy, dict(z), read(folder / "worker_check.json"), probe)
+        require(probe["passed"], "Recog worker mismatch: " + json.dumps(probe))
+        report.update(preflight=probe, stats=meta["stats"])
     print("MODEL_READY", args.task, folder.name, weight, flush=True)
     return policy, predict, report
 
