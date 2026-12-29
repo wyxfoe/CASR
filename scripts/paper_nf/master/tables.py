@@ -11,7 +11,7 @@ from paper_nf.B.common import (ADAPTIVE, BOOT_SEED, PENDING, REPS, bit, by,
                                check, digest, index, read, release, write)
 from paper_nf.D.efficiency import build as timing
 
-from . import act_clocks, external, ledger
+from . import act_clocks, external, ledger, media, motion
 
 PRESERVE = ("fr3_results", "fr3_axes", "fr3_effects", "historical_index", "legacy_auxiliary",
             "internal_scope", "nf_user_import_template", "nf_user_status", "paired_scenes", "paired_lifts")
@@ -52,12 +52,13 @@ def review(episodes, main, stages, scenes, coverage, partial):
         check(sum(r["new"] for r in coverage if r["seed"] == "all") == 55, "wrong increment")
 
 
-def compose(frozen, core, clocks, partial=False):
+def compose(frozen, core, clocks, sealed, partial=False):
     orig = read(core / "per_episode.csv")
     for e in orig:
         e["source"] = "reuse"
     raw = read(frozen / "external_episodes.csv")
     episodes = orig + raw
+    controls = list(motion.commands(episodes, sealed))
     jobs, models = ledger.join(frozen, episodes, allow_partial=partial)
     cov = list(ledger.coverage(jobs))
     # Use the same conditional denominators, stage code and scene-unit resampling.
@@ -70,20 +71,21 @@ def compose(frozen, core, clocks, partial=False):
     effects = read(core / "paired_effects.csv") + list(
         external.paired(rows, orig, read(frozen / "external_resets.csv")))
     index(effects, "queue", "contrast", "seed", "subset", "metric")
-    media = index(jobs, "book")
+    videos = list(media.external_index(frozen, jobs))
+    lookup = index(jobs, "book")
     for e in episodes:
-        r = media[e["book"],]
+        r = lookup[e["book"],]
         e.update(reset_sha256=r["reset_sha256"], video_sha256=r.get("video_sha256"))
     views, packets = act_clocks.audit(frozen, raw)
     results = dict(
-        per_episode=episodes, main_results=main, stage_metrics=stages, scene_results=scenes,
+        per_episode=episodes, recog_tracking=controls, main_results=main, stage_metrics=stages, scene_results=scenes,
         paired_effects=effects, single_seed_reference=list(external.single_seed(main, stages)),
         compact_results=list(external.compact(main, stages)),
         lift_without_success=[e for e in episodes if e["correct_lift_without_success"] == "1"],
         rgb_summary=list(rgb_table(read(frozen / "rgb_reference.csv"))),
         job_ledger=jobs, coverage=cov, inventory=list(ledger.assets(jobs, models)),
         efficiency=read(clocks / "efficiency.csv") + list(act_clocks.clocks(packets)),
-        act_current_coverage=list(act_clocks.visibility(views, raw)))
+        act_current_coverage=list(act_clocks.visibility(views, raw)), external_media=videos)
     return results
 
 
@@ -92,7 +94,7 @@ def build(results, frozen, out, partial=False):
         core, clocks = (Path(tmp) / name for name in ("core", "clocks"))
         original(results, frozen / "object_lifts.csv", core, include_vt=True)
         timing(results, clocks)
-        tables = compose(frozen, core, clocks, partial)
+        tables = compose(frozen, core, clocks, results / ADAPTIVE / "data/episodes.csv", partial)
         out.mkdir(parents=True, exist_ok=False)
         for name, rows in tables.items():
             write(out / f"{name}.csv", rows)

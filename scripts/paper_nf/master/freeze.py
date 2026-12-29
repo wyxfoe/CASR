@@ -58,6 +58,16 @@ def freeze(run, native, out):
         copyfile(locked / name, out / name)
     checkpoints(locked / "checkpoint_manifest.csv", out / "checkpoint_manifest.csv")
     copyfile(master / "preflight01.json", out / "preflight01.json")
+    baseline = run / "A/external"
+    check(read(baseline / "READY")["SHA256SUMS"] == digest(baseline / "SHA256SUMS"), "external handoff")
+    sha = next(line.split()[0] for line in (baseline / "SHA256SUMS").read_text().splitlines()
+               if line.split()[-1] == "per_episode.csv")
+    check(digest(baseline / "per_episode.csv") == sha, "external archive index")
+    legacy = [{k: row[k] for k in ("queue", "method", "seed", "scene", "path", "video", "video_sha256",
+                                   "current_visibility", "sensor_sha256", "request_index_sha256")}
+              for row in rows(baseline / "per_episode.csv") if row["cohort"] == "VT"]
+    check(len(legacy) == 15, "legacy media coverage")
+    write(out / "legacy_media.csv", legacy)
     copyfile(run / "B/frozen/object_lifts.csv", out / "object_lifts.csv")
     for name in ("external_episodes.csv", "external_receipts.csv", "external_resets.csv", "rgb_reference.csv"):
         copyfile(native / name, out / name)

@@ -89,6 +89,9 @@ def recap(entry, metrics, events, objects, slot):
     probes = [{k: text(v) for k, v in ev.items()} for ev in events]
     lifts = {v["cap"]: text(v["lift_i"]) for v in objects}
     extra, _ = add_recog(e, probes, dict(lifts, score_sha256=entry["score_sha256"]))
+    for key in ("discontinuities", "first_jump_t", "peak_joint_step_mrad", "peak_l2_step_mrad",
+                "finger_mae_mm", "opening_mae_mm"):
+        extra[key] = e[key]
     return extra
 
 
@@ -190,8 +193,13 @@ def extract(inputs, runs, results, legacy, out, allow_partial=False):
             continue
         raw = None
         if r["source"] == "confirmed_missing":
-            if allow_partial and not (ext / "media" / book / "READY").is_file():
-                continue
+            if allow_partial:
+                # A media receipt may arrive while a diagnostic read is in progress.
+                # Admit only the intersection of the two sealed CPU outputs.
+                visibility = (inputs.parent / "A/visibility" if book == protocol["allowed"][0]["book"]
+                              else inputs / "current")
+                if not all((src / book / "READY").is_file() for src in (ext / "media", visibility)):
+                    continue
             x, ep, costs = current(ext, jobs[book,], r, protocol, pre, labels[r["task"], r["policy"], r["seed"]])
             raw = x["first"]["raw"]
             timings.extend(costs)

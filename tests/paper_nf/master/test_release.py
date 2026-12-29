@@ -88,3 +88,44 @@ def test_rgb_cannot_fill_an_external_vt_key():
     rows[0]["mode"] = DP
     with pytest.raises(ValueError):
         list(rgb_table(rows))
+
+
+def test_clock_zero_is_a_real_failure(tmp_path):
+    from paper_nf.master.motion import commands
+    src = tmp_path / "archived.csv"
+    src.write_text("queue,mode,seed,scene\n")
+    e = dict(queue="T1", mode=ACT, seed="0", scene="9000", steps="2", protocol_id="native",
+             continuous="0", first_jump_t="0", discontinuities="1", peak_joint_step_mrad="65",
+             peak_l2_step_mrad="99", arm_mae_mrad="3", finger_mae_mm=".1", opening_mae_mm=".2")
+    x = list(commands([e], src))[0]
+    assert x["first_at_t0"] == 1 and x["first_after_t0"] == 0
+    with pytest.raises(ValueError, match="motion"):
+        list(commands([dict(e, continuous="1")], src))
+
+
+def test_one_legacy_timeout_is_not_missing_video_evidence(tmp_path):
+    from paper_nf.master.media import external_index
+    from paper_nf.B.common import write
+    old = dict(queue="T1", method=ACT, seed="0", scene="9002", path="old/scene_9002", video="",
+               video_sha256="", sensor_sha256="", request_index_sha256="",
+               current_visibility="unverified_no_images")
+    write(tmp_path / "legacy_media.csv", [old], missing="")
+    row = dict(book="A", policy=ACT, seed="0", scene="9002", queue="T1", source="reuse",
+               success=0, steps="552", sensors="unrecorded", final=1, evidence=old["path"],
+               trajectory_sha256="b"*64)
+    v, = list(external_index(tmp_path, [row]))
+    assert v["success"] == 0 and v["verification"] == "no_original_images" and not v["video"]
+
+
+def test_conditional_counts_do_not_create_a_success():
+    from paper_nf.B.episodes import EVENTS
+    row = dict(book="A", queue="T1", success="0", correct_lift="1", placement="0", target_lift_i="121",
+               correct_lift_without_success="1", probes="0")
+    for k in EVENTS:
+        for sub in ("num", "den", "unknown", "ineligible"):
+            row[k+"_"+sub] = "0"
+    assert external.coerce(row)["success"] == 0
+    with pytest.raises(ValueError):
+        external.coerce(dict(row, placement="1"))
+    with pytest.raises(ValueError):
+        external.coerce(dict(row, reexploration_den="1"))
