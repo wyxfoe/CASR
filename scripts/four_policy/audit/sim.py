@@ -210,6 +210,8 @@ def export(out, rows):
     detail = [public(r) for r in rows]
     video_fields = ("task", "method", "train_seed", "scene_id", "queue", "book", "source", "success",
                     "steps", "archive_ok", "video", "video_sha256", "video_decodable", "media_evidence", "limitation")
+    if "terminal_recomputed" in rows[0]:
+        video_fields += ("decoded_frames", "native_video_sha256", "native_decoded_frames", "ready_sha256")
     write(out / "sim_per_episode.csv", detail)
     write(out / "video_index.csv", ({field: r[field] for field in video_fields} for r in detail))
     main, per_seed, stages, stage_seeds = grouped(rows)
