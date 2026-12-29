@@ -28,6 +28,7 @@ replay_episodes() {
     clocks=("$R"/timing/recog07/{V,D,IS,Full,DPX}_s0 "$R"/timing/univtac_grasp_classify/{V,D,Full,NF}_s0)
     python -m adaptive_audit --run "$R" --out "$A/first" --timing "${clocks[@]}" --require-complete
     python -m adaptive_audit --run "$R" --out "$A/audit" --timing "${clocks[@]}" --require-complete --compare "$A/first"
+    python scripts/adaptive_nf_clocks.py --run "$R" --audit "$A/audit" --out "$A/nf"
     python scripts/adaptive_fr3_uncertainty.py --run "$R" --audit "$A/audit" --out "$A/crossed"
     python scripts/adaptive_gradient_evidence.py --run "$R" --audit "$A/audit" --out "$A/geometry"
     python scripts/adaptive_event_gates.py --audit "$A/audit" --out "$A/events"
