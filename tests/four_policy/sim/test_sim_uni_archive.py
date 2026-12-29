@@ -106,7 +106,20 @@ def test_u1_snapshot_readback_and_early_stop_archive(tmp_path):
     publish(ep / "controller.json", wrapped.seal(ep, result))
     uni.seal(ep, ids, result, choice="rough", goal="orange")
     before = hashes(ep)
-    summary = audit(ep, out=media)
+    alias = tmp_path / "alias"
+    alias.symlink_to(ep, target_is_directory=True)
+    for dest in (ep / "media", alias / "media", ep / "sub" / ".." / "media"):
+        with pytest.raises(ValueError, match="outside the original"):
+            audit(ep, out=dest)
+    assert not (ep / "sub").exists()
+    summary = audit(ep, out=ep / "unused" / ".." / ".." / media.name)
+    assert not (ep / "unused").exists()
+    sealed = hashes(media)
+    with pytest.raises(ValueError, match="another sealed archive"):
+        audit(ep, out=media / "nested")
+    with pytest.raises(ValueError, match="new output"):
+        audit(ep, out=media)
+    assert hashes(media) == sealed
     assert summary == audit(ep, verify_dir=media, weight="2"*64)
     assert summary["native_task"] == c.UNI and summary["noise_seed0"] == 3368463095
     assert summary["video_decodable"] and summary["prefix_length"] == 8 and summary["prefix_start"] == 1
