@@ -1,0 +1,10 @@
+queue,mode,stratum,requests,disagreements,raw_current,raw_history_only,raw_neither,raw_unknown,video_current,video_history_only,video_neither,video_unknown
+T1,NF,choice,1,0,0,0,0,1,0,0,0,1
+T1,NF,no_choice,276,0,276,0,0,0,276,0,0,0
+T1,NF,reference,2,0,2,0,0,0,2,0,0,0
+T1,NF,turn_no_choice,5,0,5,0,0,0,5,0,0,0
+T2,NF,choice,1,0,0,0,0,1,0,0,0,1
+T2,NF,no_choice,1380,10,1309,35,22,14,1309,36,15,20
+T2,NF,reference,10,0,9,1,0,0,9,1,0,0
+T2,NF,turn,4,1,0,0,0,4,1,0,0,3
+T2,NF,turn_no_choice,33,0,31,0,0,2,31,0,0,2
