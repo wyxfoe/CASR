@@ -171,3 +171,77 @@ def test_recog_t2_archive_stages_and_last_partial_prefix(tmp_path):
     with pytest.raises(ValueError, match="extra events"):
         ra.journal(ep, read(ep / "trace.json"), z, [goal]*n,
                    {x["t"]: x for x in read(ep / "requests.json")})
+
+
+def held_states(n):
+    z = {key: np.zeros((n+1, *shape), dtype=float) for key, shape in STATES.items()}
+    z["objects"][:, :, 3] = 1
+    z["destination"][:, 3] = 1
+    z["objects"][:, [0, 2], 0] = .12
+    return z
+
+
+@pytest.mark.parametrize("change", ["gap", "decoy", "far", "low", "brief", "none"])
+def test_correct_lift_three_loaded_boundaries(change):
+    z = held_states(5)
+    z["objects"][1:4, 1, 2] = .015
+    z["ee"][1:4, [0, 2]] = [.06, .015]
+    # A single substep on either side and either sensor suffices at each of three boundaries.
+    z["gel_force_w"][0:2, 0, 1, 1, 0] = 1.
+    z["case_force_w"][2, 4, 0, 1, 1] = -1.
+    z["gel_force_w"][3, 2, 0, 1, 2] = 1.
+    if change == "gap":
+        z["case_force_w"][2] = 0.
+    elif change == "decoy":
+        z["case_force_w"][2, :, :, 1] = 0.
+        z["case_force_w"][2, 4, 0, 0, 1] = -1.
+    elif change == "far":
+        z["ee"][2, 0] = .06001
+    elif change == "low":
+        z["objects"][2, 1, 2] = .01499
+    elif change == "brief":
+        z["gel_force_w"][3] = 0.
+    lifted = change == "none"
+    i = 1 if lifted else None
+    episode = dict(target_lift_i=i, target_bottom_lift_i=i, correct_lift=int(lifted), placement_den=int(lifted),
+                   correct_lift_without_success=int(lifted), placement=0 if lifted else None)
+    proof = ra.lift_evidence(z, [dict(success=False)]*5, episode)
+    assert proof["confirmed_i"] == (3 if lifted else None)
+    if lifted:
+        assert [x["boundary"] for x in proof["window"]] == [1, 2, 3]
+        assert proof["window"][1]["substeps"]["case_force_w"] == [4]
+    else:
+        assert not proof["window"]
+    with pytest.raises(ValueError, match="denominator"):
+        ra.lift_evidence(z, [dict(success=False)]*5, dict(episode, placement_den=int(not lifted)))
+
+
+def test_recog_release_on_last_substep_and_ten_complete_intervals():
+    from recog07_freeze_report_events import placement
+
+    z = held_states(15)
+    z["objects"][:, 1, 2] = .003
+    z["gel_force_w"][1, 0, 0, 1, 1] = 1.
+    z["case_force_w"][4, -1, 1, 1, 1] = 1.
+    goals = [dict(target_released=t != 4, success=t == 15) for t in range(1, 16)]
+    metrics, bad = placement(z, goals, None)
+    assert not any(bad.values()) and metrics["released_i"] == 1 and metrics["stable_i"] == 15
+    assert metrics["placement"] is None
+    goals[13]["success"] = True
+    _, bad = placement(z, goals, None)
+    assert bad == dict(geometry=[], released=[], stable=[14])
+
+
+def test_recog_native_success_contract_cannot_drift():
+    goal = dict(target_released=True, distance_error_m=.018, center_below_rim_m=0., stable_duration_s=.5,
+                peak_position_drift_m=.005, peak_orientation_drift_rad=.1)
+    row = dict(success=True, goal_status=goal, steps=20, simulation_seconds=1., terminated=False, truncated=False,
+               perturbation=dict(kinds=[], object_scale=1.))
+    report = dict(success_contract=success_contract(), success_timing="first_satisfied_control_step",
+                  development_only=True, catalog_max_steps=552, video_mode="none", max_simulation_seconds=27.6,
+                  completed_episode_success_rate=1., success_rate=1.)
+    ra.native_checks(report, row)
+    with pytest.raises(ValueError, match="window"):
+        ra.native_checks(report, dict(row, goal_status=dict(goal, stable_duration_s=.45)))
+    with pytest.raises(ValueError, match="contract"):
+        ra.native_checks(dict(report, success_contract=dict(success_contract(), pose_window_s=.45)), row)
