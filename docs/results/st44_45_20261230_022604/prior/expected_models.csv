@@ -1,0 +1,16 @@
+task,mode,parent_mode,visual_sampling,spatial_rule,train_seed
+recog07,V_SPAVG,V,long,avg,0
+recog07,D_SPAVG,D,long,avg,0
+recog07,NF_SPAVG,NF,long,avg,0
+recog07,V_SHORT,V,short,intact,0
+recog07,NF_SHORT,NF,short,intact,0
+recog07,V_SPAVG,V,long,avg,1
+recog07,D_SPAVG,D,long,avg,1
+recog07,NF_SPAVG,NF,long,avg,1
+recog07,V_SHORT,V,short,intact,1
+recog07,NF_SHORT,NF,short,intact,1
+recog07,V_SPAVG,V,long,avg,2
+recog07,D_SPAVG,D,long,avg,2
+recog07,NF_SPAVG,NF,long,avg,2
+recog07,V_SHORT,V,short,intact,2
+recog07,NF_SHORT,NF,short,intact,2

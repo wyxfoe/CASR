@@ -1,0 +1,234 @@
+{
+  "analysis_sha256": "b868138741295f3e1f07952d6ebe36442bfea8a90d5dc0e47e258016a157416a",
+  "appendix": {
+    "expected_episodes.csv": "d21ffe24fc59fa377c9b1cee2280103ebfbd49ef3c773dbd291fe42bc9155980",
+    "expected_models.csv": "a3d25c6d9d49f905530d98f93344f213be636c773d6a8499764d52bd50252dcf",
+    "reuse_plan.csv": "c5c7544fe3c8cc5c5fabfc464ffb8714c92320c721cd9e467b7f5fab1d4c8ea1"
+  },
+  "arms": {
+    "D_SPAVG": {
+      "ablation_id": "D_SPAVG",
+      "parent_mode": "D",
+      "spatial_rule": "avg",
+      "visual_sampling": "long"
+    },
+    "NF_SHORT": {
+      "ablation_id": "NF_SHORT",
+      "parent_mode": "NF",
+      "spatial_rule": "intact",
+      "visual_sampling": "short"
+    },
+    "NF_SPAVG": {
+      "ablation_id": "NF_SPAVG",
+      "parent_mode": "NF",
+      "spatial_rule": "avg",
+      "visual_sampling": "long"
+    },
+    "V_SHORT": {
+      "ablation_id": "V_SHORT",
+      "parent_mode": "V",
+      "spatial_rule": "intact",
+      "visual_sampling": "short"
+    },
+    "V_SPAVG": {
+      "ablation_id": "V_SPAVG",
+      "parent_mode": "V",
+      "spatial_rule": "avg",
+      "visual_sampling": "long"
+    }
+  },
+  "banks": {
+    "long": "9d56c76fe47561df98f6d7191a0d6ad7599e9efa4bbef39c75dc72d3fe34a5bc",
+    "short": "0196220ad68d81dcd8db22391ba11c5ec2b9305d7878f93d44ce779e5ca6fe06"
+  },
+  "base": "c9a37c55810116ac5284dec0be8b436d319578cc",
+  "cache_plan_sha256": "7b8fa282706c160591c01ddfcf81f31521fc69a27429fd0aa4c2a31ad261a6c8",
+  "cache_sha256": "9d56c76fe47561df98f6d7191a0d6ad7599e9efa4bbef39c75dc72d3fe34a5bc",
+  "inventory_sha256": "774bda5e837e8137b0049e7477977c63a1c8baa1e0e62179551afef3c33455e8",
+  "native_task": "recog/07",
+  "official": {
+    "control_hz": 20,
+    "max_steps": 552,
+    "nominal": true,
+    "physics_hz": 100,
+    "prefix": [
+      0,
+      4
+    ]
+  },
+  "pairing": {
+    "clusters": "scene",
+    "n_bootstrap": 10000,
+    "quantiles": [
+      0.025,
+      0.975
+    ],
+    "seed": 20261229
+  },
+  "params": {
+    "architecture": "adaptive_v1",
+    "batch": 128,
+    "checkpoint": "last",
+    "clip": 1,
+    "cosine_floor": 0.05,
+    "horizon": 16,
+    "lr": 0.0002,
+    "midpoint_steps": 10,
+    "model_init": "named matching to Full template, CPU seed s, verify tensors by SHA256",
+    "optimizer": "fused AdamW",
+    "past_offsets": [
+      -31,
+      -29,
+      -27,
+      -25,
+      -23,
+      -21,
+      -19,
+      -17,
+      -15,
+      -13,
+      -11,
+      -9,
+      -7,
+      -5,
+      -3,
+      -1
+    ],
+    "precision": "FP32 high, BF16 autocast during training",
+    "present_offsets": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "probes": [
+      0,
+      250,
+      1000,
+      4000,
+      8000
+    ],
+    "randomness": {
+      "rollout": "draw 0 keyed per scene at t",
+      "train": "CUDA seed s+1000/2000/3000 index/eps/tau",
+      "val": "draws 0..3 native window_seed"
+    },
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "steps": 8000,
+    "touch_offsets": [
+      -31,
+      -30,
+      -29,
+      -28,
+      -27,
+      -26,
+      -25,
+      -24,
+      -23,
+      -22,
+      -21,
+      -20,
+      -19,
+      -18,
+      -17,
+      -16,
+      -15,
+      -14,
+      -13,
+      -12,
+      -11,
+      -10,
+      -9,
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0
+    ],
+    "warmup": 250,
+    "weight_decay": 0.01
+  },
+  "parent_protocol_sha256": "6268ba40dd8d7c7f91b49be8d6d877818b3f1796096016a1ae72c47790d26a30",
+  "parent_sha256": "806971c81ec78a41a8d52f137ed9512135e334624ac7ccc742a70339658402cd",
+  "past_offsets": {
+    "long": [
+      -31,
+      -29,
+      -27,
+      -25,
+      -23,
+      -21,
+      -19,
+      -17,
+      -15,
+      -13,
+      -11,
+      -9,
+      -7,
+      -5,
+      -3,
+      -1
+    ],
+    "short": [
+      -16,
+      -15,
+      -14,
+      -13,
+      -12,
+      -11,
+      -10,
+      -9,
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1
+    ]
+  },
+  "prompt_sha256": "c17e81603b06b24eaf34262b38a070a7ab029751d54092a0d9038ef47c928c4f",
+  "registry_sha256": "dfdcd1d8b82cf52f8e37b889a7c99699844cddf0b7ffd0f871637fda44941bc3",
+  "run_id": "st44_45_20261230_022604",
+  "scenes": [
+    9000,
+    9001,
+    9002,
+    9003,
+    9004,
+    9100,
+    9101,
+    9102,
+    9103,
+    9104,
+    9105,
+    9106,
+    9107,
+    9108,
+    9109,
+    9110,
+    9111,
+    9112,
+    9113,
+    9114
+  ],
+  "schedule": "scene-major, cyclic seed and variant rotation",
+  "sensor_sha256": "dad17329237ab8a8615ce025ea059c2f5c1a08f38987552ffef942e3230fa26c",
+  "short_plan_sha256": "e7b7c3495440cde58d3ca8c972f21aa0f85c7d17fba68b65c62b18cd01d3ee59",
+  "short_replay_sha256": "737f8c8184f4b65fb1eebe7ebc6b767ce0758b545951dc9a4009ce550e6962a3",
+  "source_manifest": "ad24c658f73f628c74b8d9dc796c0318f577f4eb6bf4436a6742afc178144f52",
+  "split_sha256": "384229da40904e6cd08b8b94a522a74c64c9c613fd8f99d36467085d8b7483ae",
+  "task": "recog07",
+  "terminal_limit": 300,
+  "training_revision": "e19a2725718b39e9a030b7d0feda1262eeee7b20",
+  "updates_limit": 120000
+}
