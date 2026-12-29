@@ -1,0 +1,71 @@
+{
+  "checks": {
+    "max_add_error_rel": 0.00048394264670310763,
+    "verified_contrast_means": 4387,
+    "verified_gate_summaries": 1050
+  },
+  "complete": true,
+  "contrasts": {
+    "ok": 390
+  },
+  "interpretation": [
+    "Fixed training probes only. No rollout stages, task success, causal attribution or model selection.",
+    "Within each demonstration the earlier and later preselected windows denote relative progress 1/4 and 3/4. Their membership follows the frozen sampling contract. They are not physical phases.",
+    "Only complete aligned grids with four pairs and positive history enter effects and contrasts. Coverage lists missing and invalid records. Each contrast requires equal common input hashes. Task-wide discrepancies are separately flagged in checks.json.",
+    "Gate marginals use active rows. Low <= 0.05, high >= 0.95. Near constant is a descriptive range <= 0.01. Main-effect variances use the balanced tau x window x action grid. Interaction contains all remaining variation. Window dependence includes target and paired noise variation.",
+    "Model metrics are grid means of normalized FM loss and token norms. Gradient summaries are medians of defined entries. z metrics use individual windows. Reversal divides negative sum_cos_second by defined values only. A negative dot product alone is insufficient.",
+    "Parameter directions refer to a batch-mean loss. Attn_f/attn_q of independent modes have no cross-parameter angles. Fixed gradients omit gate inputs. Full gradients include gate inputs and any base path. The second route is a direct residual for DPX and a query otherwise.",
+    "Eligibility excludes an entire task-mode cohort if fixed inputs vary across its seeds or steps. Gate trajectories exclude step zero. No persistence claim is made for a partial grid.",
+    "Updates are L2 differences from initialization counted once per step. Blank means unavailable or undefined. Paired differences use the named order, equal seed weight and the last step only for endpoint.json. Small denominators describe the probed cases only."
+  ],
+  "issues": 0,
+  "model_steps": {
+    "ok": 450
+  },
+  "planned_models": 90,
+  "planned_steps": 450,
+  "planned_tau_records": 1350,
+  "schema": "adaptive_probe_report_v1",
+  "tasks": {
+    "cap": {
+      "planned_steps": 60,
+      "step_status": {
+        "ok": 60
+      }
+    },
+    "dispense": {
+      "planned_steps": 60,
+      "step_status": {
+        "ok": 60
+      }
+    },
+    "draw": {
+      "planned_steps": 60,
+      "step_status": {
+        "ok": 60
+      }
+    },
+    "gauze": {
+      "planned_steps": 60,
+      "step_status": {
+        "ok": 60
+      }
+    },
+    "recog07": {
+      "planned_steps": 150,
+      "step_status": {
+        "ok": 150
+      }
+    },
+    "univtac_grasp_classify": {
+      "planned_steps": 60,
+      "step_status": {
+        "ok": 60
+      }
+    }
+  },
+  "tau_records": {
+    "ok": 1350
+  },
+  "train_plan_sha256": "9330c9553f4dad5f1b2444d7c3d3b6da0c1fe4350e372031e11425c5dd5f02a0"
+}

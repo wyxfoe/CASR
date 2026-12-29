@@ -1,0 +1,6 @@
+Common 47 fields 181 rows mismatch {}
+Common 32 fields 504 rows mismatch {}
+Common 10 fields 118 rows mismatch {}
+paired stage rows 800 mismatch 0 Counter() []
+Episode counts {('T1', 'Full'): 15, ('T1', 'V'): 15, ('T1', 'NF'): 15, ('T2', 'V'): 45, ('T2', 'NF'): 45, ('T2', 'Full'): 45, ('T2', 'SD'): 1}
+Verified 29015 cells 74148 steps

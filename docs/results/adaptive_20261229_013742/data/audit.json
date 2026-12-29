@@ -1,0 +1,298 @@
+{
+  "run_id": "adaptive_20261229_013742",
+  "plan_sha256": {
+    "protocol.json": "6268ba40dd8d7c7f91b49be8d6d877818b3f1796096016a1ae72c47790d26a30",
+    "train_plan.csv": "9330c9553f4dad5f1b2444d7c3d3b6da0c1fe4350e372031e11425c5dd5f02a0",
+    "rollout_plan.csv": "1fc39619a9e2d00035ea19e08761bf7b963bbffbc5345473dd5b686c270d0642",
+    "scenes.json": "dfdcd1d8b82cf52f8e37b889a7c99699844cddf0b7ffd0f871637fda44941bc3"
+  },
+  "counts": {
+    "train": {
+      "planned": 90,
+      "executed_evidence": 90,
+      "completion_receipts": 90,
+      "valid": 90,
+      "control_receipts": 0,
+      "native_success": 0,
+      "native_failure": 0,
+      "invalid": 0,
+      "partial": 0,
+      "missing": 0,
+      "unfinished": 0
+    },
+    "rollout": {
+      "planned": 660,
+      "executed_evidence": 660,
+      "completion_receipts": 660,
+      "valid": 660,
+      "control_receipts": 660,
+      "native_success": 243,
+      "native_failure": 417,
+      "invalid": 0,
+      "partial": 0,
+      "missing": 0,
+      "unfinished": 0
+    }
+  },
+  "evidence": {
+    "video": {
+      "decoded_local": 660
+    },
+    "checkpoint_bytes_verified": 0,
+    "order_bytes_verified": 90,
+    "deployed_models_verified": 42
+  },
+  "primary_grid_complete": true,
+  "probes": {
+    "planned": 450,
+    "valid": 450,
+    "missing": 0,
+    "invalid": 0
+  },
+  "timing_cohorts": {
+    "8e21bd2ba8c4ae34764d2a1bb720a122cf3e1c9b8b0a9a9201be919b111d6ab1": [
+      "V",
+      "D",
+      "IS",
+      "Full",
+      "DPX"
+    ],
+    "ee74178b1ae7315d13e62afd583bfb8a219a10d4844bd9fff5ad54b68b015bd1": [
+      "V",
+      "D",
+      "Full",
+      "NF"
+    ]
+  },
+  "complete": true,
+  "invalid": 0,
+  "primary": [
+    {
+      "queue": "T2",
+      "contrast": "Full-DPX",
+      "primary": true,
+      "metric": "success",
+      "subset": "all",
+      "seed": "all",
+      "planned": 45,
+      "pairs": 45,
+      "unmatched_or_ineligible": 0,
+      "excluded_reset": 0,
+      "clusters": 15,
+      "wins": 8,
+      "ties": 31,
+      "losses": 6,
+      "cluster_wins": 4,
+      "cluster_ties": 9,
+      "cluster_losses": 2,
+      "seed_deltas_pp": [
+        -13.333333333333334,
+        0.0,
+        26.666666666666668
+      ],
+      "seeds": 3,
+      "seed_sd_pp": 20.367003088692623,
+      "seed_range_pp": 40.0,
+      "delta_pp": 4.444444444444445,
+      "pooled_delta_pp": 4.444444444444445,
+      "ci95_low_pp": -6.666666666666667,
+      "ci95_high_pp": 15.555555555555559,
+      "Full_num": 14,
+      "DPX_num": 12
+    },
+    {
+      "queue": "T2",
+      "contrast": "Full-DPX",
+      "primary": true,
+      "metric": "success",
+      "subset": "strict",
+      "seed": "all",
+      "planned": 45,
+      "pairs": 45,
+      "unmatched_or_ineligible": 0,
+      "excluded_reset": 0,
+      "clusters": 15,
+      "wins": 8,
+      "ties": 31,
+      "losses": 6,
+      "cluster_wins": 4,
+      "cluster_ties": 9,
+      "cluster_losses": 2,
+      "seed_deltas_pp": [
+        -13.333333333333334,
+        0.0,
+        26.666666666666668
+      ],
+      "seeds": 3,
+      "seed_sd_pp": 20.367003088692623,
+      "seed_range_pp": 40.0,
+      "delta_pp": 4.444444444444445,
+      "pooled_delta_pp": 4.444444444444445,
+      "ci95_low_pp": -6.666666666666667,
+      "ci95_high_pp": 15.555555555555559,
+      "Full_num": 14,
+      "DPX_num": 12
+    }
+  ],
+  "t2_target_slot_counts": [
+    8,
+    7,
+    0
+  ],
+  "fr3_seed0_quartets": {
+    "cap": true,
+    "dispense": true,
+    "draw": true,
+    "gauze": true
+  },
+  "method": {
+    "success": "Official complete task only. Unknown outcomes never become failures.",
+    "uncertainty": "paired scene cluster percentile interval 95%, 10000 resamples seed 20261229",
+    "paired": "Match seed in scene, average within scene, then equal cluster weight.",
+    "strict": "equal recorded physical reset, joints, object and goal poses, align quaternion signs",
+    "latency": "Live percentiles use all verified requests. Compare synchronized replay only within one timing cohort. Component scopes overlap and cannot be added.",
+    "seed_spread": "Sample SD across available per-seed scene means, descriptive only.",
+    "probes": "Span <= 0.01 labels a near-constant probe. Main-effect shares use three tau by eight training windows by sixteen positions. No contact attribution.",
+    "fr3": "Offline expert commands only. Pooled SSE, mrad and native gripper fraction. Resample whole demos with fixed matched seeds.",
+    "limits": "Small development samples. Partial pairs are descriptive. No third target slot in T2. Pixel evidence uses remote annotations. Checkpoint identity uses receipt digests unless local_model_hash is true. Timing reports are optional inputs."
+  },
+  "outputs": {
+    "activity.csv": {
+      "rows": 630,
+      "sha256": "ddf5f08752f8078d9c65b7df59c5a5deb7b4961e7b6a93f4abe2f542579c2da6"
+    },
+    "capacity_deltas.csv": {
+      "rows": 78,
+      "sha256": "b7b870e917fe3b045efaf784e466e4f63361b57fc32a8ad37a82dd2169d79f18"
+    },
+    "contacts.csv": {
+      "rows": 1594,
+      "sha256": "32a387746e62d4887791ec1be820ef5fecff21fcff92974fcea08fd5e219b79e"
+    },
+    "coverage.csv": {
+      "rows": 6,
+      "sha256": "c84f3a384e7e277007db119cd883f8cf654c7e1565eccf008aa62287316f640e"
+    },
+    "deployment.csv": {
+      "rows": 42,
+      "sha256": "c36649ba11ab86d5dcf8bbc63a26b773086e00b44447f088758eeb8a74f499a1"
+    },
+    "episodes.csv": {
+      "rows": 660,
+      "sha256": "b90805860059371ccf3bd69c1d7eef11f916752de4072265eb3a4cbdb21207da"
+    },
+    "evidence.csv": {
+      "rows": 12810,
+      "sha256": "2b2d210170c6ab861066d3293dfa4029a33b6a1332925db79fd53b190f88b1e8"
+    },
+    "exceptions.csv": {
+      "rows": 417,
+      "sha256": "628a652ba43333452315432784ed5bfe71f40d799fac5b2a10df8a1bc3b4cdf9"
+    },
+    "fr3_demo.csv": {
+      "rows": 1044,
+      "sha256": "d1fb6a12f025c8adc853a87255414cb17e329302407cadf87b5a32e1568bc9ee"
+    },
+    "fr3_independent.csv": {
+      "rows": 348,
+      "sha256": "4ac5cfd2a2e702512d640ade61e569c591ac18e29989cd2c5dcd28ee54f8b24d"
+    },
+    "fr3_paired.csv": {
+      "rows": 24,
+      "sha256": "cfccab53db1a78e3b51ab1c55c3b3879703bf6e8d5922c1b2edc8504107c3aeb"
+    },
+    "fr3_summary.csv": {
+      "rows": 64,
+      "sha256": "3150578a83976b02f8ed88f6e79e4ce51cfe0168395a1a1694b867beba07853e"
+    },
+    "ledger.csv": {
+      "rows": 750,
+      "sha256": "a9eba4a86845f4a4f3f0794c4f5d350ae29dd3d5aee5bf2be5adba2746d29424"
+    },
+    "online_gates.csv": {
+      "rows": 240459,
+      "sha256": "c65a22ec036cfd5040093ebf7102a9079edd93b12e5accec481e3eb296b39e1d"
+    },
+    "online_latency.csv": {
+      "rows": 384,
+      "sha256": "bf8c0cd4db59ccd9bf8e48b7982aacbd95ccafd9853f2c0865b3b8a0f61f774b"
+    },
+    "paired.csv": {
+      "rows": 776,
+      "sha256": "a734dcdc7420c31a9e5802d77c9dcac9808b20771bf77948effe82569b89b10c"
+    },
+    "paired_keys.csv": {
+      "rows": 2775,
+      "sha256": "4443bfa95eb001e353fbf52c07cad6d263e0dfb1ae82f0ae58592cd10b0797eb"
+    },
+    "paired_scenes.csv": {
+      "rows": 1805,
+      "sha256": "0a41a21eff1648f407fd2dae23b56c3948c4a64206e53f465ce32a0e114627f8"
+    },
+    "probe_coverage.csv": {
+      "rows": 450,
+      "sha256": "e8258ed2f0feabf0e4086abfe354b2220e11b8017519487fc6e97eceb76524e4"
+    },
+    "probe_gates.csv": {
+      "rows": 1050,
+      "sha256": "ba5f08514ee235675b98485a63fd0138f93f88982c8de26acd6a394766756437"
+    },
+    "probe_gradients.csv": {
+      "rows": 8820,
+      "sha256": "58ceb273f1c638b7a040e7cd3c1c85c7533c68a5715320a013d33e9f27707203"
+    },
+    "probe_terms.csv": {
+      "rows": 1350,
+      "sha256": "71f05e03f894097f23dc7a2237ff519c42687e2f4fe8e7c779335dffbd67864e"
+    },
+    "probe_trajectory.csv": {
+      "rows": 210,
+      "sha256": "3f91887355881cc3cba1619678a8b217dab6d672ea1f63a88f7f521e9684b2af"
+    },
+    "request_timing.csv": {
+      "rows": 67792,
+      "sha256": "b1d19386f5ccb498dbf2421aec330dc21552a3ce94ae27d385a155ea22a3e4fb"
+    },
+    "reset_differences.csv": {
+      "rows": 2790,
+      "sha256": "46fd2a3105002ad5165f7cd423f76edc7978e8166bc1c98a52e0d8d74679be3e"
+    },
+    "summary.csv": {
+      "rows": 96,
+      "sha256": "0827e9c5e5a0cfeda041fa848909f73e0d997052d1c27c7215d8e6848c2331bd"
+    },
+    "timing_cold.csv": {
+      "rows": 9,
+      "sha256": "e5c7f3c0770ac24d0261343a3b828e35d265e7b6a6d36b89552d08aa3cdc1054"
+    },
+    "timing_issues.csv": {
+      "rows": 0,
+      "sha256": "073fdbb2b9e0ce618b9ab2128109b8eb5a83527b98f4a128cee5dc623377a80c"
+    },
+    "timing_steady.csv": {
+      "rows": 61,
+      "sha256": "7d74b7267582f6133c2818e8cbbb00e76f28cde78fcafa47b3e4f6bfccb3f6e2"
+    },
+    "training.csv": {
+      "rows": 90,
+      "sha256": "dc43e2940fae59b01d5c31290ce67ebd24f872f5cfd54ee639d4514bdc3a26a6"
+    },
+    "unlinked_episodes.csv": {
+      "rows": 0,
+      "sha256": "6fa874595d1448fb19f49e0deab8c33cdfbf7ab6f98f9cfbe2d08ff7817acbcd"
+    },
+    "unscored_episodes.csv": {
+      "rows": 0,
+      "sha256": "6fa874595d1448fb19f49e0deab8c33cdfbf7ab6f98f9cfbe2d08ff7817acbcd"
+    },
+    "videos.csv": {
+      "rows": 660,
+      "sha256": "df920e93599e2a0c15d376620c65d061b566aa8f6d9cde5f05b1c21b30e32bfe"
+    },
+    "visibility.csv": {
+      "rows": 21358,
+      "sha256": "68a9c0fad483ffb9b3213420436d2dbbebf43c5cb852d768e4cdb1372fabdaea"
+    }
+  },
+  "changed_tables": []
+}

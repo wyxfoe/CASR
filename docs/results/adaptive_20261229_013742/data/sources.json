@@ -1,0 +1,38 @@
+{
+  "check": {
+    "package_sha256": "8c0ee81234e5c3fc781a6b61796a371277b112eaa346753ad30ff534e94e2d03",
+    "revision": "34e8beab9b9f4d8bf016c1aec851b3f661e956fd"
+  },
+  "deploy": {
+    "package_sha256": "d6f254104c84c627b86c030aa0ef6170233af0b7e0b51f07500778a44f2aeb89",
+    "revision": "5dd196eb02bfe2a350563ba02daa27f597ebdcae"
+  },
+  "fr3_cache": {
+    "package_sha256": "bef9625eaa7dff99d61d4e3c55e20a814a27a3a00c40c77e938190b0dd655a99",
+    "revision": "416bcc8fa18a2412930c7ad0d70c0c1739ed41ba"
+  },
+  "recog_cache": {
+    "package_sha256": "8e3a1d9f49d9cd65fb7fbb34e838dc1bfa09f03d078d1c620d5b21f440e9b1eb",
+    "revision": "883b77ee19f529085fe607abf32ade25e1bc43d8"
+  },
+  "recog_repair": {
+    "package_sha256": "c6c861c14c167171d44ab20cbe60d63b489187f78b1923d759274f2686475527",
+    "revision": "39f7af82e37468f95ee40788b2106f38d14883d3"
+  },
+  "sim": {
+    "package_sha256": "b3ac0965a9dfd97aaa706d884ec514b2e15c50d227b9e8738f7b0c4a53201204",
+    "revision": "57214475747cce98578ccee00af76ecd94f44cf8"
+  },
+  "sim2": {
+    "package_sha256": "625b3248ef8cf57bb0dbd28bdf79861effdcbf249ec637c439446b951104a307",
+    "revision": "b144742ecb8ded30718e2156298496971e9f5ee0"
+  },
+  "train": {
+    "package_sha256": "a8afecf3f5863a32d457ccd43de5a75ecb6ad68e6757135ee197ddeef2953309",
+    "revision": "44fef51c16a0753d9e8ed9154fb02f2c0fae1c47"
+  },
+  "uni_cache": {
+    "package_sha256": "96c42e6ab39bc9413512283ae338b6350a6cbe225fd9b75f2bd5d5b985dc07f3",
+    "revision": "1d38a8b83b6024851f546f45a5e3eac63de7508d"
+  }
+}

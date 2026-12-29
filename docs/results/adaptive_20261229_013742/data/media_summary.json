@@ -1,0 +1,29 @@
+{
+  "comparisons": {
+    "rendered": 23
+  },
+  "complete": true,
+  "decoded_comparison_frames": 9512,
+  "decoded_single_frames": 274911,
+  "index_only": false,
+  "invalid": 0,
+  "plan_sha256": "1fc39619a9e2d00035ea19e08761bf7b963bbffbc5345473dd5b686c270d0642",
+  "planned": 660,
+  "pyav": "17.1.0",
+  "receipts": 660,
+  "run_id": "adaptive_20261229_013742",
+  "script_sha256": "5ccd7208f6af8cad403dcfe943a07fdd7f8267da814b07b0c78c37ddeba40697",
+  "singles_by_queue": {
+    "T1": {
+      "verified": 150
+    },
+    "T2": {
+      "verified": 450
+    },
+    "U1": {
+      "verified": 60
+    }
+  },
+  "verified": 660,
+  "videos": 660
+}

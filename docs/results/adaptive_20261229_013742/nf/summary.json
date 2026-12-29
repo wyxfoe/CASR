@@ -1,0 +1,363 @@
+{
+  "episodes": 75,
+  "episodes_sha256": "b90805860059371ccf3bd69c1d7eef11f916752de4072265eb3a4cbdb21207da",
+  "method_zh": [
+    "以已审计的 episodes.csv 为清单，限有部署签收、评分、回执、轨迹和权重摘要的 NF 回合。核验所读文件摘要、身份、时序、状态和长度摘要。图像与触觉包依据已签收评分和包摘要，未重解码图像或调用模型。未签收或缺少摘要见 excluded。摘要不符中止导出。",
+    "每个 NF 回合固定三行。first_request 是首请求，first_history 是首个有效历史请求，first_touch 是首个经确认的接触信号可读请求。重合时保留各行，分母按回合计。request_i 为请求序号，t 为控制步，均从 0 开始。time_s 按 T 20 Hz、U 60 Hz 换算。",
+    "length 是已有历史控制行数，上限 31。past_indices 为每相机实际送入历史编码器的行号。past_unpadded 只计未越界的名义位置，past_distinct 包含左补来源，按严格早于当前的不同行号去重。每相机两组各 8 个输入位置，补帧可跨组重复。length=0 时跳过历史编码，length>0 时每路两槽同时开放。unmasked_slots 按每路计，unmasked_tokens 合计两路。source_frames_unique 表示评分中两相机各自全段源帧摘要均不同（T 原始帧，U 的 PNG CRC）。不能推断缩放后像素不同。",
+    "T 的 100 Hz 力连续 5 次确认，胶垫两帧确认来自已签收的评分。核对同侧载荷和触觉索引后，取两种确认都到达后的首个请求。U 核对 pre_move 后首包和同刻双侧正压入记录。压入深度只作旁证。",
+    "首包已有触觉图像。touch_distinct 是包内不同时刻数。first_touch_change_t 仅表示触觉包首次与首包摘要不同。first_touch_t 是首个接触确认可读时刻。first_path_t 按 length>0 确定。first_gated_t 还要求有同时为正的门对。first_contact_path_t 要求确认帧仍在触觉窗口且门路径可通。未知或无相应请求留空，见 status 和 touch_evidence。first_contact_path_status 描述整回合（可通、接触未知、无历史请求、确认帧已离窗或窗口内无正门对）。",
+    "每次请求记录 20×16 个位置。gf_raw=-1 为缺项，gq_mean、gh_mean 是掩码前均值。positive_gate_pairs 是 gq、gh 同时为正的位置数。touch_can_affect 要求历史有效且至少一对为正。first_contact_can_affect 还要求首个确认接触在本次可读窗口内。无历史时 NF 没有触觉旁路。有路径不能证明读出变化或任务收益。掩码及路径由 length 和计算图推定，未记录逐次反事实。"
+  ],
+  "nf_candidates": 75,
+  "nf_clocks_sha256": "c56e6703771dc0e737f9d2058cbec398bdbe924c1f8d72acc6a260a2b78b2b89",
+  "queues": {
+    "T1": {
+      "episodes": 15,
+      "excluded": [],
+      "first_contact_path_status": {
+        "open": 15
+      },
+      "first_contact_path_t": {
+        "40": 1,
+        "48": 4,
+        "52": 10
+      },
+      "first_gated_t": {
+        "4": 15
+      },
+      "first_history": {
+        "first_contact_can_affect": {
+          "0": 15
+        },
+        "length": {
+          "4": 15
+        },
+        "past_distinct": {
+          "3": 15
+        },
+        "positive_gate_pairs": {
+          "320": 15
+        },
+        "status": {
+          "observed": 15
+        },
+        "t": {
+          "4": 15
+        },
+        "touch_can_affect": {
+          "1": 15
+        },
+        "valid_history": {
+          "1": 15
+        }
+      },
+      "first_path_t": {
+        "4": 15
+      },
+      "first_request": {
+        "first_contact_can_affect": {
+          "0": 15
+        },
+        "length": {
+          "0": 15
+        },
+        "past_distinct": {
+          "0": 15
+        },
+        "positive_gate_pairs": {
+          "320": 15
+        },
+        "status": {
+          "observed": 15
+        },
+        "t": {
+          "0": 15
+        },
+        "touch_can_affect": {
+          "0": 15
+        },
+        "valid_history": {
+          "0": 15
+        }
+      },
+      "first_touch": {
+        "first_contact_can_affect": {
+          "1": 15
+        },
+        "length": {
+          "31": 15
+        },
+        "past_distinct": {
+          "16": 15
+        },
+        "positive_gate_pairs": {
+          "320": 15
+        },
+        "status": {
+          "observed": 15
+        },
+        "t": {
+          "40": 1,
+          "48": 4,
+          "52": 10
+        },
+        "touch_can_affect": {
+          "1": 15
+        },
+        "valid_history": {
+          "1": 15
+        }
+      },
+      "first_touch_change_t": {
+        "36": 1,
+        "48": 8,
+        "52": 6
+      },
+      "masked_requests": 15,
+      "path_open_requests": 1561,
+      "requests": 1576,
+      "source_frames_unique": {
+        "1": 15
+      },
+      "touch_can_affect_requests": 1561,
+      "touch_evidence": {
+        "matched_force_and_pad": 15
+      }
+    },
+    "T2": {
+      "episodes": 45,
+      "excluded": [],
+      "first_contact_path_status": {
+        "open": 44,
+        "unknown_contact": 1
+      },
+      "first_contact_path_t": {
+        "40": 1,
+        "48": 14,
+        "52": 29,
+        "unknown": 1
+      },
+      "first_gated_t": {
+        "4": 45
+      },
+      "first_history": {
+        "first_contact_can_affect": {
+          "0": 44,
+          "unknown": 1
+        },
+        "length": {
+          "4": 45
+        },
+        "past_distinct": {
+          "3": 45
+        },
+        "positive_gate_pairs": {
+          "320": 45
+        },
+        "status": {
+          "observed": 45
+        },
+        "t": {
+          "4": 45
+        },
+        "touch_can_affect": {
+          "1": 45
+        },
+        "valid_history": {
+          "1": 45
+        }
+      },
+      "first_path_t": {
+        "4": 45
+      },
+      "first_request": {
+        "first_contact_can_affect": {
+          "0": 45
+        },
+        "length": {
+          "0": 45
+        },
+        "past_distinct": {
+          "0": 45
+        },
+        "positive_gate_pairs": {
+          "320": 45
+        },
+        "status": {
+          "observed": 45
+        },
+        "t": {
+          "0": 45
+        },
+        "touch_can_affect": {
+          "0": 45
+        },
+        "valid_history": {
+          "0": 45
+        }
+      },
+      "first_touch": {
+        "first_contact_can_affect": {
+          "1": 44,
+          "unknown": 1
+        },
+        "length": {
+          "31": 44,
+          "unknown": 1
+        },
+        "past_distinct": {
+          "16": 44,
+          "unknown": 1
+        },
+        "positive_gate_pairs": {
+          "320": 44,
+          "unknown": 1
+        },
+        "status": {
+          "no_confirmed_force": 1,
+          "observed": 44
+        },
+        "t": {
+          "40": 1,
+          "48": 14,
+          "52": 29,
+          "unknown": 1
+        },
+        "touch_can_affect": {
+          "1": 44,
+          "unknown": 1
+        },
+        "valid_history": {
+          "1": 44,
+          "unknown": 1
+        }
+      },
+      "first_touch_change_t": {
+        "40": 2,
+        "48": 28,
+        "52": 15
+      },
+      "masked_requests": 45,
+      "path_open_requests": 4582,
+      "requests": 4627,
+      "source_frames_unique": {
+        "1": 45
+      },
+      "touch_can_affect_requests": 4582,
+      "touch_evidence": {
+        "matched_force_and_pad": 44,
+        "no_confirmed_force": 1
+      }
+    },
+    "U1": {
+      "episodes": 15,
+      "excluded": [],
+      "first_contact_path_status": {
+        "open": 15
+      },
+      "first_contact_path_t": {
+        "8": 15
+      },
+      "first_gated_t": {
+        "8": 15
+      },
+      "first_history": {
+        "first_contact_can_affect": {
+          "1": 15
+        },
+        "length": {
+          "8": 15
+        },
+        "past_distinct": {
+          "5": 15
+        },
+        "positive_gate_pairs": {
+          "320": 15
+        },
+        "status": {
+          "observed": 15
+        },
+        "t": {
+          "8": 15
+        },
+        "touch_can_affect": {
+          "1": 15
+        },
+        "valid_history": {
+          "1": 15
+        }
+      },
+      "first_path_t": {
+        "8": 15
+      },
+      "first_request": {
+        "first_contact_can_affect": {
+          "0": 15
+        },
+        "length": {
+          "0": 15
+        },
+        "past_distinct": {
+          "0": 15
+        },
+        "positive_gate_pairs": {
+          "320": 15
+        },
+        "status": {
+          "observed": 15
+        },
+        "t": {
+          "0": 15
+        },
+        "touch_can_affect": {
+          "0": 15
+        },
+        "valid_history": {
+          "0": 15
+        }
+      },
+      "first_touch": {
+        "first_contact_can_affect": {
+          "0": 15
+        },
+        "length": {
+          "0": 15
+        },
+        "past_distinct": {
+          "0": 15
+        },
+        "positive_gate_pairs": {
+          "320": 15
+        },
+        "status": {
+          "observed": 15
+        },
+        "t": {
+          "0": 15
+        },
+        "touch_can_affect": {
+          "0": 15
+        },
+        "valid_history": {
+          "0": 15
+        }
+      },
+      "first_touch_change_t": {
+        "8": 15
+      },
+      "masked_requests": 15,
+      "path_open_requests": 117,
+      "requests": 132,
+      "source_frames_unique": {
+        "1": 15
+      },
+      "touch_can_affect_requests": 117,
+      "touch_evidence": {
+        "pre_move_bilateral": 15
+      }
+    }
+  },
+  "rows": 225,
+  "schema": "adaptive_nf_clocks_v1"
+}

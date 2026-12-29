@@ -1,0 +1,25 @@
+{
+  "differences": 0,
+  "episodes": 660,
+  "examples": [],
+  "fields": {
+    "T_phases": 12000,
+    "U_phases": 480,
+    "comparisons": 1516,
+    "episode": 7920,
+    "keys": 1410,
+    "summary": 384
+  },
+  "independent_manifest": "19b08427d850c2c264bfdd24b58ec445b4a4b30e075bce8e6081e0bae07f0a41",
+  "official_contrasts": 200,
+  "official_keys": 705,
+  "packet_sha256": "345bd407dba6bb0f70821e6e8863806927109e50137fc8b210c408ace854e248",
+  "sealed": true,
+  "summaries": 96,
+  "tables": {
+    "episodes.csv": "b90805860059371ccf3bd69c1d7eef11f916752de4072265eb3a4cbdb21207da",
+    "paired.csv": "a734dcdc7420c31a9e5802d77c9dcac9808b20771bf77948effe82569b89b10c",
+    "paired_keys.csv": "4443bfa95eb001e353fbf52c07cad6d263e0dfb1ae82f0ae58592cd10b0797eb",
+    "summary.csv": "0827e9c5e5a0cfeda041fa848909f73e0d997052d1c27c7215d8e6848c2331bd"
+  }
+}

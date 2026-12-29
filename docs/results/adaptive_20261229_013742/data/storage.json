@@ -1,0 +1,19 @@
+{
+  "cases": 660,
+  "duplicate_scenes": [],
+  "frames": 274911,
+  "rehash": 660,
+  "scenes": 20,
+  "t2_permutations": {
+    "012": 4,
+    "102": 1,
+    "201": 7,
+    "210": 3
+  },
+  "t2_slots": {
+    "0": 8,
+    "1": 7
+  },
+  "total_archive_bytes": 163102411164,
+  "total_source_bytes": 451994531516
+}

@@ -1,0 +1,21 @@
+PASS  slot_gradient          slot_emb grad norm = 1.1233e-01
+PASS  slot_distinguishable   identical inputs -> max slot difference = 9.1988e-02
+PASS  batch_independence     batch permutation changes output by 0.00e+00 (tol 1e-05)
+PASS  checkpoint_roundtrip   reload max |delta| = 0.00e+00
+PASS  ablation_semantics
+PASS  fixed_equals_reuse     max |fixed - reuse| = 0.00e+00
+PASS  all_arms
+        {'fusion': 'vision', 'read_mode': 'refresh', 'params': 295113, 'finite': True}
+        {'fusion': 'vision', 'read_mode': 'fixed', 'params': 295113, 'finite': True}
+        {'fusion': 'vision', 'read_mode': 'reuse', 'params': 295113, 'finite': True}
+        {'fusion': 'parallel', 'read_mode': 'refresh', 'params': 295113, 'finite': True}
+        {'fusion': 'parallel', 'read_mode': 'fixed', 'params': 295113, 'finite': True}
+        {'fusion': 'parallel', 'read_mode': 'reuse', 'params': 295113, 'finite': True}
+        {'fusion': 'query', 'read_mode': 'refresh', 'params': 295113, 'finite': True}
+        {'fusion': 'query', 'read_mode': 'fixed', 'params': 295113, 'finite': True}
+        {'fusion': 'query', 'read_mode': 'reuse', 'params': 295113, 'finite': True}
+        {'fusion': 'hybrid', 'read_mode': 'refresh', 'params': 295113, 'finite': True}
+        {'fusion': 'hybrid', 'read_mode': 'fixed', 'params': 295113, 'finite': True}
+        {'fusion': 'hybrid', 'read_mode': 'reuse', 'params': 295113, 'finite': True}
+
+7/7 checks passed

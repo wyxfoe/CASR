@@ -1,5 +1,11 @@
 # CASR — Contact-conditioned Action-guided Spatiotemporal Retrieval
 
+## 2026-12-29 · CASR Adaptive 开发结果
+
+[中文研究报告](docs/results/adaptive_20261229_013742/README.md) · [六页 PDF](docs/results/adaptive_20261229_013742/report_zh.pdf) · [实际前向](docs/results/adaptive_20261229_013742/FORWARD.md) · [逐任务结果](docs/results/adaptive_20261229_013742/RESULTS.md) · [复算方法](docs/results/adaptive_20261229_013742/REPRODUCE.md)
+
+在 Recog 07 新开发场景，触觉修正历史查询的 Full 完成 14/45，等参数额外残差 DPX 完成 12/45，按场景配对差为 +4.4 个百分点，95% 区间为 [−6.7, +15.6]。直接反馈 D 完成 18/45，纯视觉 V 完成 28/45。没有观察到 Full 稳定领先。90 个训练及 660 场原生闭环已完成。独立研究分支通过 `architecture="adaptive_v1"` 进入新模型，原有策略仍按旧配置构造。
+
 ## 2026-12-29 · Hybrid 双通路只读诊断
 
 [中文研究报告](docs/results/hybrid_audit_20261228_230819/README.md) · [源码追踪](docs/results/hybrid_audit_20261228_230819/TRACE.md) · [复算与检查](docs/results/hybrid_audit_20261228_230819/REPRODUCE.md)

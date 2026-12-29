@@ -1,0 +1,90 @@
+[
+  {
+    "goals_sha256": "2ab9277d2659c3d4916d5f605ae5b9a8917d92c78633b9dcf1df35f8f58000bb",
+    "mode": "DPX",
+    "receipt_sha256": "78a74219ce446cbfd3d5ecbb0bcd6a74dddbb27bb3c5fb5f1e91faf1ea1d8f3f",
+    "scene": 9101,
+    "seed": 0,
+    "shown": {
+      "center_below_rim_m": 0.0027117201040267602,
+      "distance_error_m": 0.0008955929079093039,
+      "peak_orientation_drift_rad": 0.0002412423345958814,
+      "peak_position_drift_m": 5.561492798733525e-06,
+      "stable_duration_s": 0.5,
+      "success": true,
+      "target_released": true
+    },
+    "state_shown_at_8_5_s": 152,
+    "terminal": {
+      "center_below_rim_m": 0.0027117201040267602,
+      "distance_error_m": 0.0008955929079093039,
+      "peak_orientation_drift_rad": 0.0002412423345958814,
+      "peak_position_drift_m": 5.561492798733525e-06,
+      "stable_duration_s": 0.5,
+      "success": true,
+      "target_released": true
+    },
+    "terminal_step": 152
+  },
+  {
+    "goals_sha256": "e1a83878e3de1c8e4363e3d0f188446a780bf1ba9933e436e96e3755b93b1b49",
+    "mode": "Full",
+    "receipt_sha256": "5421d1cf0308aa2e38165a8060df7fc7bfdf12791b07027b6500289a24290ae3",
+    "scene": 9101,
+    "seed": 0,
+    "shown": {
+      "reason": "Recog goal in failed for cap_horizontal: distance=0.0472m, target=bowl, threshold=0.018",
+      "success": false
+    },
+    "state_shown_at_8_5_s": 170,
+    "terminal": {
+      "reason": "Recog goal in failed for cap_horizontal: distance=0.0602m, target=bowl, threshold=0.018",
+      "success": false
+    },
+    "terminal_step": 552
+  },
+  {
+    "goals_sha256": "f4d494f72e74e3a9f19742d8cc239b58a46e67f8d26c28cab7ed0928ebd9ce0a",
+    "mode": "DPX",
+    "receipt_sha256": "e67be6b6e77fbfc7a34d0a530479ce54c544fdd9e57965bc008dc2d8045163c3",
+    "scene": 9101,
+    "seed": 2,
+    "shown": {
+      "reason": "Recog goal in failed for cap_horizontal: distance=0.0512m, target=bowl, threshold=0.018",
+      "success": false
+    },
+    "state_shown_at_8_5_s": 170,
+    "terminal": {
+      "reason": "Recog goal in failed for cap_horizontal: distance=0.0548m, target=bowl, threshold=0.018",
+      "success": false
+    },
+    "terminal_step": 552
+  },
+  {
+    "goals_sha256": "a021daf607b2bbacdfab0e6cb39b03f0a0256d8470415cba19842cc27d6ec0cc",
+    "mode": "Full",
+    "receipt_sha256": "30eee6921dd286ff28b5aaac4d42d08a16d51f6217f860f148d5bb3bcfda5df1",
+    "scene": 9101,
+    "seed": 2,
+    "shown": {
+      "center_below_rim_m": 0.001756019229698147,
+      "distance_error_m": 0.0014076706720516086,
+      "peak_orientation_drift_rad": 0.011076309718191624,
+      "peak_position_drift_m": 0.0002761747455224395,
+      "stable_duration_s": 0.5,
+      "success": true,
+      "target_released": true
+    },
+    "state_shown_at_8_5_s": 155,
+    "terminal": {
+      "center_below_rim_m": 0.001756019229698147,
+      "distance_error_m": 0.0014076706720516086,
+      "peak_orientation_drift_rad": 0.011076309718191624,
+      "peak_position_drift_m": 0.0002761747455224395,
+      "stable_duration_s": 0.5,
+      "success": true,
+      "target_released": true
+    },
+    "terminal_step": 155
+  }
+]

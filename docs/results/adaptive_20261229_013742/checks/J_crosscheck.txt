@@ -1,0 +1,8 @@
+terminals rows 660 fields 8 issues {} []
+training rows 42 fields 7 issues {} []
+matching rows 2790 fields 2 issues {} []
+tac rows 600 fields 13 issues {} []
+uni rows 60 fields 15 issues {} []
+group scores checked 96
+quartet rows 120 fields 5 issues {} []
+NF open rows 75 fields 3 issues {} []

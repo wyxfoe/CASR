@@ -1,0 +1,223 @@
+{
+  "ablations": {
+    "D": "direct only",
+    "DPX": "R0 + gq*U instead of modulating Q",
+    "Full": "independent dynamic",
+    "IS": "independent static",
+    "NF": "no F or E",
+    "NH": "independent frame repeated, no earlier visual data, same valid mask",
+    "POS": "fixed sinusoidal action index in gates",
+    "SD": "shared dynamic",
+    "SS": "shared static",
+    "V": "no touch"
+  },
+  "architecture": "adaptive_v1",
+  "batch": 128,
+  "checkpoint": "last",
+  "clip": 1,
+  "cosine_floor": 0.05,
+  "current_pool": "FP32 preprojection mean",
+  "descriptive": "retain all, report strict subset separately; paired by training seed within scene",
+  "duplicate": "same nominal XY within 0.1 mm, retain and flag, do not replace",
+  "eligibility": "Full and D s0 checked on a shared first scene; F1 validate seed zero quartets",
+  "failure_rule": "retain all official outcomes, restore only incomplete attempts after review",
+  "formula": "C + gf*F + valid*gh*R; independent sigmoid gates; one additive delta on block 1",
+  "hardware": "one job/UUID, H200 training and inference; verified RTX native simulation only",
+  "horizon": 16,
+  "inference_gate": "native preflight, max Recog arm .005 rad and gripper .05, no relaxation",
+  "left_pad": "first within segment; no valid past contributes exactly zero",
+  "limit_rollouts": 660,
+  "limit_train": 90,
+  "lr": 0.0002,
+  "midpoint_steps": 10,
+  "modalities": "frozen V-JEPA2 and continuous AE, two fingers left then right",
+  "model_init": "named matching to Full template, CPU seed s, verify tensors by SHA256",
+  "native": {
+    "fr3": "8D, A[t+1:t+17], segmented dit02",
+    "recog07": "9D state, label t..t+15, 20 Hz, execute 4, max 552",
+    "univtac": "8D, q[t+1:t+17], scale 0.04 m, 60 Hz, execute 8, max 300"
+  },
+  "optimizer": "fused AdamW",
+  "past_offsets": [
+    -31,
+    -29,
+    -27,
+    -25,
+    -23,
+    -21,
+    -19,
+    -17,
+    -15,
+    -13,
+    -11,
+    -9,
+    -7,
+    -5,
+    -3,
+    -1
+  ],
+  "precision": "FP32 high, BF16 autocast during training",
+  "present_offsets": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "primary": "T2 Full - DPX official success",
+  "probe_noise": "native draw 0 per training window",
+  "probe_taus": [
+    0.1,
+    0.5,
+    0.9
+  ],
+  "probe_windows": "four equally spaced training trajectories at 1/4 and 3/4, positive history",
+  "probes": [
+    0,
+    250,
+    1000,
+    4000,
+    8000
+  ],
+  "prompt_sha256": "a62cd51097cbdbf4a9e47f0f5d09aafc69eb669ef2698185296aa40f4bf178a2",
+  "randomness": {
+    "rollout": "draw 0 keyed per scene at t",
+    "train": "CUDA seed s+1000/2000/3000 index/eps/tau",
+    "val": "draws 0..3 native window_seed"
+  },
+  "run_id": "adaptive_20261229_013742",
+  "scene_digest": "70f70d6d2523bf7cdfb59c36e47b8b31594b98bfe78116ed053d928ff15e3c8e",
+  "scope": "development only, no test or robot",
+  "secondary": [
+    "Full-D",
+    "Full-V",
+    "Full-IS",
+    "SD-SS",
+    "Full-SD",
+    "IS-SS",
+    "Full-NH",
+    "Full-NF",
+    "Full-POS",
+    "(Full-IS)-(SD-SS)"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "start_revision": "eddabf03b99f8eba69bd7be12748fd06ea456a00",
+  "steps": 8000,
+  "strict": "equal recorded physical reset, joints, object and goal poses, align quaternion signs",
+  "t2_namespace": "nominal generator, 9100..9114 in fixed order",
+  "t2_slot_counts": [
+    8,
+    7,
+    0
+  ],
+  "task_modes": {
+    "cap": [
+      "V",
+      "D",
+      "IS",
+      "Full"
+    ],
+    "dispense": [
+      "V",
+      "D",
+      "IS",
+      "Full"
+    ],
+    "draw": [
+      "V",
+      "D",
+      "IS",
+      "Full"
+    ],
+    "gauze": [
+      "V",
+      "D",
+      "IS",
+      "Full"
+    ],
+    "recog07": [
+      "V",
+      "D",
+      "SS",
+      "SD",
+      "IS",
+      "Full",
+      "NF",
+      "NH",
+      "DPX",
+      "POS"
+    ],
+    "univtac_grasp_classify": [
+      "V",
+      "D",
+      "Full",
+      "NF"
+    ]
+  },
+  "touch_offsets": [
+    -31,
+    -30,
+    -29,
+    -28,
+    -27,
+    -26,
+    -25,
+    -24,
+    -23,
+    -22,
+    -21,
+    -20,
+    -19,
+    -18,
+    -17,
+    -16,
+    -15,
+    -14,
+    -13,
+    -12,
+    -11,
+    -10,
+    -9,
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0
+  ],
+  "train_windows": {
+    "cap": [
+      32255,
+      4057
+    ],
+    "dispense": [
+      13201,
+      1735
+    ],
+    "draw": [
+      22489,
+      2890
+    ],
+    "gauze": [
+      11137,
+      1321
+    ],
+    "recog07": [
+      20933,
+      2318
+    ],
+    "univtac_grasp_classify": [
+      515,
+      null
+    ]
+  },
+  "uncertainty": "paired scene cluster percentile interval 95%, 10000 resamples seed 20261229",
+  "warmup": 250,
+  "weight_decay": 0.01
+}

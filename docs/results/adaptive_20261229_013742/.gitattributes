@@ -1,0 +1,2 @@
+# Preserve the original signed CSV bytes, including CRLF from the exporters.
+*.csv -text whitespace=cr-at-eol

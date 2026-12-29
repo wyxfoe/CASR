@@ -1,5 +1,14 @@
 # CASR 研究交接
 
+## 2026-12-29 · Adaptive 已完成，等待审查
+
+主目录为 [adaptive_20261229_013742](results/adaptive_20261229_013742/README.md)，独立分支 `research/casr-adaptive-adaptive_20261229_013742`。起点 `eddabf03`，训练 `44fef51`，部署 `5dd196e`。未合入默认分支。复算用[只读入口](results/adaptive_20261229_013742/REPRODUCE.md)，不要执行已封存的派发命令。新增预算为零。原 14:46 简报是中途记录，统一使用终局表。
+
+- 90/90 份训练、T1 150/150、T2 450/450、U1 60/60，均有有效记录。417 次官方失败全部保留。模型与恢复状态留在 H200，传感归档按[逐场清单](results/adaptive_20261229_013742/data/archive_index.csv)查找。[同步与单场录像](results/adaptive_20261229_013742/video_index.md)可在授权工作区本地查看。全部服务、租约和派发已结束。
+- T2 的 Full 对 DPX 为 14/45 对 12/45。三种子的成功差分别是 −2、0、+4。V 完成 28/45。U1 中 NF 比 V 多完成 1 场，Full 与 D 各 9/15。严格复位和首请求观测一致性见[输入核对](results/adaptive_20261229_013742/initial/README.md)。不能据此认定触觉调制历史查询稳定有益。
+- [事后 NF 分析](results/adaptive_20261229_013742/comparison/README.md)与[触碰后再选择](results/adaptive_20261229_013742/after/README.md)单列。NF 首次请求虽然可取得双指数据，历史掩码令触觉无法影响首块动作。NF 未进入 F1，也没有 Recog 07 同条件独占测速。F2 与 V-Current、NF-Current 仅登记，未派发。
+- 优先看 [9106 的相反证据](results/adaptive_20261229_013742/HISTORY.md) 和 9101 训练种子 0、2 的放置反转。旧私有归档测试锁定了公共工厂源码哈希，回放需检出原修订。新分支的测试与例外详见[核验记录](results/adaptive_20261229_013742/TESTS.md)。
+
 ## 2026-12-29 · Hybrid 诊断完成，等待研究负责人审查
 
 [报告](results/hybrid_audit_20261228_230819/README.md) · [冻结口径](results/hybrid_audit_20261228_230819/PROTOCOL.md) · [程序和数据复核](results/hybrid_audit_20261228_230819/REPRODUCE.md) · [唯一权重清单](results/hybrid_audit_20261228_230819/data/policies.csv)

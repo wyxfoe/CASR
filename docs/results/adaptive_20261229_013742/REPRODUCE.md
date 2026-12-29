@@ -99,3 +99,44 @@ bash scripts/adaptive_recompute.sh "$R" "$A"
 - `adaptive_lease.sh` 锁定逻辑键与物理 GPU UUID，再检查活跃进程和显存。`adaptive_sim.sh` 为原生渲染单独加锁。`adaptive_{recog,uni,fr3}_cache.py` 分段建库，`adaptive_check.py` 分离初始化测试副本与正式初始化。`adaptive_train.py` 的单键参数只有 `--run --task --mode --seed`。`adaptive_infer.py --check` 对齐原生输入、噪声与离线动作。`adaptive_release.py` 在工程验证通过后签发其余种子。
 - 恢复时使用完整优化器、随机数生成器、窗口顺序、学习率位置和训练步数。闭环执行时使用 `adaptive_rollouts.py` 和 `adaptive_native_queue.py`，场间密封回执，控制器等待上一条完成才放行下一条。`adaptive_preserve.py` 进行逐场无损转存、视频和评分核验。官方终局一经产生就保留。
 - 训练及推理使用 H200。仿真使用独占 L20、Isaac Sim 5.1.0 及两平台原有环境。必须具备相应数据、商用仿真器许可、预训练编码器和项目依赖。Git 中没有打包私有模型或受限仿真资源。用户侧的轻量复算不需要这些资源。
+
+## 5　回看 9101 的胜负反转
+
+[两段同步对照](video_index.md)按冻结顺序分别给出首个 Full 负和首个 Full 胜的配对。二者恰好是同一场景的不同训练种子。查看 8.50 s 的对比画面时，已经成功的一侧会停在最后状态。下列命令只摘录两侧当时显示的官方记录和最终记录，先校验已封存的回执和 `goals.json`，不改写评分。控制步从 1 计，状态 0 为复位，状态 `i` 对应目标记录 `i−1`。
+
+```bash
+RID=adaptive_20261229_013742
+D="$PWD/docs/results/$RID"
+R="$(realpath "${CASR_RUNS:-$PWD/runs}/$RID")"
+TMP="$(mktemp -d)"
+python - "$R" "$D/data/episodes.csv" <<'PY' > "$TMP/goals_9101.json"
+import csv, hashlib, json, sys
+from pathlib import Path
+run, rows = map(Path, sys.argv[1:])
+def signed(file, expected):
+    data = file.read_bytes()
+    if hashlib.sha256(data).hexdigest() != expected:
+        raise ValueError(file)
+    return json.loads(data)
+cases = []
+with rows.open(encoding="utf-8") as f:
+    for r in csv.DictReader(f):
+        if (r["queue"] != "T2" or r["scene"] != "9101" or
+            r["mode"] not in {"Full", "DPX"} or r["seed"] not in {"0", "2"}):
+            continue
+        d = run / "rollout" / r["task"] / (r["mode"]+"_s"+r["seed"]) / r["scene"]
+        end = signed(d / "completed.json", r["receipt_sha256"])
+        h = end["sha256"]["goals.json"]
+        g = signed(d / "goals.json", h)
+        if len(g) != int(r["steps"]) or str(g[-1]["success"]) != r["success"]:
+            raise ValueError(d)
+        i = min(len(g), 170)
+        cases.append(dict(scene=9101, mode=r["mode"], seed=int(r["seed"]),
+                          receipt_sha256=r["receipt_sha256"], goals_sha256=h,
+                          state_shown_at_8_5_s=i, shown=g[i-1], terminal_step=len(g), terminal=g[-1]))
+if len({(c["mode"], c["seed"]) for c in cases}) != len(cases) or len(cases) != 4:
+    raise ValueError("incomplete 9101 evidence")
+print(json.dumps(sorted(cases,key=lambda r:(r["seed"],r["mode"])), indent=2, sort_keys=True))
+PY
+cmp "$TMP/goals_9101.json" "$D/goals_9101.json"
+```

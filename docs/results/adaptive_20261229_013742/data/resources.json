@@ -1,0 +1,41 @@
+{
+  "active": [],
+  "by_role": {
+    "cache": 2.4642,
+    "inference_service": 18.6808,
+    "native_renderer": 18.5006,
+    "steady_timing": 0.1372,
+    "training": 4.6661,
+    "validation": 0.1086
+  },
+  "deployment": 42,
+  "devices": 9,
+  "failed": [
+    "tmcache_0_01"
+  ],
+  "interpretation": "Lease duration including setup and waiting, sampled utilization every 15 s. CPU-only leases excluded.",
+  "jobs": 158,
+  "reserved_gpu_hours": 44.5575,
+  "simulations": [
+    {
+      "archived": 600,
+      "completed": 600,
+      "planned": 600,
+      "rate_samples": 60,
+      "seconds_per_completion": 111.02,
+      "successes": 200,
+      "tag": "T"
+    },
+    {
+      "archived": 60,
+      "completed": 60,
+      "planned": 60,
+      "rate_samples": 58,
+      "seconds_per_completion": 54.13,
+      "successes": 43,
+      "tag": "U"
+    }
+  ],
+  "training": 90,
+  "updates": 720000
+}

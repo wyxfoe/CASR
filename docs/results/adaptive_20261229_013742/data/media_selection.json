@@ -1,0 +1,2672 @@
+{
+  "T2": {
+    "counts": {
+      "both_failure": 25,
+      "both_success": 6,
+      "loss": 6,
+      "win": 8
+    },
+    "first": {
+      "both_failure": 0,
+      "both_success": 9,
+      "loss": 3,
+      "win": 5
+    },
+    "missing": 0,
+    "modes": [
+      "Full",
+      "DPX"
+    ],
+    "paired": 45,
+    "pairs": [
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          159,
+          151
+        ],
+        "outcome": "both_failure",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9100,
+        "seed": 2,
+        "strict_pair": true,
+        "success": [
+          false,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          165,
+          167
+        ],
+        "outcome": "both_failure",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9100,
+        "seed": 0,
+        "strict_pair": true,
+        "success": [
+          false,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          172,
+          174
+        ],
+        "outcome": "both_failure",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9100,
+        "seed": 1,
+        "strict_pair": true,
+        "success": [
+          false,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          184,
+          186
+        ],
+        "outcome": "loss",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9101,
+        "seed": 0,
+        "strict_pair": true,
+        "success": [
+          false,
+          true
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          191,
+          193
+        ],
+        "outcome": "both_failure",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9101,
+        "seed": 1,
+        "strict_pair": true,
+        "success": [
+          false,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          208,
+          200
+        ],
+        "outcome": "win",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9101,
+        "seed": 2,
+        "strict_pair": true,
+        "success": [
+          true,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          210,
+          212
+        ],
+        "outcome": "loss",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9102,
+        "seed": 1,
+        "strict_pair": true,
+        "success": [
+          false,
+          true
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          227,
+          229
+        ],
+        "outcome": "win",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9102,
+        "seed": 2,
+        "strict_pair": true,
+        "success": [
+          true,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          233,
+          235
+        ],
+        "outcome": "loss",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9102,
+        "seed": 0,
+        "strict_pair": true,
+        "success": [
+          false,
+          true
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          246,
+          248
+        ],
+        "outcome": "both_success",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9103,
+        "seed": 2,
+        "strict_pair": true,
+        "success": [
+          true,
+          true
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          252,
+          254
+        ],
+        "outcome": "both_failure",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9103,
+        "seed": 0,
+        "strict_pair": true,
+        "success": [
+          false,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          269,
+          261
+        ],
+        "outcome": "both_failure",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9103,
+        "seed": 1,
+        "strict_pair": true,
+        "success": [
+          false,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          271,
+          273
+        ],
+        "outcome": "loss",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9104,
+        "seed": 0,
+        "strict_pair": true,
+        "success": [
+          false,
+          true
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          288,
+          280
+        ],
+        "outcome": "both_failure",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9104,
+        "seed": 1,
+        "strict_pair": true,
+        "success": [
+          false,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          295,
+          297
+        ],
+        "outcome": "both_success",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9104,
+        "seed": 2,
+        "strict_pair": true,
+        "success": [
+          true,
+          true
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          307,
+          309
+        ],
+        "outcome": "both_success",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9105,
+        "seed": 1,
+        "strict_pair": true,
+        "success": [
+          true,
+          true
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          314,
+          316
+        ],
+        "outcome": "win",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9105,
+        "seed": 2,
+        "strict_pair": true,
+        "success": [
+          true,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          320,
+          322
+        ],
+        "outcome": "loss",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9105,
+        "seed": 0,
+        "strict_pair": true,
+        "success": [
+          false,
+          true
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          333,
+          335
+        ],
+        "outcome": "win",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9106,
+        "seed": 2,
+        "strict_pair": true,
+        "success": [
+          true,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          349,
+          341
+        ],
+        "outcome": "both_failure",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9106,
+        "seed": 0,
+        "strict_pair": true,
+        "success": [
+          false,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          356,
+          358
+        ],
+        "outcome": "both_failure",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9106,
+        "seed": 1,
+        "strict_pair": true,
+        "success": [
+          false,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          368,
+          360
+        ],
+        "outcome": "win",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9107,
+        "seed": 0,
+        "strict_pair": true,
+        "success": [
+          true,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          375,
+          377
+        ],
+        "outcome": "both_failure",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9107,
+        "seed": 1,
+        "strict_pair": true,
+        "success": [
+          false,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          382,
+          384
+        ],
+        "outcome": "both_success",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9107,
+        "seed": 2,
+        "strict_pair": true,
+        "success": [
+          true,
+          true
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          394,
+          396
+        ],
+        "outcome": "both_failure",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9108,
+        "seed": 1,
+        "strict_pair": true,
+        "success": [
+          false,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          401,
+          403
+        ],
+        "outcome": "both_failure",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9108,
+        "seed": 2,
+        "strict_pair": true,
+        "success": [
+          false,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          417,
+          419
+        ],
+        "outcome": "both_failure",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9108,
+        "seed": 0,
+        "strict_pair": true,
+        "success": [
+          false,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          420,
+          422
+        ],
+        "outcome": "both_failure",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9109,
+        "seed": 2,
+        "strict_pair": true,
+        "success": [
+          false,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          436,
+          438
+        ],
+        "outcome": "both_success",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9109,
+        "seed": 0,
+        "strict_pair": true,
+        "success": [
+          true,
+          true
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          443,
+          445
+        ],
+        "outcome": "both_failure",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9109,
+        "seed": 1,
+        "strict_pair": true,
+        "success": [
+          false,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          455,
+          457
+        ],
+        "outcome": "both_failure",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9110,
+        "seed": 0,
+        "strict_pair": true,
+        "success": [
+          false,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          462,
+          464
+        ],
+        "outcome": "both_failure",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9110,
+        "seed": 1,
+        "strict_pair": true,
+        "success": [
+          false,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          479,
+          471
+        ],
+        "outcome": "win",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9110,
+        "seed": 2,
+        "strict_pair": true,
+        "success": [
+          true,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          481,
+          483
+        ],
+        "outcome": "both_failure",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9111,
+        "seed": 1,
+        "strict_pair": true,
+        "success": [
+          false,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          498,
+          490
+        ],
+        "outcome": "both_failure",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9111,
+        "seed": 2,
+        "strict_pair": true,
+        "success": [
+          false,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          504,
+          506
+        ],
+        "outcome": "win",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9111,
+        "seed": 0,
+        "strict_pair": true,
+        "success": [
+          true,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          517,
+          519
+        ],
+        "outcome": "loss",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9112,
+        "seed": 2,
+        "strict_pair": true,
+        "success": [
+          false,
+          true
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          523,
+          525
+        ],
+        "outcome": "both_failure",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9112,
+        "seed": 0,
+        "strict_pair": true,
+        "success": [
+          false,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          530,
+          532
+        ],
+        "outcome": "win",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9112,
+        "seed": 1,
+        "strict_pair": true,
+        "success": [
+          true,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          542,
+          544
+        ],
+        "outcome": "both_failure",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9113,
+        "seed": 0,
+        "strict_pair": true,
+        "success": [
+          false,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          559,
+          551
+        ],
+        "outcome": "both_failure",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9113,
+        "seed": 1,
+        "strict_pair": true,
+        "success": [
+          false,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          566,
+          568
+        ],
+        "outcome": "both_failure",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9113,
+        "seed": 2,
+        "strict_pair": true,
+        "success": [
+          false,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          578,
+          570
+        ],
+        "outcome": "both_success",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9114,
+        "seed": 1,
+        "strict_pair": true,
+        "success": [
+          true,
+          true
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          585,
+          587
+        ],
+        "outcome": "both_failure",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9114,
+        "seed": 2,
+        "strict_pair": true,
+        "success": [
+          false,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "orders": [
+          591,
+          593
+        ],
+        "outcome": "both_failure",
+        "reset": {
+          "destination_quat_max_abs": 0.0,
+          "destination_velocity_max_abs": 0.0,
+          "destination_xyz_max_abs_m": 0.0,
+          "ee_quat_max_abs": 0.0,
+          "ee_xyz_max_abs_m": 0.0,
+          "equal_all_recorded_fields": true,
+          "equal_robot_and_task_poses": true,
+          "joints_max_abs": 0.0,
+          "objects_quat_max_abs": 0.0,
+          "objects_velocity_max_abs": 0.0,
+          "objects_xyz_max_abs_m": 0.0,
+          "robot_base_quat_max_abs": 0.0,
+          "robot_base_velocity_max_abs": 0.0,
+          "robot_base_xyz_max_abs_m": 0.0,
+          "velocity_max_abs": 0.0
+        },
+        "scene": 9114,
+        "seed": 0,
+        "strict_pair": true,
+        "success": [
+          false,
+          false
+        ]
+      }
+    ],
+    "planned": 45,
+    "reset_unknown": 0,
+    "strict_counts": {
+      "both_failure": 25,
+      "both_success": 6,
+      "loss": 6,
+      "win": 8
+    }
+  },
+  "U1": {
+    "counts": {
+      "both_failure": 5,
+      "both_success": 8,
+      "loss": 1,
+      "win": 1
+    },
+    "first": {
+      "both_failure": 3,
+      "both_success": 1,
+      "loss": 0,
+      "win": 4
+    },
+    "missing": 0,
+    "modes": [
+      "Full",
+      "D"
+    ],
+    "paired": 15,
+    "pairs": [
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "arm_max_mrad": 0.08954107761383057,
+          "ee_quat_max_abs": 5.43583837497863e-06,
+          "ee_xyz_max_mm": 0.02045256223937031,
+          "finger_max_um": 0.00046566128730773926,
+          "green_quat_max_abs": 1.6653345369377348e-16,
+          "green_xyz_max_mm": 0.0,
+          "item_quat_max_abs": 0.004464331897906959,
+          "item_xyz_max_mm": 0.43201446533203125,
+          "orange_quat_max_abs": 0.0,
+          "orange_xyz_max_mm": 0.0
+        },
+        "orders": [
+          600,
+          601
+        ],
+        "outcome": "loss",
+        "scene": 8801,
+        "seed": 0,
+        "strict_pair": false,
+        "success": [
+          false,
+          true
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "arm_max_mrad": 0.07059052586555481,
+          "ee_quat_max_abs": 9.616488114261301e-06,
+          "ee_xyz_max_mm": 0.019694030925165862,
+          "finger_max_um": 0.003725290298461914,
+          "green_quat_max_abs": 1.6653345369377348e-16,
+          "green_xyz_max_mm": 0.0,
+          "item_quat_max_abs": 0.00015473924577236176,
+          "item_xyz_max_mm": 0.023113942006602883,
+          "orange_quat_max_abs": 2.7755575615628914e-17,
+          "orange_xyz_max_mm": 0.0
+        },
+        "orders": [
+          607,
+          604
+        ],
+        "outcome": "both_success",
+        "scene": 8801,
+        "seed": 1,
+        "strict_pair": false,
+        "success": [
+          true,
+          true
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "arm_max_mrad": 112.58248053491116,
+          "ee_quat_max_abs": 9.93509002000792e-06,
+          "ee_xyz_max_mm": 0.008553266525268555,
+          "finger_max_um": 0.0023283064365386963,
+          "green_quat_max_abs": 2.7755575615628914e-16,
+          "green_xyz_max_mm": 0.0,
+          "item_quat_max_abs": 0.00013194861821830273,
+          "item_xyz_max_mm": 0.016987323760986328,
+          "orange_quat_max_abs": 5.551115123125783e-17,
+          "orange_xyz_max_mm": 0.0
+        },
+        "orders": [
+          610,
+          611
+        ],
+        "outcome": "both_success",
+        "scene": 8801,
+        "seed": 2,
+        "strict_pair": false,
+        "success": [
+          true,
+          true
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "arm_max_mrad": 1.772899180650711,
+          "ee_quat_max_abs": 7.5999602131560096e-06,
+          "ee_xyz_max_mm": 0.008434057235717773,
+          "finger_max_um": 0.015366822481155396,
+          "green_quat_max_abs": 5.551115123125783e-17,
+          "green_xyz_max_mm": 0.0,
+          "item_quat_max_abs": 0.011773055070079863,
+          "item_xyz_max_mm": 0.11548399925231934,
+          "orange_quat_max_abs": 5.551115123125783e-17,
+          "orange_xyz_max_mm": 0.0
+        },
+        "orders": [
+          614,
+          615
+        ],
+        "outcome": "both_failure",
+        "scene": 8800,
+        "seed": 1,
+        "strict_pair": false,
+        "success": [
+          false,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "arm_max_mrad": 1.7634890973567963,
+          "ee_quat_max_abs": 6.782527634641156e-06,
+          "ee_xyz_max_mm": 0.0060498714447021484,
+          "finger_max_um": 0.005122274160385132,
+          "green_quat_max_abs": 2.220446049250313e-16,
+          "green_xyz_max_mm": 0.0,
+          "item_quat_max_abs": 0.012585979653522372,
+          "item_xyz_max_mm": 0.13968348503112793,
+          "orange_quat_max_abs": 0.0,
+          "orange_xyz_max_mm": 0.0
+        },
+        "orders": [
+          617,
+          618
+        ],
+        "outcome": "win",
+        "scene": 8800,
+        "seed": 2,
+        "strict_pair": false,
+        "success": [
+          true,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "arm_max_mrad": 23.46501499414444,
+          "ee_quat_max_abs": 2.8305509545134555e-06,
+          "ee_xyz_max_mm": 0.015288591384887695,
+          "finger_max_um": 0.005122274160385132,
+          "green_quat_max_abs": 1.6653345369377348e-16,
+          "green_xyz_max_mm": 0.0,
+          "item_quat_max_abs": 0.011911441222764552,
+          "item_xyz_max_mm": 0.10358914732933044,
+          "orange_quat_max_abs": 8.326672684688674e-17,
+          "orange_xyz_max_mm": 0.0
+        },
+        "orders": [
+          623,
+          620
+        ],
+        "outcome": "both_failure",
+        "scene": 8800,
+        "seed": 0,
+        "strict_pair": false,
+        "success": [
+          false,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "arm_max_mrad": 1.837611198425293,
+          "ee_quat_max_abs": 1.2107295901842008e-05,
+          "ee_xyz_max_mm": 0.01233816146850586,
+          "finger_max_um": 0.07078051567077637,
+          "green_quat_max_abs": 1.1102230246251565e-16,
+          "green_xyz_max_mm": 0.0,
+          "item_quat_max_abs": 0.0002712102432269603,
+          "item_xyz_max_mm": 0.03170967102050781,
+          "orange_quat_max_abs": 2.7755575615628914e-17,
+          "orange_xyz_max_mm": 0.0
+        },
+        "orders": [
+          624,
+          625
+        ],
+        "outcome": "both_success",
+        "scene": 8802,
+        "seed": 2,
+        "strict_pair": false,
+        "success": [
+          true,
+          true
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "arm_max_mrad": 0.619739294052124,
+          "ee_quat_max_abs": 2.9894868021074217e-06,
+          "ee_xyz_max_mm": 0.009179115295410156,
+          "finger_max_um": 0.00046566128730773926,
+          "green_quat_max_abs": 1.6653345369377348e-16,
+          "green_xyz_max_mm": 0.0,
+          "item_quat_max_abs": 1.2922566384077072e-05,
+          "item_xyz_max_mm": 0.003915250999853015,
+          "orange_quat_max_abs": 5.551115123125783e-17,
+          "orange_xyz_max_mm": 0.0
+        },
+        "orders": [
+          630,
+          631
+        ],
+        "outcome": "both_success",
+        "scene": 8802,
+        "seed": 0,
+        "strict_pair": false,
+        "success": [
+          true,
+          true
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "arm_max_mrad": 2.3969709873199463,
+          "ee_quat_max_abs": 1.4176485819916707e-05,
+          "ee_xyz_max_mm": 0.00864267349243164,
+          "finger_max_um": 0.014435499906539917,
+          "green_quat_max_abs": 5.551115123125783e-17,
+          "green_xyz_max_mm": 0.0,
+          "item_quat_max_abs": 0.00021327217109501362,
+          "item_xyz_max_mm": 0.008612871170043945,
+          "orange_quat_max_abs": 2.7755575615628914e-17,
+          "orange_xyz_max_mm": 0.0
+        },
+        "orders": [
+          633,
+          634
+        ],
+        "outcome": "both_success",
+        "scene": 8802,
+        "seed": 1,
+        "strict_pair": false,
+        "success": [
+          true,
+          true
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "arm_max_mrad": 56.98759388178587,
+          "ee_quat_max_abs": 5.25825032582361e-06,
+          "ee_xyz_max_mm": 0.006198883056640625,
+          "finger_max_um": 0.01210719347000122,
+          "green_quat_max_abs": 5.551115123125783e-17,
+          "green_xyz_max_mm": 0.0,
+          "item_quat_max_abs": 5.379319190979004e-05,
+          "item_xyz_max_mm": 0.0033974647521972656,
+          "orange_quat_max_abs": 2.7755575615628914e-17,
+          "orange_xyz_max_mm": 0.0
+        },
+        "orders": [
+          637,
+          638
+        ],
+        "outcome": "both_failure",
+        "scene": 8803,
+        "seed": 0,
+        "strict_pair": false,
+        "success": [
+          false,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "arm_max_mrad": 0.9289433946833014,
+          "ee_quat_max_abs": 9.679863069322892e-06,
+          "ee_xyz_max_mm": 0.00864267349243164,
+          "finger_max_um": 0.005587935447692871,
+          "green_quat_max_abs": 2.220446049250313e-16,
+          "green_xyz_max_mm": 0.0,
+          "item_quat_max_abs": 7.302407175302505e-05,
+          "item_xyz_max_mm": 0.008001923561096191,
+          "orange_quat_max_abs": 2.7755575615628914e-17,
+          "orange_xyz_max_mm": 0.0
+        },
+        "orders": [
+          640,
+          641
+        ],
+        "outcome": "both_failure",
+        "scene": 8803,
+        "seed": 1,
+        "strict_pair": false,
+        "success": [
+          false,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "arm_max_mrad": 11.657818919047713,
+          "ee_quat_max_abs": 1.0307742741133552e-05,
+          "ee_xyz_max_mm": 0.015556812286376953,
+          "finger_max_um": 0.001862645149230957,
+          "green_quat_max_abs": 1.6653345369377348e-16,
+          "green_xyz_max_mm": 0.0,
+          "item_quat_max_abs": 5.53913414478302e-05,
+          "item_xyz_max_mm": 0.015299767255783081,
+          "orange_quat_max_abs": 0.0,
+          "orange_xyz_max_mm": 0.0
+        },
+        "orders": [
+          647,
+          644
+        ],
+        "outcome": "both_failure",
+        "scene": 8803,
+        "seed": 2,
+        "strict_pair": false,
+        "success": [
+          false,
+          false
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "arm_max_mrad": 0.11674314737319946,
+          "ee_quat_max_abs": 4.266928726792685e-06,
+          "ee_xyz_max_mm": 0.0041425228118896484,
+          "finger_max_um": 0.011641532182693481,
+          "green_quat_max_abs": 5.551115123125783e-17,
+          "green_xyz_max_mm": 0.0,
+          "item_quat_max_abs": 3.180094063282013e-05,
+          "item_xyz_max_mm": 0.010281801223754883,
+          "orange_quat_max_abs": 8.326672684688674e-17,
+          "orange_xyz_max_mm": 0.0
+        },
+        "orders": [
+          651,
+          648
+        ],
+        "outcome": "both_success",
+        "scene": 8804,
+        "seed": 1,
+        "strict_pair": false,
+        "success": [
+          true,
+          true
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "arm_max_mrad": 30.5098844692111,
+          "ee_quat_max_abs": 6.897158755236887e-06,
+          "ee_xyz_max_mm": 0.010281801223754883,
+          "finger_max_um": 0.005122274160385132,
+          "green_quat_max_abs": 5.551115123125783e-17,
+          "green_xyz_max_mm": 0.0,
+          "item_quat_max_abs": 0.00013909651897847652,
+          "item_xyz_max_mm": 0.008732080459594727,
+          "orange_quat_max_abs": 5.551115123125783e-17,
+          "orange_xyz_max_mm": 0.0
+        },
+        "orders": [
+          654,
+          655
+        ],
+        "outcome": "both_success",
+        "scene": 8804,
+        "seed": 2,
+        "strict_pair": false,
+        "success": [
+          true,
+          true
+        ]
+      },
+      {
+        "earlier_unresolved": 0,
+        "initial": {
+          "arm_max_mrad": 0.02409517765045166,
+          "ee_quat_max_abs": 9.404318234373932e-06,
+          "ee_xyz_max_mm": 0.005154284963282407,
+          "finger_max_um": 0.03259629011154175,
+          "green_quat_max_abs": 2.7755575615628914e-16,
+          "green_xyz_max_mm": 0.0,
+          "item_quat_max_abs": 2.269784454256296e-05,
+          "item_xyz_max_mm": 0.005056324880570173,
+          "orange_quat_max_abs": 8.326672684688674e-17,
+          "orange_xyz_max_mm": 0.0
+        },
+        "orders": [
+          656,
+          657
+        ],
+        "outcome": "both_success",
+        "scene": 8804,
+        "seed": 0,
+        "strict_pair": false,
+        "success": [
+          true,
+          true
+        ]
+      }
+    ],
+    "planned": 15,
+    "reset_unknown": 0,
+    "strict_counts": {
+      "both_failure": 0,
+      "both_success": 0,
+      "loss": 0,
+      "win": 0
+    }
+  }
+}
