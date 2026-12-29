@@ -1,0 +1,1063 @@
+{
+  "active_at_scan": 0,
+  "base": "c9a37c55810116ac5284dec0be8b436d319578cc",
+  "brief_sha256": "a5b5c2f1f45dc9f260ee404a4d0387b68ed47716d60c15cebcc935527df33def",
+  "duplicate_external_receipts_included_once": 15,
+  "inputs": {
+    "checkpoint_manifest.csv": "224b821d1a0e28dc8c633e5335a5006a32b3438cc6eb5190a2024f061029cb6b",
+    "checkpoints_before.csv": "556431dda76acef005552e6cf1f0e29966a1630f77b9ed6b2394ff7896e6e623",
+    "coverage_before.csv": "cf45791bb822c1bb80db361b1966050b0735859ae786cd788f02507f9deebebc",
+    "inventory.csv": "d02e9e04a64ce2fec47797ec3d538d54bff56193b37ccabd11cf001c206ce960",
+    "job_ledger.csv": "6823b747c246342f611f1b592d541bc337692de60fb8ccbcaefeace72c8517ac",
+    "per_episode.csv": "7d482c92eda1c7a325d14b3a37c7df036df279686f124c152d3ddabbb886f02e"
+  },
+  "parent_plan": null,
+  "previous_scheduler": "not_found",
+  "prior_valid": 220,
+  "prior_weights": 17,
+  "protocol": {
+    "bootstrap_clusters": "scene",
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 20261230,
+    "clip_sample": false,
+    "dp_steps": [
+      100,
+      20
+    ],
+    "effective_batch": 128,
+    "execution": "native",
+    "fr3": "files_and_statistics_only",
+    "horizon": 16,
+    "model_updates": 8000,
+    "noise": "SHA256('0/{native}/{scene}/{t}/rgb_dev')[:4] little",
+    "rollout": [
+      {
+        "key": "U1_act_s1_8800",
+        "method": "act",
+        "out": "rollout/grasp_classify/act_s1/8800",
+        "policy": "ACT-VT",
+        "queue": "U1",
+        "scene": 8800,
+        "seed": 1,
+        "task": "grasp_classify",
+        "train": "grasp_classify_act_s1"
+      },
+      {
+        "key": "U1_act_s1_8801",
+        "method": "act",
+        "out": "rollout/grasp_classify/act_s1/8801",
+        "policy": "ACT-VT",
+        "queue": "U1",
+        "scene": 8801,
+        "seed": 1,
+        "task": "grasp_classify",
+        "train": "grasp_classify_act_s1"
+      },
+      {
+        "key": "U1_act_s1_8802",
+        "method": "act",
+        "out": "rollout/grasp_classify/act_s1/8802",
+        "policy": "ACT-VT",
+        "queue": "U1",
+        "scene": 8802,
+        "seed": 1,
+        "task": "grasp_classify",
+        "train": "grasp_classify_act_s1"
+      },
+      {
+        "key": "U1_act_s1_8803",
+        "method": "act",
+        "out": "rollout/grasp_classify/act_s1/8803",
+        "policy": "ACT-VT",
+        "queue": "U1",
+        "scene": 8803,
+        "seed": 1,
+        "task": "grasp_classify",
+        "train": "grasp_classify_act_s1"
+      },
+      {
+        "key": "U1_act_s1_8804",
+        "method": "act",
+        "out": "rollout/grasp_classify/act_s1/8804",
+        "policy": "ACT-VT",
+        "queue": "U1",
+        "scene": 8804,
+        "seed": 1,
+        "task": "grasp_classify",
+        "train": "grasp_classify_act_s1"
+      },
+      {
+        "key": "U1_act_s2_8800",
+        "method": "act",
+        "out": "rollout/grasp_classify/act_s2/8800",
+        "policy": "ACT-VT",
+        "queue": "U1",
+        "scene": 8800,
+        "seed": 2,
+        "task": "grasp_classify",
+        "train": "grasp_classify_act_s2"
+      },
+      {
+        "key": "U1_act_s2_8801",
+        "method": "act",
+        "out": "rollout/grasp_classify/act_s2/8801",
+        "policy": "ACT-VT",
+        "queue": "U1",
+        "scene": 8801,
+        "seed": 2,
+        "task": "grasp_classify",
+        "train": "grasp_classify_act_s2"
+      },
+      {
+        "key": "U1_act_s2_8802",
+        "method": "act",
+        "out": "rollout/grasp_classify/act_s2/8802",
+        "policy": "ACT-VT",
+        "queue": "U1",
+        "scene": 8802,
+        "seed": 2,
+        "task": "grasp_classify",
+        "train": "grasp_classify_act_s2"
+      },
+      {
+        "key": "U1_act_s2_8803",
+        "method": "act",
+        "out": "rollout/grasp_classify/act_s2/8803",
+        "policy": "ACT-VT",
+        "queue": "U1",
+        "scene": 8803,
+        "seed": 2,
+        "task": "grasp_classify",
+        "train": "grasp_classify_act_s2"
+      },
+      {
+        "key": "U1_act_s2_8804",
+        "method": "act",
+        "out": "rollout/grasp_classify/act_s2/8804",
+        "policy": "ACT-VT",
+        "queue": "U1",
+        "scene": 8804,
+        "seed": 2,
+        "task": "grasp_classify",
+        "train": "grasp_classify_act_s2"
+      },
+      {
+        "key": "U1_dp_s1_8800",
+        "method": "diffusion",
+        "out": "rollout/grasp_classify/diffusion_s1/8800",
+        "policy": "DP-VT",
+        "queue": "U1",
+        "scene": 8800,
+        "seed": 1,
+        "task": "grasp_classify",
+        "train": "grasp_classify_diffusion_s1"
+      },
+      {
+        "key": "U1_dp_s1_8801",
+        "method": "diffusion",
+        "out": "rollout/grasp_classify/diffusion_s1/8801",
+        "policy": "DP-VT",
+        "queue": "U1",
+        "scene": 8801,
+        "seed": 1,
+        "task": "grasp_classify",
+        "train": "grasp_classify_diffusion_s1"
+      },
+      {
+        "key": "U1_dp_s1_8802",
+        "method": "diffusion",
+        "out": "rollout/grasp_classify/diffusion_s1/8802",
+        "policy": "DP-VT",
+        "queue": "U1",
+        "scene": 8802,
+        "seed": 1,
+        "task": "grasp_classify",
+        "train": "grasp_classify_diffusion_s1"
+      },
+      {
+        "key": "U1_dp_s1_8803",
+        "method": "diffusion",
+        "out": "rollout/grasp_classify/diffusion_s1/8803",
+        "policy": "DP-VT",
+        "queue": "U1",
+        "scene": 8803,
+        "seed": 1,
+        "task": "grasp_classify",
+        "train": "grasp_classify_diffusion_s1"
+      },
+      {
+        "key": "U1_dp_s1_8804",
+        "method": "diffusion",
+        "out": "rollout/grasp_classify/diffusion_s1/8804",
+        "policy": "DP-VT",
+        "queue": "U1",
+        "scene": 8804,
+        "seed": 1,
+        "task": "grasp_classify",
+        "train": "grasp_classify_diffusion_s1"
+      },
+      {
+        "key": "U1_dp_s2_8800",
+        "method": "diffusion",
+        "out": "rollout/grasp_classify/diffusion_s2/8800",
+        "policy": "DP-VT",
+        "queue": "U1",
+        "scene": 8800,
+        "seed": 2,
+        "task": "grasp_classify",
+        "train": "grasp_classify_diffusion_s2"
+      },
+      {
+        "key": "U1_dp_s2_8801",
+        "method": "diffusion",
+        "out": "rollout/grasp_classify/diffusion_s2/8801",
+        "policy": "DP-VT",
+        "queue": "U1",
+        "scene": 8801,
+        "seed": 2,
+        "task": "grasp_classify",
+        "train": "grasp_classify_diffusion_s2"
+      },
+      {
+        "key": "U1_dp_s2_8802",
+        "method": "diffusion",
+        "out": "rollout/grasp_classify/diffusion_s2/8802",
+        "policy": "DP-VT",
+        "queue": "U1",
+        "scene": 8802,
+        "seed": 2,
+        "task": "grasp_classify",
+        "train": "grasp_classify_diffusion_s2"
+      },
+      {
+        "key": "U1_dp_s2_8803",
+        "method": "diffusion",
+        "out": "rollout/grasp_classify/diffusion_s2/8803",
+        "policy": "DP-VT",
+        "queue": "U1",
+        "scene": 8803,
+        "seed": 2,
+        "task": "grasp_classify",
+        "train": "grasp_classify_diffusion_s2"
+      },
+      {
+        "key": "U1_dp_s2_8804",
+        "method": "diffusion",
+        "out": "rollout/grasp_classify/diffusion_s2/8804",
+        "policy": "DP-VT",
+        "queue": "U1",
+        "scene": 8804,
+        "seed": 2,
+        "task": "grasp_classify",
+        "train": "grasp_classify_diffusion_s2"
+      },
+      {
+        "key": "T1_dp_s0_9000",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s0/9000",
+        "policy": "DP-VT",
+        "queue": "T1",
+        "scene": 9000,
+        "seed": 0,
+        "task": "recog07",
+        "train": "recog07_diffusion_s0"
+      },
+      {
+        "key": "T1_dp_s0_9001",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s0/9001",
+        "policy": "DP-VT",
+        "queue": "T1",
+        "scene": 9001,
+        "seed": 0,
+        "task": "recog07",
+        "train": "recog07_diffusion_s0"
+      },
+      {
+        "key": "T1_dp_s0_9002",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s0/9002",
+        "policy": "DP-VT",
+        "queue": "T1",
+        "scene": 9002,
+        "seed": 0,
+        "task": "recog07",
+        "train": "recog07_diffusion_s0"
+      },
+      {
+        "key": "T1_dp_s0_9003",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s0/9003",
+        "policy": "DP-VT",
+        "queue": "T1",
+        "scene": 9003,
+        "seed": 0,
+        "task": "recog07",
+        "train": "recog07_diffusion_s0"
+      },
+      {
+        "key": "T1_dp_s0_9004",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s0/9004",
+        "policy": "DP-VT",
+        "queue": "T1",
+        "scene": 9004,
+        "seed": 0,
+        "task": "recog07",
+        "train": "recog07_diffusion_s0"
+      },
+      {
+        "key": "T2_dp_s0_9100",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s0/9100",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9100,
+        "seed": 0,
+        "task": "recog07",
+        "train": "recog07_diffusion_s0"
+      },
+      {
+        "key": "T2_dp_s0_9101",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s0/9101",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9101,
+        "seed": 0,
+        "task": "recog07",
+        "train": "recog07_diffusion_s0"
+      },
+      {
+        "key": "T2_dp_s0_9102",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s0/9102",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9102,
+        "seed": 0,
+        "task": "recog07",
+        "train": "recog07_diffusion_s0"
+      },
+      {
+        "key": "T2_dp_s0_9103",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s0/9103",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9103,
+        "seed": 0,
+        "task": "recog07",
+        "train": "recog07_diffusion_s0"
+      },
+      {
+        "key": "T2_dp_s0_9104",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s0/9104",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9104,
+        "seed": 0,
+        "task": "recog07",
+        "train": "recog07_diffusion_s0"
+      },
+      {
+        "key": "T2_dp_s0_9105",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s0/9105",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9105,
+        "seed": 0,
+        "task": "recog07",
+        "train": "recog07_diffusion_s0"
+      },
+      {
+        "key": "T2_dp_s0_9106",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s0/9106",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9106,
+        "seed": 0,
+        "task": "recog07",
+        "train": "recog07_diffusion_s0"
+      },
+      {
+        "key": "T2_dp_s0_9107",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s0/9107",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9107,
+        "seed": 0,
+        "task": "recog07",
+        "train": "recog07_diffusion_s0"
+      },
+      {
+        "key": "T2_dp_s0_9108",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s0/9108",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9108,
+        "seed": 0,
+        "task": "recog07",
+        "train": "recog07_diffusion_s0"
+      },
+      {
+        "key": "T2_dp_s0_9109",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s0/9109",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9109,
+        "seed": 0,
+        "task": "recog07",
+        "train": "recog07_diffusion_s0"
+      },
+      {
+        "key": "T2_dp_s0_9110",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s0/9110",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9110,
+        "seed": 0,
+        "task": "recog07",
+        "train": "recog07_diffusion_s0"
+      },
+      {
+        "key": "T2_dp_s0_9111",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s0/9111",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9111,
+        "seed": 0,
+        "task": "recog07",
+        "train": "recog07_diffusion_s0"
+      },
+      {
+        "key": "T2_dp_s0_9112",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s0/9112",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9112,
+        "seed": 0,
+        "task": "recog07",
+        "train": "recog07_diffusion_s0"
+      },
+      {
+        "key": "T2_dp_s0_9113",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s0/9113",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9113,
+        "seed": 0,
+        "task": "recog07",
+        "train": "recog07_diffusion_s0"
+      },
+      {
+        "key": "T2_dp_s0_9114",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s0/9114",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9114,
+        "seed": 0,
+        "task": "recog07",
+        "train": "recog07_diffusion_s0"
+      },
+      {
+        "key": "T1_dp_s1_9000",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s1/9000",
+        "policy": "DP-VT",
+        "queue": "T1",
+        "scene": 9000,
+        "seed": 1,
+        "task": "recog07",
+        "train": "recog07_diffusion_s1"
+      },
+      {
+        "key": "T1_dp_s1_9001",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s1/9001",
+        "policy": "DP-VT",
+        "queue": "T1",
+        "scene": 9001,
+        "seed": 1,
+        "task": "recog07",
+        "train": "recog07_diffusion_s1"
+      },
+      {
+        "key": "T1_dp_s1_9002",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s1/9002",
+        "policy": "DP-VT",
+        "queue": "T1",
+        "scene": 9002,
+        "seed": 1,
+        "task": "recog07",
+        "train": "recog07_diffusion_s1"
+      },
+      {
+        "key": "T1_dp_s1_9003",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s1/9003",
+        "policy": "DP-VT",
+        "queue": "T1",
+        "scene": 9003,
+        "seed": 1,
+        "task": "recog07",
+        "train": "recog07_diffusion_s1"
+      },
+      {
+        "key": "T1_dp_s1_9004",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s1/9004",
+        "policy": "DP-VT",
+        "queue": "T1",
+        "scene": 9004,
+        "seed": 1,
+        "task": "recog07",
+        "train": "recog07_diffusion_s1"
+      },
+      {
+        "key": "T2_dp_s1_9100",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s1/9100",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9100,
+        "seed": 1,
+        "task": "recog07",
+        "train": "recog07_diffusion_s1"
+      },
+      {
+        "key": "T2_dp_s1_9101",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s1/9101",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9101,
+        "seed": 1,
+        "task": "recog07",
+        "train": "recog07_diffusion_s1"
+      },
+      {
+        "key": "T2_dp_s1_9102",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s1/9102",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9102,
+        "seed": 1,
+        "task": "recog07",
+        "train": "recog07_diffusion_s1"
+      },
+      {
+        "key": "T2_dp_s1_9103",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s1/9103",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9103,
+        "seed": 1,
+        "task": "recog07",
+        "train": "recog07_diffusion_s1"
+      },
+      {
+        "key": "T2_dp_s1_9104",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s1/9104",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9104,
+        "seed": 1,
+        "task": "recog07",
+        "train": "recog07_diffusion_s1"
+      },
+      {
+        "key": "T2_dp_s1_9105",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s1/9105",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9105,
+        "seed": 1,
+        "task": "recog07",
+        "train": "recog07_diffusion_s1"
+      },
+      {
+        "key": "T2_dp_s1_9106",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s1/9106",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9106,
+        "seed": 1,
+        "task": "recog07",
+        "train": "recog07_diffusion_s1"
+      },
+      {
+        "key": "T2_dp_s1_9107",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s1/9107",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9107,
+        "seed": 1,
+        "task": "recog07",
+        "train": "recog07_diffusion_s1"
+      },
+      {
+        "key": "T2_dp_s1_9108",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s1/9108",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9108,
+        "seed": 1,
+        "task": "recog07",
+        "train": "recog07_diffusion_s1"
+      },
+      {
+        "key": "T2_dp_s1_9109",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s1/9109",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9109,
+        "seed": 1,
+        "task": "recog07",
+        "train": "recog07_diffusion_s1"
+      },
+      {
+        "key": "T2_dp_s1_9110",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s1/9110",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9110,
+        "seed": 1,
+        "task": "recog07",
+        "train": "recog07_diffusion_s1"
+      },
+      {
+        "key": "T2_dp_s1_9111",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s1/9111",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9111,
+        "seed": 1,
+        "task": "recog07",
+        "train": "recog07_diffusion_s1"
+      },
+      {
+        "key": "T2_dp_s1_9112",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s1/9112",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9112,
+        "seed": 1,
+        "task": "recog07",
+        "train": "recog07_diffusion_s1"
+      },
+      {
+        "key": "T2_dp_s1_9113",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s1/9113",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9113,
+        "seed": 1,
+        "task": "recog07",
+        "train": "recog07_diffusion_s1"
+      },
+      {
+        "key": "T2_dp_s1_9114",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s1/9114",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9114,
+        "seed": 1,
+        "task": "recog07",
+        "train": "recog07_diffusion_s1"
+      },
+      {
+        "key": "T1_dp_s2_9000",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s2/9000",
+        "policy": "DP-VT",
+        "queue": "T1",
+        "scene": 9000,
+        "seed": 2,
+        "task": "recog07",
+        "train": "recog07_diffusion_s2"
+      },
+      {
+        "key": "T1_dp_s2_9001",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s2/9001",
+        "policy": "DP-VT",
+        "queue": "T1",
+        "scene": 9001,
+        "seed": 2,
+        "task": "recog07",
+        "train": "recog07_diffusion_s2"
+      },
+      {
+        "key": "T1_dp_s2_9002",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s2/9002",
+        "policy": "DP-VT",
+        "queue": "T1",
+        "scene": 9002,
+        "seed": 2,
+        "task": "recog07",
+        "train": "recog07_diffusion_s2"
+      },
+      {
+        "key": "T1_dp_s2_9003",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s2/9003",
+        "policy": "DP-VT",
+        "queue": "T1",
+        "scene": 9003,
+        "seed": 2,
+        "task": "recog07",
+        "train": "recog07_diffusion_s2"
+      },
+      {
+        "key": "T1_dp_s2_9004",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s2/9004",
+        "policy": "DP-VT",
+        "queue": "T1",
+        "scene": 9004,
+        "seed": 2,
+        "task": "recog07",
+        "train": "recog07_diffusion_s2"
+      },
+      {
+        "key": "T2_dp_s2_9100",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s2/9100",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9100,
+        "seed": 2,
+        "task": "recog07",
+        "train": "recog07_diffusion_s2"
+      },
+      {
+        "key": "T2_dp_s2_9101",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s2/9101",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9101,
+        "seed": 2,
+        "task": "recog07",
+        "train": "recog07_diffusion_s2"
+      },
+      {
+        "key": "T2_dp_s2_9102",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s2/9102",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9102,
+        "seed": 2,
+        "task": "recog07",
+        "train": "recog07_diffusion_s2"
+      },
+      {
+        "key": "T2_dp_s2_9103",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s2/9103",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9103,
+        "seed": 2,
+        "task": "recog07",
+        "train": "recog07_diffusion_s2"
+      },
+      {
+        "key": "T2_dp_s2_9104",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s2/9104",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9104,
+        "seed": 2,
+        "task": "recog07",
+        "train": "recog07_diffusion_s2"
+      },
+      {
+        "key": "T2_dp_s2_9105",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s2/9105",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9105,
+        "seed": 2,
+        "task": "recog07",
+        "train": "recog07_diffusion_s2"
+      },
+      {
+        "key": "T2_dp_s2_9106",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s2/9106",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9106,
+        "seed": 2,
+        "task": "recog07",
+        "train": "recog07_diffusion_s2"
+      },
+      {
+        "key": "T2_dp_s2_9107",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s2/9107",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9107,
+        "seed": 2,
+        "task": "recog07",
+        "train": "recog07_diffusion_s2"
+      },
+      {
+        "key": "T2_dp_s2_9108",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s2/9108",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9108,
+        "seed": 2,
+        "task": "recog07",
+        "train": "recog07_diffusion_s2"
+      },
+      {
+        "key": "T2_dp_s2_9109",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s2/9109",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9109,
+        "seed": 2,
+        "task": "recog07",
+        "train": "recog07_diffusion_s2"
+      },
+      {
+        "key": "T2_dp_s2_9110",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s2/9110",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9110,
+        "seed": 2,
+        "task": "recog07",
+        "train": "recog07_diffusion_s2"
+      },
+      {
+        "key": "T2_dp_s2_9111",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s2/9111",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9111,
+        "seed": 2,
+        "task": "recog07",
+        "train": "recog07_diffusion_s2"
+      },
+      {
+        "key": "T2_dp_s2_9112",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s2/9112",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9112,
+        "seed": 2,
+        "task": "recog07",
+        "train": "recog07_diffusion_s2"
+      },
+      {
+        "key": "T2_dp_s2_9113",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s2/9113",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9113,
+        "seed": 2,
+        "task": "recog07",
+        "train": "recog07_diffusion_s2"
+      },
+      {
+        "key": "T2_dp_s2_9114",
+        "method": "diffusion",
+        "out": "rollout/recog07/diffusion_s2/9114",
+        "policy": "DP-VT",
+        "queue": "T2",
+        "scene": 9114,
+        "seed": 2,
+        "task": "recog07",
+        "train": "recog07_diffusion_s2"
+      }
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "tasks": {
+      "grasp_classify": {
+        "execute": {
+          "act": [
+            0,
+            8
+          ],
+          "diffusion": [
+            1,
+            9
+          ]
+        },
+        "first_finger_m": 0.04,
+        "hz": [
+          60,
+          120
+        ],
+        "image_order": [
+          "head",
+          "wrist",
+          "left",
+          "right"
+        ],
+        "labels": {
+          "act": "q[t+1]",
+          "diffusion": "q[t]"
+        },
+        "max_steps": 300,
+        "native": "grasp_classify",
+        "state": 8,
+        "train": 16,
+        "val": 2,
+        "windows": [
+          515,
+          65
+        ]
+      },
+      "recog07": {
+        "execute": {
+          "diffusion": [
+            1,
+            5
+          ]
+        },
+        "hz": [
+          20,
+          100
+        ],
+        "image_order": [
+          "agentview",
+          "wristview",
+          "gsmini_left",
+          "gsmini_right"
+        ],
+        "labels": {
+          "diffusion": "A[t-1]"
+        },
+        "max_steps": 552,
+        "native": "recog/07",
+        "state": 9,
+        "train": 80,
+        "val": 10,
+        "windows": [
+          20933,
+          2318
+        ]
+      }
+    },
+    "train": [
+      {
+        "folder": "train/grasp_classify/act_s1",
+        "key": "grasp_classify_act_s1",
+        "method": "act",
+        "policy": "ACT-VT",
+        "sampler_seed": 1001,
+        "seed": 1,
+        "task": "grasp_classify",
+        "terminal": "last"
+      },
+      {
+        "folder": "train/grasp_classify/act_s2",
+        "key": "grasp_classify_act_s2",
+        "method": "act",
+        "policy": "ACT-VT",
+        "sampler_seed": 1002,
+        "seed": 2,
+        "task": "grasp_classify",
+        "terminal": "last"
+      },
+      {
+        "folder": "train/grasp_classify/diffusion_s1",
+        "key": "grasp_classify_diffusion_s1",
+        "method": "diffusion",
+        "policy": "DP-VT",
+        "sampler_seed": 1001,
+        "seed": 1,
+        "task": "grasp_classify",
+        "terminal": "ema"
+      },
+      {
+        "folder": "train/grasp_classify/diffusion_s2",
+        "key": "grasp_classify_diffusion_s2",
+        "method": "diffusion",
+        "policy": "DP-VT",
+        "sampler_seed": 1002,
+        "seed": 2,
+        "task": "grasp_classify",
+        "terminal": "ema"
+      },
+      {
+        "folder": "train/recog07/diffusion_s0",
+        "key": "recog07_diffusion_s0",
+        "method": "diffusion",
+        "policy": "DP-VT",
+        "sampler_seed": 1000,
+        "seed": 0,
+        "task": "recog07",
+        "terminal": "ema"
+      },
+      {
+        "folder": "train/recog07/diffusion_s1",
+        "key": "recog07_diffusion_s1",
+        "method": "diffusion",
+        "policy": "DP-VT",
+        "sampler_seed": 1001,
+        "seed": 1,
+        "task": "recog07",
+        "terminal": "ema"
+      },
+      {
+        "folder": "train/recog07/diffusion_s2",
+        "key": "recog07_diffusion_s2",
+        "method": "diffusion",
+        "policy": "DP-VT",
+        "sampler_seed": 1002,
+        "seed": 2,
+        "task": "recog07",
+        "terminal": "ema"
+      }
+    ],
+    "update_ceiling": 56000
+  },
+  "run_id": "four_policy_20261230_012340"
+}
