@@ -10,6 +10,7 @@ from functools import lru_cache
 import math
 
 import numpy as np
+from scripts.casr_st.spec import PARENT, SAMPLING, parent
 
 
 PAST_OFFSETS = tuple(range(-31, 0, 2))
@@ -23,23 +24,13 @@ def _require(ok, message):
         raise ValueError(message)
 
 
-def window_indices(t, start=0):
-    """Return absolute RGB and pad rows, plus available history in control ticks.
-
-    A truncated segment repeats its first observation on the left. At the very
-    first tick the 16 placeholder images are never sent to the history encoder.
-    """
-    t, start = np.asarray(t), np.asarray(start)
-    _require(t.ndim <= 1 and start.shape in ((), t.shape)
-             and t.dtype.kind in "iu" and start.dtype.kind in "iu", "integer ticks required")
-    t, start = t.astype(np.int64), start.astype(np.int64)
-    _require(np.all(start >= 0) and np.all(t >= start), "tick before segment start")
-    hist = np.maximum(t[..., None] + TOUCH_OFFSETS, start[..., None])
-    rgb = np.concatenate((hist[..., ::2], hist[..., -1:]), axis=-1)
-    return rgb, hist, np.minimum(t - start, 31)
+def window_indices(t, start=0, *, visual_sampling="long"):
+    """Causal camera and pad rows for a complete or left-padded segment."""
+    from scripts.casr_st.features import window_indices as causal
+    return causal(t, start, visual_sampling=visual_sampling)
 
 
-def pack_history(history):
+def pack_history(history, *, visual_sampling="long"):
     """Pack 1..32 consecutive observations of this segment, oldest first."""
     _require(1 <= len(history) <= 32, "expected 1..32 observations")
     states, images, pads = zip(*history)
@@ -49,7 +40,7 @@ def pack_history(history):
     _require(all(x.shape == (2, 256, 256, 3) and x.dtype == np.uint8 for x in images)
              and all(x.shape == (2, 28, 16) and x.dtype == np.uint8 for x in pads),
              "unexpected camera or pad layout")
-    vi, ti, length = window_indices(len(history) - 1)
+    vi, ti, length = window_indices(len(history) - 1, visual_sampling=visual_sampling)
     return dict(state=state.copy(), rgb=np.stack([images[i] for i in vi]),
                 touch=np.stack([pads[i] for i in ti]), length=length)
 
@@ -133,7 +124,7 @@ def encode(vm, net, rest, scale, rgb, touch, length, *, mode=None):
     import torch
 
     b = len(rgb)
-    _require(mode is None or mode in MODES, "unknown adaptive mode")
+    _require(mode is None or mode in MODES or mode in PARENT, "unknown adaptive mode")
     _require(b > 0 and rgb.shape == (b, 17, 2, 256, 256, 3) and rgb.dtype == torch.uint8
              and length.shape == (b,) and length.dtype == torch.int64
              and length.device == rgb.device, "incorrect RGB packet or length")
@@ -149,10 +140,12 @@ def encode(vm, net, rest, scale, rgb, touch, length, *, mode=None):
             if len(valid):
                 past[valid] = visual_tokens(vm, rgb[valid, :-1])
         out["past"] = past
-    if mode != "V":
+    if parent(mode) != "V":
         _require(len(touch) == b and touch.device == rest.device == rgb.device,
                  "mismatched tactile batch or device")
-        out["touch"], out["instant"] = tactile_tokens(net, rest, scale, touch)
+        out["touch"], instant = tactile_tokens(net, rest, scale, touch)
+        if mode not in PARENT or parent(mode) == "D":
+            out["instant"] = instant
     return out
 
 
@@ -160,13 +153,13 @@ def encode_sequence(vm, net, rest, scale, rgb, touch, t, *, start=0, mode=None):
     """Gather many windows from device-resident [T,2,...] arrays. t is a CPU vector."""
     import torch
 
-    vi, ti, length = window_indices(t, start)
+    vi, ti, length = window_indices(t, start, visual_sampling=SAMPLING.get(mode, "long"))
     _require(vi.ndim == 2 and len(vi) and vi[:, -1].max() < len(rgb),
              "invalid sequence indices")
     if mode == "NH":
         vi = np.broadcast_to(vi[:, -1:], vi.shape).copy()
     pads = None
-    if mode != "V":
+    if parent(mode) != "V":
         _require(len(touch) == len(rgb), "unaligned streams")
         pads = touch[torch.as_tensor(ti, device=touch.device)]
     clips = rgb[torch.as_tensor(vi, device=rgb.device)]

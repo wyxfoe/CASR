@@ -15,6 +15,7 @@ import struct
 import time
 
 import numpy as np
+from scripts.casr_st.spec import PARENT, config, parent
 
 
 def fingerprint(a):
@@ -62,14 +63,18 @@ def encode_packet(packed, mode, previous):
     fresh={h:v for h,v in zip(frames,rgb) if h not in previous}
     data=dict(rgb=np.stack(list(fresh.values())) if fresh else rgb[:0],
               state=packed["state"],length=np.asarray(packed["length"]))
-    if mode!="V":
+    if parent(mode)!="V":
         data["touch"]=packed["touch"]
     meta=dict(frames=frames,new=list(fresh),check={k:fingerprint(v) for k,v in data.items()})
+    if mode in PARENT:
+        meta["input_spec"] = config(mode)
     return meta,data,set(frames)
 
 
 def decode_packet(meta,data,mode,previous):
-    if set(data)!=(set(["rgb","state","length"]) if mode=="V" else set(["rgb","state","length","touch"])):
+    if mode in PARENT and meta.get("input_spec") != config(mode):
+        raise ValueError("input specification mismatch")
+    if set(data)!=(set(["rgb","state","length"]) if parent(mode)=="V" else set(["rgb","state","length","touch"])):
         raise ValueError("unexpected request schema")
     if meta["check"]!={k:fingerprint(v) for k,v in data.items()}:
         raise ValueError("request integrity error")
