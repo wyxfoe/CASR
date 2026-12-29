@@ -88,3 +88,30 @@ def test_u1_first_and_replan(monkeypatch, method, offset):
             assert record["normalized_touch"].shape == (1+offset, 2, 3, 256, 256)
             assert record["rng"] == [3368463095, 2066172333][t//8]
     assert len(calls) == 2
+
+
+@pytest.mark.parametrize("n,success,early,reason", [
+    (9, False, True, "early_stop"), (300, False, True, "early_stop"),
+    (300, False, False, "step_limit"), (2, True, True, "success"), (299, False, False, None),
+])
+def test_u1_terminal_priority_and_audit(n, success, early, reason):
+    from types import SimpleNamespace
+    from four_policy.sim.uni_audit import check_terminal
+
+    def stop():
+        assert not success
+        return early
+
+    task = SimpleNamespace(cfg=SimpleNamespace(step_lim=300), eval_success=success, check_early_stop=stop)
+    row = uni.terminal_row(task, {}, n)
+    if reason is None:
+        assert row is None
+        return
+    assert row == dict(steps=n, success=success, reason=reason, official_valid=True)
+    ok = np.zeros(n+1, dtype=bool)
+    ok[-1] = success
+    check_terminal(row, ok)
+    with pytest.raises(ValueError):
+        check_terminal(dict(row, reason="step_limit" if n < 300 else "success"), ok)
+    with pytest.raises(ValueError):
+        check_terminal(row, ok[:-1])
