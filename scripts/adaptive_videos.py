@@ -349,7 +349,9 @@ def canvas(job, items, pictures, t, size):
     label(18, 28, f'{job["queue"]}   /   {name}      Scene {job["scene"]}      Seed {job["seed"]}', 25, white, True)
     label(width-18, 28, f'{fps} Hz      State {t:03d} / {last:03d}      {t/fps:06.3f} s',
           24, aqua, True, "rm")
-    if job["kind"] == "fixed":
+    if job["kind"] == "history_case":
+        desc = "HISTORY EXAMPLE   /   31   visible in past      52   not detected in either current view"
+    elif job["kind"] == "fixed":
         total = len(TASKS[items[0]["task"]])
         desc = f"FIXED   /   {total} MODES"
         if job["missing_modes"]:
@@ -381,7 +383,7 @@ def canvas(job, items, pictures, t, size):
     return image
 
 
-def render(run, path, job, items):
+def render(run, path, job, items, *, compose=canvas):
     """Read one frame per active source at tick t. Reuse only an ended panel's last image."""
     import av
 
@@ -416,7 +418,7 @@ def render(run, path, job, items):
             for i, (row, frames) in enumerate(zip(items, readers)):
                 if t <= row["steps"]:
                     pictures[i] = tile(next(frames), w, h)
-            frame = av.VideoFrame.from_image(canvas(job, items, pictures, t, size))
+            frame = av.VideoFrame.from_image(compose(job, items, pictures, t, size))
             frame.pts, frame.time_base = t, Fraction(1, fps)
             writer.mux(stream.encode(frame))
         writer.mux(stream.encode(None))

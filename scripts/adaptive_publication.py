@@ -508,6 +508,10 @@ def render_video_index(p):
     lines += [md(["组别","选择","场景","种子","模式","文件"],values),
               "初态对照与视频哈希分别见 "+packet_link(p,"media_selection.json")
               +" 和 "+packet_link(p,"media_comparisons.json")+"。"]
+    if not p.draft:
+        lines.append("另有一段[事后选取的五策略回看](HISTORY.md)，保存在 "
+                     "§analysis/history_1316/T2_9106_s1_history.mp4§。"
+                     "该片复用上表范围内的单场录像，不纳入预定代表配对的选择或成功率计数。")
     return ("\n\n".join(lines)+"\n").replace("§",chr(96))
 
 
