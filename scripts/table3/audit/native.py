@@ -123,16 +123,26 @@ def episode(root, model, scene, video_cache=None):
               scene_seed=scene, train_seed=seed, steps=result["steps"], reason=result["reason"],
               success=result["success"], split_sha256=model["split_sha256"])
         match(receipt["upstream"], benchmark_sha256=BENCHMARK)
+        match(receipt["dispatched"], run_id=root.name)
         row.update(benchmark_sha256=BENCHMARK, upstream_git=hex_id(receipt["upstream"]["upstream"], 40),
                    rollout_config_sha256=hex_id(receipt["dispatched"]["config_hash"]),
                    attempt=receipt["dispatched"]["attempt"])
         require(type(row["attempt"]) is int and row["attempt"] > 0, "invalid attempt")
     lift = trace_evidence(folder, row, identity, result, hashes)
     has_trace = "trajectory_sha256" in row
+    if receipt and "geometry" in receipt and "reset_linf_m" in row:
+        recorded = receipt["geometry"]
+        require(abs(row["reset_linf_m"] - recorded["reset_linf_m"]) <= 1e-14
+                and recorded["matches"] == (row["reset_linf_m"] <= 1e-4), "reset audit")
     score_file = media / "score.json"
     score = None
     if receipt and score_file.is_file():
-        score = read(score_file)
+        candidate = read(score_file)
+        match(candidate, receipt_sha256=row["receipt_sha256"], native_sha256=row["results_sha256"])
+        if ({"correct_lift", "target_lift_i"} <= candidate.get("episode", {}).keys()
+                and candidate.get("objects")):
+            score = candidate
+    if score:
         event = score_lift(score, identity, row)
         require(not has_trace or event == lift, "score and trajectory disagree about target lift")
         lift = event
@@ -150,22 +160,38 @@ def collect(old, run, video_cache=None):
     require(re.fullmatch(r"table3_[0-9]{8}_[0-9]{6}", run.name), "invalid run id")
     require(old.name == HISTORICAL and old.is_dir() and run.is_dir(), "invalid run roots")
     models, episodes = {}, []
+    unavailable = []
     for mode, seed in MODELS:
         root = old if mode in OLD else run
-        item = training(root, mode, seed)
+        folder = root / "train" / suffix(mode, seed)
+        if (folder / "completed.json").is_file() and not (folder / "manifest.json").is_file():
+            unavailable.append(dict(mode=mode, seed=seed, scene=None, reason="manifest_not_local"))
+            continue
+        try:
+            item = training(root, mode, seed)
+        except (KeyError, ValueError, OSError) as exc:
+            raise ValueError(f"{mode} s{seed}: {exc}") from exc
         if item is not None:
             models[mode, seed] = item
     check_training(models)
     for mode, seed, scene in KEYS:
         root = old if mode in OLD else run
         try:
+            path = root / "rollout" / suffix(mode, seed, scene)
+            has_result = (path / "results.json").is_file()
+            if (path / "completed.json").is_file() and not has_result:
+                unavailable.append(dict(mode=mode, seed=seed, scene=scene, reason="results_not_local"))
+                continue
             if (mode, seed) not in models:
-                path = root / "rollout" / suffix(mode, seed, scene)
-                require(not (path / "results.json").is_file(), "unidentified checkpoint")
+                if has_result:
+                    unavailable.append(dict(mode=mode, seed=seed, scene=scene, reason="unidentified_checkpoint"))
                 continue
             item = episode(root, models[mode, seed], scene, video_cache)
             if item is not None:
                 episodes.append(item)
         except (KeyError, ValueError, OSError) as exc:
             raise ValueError(f"{mode} s{seed} scene {scene}: {exc}") from exc
-    return dict(schema=1, run_id=run.name, models=list(models.values()), episodes=episodes)
+    data = dict(schema=1, run_id=run.name, models=list(models.values()), episodes=episodes)
+    if unavailable:
+        data["unavailable"] = unavailable
+    return data

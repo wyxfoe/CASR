@@ -1,7 +1,8 @@
 """Cross-check historical *individual* records after native extraction. Never read a summary."""
 import json
+import struct
 
-from .common import HISTORICAL, OLD, PAPER, RESULTS, SCENES, SEEDS, TASK, index, require, rows, sha
+from .common import HISTORICAL, OLD, PAPER, RESULTS, SCENES, SEEDS, TASK, digest, index, require, rows, sha
 
 
 def check_old(models, episodes, results=RESULTS):
@@ -58,6 +59,13 @@ def check_old(models, episodes, results=RESULTS):
         require(archive["key"] == other["book"] and ref["success"] == str(bool(value["success"]))
                 and archive["success"] == ref["success"] and value["queue"] == archive["group"]
                 and value["queue"] == layouts[str(key[-1]),]["group"], f"historical terminal {key}")
+        layout = layouts[str(key[-1]),]
+        measured = [float(layout[f"{name}_{axis}_m"])
+                    for name in ("cap_smooth", "cap_horizontal", "cap_crosshatch", "bowl") for axis in "xy"]
+        if "reset_xy_sha256" in value:
+            require(value["reset_xy_sha256"] == digest(struct.pack("<8d", *measured))
+                    and abs(value["reset_linf_m"] - float(ref["reset_linf_m"])) < 1e-14,
+                    f"historical reset {key}")
         for evidence in (ref, other):
             event = evidence["target_lift_i"]
             require((None if event in ("", "N/A") else int(event)) == value["target_lift_i"],

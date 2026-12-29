@@ -172,3 +172,78 @@ def test_video_probe_cache_bound_to_bytes_and_actual_count(tmp_path, monkeypatch
 
 def test_noise_matches_original_recog_key():
     assert noise_sha(9114, 4) == "0963cb4ff3c5f25f46cbc36e1336681fe35a675d8f7f4668d694c3244b56871c"
+
+
+@pytest.mark.parametrize("mode", ["V_CUR", "NF_CUR", "NF_SHARED", "NF_POST"])
+def test_planning_provenance_for_new_modes(mode, monkeypatch):
+    from scripts.table3.audit import trace as audit_trace
+
+    steps = 6
+    identity = dict(ID, mode=mode)
+    plans = dict(t=np.array([0, 4]), noise=np.zeros((2, 16, 8), np.float32),
+                 target=np.zeros((2, 16, 8), np.float32), gates=np.zeros((2, 20, 16, 3), np.float32))
+    z = dict(joints=np.zeros((7, 9), np.float32), predicted_chunks=plans["target"])
+    noise = digest(plans["noise"][0].tobytes())
+    monkeypatch.setattr(audit_trace, "noise_sha", lambda scene, t: noise)
+    inputs = []
+    for i, t in enumerate((0, 4)):
+        past = [max(0, t - j) for j in range(31, 0, -2)]
+        inputs.append(dict(**identity, t=t, executed=min(steps-t, 4), length=t,
+                           current_indices=[t]*4, rgb_indices=past+[t], uses_touch=mode != "V_CUR",
+                           history_source_indices=[t]*4 if mode.endswith("_CUR") else past,
+                           touch_indices=[max(0, t - j) for j in range(31, -1, -1)],
+                           noise_sha256=noise, prediction_sha256=digest(plans["target"][i].tobytes()),
+                           gates_sha256=digest(plans["gates"][i].tobytes()),
+                           input_sha256=dict(state=digest(z["joints"][t].tobytes()), rgb=HASH,
+                                             length=digest(np.int64(t).tobytes()))))
+    assert audit_trace.verify_plans(inputs, plans, z, identity, steps)["requests"] == 2
+    inputs[1]["history_source_indices"] = [1, 3]
+    with pytest.raises(ValueError, match="history_source_indices"):
+        audit_trace.verify_plans(inputs, plans, z, identity, steps)
+
+
+def test_partial_sync_preserves_missing_keys_without_fabricating_results(tmp_path):
+    from scripts.table3.audit.common import HISTORICAL
+    from scripts.table3.audit.native import collect
+
+    old = tmp_path / HISTORICAL
+    old.mkdir()
+    run = tmp_path / "table3_20000101_000000"
+    folder = run / "train" / suffix("NF_POST", 0)
+    folder.mkdir(parents=True)
+    (folder / "completed.json").write_bytes(b"{}")
+    for scene, name in ((9000, "results.json"), (9100, "completed.json")):
+        native = run / "rollout" / suffix("NF_POST", 0, scene)
+        native.mkdir(parents=True)
+        (native / name).write_bytes(b"{}")
+    data = collect(old, run)
+    assert data["episodes"] == [] and data["models"] == []
+    assert [(r["scene"], r["reason"]) for r in data["unavailable"]] == [
+        (None, "manifest_not_local"), (9000, "unidentified_checkpoint"), (9100, "results_not_local")]
+
+
+def test_missing_score_metric_recovered_identity_mismatch_rejected(tmp_path):
+    from scripts.table3.audit.common import BENCHMARK
+
+    key = suffix("NF_POST", 0, 9000)
+    folder = tmp_path / "rollout" / key
+    folder.mkdir(parents=True)
+    media = tmp_path / "media" / key
+    media.mkdir(parents=True)
+    result = folder / "results.json"
+    result.write_bytes(encoded(report()))
+    np.savez(folder / "trajectory.npz", **trace())
+    receipt = dict(**ID, group="T1", train_seed=0, scene_seed=9000, consumed=True, official_valid=True,
+                   reason=TIMEOUT, steps=6, success=False, split_sha256=HASH,
+                   dispatched=dict(run_id=tmp_path.name, attempt=1, config_hash=HASH),
+                   upstream=dict(benchmark_sha256=BENCHMARK, upstream="a" * 40),
+                   sha256={"results.json": sha(result), "trajectory.npz": sha(folder / "trajectory.npz")})
+    (folder / "completed.json").write_bytes(encoded(receipt))
+    partial = dict(receipt_sha256=sha(folder / "completed.json"), native_sha256=sha(result),
+                   episode={"target_lift_i": 2})
+    (media / "score.json").write_bytes(encoded(partial))
+    recovered = episode(tmp_path, MODEL, 9000)
+    assert recovered["lift_source"] == "trajectory" and recovered["correct_lift"] == 1
+    (media / "score.json").write_bytes(encoded(dict(partial, receipt_sha256=HASH)))
+    with pytest.raises(ValueError, match="receipt_sha256"):
+        episode(tmp_path, MODEL, 9000)

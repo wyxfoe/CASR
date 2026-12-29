@@ -1,8 +1,9 @@
 """Validate the safe evidence schema before writing any public artifact."""
+import math
 import re
 
 from .common import (
-    HISTORICAL, KEYS, METRICS, MODELS, NAMES, OLD, TASK, encoded, group, hex_id, index, match, parent,
+    BENCHMARK, HISTORICAL, KEYS, METRICS, MODELS, NAMES, OLD, TASK, encoded, group, hex_id, index, match, parent,
     require, sha, suffix, write_csv,
 )
 from .latex import check_width, render
@@ -21,18 +22,29 @@ TRIAL_FIELDS = (
     "task mode seed scene queue correct_lift success target_lift_i steps reason lift_source attempt requests "
     "checkpoint_sha256 revision rollout_config_sha256 benchmark_sha256 upstream_git receipt_sha256 "
     "results_sha256 score_sha256 scorer_sha256 trajectory_sha256 reset_sha256 layout_sha256 goals_sha256 "
-    "frames_sha256 plans_sha256 requests_sha256 first_noise_sha256 first_cameras_sha256 first_rgb_sha256"
+    "frames_sha256 plans_sha256 requests_sha256 first_noise_sha256 first_cameras_sha256 first_rgb_sha256 "
+    "reset_xy_sha256 reset_linf_m"
 ).split() + list(POSE)
 VIDEO_FIELDS = "video_status video_sha256 frames fps width height codec".split()
 ANCHORS = {"V": (48, 38), "NF": (33, 28)}
 
 
 def validate(data):
-    require(set(data) == {"schema", "run_id", "models", "episodes"} and data["schema"] == 1
+    require(set(data) - {"unavailable"} == {"schema", "run_id", "models", "episodes"}
+            and type(data["schema"]) is int and data["schema"] == 1
             and re.fullmatch(r"table3_[0-9]{8}_[0-9]{6}", data["run_id"]), "wrong evidence format")
     models = index(data["models"], ("mode", "seed"))
     episodes = index(data["episodes"], ("mode", "seed", "scene"))
     require(models.keys() <= set(MODELS) and episodes.keys() <= set(KEYS), "outside Table 3")
+    for key, entry in index(data.get("unavailable", []), ("mode", "seed", "scene")).items():
+        require(set(entry) == {"mode", "seed", "scene", "reason"} and type(entry["seed"]) is int,
+                "unknown gap fields")
+        if key[2] is None:
+            require(key[:2] in MODELS and key[:2] not in models and entry["reason"] == "manifest_not_local",
+                    "inconsistent missing model")
+        else:
+            require(type(key[2]) is int and key in KEYS and key not in episodes and entry["reason"] in
+                    ("results_not_local", "unidentified_checkpoint"), "inconsistent missing terminal")
     # No arbitrary source strings, host IDs or absolute paths are copied into the public package.
     for row in [*models.values(), *episodes.values()]:
         require(row["task"] == TASK and type(row["seed"]) is int, "bad task/seed")
@@ -42,9 +54,11 @@ def validate(data):
                     hex_id(v)
             if k.endswith("git") or k == "revision":
                 hex_id(v, 40)
+    optional_deploy = {"inference_git", "deploy_receipt_sha256"}
     for (mode, _), row in models.items():
-        require(set(row) <= set(MODEL_FIELDS) and row["weight_evidence"] in ("receipt", "local_file"),
-                "unknown training fields")
+        require(set(row) in (set(MODEL_FIELDS), set(MODEL_FIELDS) - optional_deploy)
+                and row["receipt_sha256"] is not None
+                and row["weight_evidence"] in ("receipt", "local_file"), "unknown training fields")
         match(row, parent_mode=parent(mode), steps=8000, batch=128,
               params=23203977 if parent(mode) == "V" else 24124170)
     check_training(models)
@@ -52,21 +66,39 @@ def validate(data):
         mode, seed, scene = key
         require(set(row) <= set(TRIAL_FIELDS + VIDEO_FIELDS) and (mode, seed) in models,
                 "unknown terminal fields or model")
+        require({"results_sha256", "revision", "receipt_sha256"} <= row.keys(), "terminal provenance")
         model = models[mode, seed]
         match(row, queue=group(scene), checkpoint_sha256=model["checkpoint_sha256"])
         if "inference_git" in model:
             match(row, revision=model["inference_git"])
+        if row["receipt_sha256"] is not None:
+            match(row, benchmark_sha256=BENCHMARK)
+            require({"attempt", "rollout_config_sha256", "upstream_git"} <= row.keys(), "receipt provenance")
         require(type(scene) is int and type(row["steps"]) is int and 1 <= row["steps"] <= 552
                 and type(row["success"]) is int and row["reason"] in (SUCCESS, END, TIMEOUT, LIMIT)
                 and row["success"] == int(row["reason"] == SUCCESS), f"bad verdict {key}")
-        require(row["lift_source"] in ("unknown", "score", "trajectory", "trajectory+score"), "lift source")
+        if row["reason"] == LIMIT:
+            match(row, steps=552)
+        if "requests" in row:
+            require({"requests_sha256", "plans_sha256", "first_noise_sha256"} <= row.keys(), "request evidence")
+            match(row, requests=(row["steps"] + 3) // 4)
+        if "reset_sha256" in row:
+            require(set(POSE) | {"layout_sha256"} <= row.keys(), "reset evidence")
+        if "reset_linf_m" in row:
+            require(type(row["reset_linf_m"]) is float and math.isfinite(row["reset_linf_m"])
+                    and row["reset_linf_m"] >= 0, "reset distance")
+        evidence = [k for k in ("trajectory", "score") if k + "_sha256" in row]
+        match(row, lift_source="+".join(evidence) or "unknown")
         lift = row["target_lift_i"]
         require(lift is None or type(lift) is int and 1 <= lift <= row["steps"] - 2, "invalid lift state")
-        match(row, correct_lift=None if row["lift_source"] == "unknown" else int(lift is not None))
+        if not evidence:
+            require(lift is None, "unsupported lift time")
+        match(row, correct_lift=int(lift is not None) if evidence else None)
         require(row["video_status"] in ("decoded", "mismatch", "missing", "decode_error"), "video evidence")
         if row["video_status"] == "decoded":
+            require(set(VIDEO_FIELDS) <= row.keys(), "incomplete decode evidence")
             match(row, frames=row["steps"] + 1, fps="20")
-        if "codec" in row:
+        if "fps" in row or "codec" in row:
             require(row["codec"] in ("h264", "hevc", "mpeg4", "av1") and
                     re.fullmatch(r"[0-9]+(/[0-9]+)?", row["fps"]), "bad video metadata")
         for field in ("requests", "attempt", "height", "width", "frames"):
@@ -75,6 +107,9 @@ def validate(data):
     for field in ("receipt_sha256", "results_sha256"):
         ids = [v[field] for v in episodes.values() if v.get(field)]
         require(len(ids) == len(set(ids)), f"duplicate terminal {field}")
+    for scene in {k[-1] for k in episodes}:
+        present = [r for r in episodes.values() if r["scene"] == scene and r.get("first_noise_sha256")]
+        require(len({r["first_noise_sha256"] for r in present}) <= 1, "unpaired first noise")
     references = check_old(models, episodes)
     for mode, expected in ANCHORS.items():
         row = totals(episodes, mode)
@@ -94,6 +129,7 @@ def build(data, out, *, latex=False):
             check_width(tex, width)
     effects, mismatch = paired(episodes)
     issues, trial_rows, model_rows, videos = [], [], [], []
+    gaps = index(data.get("unavailable", []), ("mode", "seed", "scene"))
 
     def issue(mode, seed, scene, category, detail, action):
         issues.append(dict(task=TASK, mode=mode, seed=seed, scene=scene, category=category,
@@ -111,7 +147,8 @@ def build(data, out, *, latex=False):
             if row["weight_evidence"] == "receipt":
                 issue(mode, seed, None, "weight", "receipt_only", "no_local_weight_claim")
         else:
-            issue(mode, seed, None, "model", "no_training_receipt", "missing")
+            reason = gaps.get((mode, seed, None), {}).get("reason", "training_receipt_not_local")
+            issue(mode, seed, None, "model", reason, "missing")
         model_rows.append(record)
     for mode, seed, scene in KEYS:
         key = mode, seed, scene
@@ -125,8 +162,14 @@ def build(data, out, *, latex=False):
         video.update({k: v for k, v in row.items() if k in VIDEO_FIELDS})
         videos.append(video)
         if not row:
-            issue(*key, "terminal", "no_official_result", "missing")
+            reason = gaps.get(key, {}).get("reason", "no_local_terminal_evidence")
+            issue(*key, "terminal", reason, "missing")
             continue
+        reference = episodes[parent(mode), seed, scene]
+        if row.get("layout_sha256") != reference.get("layout_sha256"):
+            issue(*key, "layout", "nominal_layout_mismatch_or_unavailable", "scores_retained")
+        if row.get("reset_linf_m", 0) > 1e-4:
+            issue(*key, "layout", "reset_xy_over_0.1_mm", "scores_retained")
         if not row["success"]:
             issue(*key, "official_failure", row["reason"], "included")
         if row["lift_source"] != "trajectory+score":
@@ -155,6 +198,8 @@ def build(data, out, *, latex=False):
                  new_terminals=len(episodes)-120, reused_models=6, reused_terminals=120,
                  correct_lift_coverage=sum(v["correct_lift"] is not None for v in episodes.values()),
                  decoded=decoded, decoded_frames=sum(r["frames"] for r in videos if r["video_status"] == "decoded"),
+                 verified_plans=sum(v.get("requests", 0) for v in episodes.values()),
+                 strict_pair_exceptions=len(mismatch),
                  indices_sha256=effects[0]["indices_sha256"], historical_sources=references)
     (out / "audit.json").write_bytes(encoded(audit))
     lines = [f"{sha(f)}  {f.name}\n" for f in sorted(out.iterdir())]

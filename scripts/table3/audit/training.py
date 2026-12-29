@@ -1,5 +1,7 @@
 """Reconcile endpoint training receipts, sample streams and the old deployment evidence."""
-from .common import OLD, TASK, TRAIN_REV, INFER_REV, digest, encoded, hex_id, match, parent, read, require, sha, suffix
+from .common import (
+    INFER_REV, OLD, TASK, TRAIN_REV, digest, encoded, hex_id, match, parent, read, require, sha, suffix,
+)
 
 
 def deployment(root, mode, seed, model):
@@ -75,6 +77,7 @@ def check_training(models):
     for (mode, seed), row in models.items():
         require(row["checkpoint_sha256"] not in seen, "reused checkpoint for distinct keys")
         seen.add(row["checkpoint_sha256"])
+        require((parent(mode), seed) in models, f"missing {parent(mode)} s{seed} parent evidence")
         ref = models[parent(mode), seed]
         for field in ("split_sha256", "cache_sha256", "sensor_sha256", "init_sha256", "stats_cm",
                       "stats_cs", "stats_ym", "stats_ys", "order_sha256", "order_digest",

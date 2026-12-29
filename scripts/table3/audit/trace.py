@@ -5,7 +5,7 @@ from functools import lru_cache
 
 import numpy as np
 
-from .common import digest, encoded, hex_id, match, parent, require
+from .common import digest, encoded, group, hex_id, match, parent, require
 
 CAPS = ["cap_smooth", "cap_horizontal", "cap_crosshatch"]
 GOAL = CAPS.index("cap_horizontal")
@@ -57,7 +57,14 @@ def geometry(reset):
     for phase in ("reset", "initial"):
         for key, value in pose_hashes(reset[phase]).items():
             values[f"{phase}_{key}_sha256"] = value
-    values["layout_sha256"] = digest(encoded(reset["layout"]["poses"]))
+    layout = reset["layout"]
+    match(layout, scene=reset["scene"], group=group(reset["scene"]))
+    positions = np.array([layout["poses"][k]["position"][:2] for k in (*CAPS, "bowl")])
+    require(positions.shape == (4, 2) and np.isfinite(positions).all(), "nominal reset")
+    measured = np.vstack((np.asarray(reset["reset"]["objects"])[:, :2], reset["reset"]["destination"][:2]))
+    values.update(layout_sha256=digest(encoded(layout["poses"])),
+                  reset_xy_sha256=digest(measured.astype("<f8").tobytes()),
+                  reset_linf_m=float(np.max(abs(measured - positions))))
     return values
 
 
