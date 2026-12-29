@@ -7,14 +7,15 @@ import pytest
 
 from scripts.table3.audit.common import digest, encoded, index, sha, suffix
 from scripts.table3.audit.media import check_video
-from scripts.table3.audit.native import SUCCESS, TIMEOUT, episode, score_lift, terminal
+from scripts.table3.audit.native import SUCCESS, TIMEOUT, episode, rollout_binding, score_lift, terminal
 from scripts.table3.audit.trace import lift_time, noise_sha, pose_hashes
 from scripts.table3.audit.training import check_weight, readout, training
 
 HASH = "0" * 64
 ID = dict(task="recog07", mode="NF_POST", seed=0, scene=9000,
           checkpoint_sha256=HASH, revision="a" * 40)
-MODEL = dict(mode="NF_POST", seed=0, checkpoint_sha256=HASH, split_sha256=HASH)
+MODEL = dict(mode="NF_POST", seed=0, checkpoint_sha256=HASH, split_sha256=HASH, parent_mode="NF",
+             git="a"*40, config_hash=HASH, cache_sha256=HASH, protocol_sha256=HASH)
 
 
 def trace():
@@ -43,7 +44,8 @@ def report():
                 status="completed", episodes_requested=1, episodes_completed=1, score_complete=True,
                 successes=0, score_type="nominal", scene_reset="fresh_per_seed", train_seed=0,
                 replan_every_steps=4, max_steps=552, model="NF_POST", checkpoint_sha256=HASH,
-                episodes=[row], success_contract=contract, revision=ID["revision"])
+                episodes=[row], success_contract=contract, revision=ID["revision"],
+                development_only=True, control_hz=20., replan_hz=5.)
 
 
 def test_first_three_consecutive_held_states_and_target_identity():
@@ -183,23 +185,49 @@ def test_planning_provenance_for_new_modes(mode, monkeypatch):
     identity = dict(ID, mode=mode)
     plans = dict(t=np.array([0, 4]), noise=np.zeros((2, 16, 8), np.float32),
                  target=np.zeros((2, 16, 8), np.float32), gates=np.zeros((2, 20, 16, 3), np.float32))
-    z = dict(joints=np.zeros((7, 9), np.float32), predicted_chunks=plans["target"])
+    vision = mode == "V_CUR"
+    current = mode.endswith("_CUR")
+    plans["gates"][..., 0] = -1
+    if vision:
+        plans["gates"][..., 1] = -1
+    z = dict(joints=np.zeros((7, 9), np.float32), predicted_chunks=plans["target"],
+             raw_targets=np.zeros((steps, 8), np.float32))
     noise = digest(plans["noise"][0].tobytes())
     monkeypatch.setattr(audit_trace, "noise_sha", lambda scene, t: noise)
     inputs = []
     for i, t in enumerate((0, 4)):
         past = [max(0, t - j) for j in range(31, 0, -2)]
-        inputs.append(dict(**identity, t=t, executed=min(steps-t, 4), length=t,
-                           current_indices=[t]*4, rgb_indices=past+[t], uses_touch=mode != "V_CUR",
-                           history_source_indices=[t]*4 if mode.endswith("_CUR") else past,
-                           touch_indices=[max(0, t - j) for j in range(31, -1, -1)],
+        touch = [max(0, t - j) for j in range(31, -1, -1)]
+        hashes = dict(state=digest(z["joints"][t].tobytes()), rgb=HASH, touch=HASH,
+                      length=digest(np.int64(t).tobytes()))
+        wire = dict(hashes)
+        if current:
+            wire["rgb"] = "1"*64
+        if vision:
+            wire.pop("touch")
+        inputs.append(dict(**identity, t=t, executed=min(steps-t, 4), length=t, time_s=t*.05, group="T1",
+                           ablation_id=mode, parent_mode="V" if vision else "NF",
+                           current_indices=[t]*4, rgb_indices=[t]*17 if current else past+[t],
+                           history_source_indices=[t]*4 if current else past, uses_touch=not vision,
+                           wire_rgb_indices=[t] if current else past+[t], touch_indices=touch,
+                           wire_touch_indices=[] if vision else touch, wire_sha256=wire,
+                           noise_key=[0, "recog/07", 9000, t, "sample"],
                            noise_sha256=noise, prediction_sha256=digest(plans["target"][i].tobytes()),
-                           gates_sha256=digest(plans["gates"][i].tobytes()),
-                           input_sha256=dict(state=digest(z["joints"][t].tobytes()), rgb=HASH,
-                                             length=digest(np.int64(t).tobytes()))))
+                           gates_sha256=digest(plans["gates"][i].tobytes()), input_sha256=hashes))
     assert audit_trace.verify_plans(inputs, plans, z, identity, steps)["requests"] == 2
-    inputs[1]["history_source_indices"] = [1, 3]
-    with pytest.raises(ValueError, match="history_source_indices"):
+    for field in ("history_source_indices", "wire_rgb_indices", "rgb_indices", "wire_touch_indices",
+                  "noise_key", "ablation_id", "parent_mode"):
+        corrupted = [inputs[0], dict(inputs[1], **{field: [1, 3]})]
+        with pytest.raises(ValueError, match=field):
+            audit_trace.verify_plans(corrupted, plans, z, identity, steps)
+    with pytest.raises(ValueError, match="wrong wire inputs"):
+        audit_trace.verify_plans([inputs[0], dict(inputs[1], wire_sha256={})], plans, z, identity, steps)
+    plans["gates"][1, 0, 0, 0] = .1
+    with pytest.raises(ValueError, match="direct gate"):
+        audit_trace.verify_plans(inputs, plans, z, identity, steps)
+    plans["gates"][1, 0, 0, 0] = -1
+    z["raw_targets"][5, 0] = 1
+    with pytest.raises(ValueError, match="executed action prefix"):
         audit_trace.verify_plans(inputs, plans, z, identity, steps)
 
 
@@ -223,6 +251,22 @@ def test_partial_sync_preserves_missing_keys_without_fabricating_results(tmp_pat
         (None, "manifest_not_local"), (9000, "unidentified_checkpoint"), (9100, "results_not_local")]
 
 
+def route(tmp_path):
+    return dict(run_id=tmp_path.name, parent_mode="NF", ablation_id="NF_POST", train_hash=HASH,
+                train_revision="a"*40, config_hash=HASH, protocol_sha256=HASH,
+                cache_sha256=HASH, split_sha256=HASH)
+
+
+@pytest.mark.parametrize("field", ["train_hash", "train_revision", "parent_mode", "ablation_id",
+                                   "cache_sha256", "protocol_sha256", "split_sha256", "run_id"])
+def test_dispatch_and_receipt_must_both_identify_training(tmp_path, field):
+    good = route(tmp_path)
+    bad = dict(good, **{field: "different"})
+    for receipt, dispatch in ((good, bad), (bad, good), (bad, bad)):
+        with pytest.raises(ValueError, match=field):
+            rollout_binding(dict(receipt, dispatched=dispatch), MODEL, tmp_path)
+
+
 def test_missing_score_metric_recovered_identity_mismatch_rejected(tmp_path):
     from scripts.table3.audit.common import BENCHMARK
 
@@ -235,8 +279,9 @@ def test_missing_score_metric_recovered_identity_mismatch_rejected(tmp_path):
     result.write_bytes(encoded(report()))
     np.savez(folder / "trajectory.npz", **trace())
     receipt = dict(**ID, group="T1", train_seed=0, scene_seed=9000, consumed=True, official_valid=True,
-                   reason=TIMEOUT, steps=6, success=False, split_sha256=HASH,
-                   dispatched=dict(run_id=tmp_path.name, attempt=1, config_hash=HASH),
+                   reason=TIMEOUT, steps=6, success=False, frames=7, requests=2, gate_order=["gf", "gq", "gh"],
+                   **route(tmp_path), renderer_revision="c"*40, code_sha256={"table3/rollout/score.py": HASH},
+                   dispatched=dict(route(tmp_path), attempt=1, order=0),
                    upstream=dict(benchmark_sha256=BENCHMARK, upstream="a" * 40),
                    sha256={"results.json": sha(result), "trajectory.npz": sha(folder / "trajectory.npz")})
     (folder / "completed.json").write_bytes(encoded(receipt))

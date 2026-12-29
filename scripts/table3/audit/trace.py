@@ -5,7 +5,7 @@ from functools import lru_cache
 
 import numpy as np
 
-from .common import digest, encoded, group, hex_id, match, parent, require
+from .common import OLD, digest, encoded, group, hex_id, match, parent, require
 
 CAPS = ["cap_smooth", "cap_horizontal", "cap_crosshatch"]
 GOAL = CAPS.index("cap_horizontal")
@@ -89,20 +89,43 @@ def verify_plans(requests, plans, trajectory, identity, steps):
         require(a.shape == (len(ticks), *shape) and a.dtype == np.float32 and np.isfinite(a).all(),
                 f"invalid {key} plans")
     require(np.array_equal(plans["target"], trajectory["predicted_chunks"]), "actions vs plans")
+    raw = plans["target"][:, :4].reshape(-1, 8)[:steps]
+    require(np.array_equal(raw, trajectory["raw_targets"]), "executed action prefix")
+    vision = parent(mode) == "V"
+    gf, gq, gh = np.moveaxis(plans["gates"], -1, 0)
+    require((gf == -1).all(), "unexpected direct gate")
+    require((gq == -1).all() if vision else ((gq >= 0) & (gq <= 1)).all(), "query gate")
+    require(((gh >= 0) & (gh <= 1)).all(), "history gate")
     joints = trajectory["joints"]
     for j, (t, r) in enumerate(zip(ticks, requests)):
         past = [max(0, k) for k in range(t - 31, t, 2)]
+        touch = [max(0, k) for k in range(t - 31, t + 1)]
         match(r, **identity, t=t, executed=min(4, steps - t), length=min(t, 31),
+              group=group(identity["scene"]), time_s=t * .05,
+              rgb_indices=[t] * 17 if current else past + [t],
               current_indices=[t] * 4, history_source_indices=[t] * 4 if current else past,
-              uses_touch=parent(mode) == "NF", noise_sha256=noise_sha(identity["scene"], t),
+              uses_touch=not vision, noise_sha256=noise_sha(identity["scene"], t),
               prediction_sha256=digest(plans["target"][j].tobytes()),
               gates_sha256=digest(plans["gates"][j].tobytes()))
         require(digest(plans["noise"][j].tobytes()) == r["noise_sha256"], "noise bytes")
-        if not current:
-            match(r, rgb_indices=past + [t])
         if r["uses_touch"]:
-            match(r, touch_indices=[max(0, k) for k in range(t - 31, t + 1)])
+            match(r, touch_indices=touch)
         match(r["input_sha256"], state=digest(joints[t].tobytes()),
               length=digest(np.int64(min(t, 31)).tobytes()))
+        if mode not in OLD:
+            match(r, parent_mode=parent(mode), ablation_id=mode,
+                  noise_key=[0, "recog/07", identity["scene"], t, "sample"],
+                  wire_rgb_indices=[t] if current else past + [t],
+                  wire_touch_indices=[] if vision else touch)
+            wire = r["wire_sha256"]
+            fields = {"length", "state", "rgb"} if vision else {"length", "state", "rgb", "touch"}
+            require(wire.keys() == fields, "wrong wire inputs")
+            # Current sends one RGB pair. Its expanded array has a different byte digest.
+            for name in fields:
+                value = hex_id(r["input_sha256"][name])
+                if current and name == "rgb":
+                    hex_id(wire[name])
+                else:
+                    match(wire, **{name: value})
     return dict(requests=len(ticks), first_noise_sha256=requests[0]["noise_sha256"],
                 first_rgb_sha256=hex_id(requests[0]["input_sha256"]["rgb"]))

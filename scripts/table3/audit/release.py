@@ -23,7 +23,7 @@ TRIAL_FIELDS = (
     "checkpoint_sha256 revision rollout_config_sha256 benchmark_sha256 upstream_git receipt_sha256 "
     "results_sha256 score_sha256 scorer_sha256 trajectory_sha256 reset_sha256 layout_sha256 goals_sha256 "
     "frames_sha256 plans_sha256 requests_sha256 first_noise_sha256 first_cameras_sha256 first_rgb_sha256 "
-    "reset_xy_sha256 reset_linf_m"
+    "reset_xy_sha256 reset_linf_m renderer_git renderer_code_sha256 dispatch_order"
 ).split() + list(POSE)
 VIDEO_FIELDS = "video_status video_sha256 frames fps width height codec".split()
 ANCHORS = {"V": (48, 38), "NF": (33, 28)}
@@ -74,6 +74,9 @@ def validate(data):
         if row["receipt_sha256"] is not None:
             match(row, benchmark_sha256=BENCHMARK)
             require({"attempt", "rollout_config_sha256", "upstream_git"} <= row.keys(), "receipt provenance")
+        if "dispatch_order" in row:
+            require(mode not in OLD and type(row["dispatch_order"]) is int and row["dispatch_order"] >= 0
+                    and {"renderer_git", "renderer_code_sha256"} <= row.keys(), "dispatch provenance")
         require(type(scene) is int and type(row["steps"]) is int and 1 <= row["steps"] <= 552
                 and type(row["success"]) is int and row["reason"] in (SUCCESS, END, TIMEOUT, LIMIT)
                 and row["success"] == int(row["reason"] == SUCCESS), f"bad verdict {key}")
@@ -104,8 +107,8 @@ def validate(data):
         for field in ("requests", "attempt", "height", "width", "frames"):
             if field in row:
                 require(type(row[field]) is int and row[field] > 0, f"invalid {field}")
-    for field in ("receipt_sha256", "results_sha256"):
-        ids = [v[field] for v in episodes.values() if v.get(field)]
+    for field in ("receipt_sha256", "results_sha256", "dispatch_order"):
+        ids = [v[field] for v in episodes.values() if v.get(field) is not None]
         require(len(ids) == len(set(ids)), f"duplicate terminal {field}")
     for scene in {k[-1] for k in episodes}:
         present = [r for r in episodes.values() if r["scene"] == scene and r.get("first_noise_sha256")]
