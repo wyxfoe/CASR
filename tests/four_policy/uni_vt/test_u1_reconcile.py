@@ -52,6 +52,7 @@ def test_reference_uses_validation_input_noise_and_full_prediction_hash(monkeypa
         report["checks"].append(dict(
             t=t, episode=83, rng=val["noise_seed"][t],
             full=dict(passed=True, max_abs=0.), prefix=dict(passed=True, max_abs=0.),
+            actual_sha256=r.sha_array(val["predicted"][t]).tobytes().hex(),
             reference_sha256=r.sha_array(val["predicted"][t]).tobytes().hex(),
             raw_sha256=r.sha_array(bank["raw"][which]).tobytes().hex(),
             images_sha256=r.sha_array(bank["images"][which].numpy()).tobytes().hex()))
@@ -64,3 +65,47 @@ def test_reference_uses_validation_input_noise_and_full_prediction_hash(monkeypa
     for field in ("weights_sha256", "validation_sha256", "train_seed", "training_revision", "rtol"):
         with pytest.raises(ValueError):
             r.verify_deployment({**report, field: "wrong"}, row, val, bank)
+
+
+@pytest.mark.parametrize("method", ["act", "diffusion"])
+def test_archived_validation_receipt_uses_native_eight_and_metre_scale(tmp_path, method):
+    offset = int(method == "diffusion")
+    pred = np.zeros((65, 16, 8), "f")
+    pred[:, offset:offset+8] = 1
+    val = dict(predicted=pred, native=np.ones((65, 8, 8), "f"), target=np.zeros_like(pred),
+               ids=np.arange(130).reshape(65, 2), noise_seed=np.arange(65),
+               pad=np.zeros((65, 16), bool), training_target=pred, prefix_start=np.int64(offset))
+    proof = dict(n=65, prefix=8, prefix_start=offset, horizon=16, all_future_slots=16-offset,
+                 label="q[t+1:t+9] executed prefix", joint_mrad=1000., gripper_rmse=1., gripper_rmse_m=.04)
+    folder = tmp_path / "models" / r.UNI / (method + "_s0")
+    folder.mkdir(parents=True)
+    np.savez(folder / "val.npz", **val)
+    r.write(folder / "eval_val.json", proof)
+    files = {f: r.sha(folder / f) for f in ("val.npz", "eval_val.json")}
+    files["model.safetensors"] = r.worker.OLD_WEIGHTS[method]
+    r.write(folder / "completed.json", dict(sha256=files))
+    shared = r.validation_summary(folder, method, val)
+    assert r.compare_s0(tmp_path, method, shared) == files["val.npz"]
+    with pytest.raises(ValueError, match="inputs differ"):
+        r.compare_s0(tmp_path, method, {**shared, "noise_seed": "wrong"})
+    r.write(tmp_path / "eval_val.json", dict(proof, gripper_rmse_m=1.))
+    with pytest.raises(ValueError, match="gripper_rmse_m"):
+        r.validation_summary(tmp_path, method, val)
+
+
+def test_reject_mixed_worker_and_training_envelope():
+    meta = dict(torch="torch", diffusers="diffusers", device="trainer")
+    report = dict(torch="torch", diffusers="diffusers", worker_sha256=r.sha(r.worker.__file__),
+                  training_device="trainer", deployment_device="worker")
+    proof = dict(checkpoint_sha256="w", train_seed=2, completed_sha256="c", manifest_sha256="m",
+                 stats=dict(mean=[0.]), preflight=report)
+    row = dict(weights_sha256="w", completed_sha256="c", train_seed=2,
+               seals={"manifest.json": "m"}, stats_sha256=r.digest(proof["stats"]))
+    r.verify_envelope(report, row, meta)
+    r.verify_envelope(proof, row, meta)
+    for field in ("checkpoint_sha256", "completed_sha256", "manifest_sha256", "stats", "train_seed"):
+        with pytest.raises(ValueError, match="training receipt"):
+            r.verify_envelope({**proof, field: "wrong"}, row, meta)
+    for field in ("worker_sha256", "torch", "diffusers", "training_device"):
+        with pytest.raises(ValueError, match="source or runtime"):
+            r.verify_envelope({**report, field: "wrong"}, row, meta)
