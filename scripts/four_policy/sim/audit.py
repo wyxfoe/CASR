@@ -110,9 +110,14 @@ def audit(path, out=None, verify_dir=None, weight=None):
         from four_policy.sim.recog_audit import inspect
     media = None
     if out is not None:
-        media = Path(out).absolute()
-        require(not media.resolve().is_relative_to(path) and not os.path.lexists(media),
+        # Canonicalize *before* mkdir(parents=True). A path with a missing component followed
+        # by ".." must never create intermediate directories inside the sealed input.
+        media = Path(out).resolve()
+        require(not media.is_relative_to(path) and not os.path.lexists(out) and not os.path.lexists(media),
                 "choose a new output directory outside the original")
+        require(not any(((d / "READY").is_file() and (d / "summary.json").is_file())
+                        or ((d / "terminal.json").is_file() and (d / "completed.json").is_file())
+                        for d in media.parents), "cannot add files below another sealed archive")
         media.mkdir(parents=True, exist_ok=False)
     with Movie(media / "video.mp4", fps=fps, threads=1) if media else nullcontext() as movie:
         score, auxiliary = inspect(path, ids, receipt, model, movie)
