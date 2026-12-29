@@ -3,10 +3,12 @@ from __future__ import annotations
 
 import argparse
 from contextlib import nullcontext
+from fractions import Fraction
 import json
 import os
 from pathlib import Path
 import re
+import subprocess
 
 import cv2
 import numpy as np
@@ -61,8 +63,33 @@ def panel(frames, ids, t, n, status, detail):
     return np.vstack((lines(2*width, 46, [(label, color)], 20), top, np.hstack([*pads, note])))
 
 
+def check_pts(path, count, fps):
+    # This also supports a one-frame native recording after a first-step terminal.
+    probe = subprocess.run(["ffprobe", "-v", "error", "-threads", "1", "-select_streams", "v:0",
+                            "-show_entries", "stream=codec_name,pix_fmt,avg_frame_rate,time_base:frame=pts,pkt_pts",
+                            "-of", "json", str(path)], capture_output=True, check=True)
+    require(not probe.stderr, "video decoding errors")
+    data = json.loads(probe.stdout)
+    stream, = data["streams"]
+    base = Fraction(stream["time_base"])
+    require(stream["codec_name"] == "h264" and stream["pix_fmt"] == "yuv420p"
+            and Fraction(stream["avg_frame_rate"]) == fps and len(data["frames"]) == count
+            and all(frame.get("pts", frame.get("pkt_pts"))*base == Fraction(t, fps)
+                    for t, frame in enumerate(data["frames"])),
+            "wrong video frame clock")
+
+
+def native_video(path, summary):
+    name = "success" if summary["success"] else "failed"
+    video = path / "native/video" / f'{summary["scene"]}_{name}.mp4'
+    # VideoHandler writes after each action only. Its hardcoded playback rate is not control Hz.
+    check_pts(video, summary["steps"], 10)
+    return dict(sha256=checksum(video), decoded_frames=summary["steps"], fps=10, first_boundary=1)
+
+
 def decode_video(path, count, fps):
     # Decode the actual bitstream with FFmpeg and fail on missing frames or malformed packets.
+    check_pts(path, count, fps)
     report = verify(path, expected=count, fps=fps)
     return dict(report, decoded_frames=report["decoded"], bytes=path.stat().st_size, fps=fps)
 
@@ -104,6 +131,8 @@ def audit(path, out=None, verify_dir=None, weight=None):
         require(files == read(media / "READY") and set(files) ==
                 {"score.json", "summary.json", "video.json", "video.mp4"}, "invalid media seal")
     video = decode_video(media / "video.mp4", n+1, fps)
+    if uni:
+        video["native"] = native_video(path, summary)
     if out is not None:
         publish(media / "score.json", score)
         publish(media / "video.json", video)
