@@ -57,3 +57,32 @@ def test_component_isolation_and_real_timing_sources():
         data["task"] = "univtac_grasp_classify"
         with pytest.raises(ValueError, match="timing protocol"):
             local_data(data, model, mode, "adaptive")
+
+def test_paired_events_do_not_require_equal_clocks_or_known_positions():
+    from scripts.casr_st.analysis.attention import matched_events
+
+    base = dict(event="read", seed="1", scene="9104", executed="4", status="pending_replay")
+    selection = [dict(base, mode="NF", t="52", position="history_only"),
+                 dict(base, mode="D", t="48", position="current"),
+                 dict(base, mode="V", t="52", position="unknown")]
+    direct, vision = matched_events(selection, {})
+    assert direct["lag_s"] == -.2 and direct["same_position_class"] == 0
+    assert vision["same_t"] == 1 and vision["same_position_class"] is None
+    assert vision["both_verified"] == 0 and direct["agentview_s0"] is None
+    selection[0]["status"] = "no_event"
+    assert not list(matched_events(selection, {}))
+
+
+def test_mistimed_replay_and_draw_rejected():
+    src = RESULTS / ADAPTIVE / "data"
+    raw = read_json(src / "timing_recog07_V.json.gz")
+    model = next(m for m in rows(src / "models.csv") if m["task"] == "recog07"
+                 and m["mode"] == "V" and m["seed"] == "0")
+    from copy import deepcopy
+    bad = deepcopy(raw)
+    bad["input_sha256"]["replay.npz"] = "0"*64
+    with pytest.raises(ValueError, match="timing tape"):
+        local_data(bad, model, "V", "adaptive")
+    raw["initial_plans"][-1]["noise_sha256"] = "0"*64
+    with pytest.raises(ValueError, match="paired draw"):
+        local_data(raw, model, "V", "adaptive")

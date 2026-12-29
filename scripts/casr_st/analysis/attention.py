@@ -138,6 +138,7 @@ def supplemental(index, requested, run):
                 issued, detail = summarize(planned, z["history"], gates, z.get("touch"))
             yield k, issued, detail, row["sha256"]
 
+
 def extract(history, out, paper_run, results=RESULTS, index=None, adaptive_run=None):
     verify_sums(history)
     requested = unique(rows(history / "replay_requests.csv"), request_key)
@@ -173,6 +174,31 @@ def scene_means(items, fields):
     return result
 
 
+def matched_events(selection, observed):
+    """Compare natural observations at the same event and seed, before looking at attention."""
+    reference = unique((r for r in selection if r["mode"] == "NF"),
+                       lambda r: (r["event"], r["seed"], r["scene"]))
+    eligible = {"pending_replay", "verified"}
+    positions = {"current", "history_only", "neither"}
+    for r in selection:
+        if r["mode"] == "NF" or r["status"] not in eligible:
+            continue
+        nf = reference[r["event"], r["seed"], r["scene"]]
+        if nf["status"] not in eligible:
+            continue
+        valid = r["position"] in positions and nf["position"] in positions
+        ref, other = observed.get(request_key(nf)), observed.get(request_key(r))
+        pair = dict(**ident(key(r)), event=r["event"], t=r["t"], nf_t=nf["t"], executed=r["executed"],
+                    nf_executed=nf["executed"], lag_s=(int(r["t"])-int(nf["t"]))/20,
+                    same_t=int(r["t"] == nf["t"]), position=r["position"], nf_position=nf["position"],
+                    same_position_class=int(r["position"] == nf["position"]) if valid else None,
+                    status=r["status"], nf_status=nf["status"], both_verified=int(bool(ref and other)))
+        for field in ("action_tv", "head_tv", "call_tv", *SLOTS):
+            pair[field] = other[field] if other else None
+            pair["nf_" + field] = ref[field] if ref else None
+        yield pair
+
+
 def build(history, source, out):
     verify_sums(source)
     schedule = unique(rows(history / "replay_requests.csv"), request_key)
@@ -201,6 +227,8 @@ def build(history, source, out):
         r["status"] = "pending_replay" if item is None else "verified"
         if item:
             matched[r["mode"], r["event"], int(r["seed"]), int(r["scene"])] = item
+    comparisons = list(matched_events(selection, observed))
+    write(out / "attention_matched_events.csv", comparisons)
     summaries, grids, profiles = [], [], []
     for mode in OLD:
         for event in EVENTS:
@@ -211,11 +239,18 @@ def build(history, source, out):
             label = dict(mode=mode, event=event)
             shared = [(r, matched["NF", event, int(r["seed"]), int(r["scene"])]) for r in eligible
                       if ("NF", event, int(r["seed"]), int(r["scene"])) in matched]
+            paired = [x for x in comparisons if x["event"] == event and x["mode"] == mode]
+            known = [x for x in paired if x["same_position_class"] is not None]
             summaries.append(dict(label, planned=len(local), no_event=counts["no_event"],
                                   missing_request=counts["missing_request"], no_history=counts["no_history"],
                                   pending_replay=counts["pending_replay"], verified=len(eligible),
                                   scenes=len({r["scene"] for r in eligible}), matched_nf=len(shared),
                                   matched_nf_same_t=sum(a["t"] == b["t"] for a, b in shared),
+                                  eligible_vs_nf=len(paired) if mode != "NF" else None,
+                                  eligible_same_t=sum(x["same_t"] for x in paired) if mode != "NF" else None,
+                                  known_position_pairs=len(known) if mode != "NF" else None,
+                                  same_position_class=sum(x["same_position_class"] for x in known) if known else None,
+                                  **{f+"_n": sum(e[f] != "" for e in eligible) for f in (*GATES, *TV)},
                                   **scene_means(eligible, (*GATES, *TV, *SLOTS))))
             for slot in SLOTS:
                 valid = [r for r in eligible if float(r[slot]) > EPS]

@@ -6,6 +6,8 @@ from pathlib import Path
 
 import numpy as np
 
+from scripts.adaptive_audit.rollouts import noise_digest
+
 from .core import (ADAPTIVE, CURRENT, MODES, OLD, PAPER, PARAMS, RESULTS, TASK, check, digest, fingerprint,
                    group_by, key, new_output, parent, read_json, rows, seal, sha, under, unique, verify_sums,
                    write)
@@ -13,6 +15,10 @@ from .current import SCOPE
 from .native import validate_variant
 
 LOCAL = ("V", "D", "NF_CUR", "V_SHORT", "NF_SHORT", "NF")
+# Paired episode 1201007 sampled at steps 0, 4 and 52. The Short tape
+# was reconstructed separately from the same continuous recording.
+REPLAY = {"long": "45c48acd29644d712def7bbfb91451ffea15aab379bb8692dbfb4f90be2ddcc6",
+          "short": "737f8c8184f4b65fb1eebe7ebc6b767ce0758b545951dc9a4009ce550e6962a3"}
 PHASES = ("current", "past", "touch", "sensors", "model", "velocity20")
 DEADLINE = 200.
 NAMES = dict(V="Vision", D="Direct", NF_CUR="CASR-Current", V_SHORT="Vision-Short",
@@ -44,15 +50,23 @@ def local_data(raw, model, mode, source):
           and training["stats_sha256"] == {k: model["stats_"+k] for k in ("cm", "cs", "ym", "ys")}
           and int(model["params"]) == raw["policy_parameters"]["trainable"] == PARAMS[parent(mode)],
           "timing model or input mismatch")
+    tape = "short" if mode.endswith("_SHORT") else "long"
+    check(inputs["replay.npz"] == REPLAY[tape] and sha(inputs["sensor.pt"])
+          and ("sensor_sha256" not in model or inputs["sensor.pt"] == model["sensor_sha256"]),
+          "wrong timing tape or sensor")
     initial = raw["initial_plans"]
-    check(initial[0]["t"] == 0 and initial[0]["episode"] == 1201007, "first plan clock")
+    check([r["t"] for r in initial] == [0, 4, 52] and all(
+          r["episode"] == 1201007 and r["length"] == min(r["t"], 31)
+          and r["noise_sha256"] == noise_digest(TASK, 1201007, r["t"]) and sha(r["target_sha256"]) for r in initial),
+          "first plan clock or paired draw")
     sample, = [r for r in initial if r["t"] == 52 and r["episode"] == 1201007]
-    check(sha(sample["noise_sha256"]), "missing paired draw")
     cohort = fingerprint([env["uuid_sha256"], env["matmul"], env["policy_autocast"], env["torch"], env["cuda"],
-                          raw["scope"], raw["steady_input"], sample["noise_sha256"]])
+                          raw["scope"], raw["steady_input"], inputs["sensor.pt"], sample["noise_sha256"]])
     cold = dict(mode=mode, source=source, device="H200", batch=1, warmup=raw["warmup"], n=raw["repeats"],
                 active_params=raw["policy_parameters"]["trainable"], checkpoint_sha256=model["checkpoint_sha256"],
                 input_episode=1201007, input_t=52, noise_sha256=sample["noise_sha256"], cohort=cohort,
+                replay_sha256=inputs["replay.npz"], sensor_sha256=inputs["sensor.pt"],
+                matmul=env["matmul"], policy_autocast=int(env["policy_autocast"]),
                 cold_start_ms=raw["cold_start_ms"], first_plan_ms=initial[0]["wall_ms"])
     check(0 < cold["first_plan_ms"] <= cold["cold_start_ms"] and np.isfinite(cold["cold_start_ms"]),
           "invalid cold-start clock")
@@ -108,7 +122,8 @@ def extract(source, out, index=None, results=RESULTS):
 def distribution_row(mode, clock, group, status, **extra):
     row = dict(task=TASK, mode=mode, clock=clock, group=group, status=status, source=None, device=None,
                active_params=PARAMS[parent(mode)], batch=1, warmup=None, midpoint_steps=10, input_episode=None,
-               input_t=None, cohort=None, cold_start_ms=None, first_plan_ms=None, peak_allocated_mib=None,
+               input_t=None, cohort=None, replay_sha256=None, sensor_sha256=None, matmul=None,
+               policy_autocast=None, cold_start_ms=None, first_plan_ms=None, peak_allocated_mib=None,
                n=None, p50_ms=None, p95_ms=None, maximum_ms=None, deadline_ms=200, over_deadline=None,
                retrieval_ms=None, retrieval_status="inside_velocity20_no_separate_clock",
                **{f"{phase}_{metric}": None for phase in PHASES for metric in ("p50_ms", "p95_ms")})
@@ -128,10 +143,22 @@ def fixed_rows(timing, models):
                 result.append(distribution_row(mode, "local_plan", "fixed_input", "pending_timing"))
             continue
         meta = cold[mode]
-        check(meta["checkpoint_sha256"] == models[mode]["checkpoint_sha256"], "timing weight mismatch")
+        check(meta["checkpoint_sha256"] == models[mode]["checkpoint_sha256"]
+              and meta["sensor_sha256"] == models[mode]["sensor_sha256"]
+              and meta["replay_sha256"] == REPLAY["short" if mode.endswith("_SHORT") else "long"]
+              and meta["noise_sha256"] == noise_digest(TASK, 1201007, 52) and sha(meta["evidence_sha256"])
+              and meta["device"] == "H200" and meta["batch"] == "1" and int(meta["warmup"]) >= 20
+              and int(meta["n"]) >= 100 and int(meta["active_params"]) == PARAMS[parent(mode)]
+              and meta["input_episode"] == "1201007" and meta["input_t"] == "52"
+              and meta["policy_autocast"] == "0" and meta["matmul"] == "high", "timing protocol mismatch")
         attributes = {k: meta[k] for k in ("source", "device", "warmup", "input_episode", "input_t",
-                                            "cold_start_ms", "first_plan_ms", "cohort")}
+                                            "cold_start_ms", "first_plan_ms", "cohort", "replay_sha256",
+                                            "sensor_sha256", "matmul", "policy_autocast")}
         by_phase = group_by(samples[mode], lambda r: r["phase"])
+        check({"local_plan", "velocity20", "current", "sensors", "model"} <= by_phase.keys()
+              and by_phase.keys() <= {"local_plan", *PHASES}
+              and (parent(mode) == "V" or "touch" in by_phase)
+              and (mode in CURRENT or "past" in by_phase), "incomplete phase timings")
         for phase, data in by_phase.items():
             check([int(v["i"]) for v in data] == list(range(int(meta["n"]))), "duplicated or missing samples")
             stats = distribution([r["wall_ms"] for r in data])
