@@ -67,6 +67,7 @@ python scripts/adaptive_packet_check.py --data "$A/data" | tee "$A/logs/independ
 python scripts/adaptive_publication.py --data "$A/data" --out "$A/tables"
 python scripts/adaptive_live.py --data "$A/data" --out "$A/comparison"
 python scripts/adaptive_reselection.py --data "$A/data" --run "$R" --out "$A/after"
+python scripts/adaptive_first_packet.py --data "$A/data" --run "$R" --out "$A/initial" --pilot-csv "$A/pilots.csv"
 python scripts/adaptive_history_viewer.py --run "$R" --data "$A/data" --out "$A/videos/history.html"
 (
     cd "$A/videos"

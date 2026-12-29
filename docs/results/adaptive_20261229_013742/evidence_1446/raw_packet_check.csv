@@ -1,0 +1,5 @@
+id,mode,seed,scene,frames_per_channel,n_packets_checked,first,last,per_channel_processed_unique,channels,all_rgb_and_touch_hashes_match,matched_pad_u,matched_pad_side,matched_request,mae_2frames,changed_ge5_2frames
+T_000,Full,0,9000,553,138,0,548,"[553,553,153,167]","[""agentview"",""wristview"",""gsmini_left"",""gsmini_right""]",1,47,right,48,"[1.3995535714285714,5.620535714285714]","[42,154]"
+T_001,D,0,9000,553,138,0,548,"[553,553,125,120]","[""agentview"",""wristview"",""gsmini_left"",""gsmini_right""]",1,47,right,48,"[2.109375,5.535714285714286]","[55,171]"
+U_000,Full,0,8801,301,38,0,296,"[301,301,301,301]","[""head"",""wrist"",""left_tactile"",""right_tactile""]",1,,,,,
+U_001,D,0,8801,74,10,0,72,"[74,74,74,74]","[""head"",""wrist"",""left_tactile"",""right_tactile""]",1,,,,,
