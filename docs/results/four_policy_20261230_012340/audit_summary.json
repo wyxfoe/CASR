@@ -1,0 +1,17 @@
+{
+  "bootstrap_replicates": 10000,
+  "bootstrap_seed": 20261230,
+  "episodes": 300,
+  "fr3_casr": "user_completed_pending_import",
+  "fr3_registered": 36,
+  "fr3_storage_verified": 36,
+  "independently_decoded": 296,
+  "manifest_checked": true,
+  "measured_reset_pairs": 225,
+  "missing": 0,
+  "prior": 220,
+  "registered_sim_weights": 24,
+  "supplement": 80,
+  "supplemental_archive_gaps": [],
+  "terminal_rechecks": 300
+}

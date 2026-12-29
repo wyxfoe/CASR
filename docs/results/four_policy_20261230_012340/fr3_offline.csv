@@ -1,0 +1,5 @@
+method,split,hardware,train_seeds,draws,source,status,label,aggregation,cap_joint_rmse_mrad,cap_gripper_rmse,draw_joint_rmse_mrad,draw_gripper_rmse,dispense_joint_rmse_mrad,dispense_gripper_rmse,gauze_joint_rmse_mrad,gauze_gripper_rmse
+ACT-VT,val,H200,0|1|2,1,vt_baselines_20261228_173154/fr3_trajectory.csv,verified,absolute_command_t+1_to_t+16,micro_sse,42.77066797807306,0.07735142579354003,23.909497333023314,0.07441010081304418,25.438082202821505,0.07175687546817408,31.647540963424632,0.09911888007417563
+DP-VT,val,H200,0|1|2,4,vt_baselines_20261228_173154/fr3_trajectory.csv,verified,absolute_command_t+1_to_t+16,micro_sse,44.15693151506381,0.08556784145276809,23.92162832457471,0.0861558527406205,25.822227308816778,0.0859647607002683,30.556901296050412,0.1002383186484289
+Vision,val,H200,0|1|2,4,adaptive_20261229_013742/data/fr3_demo.csv,verified,absolute_command_t+1_to_t+16,micro_sse,28.954351407495288,0.07303791955775714,18.62919517492639,0.06476105697418683,17.07689736776851,0.07313549121757451,23.222946056534497,0.08562394663042557
+CASR,val,N/A,N/A,N/A,user,user_completed_pending_import,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A

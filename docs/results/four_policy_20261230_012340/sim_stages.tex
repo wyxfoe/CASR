@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Stage-specific development outcomes.}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Texture Sorting (U1)} & \multicolumn{2}{c}{Cap Retrieval (T1)} & \multicolumn{2}{c}{Cap Retrieval (T2)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Method & Rough & Plain & Lift & Finish & Lift & Finish \\
+\midrule
+ACT-VT & 9/9 & 6/6 & 5/15 & 1/5 & 3/45 & 1/3 \\
+DP-VT & 9/9 & 6/6 & 9/15 & 9/9 & 37/45 & 34/37 \\
+Vision & 6/9 & 6/6 & 13/15 & 10/13 & 35/45 & 28/35 \\
+CASR & 7/9 & 6/6 & 8/15 & 8/8 & 25/45 & 20/25 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.98\linewidth}\footnotesize
+Rough and Plain give successes by material. Lift counts correct target lifts among episodes with observed lift status. Finish counts official successes among those lifts. Missing auxiliary data are excluded only from the corresponding stage denominator. N/A denotes an unavailable or empty denominator.
+\end{minipage}
+\end{table*}

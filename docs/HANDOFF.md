@@ -1,5 +1,13 @@
 # CASR 研究交接
 
+## 2026-12-30 · 四策略同域开发集已复核
+
+[研究报告](results/four_policy_20261230_012340/README.md) · [公开 CPU 重建](results/four_policy_20261230_012340/REPRODUCE.md) · [逐场记录](results/four_policy_20261230_012340/sim_per_episode.csv)
+
+- 本次四行固定 ACT-VT、DP-VT、Vision 和 CASR（NF）。U1 成功数为 15、15、12、13，各 15 场。瓶盖任务 T1 为 1、9、10、8，各 15 场。T2 为 1、34、28、20，各 45 场。两组瓶盖场景同域且同种子共享权重。
+- 复用 17 份权重与 220 场。新增 7 份权重、80 场，24 个模型和 300 个唯一终局已齐。新增训练、验证、推理与渲染进程已退出。此批次不再派发任务，保留全部失败回合。
+- FR3 只读复核了 36 组历史权重和误差汇总，个人 CASR 数据为 `user_completed_pending_import`。保留私人批次根的 `fr3_handoff.csv`，未新推理或启动真机。
+
 ## 2026-12-29 · NF 的开发集证据已收口
 
 [中文简报](results/paper_nf_20261229_210100/README.md) · [数据表](results/paper_nf_20261229_210100/RESULTS.md) · [时间轴](results/paper_nf_20261229_210100/TIMELINE.md) · [复算](results/paper_nf_20261229_210100/REPRODUCE.md)。分支 `research/casr-nf-evidence-20261229_210100`，父提交 `ae61eb8`。旧 Adaptive 终局未改动，不恢复任何旧队列。

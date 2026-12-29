@@ -1,0 +1,13 @@
+queue,method,valid,successes,missing_diagnostic,other_pad_pose_reached,no_valid_pad_pose,no_correct_lift,lift_not_completed
+U1,ACT-VT,15,15,0,0,0,N/A,N/A
+U1,DP-VT,15,15,0,0,0,N/A,N/A
+U1,Vision,15,12,0,3,0,N/A,N/A
+U1,CASR,15,13,0,2,0,N/A,N/A
+T1,ACT-VT,15,1,0,N/A,N/A,10,4
+T1,DP-VT,15,9,0,N/A,N/A,6,0
+T1,Vision,15,10,0,N/A,N/A,2,3
+T1,CASR,15,8,0,N/A,N/A,7,0
+T2,ACT-VT,45,1,0,N/A,N/A,42,2
+T2,DP-VT,45,34,0,N/A,N/A,8,3
+T2,Vision,45,28,0,N/A,N/A,10,7
+T2,CASR,45,20,0,N/A,N/A,20,5

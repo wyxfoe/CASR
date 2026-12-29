@@ -1,0 +1,9 @@
+task,method,train_seeds,provenance,optimizer_steps,batch_size,train_windows,val_windows,state_dim,control_hz,physics_hz,timeout_steps,first_raw_slot,first_command,start,stop,image_input,solver
+grasp_classify,ACT-VT,0|1|2,verified_prior|verified_supplement|verified_supplement,8000,128,515,65,8,60,120,300,q[t+1],q[t+1],0,8,two cameras and both fingers,zero latent
+grasp_classify,DP-VT,0|1|2,verified_prior|verified_supplement|verified_supplement,8000,128,515,65,8,60,120,300,q[t],q[t+1],1,9,two cameras and both fingers,DDIM 20
+grasp_classify,Vision,0|1|2,verified_prior|verified_prior|verified_prior,8000,128,515,65,8,60,120,300,q[t+1],q[t+1],0,8,current RGB and visual history,10 midpoint steps
+grasp_classify,CASR,0|1|2,verified_prior|verified_prior|verified_prior,8000,128,515,65,8,60,120,300,q[t+1],q[t+1],0,8,current RGB and history queried with tactile history,10 midpoint steps
+recog07,ACT-VT,0|1|2,verified_prior|verified_prior|verified_prior,8000,128,20933,2318,9,20,100,552,A[t],A[t],0,4,two cameras and both fingers,zero latent
+recog07,DP-VT,0|1|2,verified_supplement|verified_supplement|verified_supplement,8000,128,20933,2318,9,20,100,552,A[t-1],A[t],1,5,two cameras and both fingers,DDIM 20
+recog07,Vision,0|1|2,verified_prior|verified_prior|verified_prior,8000,128,20933,2318,9,20,100,552,A[t],A[t],0,4,current RGB and visual history,10 midpoint steps
+recog07,CASR,0|1|2,verified_prior|verified_prior|verified_prior,8000,128,20933,2318,9,20,100,552,A[t],A[t],0,4,current RGB and history queried with tactile history,10 midpoint steps

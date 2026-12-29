@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\caption{FR3 offline validation against 16-step absolute expert commands. Joint RMSE in mrad (J) and gripper opening RMSE as a fraction (G).}
+\begin{tabular}{@{}ll*{8}{r}@{}}
+\toprule
+Method & Source & \multicolumn{2}{c}{Cap} & \multicolumn{2}{c}{Draw} & \multicolumn{2}{c}{Dispense} & \multicolumn{2}{c}{Gauze} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+ & & J & G & J & G & J & G & J & G \\
+\midrule
+ACT-VT & VT archive & 42.771 & 0.0774 & 23.909 & 0.0744 & 25.438 & 0.0718 & 31.648 & 0.0991 \\
+DP-VT & VT archive & 44.157 & 0.0856 & 23.922 & 0.0862 & 25.822 & 0.0860 & 30.557 & 0.1002 \\
+Vision & Adaptive F1 & 28.954 & 0.0730 & 18.629 & 0.0648 & 17.077 & 0.0731 & 23.223 & 0.0856 \\
+CASR & Pending & N/A & N/A & N/A & N/A & N/A & N/A & N/A & N/A \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.98\linewidth}\footnotesize
+Archived H200 runs used training seeds 0, 1 and 2. Each window contributed one ACT-VT prediction or four fixed DP-VT or Vision draws. Squared errors and element counts were pooled before taking the square root. The four stages contain 4,057, 2,890, 1,735 and 1,321 windows from 22, 22, 22 and 21 validation demonstrations, respectively. User-completed CASR results await import. No robot success rates are reported.
+\end{minipage}
+\end{table*}

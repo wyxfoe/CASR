@@ -1,0 +1,19 @@
+{
+  "actual_reset_pairs": 225,
+  "decoded_movies": 296,
+  "episodes": 300,
+  "gaps": 0,
+  "missing": 0,
+  "native_movies": 20,
+  "noise_requests": 5020,
+  "prior": 220,
+  "sensor_evidence": {
+    "historical_index": 220,
+    "packed_streams": 60,
+    "zip_sha256": 20
+  },
+  "successes": 166,
+  "supplement": 80,
+  "terminals_recomputed": 300,
+  "weights": 24
+}

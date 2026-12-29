@@ -1,0 +1,5 @@
+method,U1_train_seeds,U1_successes,U1_valid,U1_percent,U1_missing,T1_train_seeds,T1_successes,T1_valid,T1_percent,T1_missing,T2_train_seeds,T2_successes,T2_valid,T2_percent,T2_missing
+ACT-VT,0|1|2,15,15,100,0,0|1|2,1,15,6.66666667,0,0|1|2,1,45,2.22222222,0
+DP-VT,0|1|2,15,15,100,0,0|1|2,9,15,60,0,0|1|2,34,45,75.55555556,0
+Vision,0|1|2,12,15,80,0,0|1|2,10,15,66.66666667,0,0|1|2,28,45,62.22222222,0
+CASR,0|1|2,13,15,86.66666667,0,0|1|2,8,15,53.33333333,0,0|1|2,20,45,44.44444444,0

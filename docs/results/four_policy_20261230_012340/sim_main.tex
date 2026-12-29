@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Official development success by task and training seed.}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Texture Sorting & \multicolumn{2}{c}{Cap Retrieval} \\
+\cmidrule(lr){2-2}\cmidrule(lr){3-4}
+Method & U1 & T1 & T2 \\
+\midrule
+ACT-VT & \shortstack{15/15 (100.0\%)\\[-1pt]\scriptsize Seeds 0,1,2} & \shortstack{1/15 (6.7\%)\\[-1pt]\scriptsize Seeds 0,1,2} & \shortstack{1/45 (2.2\%)\\[-1pt]\scriptsize Seeds 0,1,2} \\
+DP-VT & \shortstack{15/15 (100.0\%)\\[-1pt]\scriptsize Seeds 0,1,2} & \shortstack{9/15 (60.0\%)\\[-1pt]\scriptsize Seeds 0,1,2} & \shortstack{34/45 (75.6\%)\\[-1pt]\scriptsize Seeds 0,1,2} \\
+Vision & \shortstack{12/15 (80.0\%)\\[-1pt]\scriptsize Seeds 0,1,2} & \shortstack{10/15 (66.7\%)\\[-1pt]\scriptsize Seeds 0,1,2} & \shortstack{28/45 (62.2\%)\\[-1pt]\scriptsize Seeds 0,1,2} \\
+CASR & \shortstack{13/15 (86.7\%)\\[-1pt]\scriptsize Seeds 0,1,2} & \shortstack{8/15 (53.3\%)\\[-1pt]\scriptsize Seeds 0,1,2} & \shortstack{20/45 (44.4\%)\\[-1pt]\scriptsize Seeds 0,1,2} \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.98\linewidth}\footnotesize
+Each cell shows successes / valid episodes and percentage. U1 and T1 each use five scenes. T2 uses 15 further scenes in the same domain and shares each seed's checkpoint with T1. Measured U1 poses after the initial grasp vary across runs. N/A denotes unavailable evidence.
+\end{minipage}
+\end{table*}
