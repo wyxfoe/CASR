@@ -5,9 +5,15 @@ import argparse
 from pathlib import Path
 import re
 
+import numpy as np
+
 from four_policy.uni_vt.audit import PAPER, records
 from four_policy.uni_vt.reconcile import JOBS, reconcile
+from four_policy.uni_vt.worker import ANCHORS
+from train_univtac_vt import example, load_bank
 from univtac_data import SEEDS
+from univtac_vt_data import NTRAIN
+from univtac_vt_protocol import CASES, sha_array
 from vt_baselines.common import ARMS, STEPS, UNI, check, digest, read, sha, write
 
 
@@ -25,6 +31,36 @@ def original(directory):
           and all(r["train_seed"] == "0" for r in episodes + requests) and summary["task"] == UNI,
           "s0 coverage")
     return dict(summary, files=files)
+
+
+def normalized_anchors(uni, directory):
+    """Recover exact float32 preprocessing from observed s0 byte values, with no forward pass."""
+    lut = np.full((3, 256), np.nan, dtype=np.float32)
+    for r in records(directory / "requests.csv"):
+        case = f'{int(r["scene"])}_{r["method"]}_tactile'
+        check(case in CASES, "unknown archived case")
+        path = uni / "sim" / case / "requests" / f'{int(r["t"]):04d}.npz'
+        check(sha(path) == r["request_sha256"], "changed s0 worker packet")
+        with np.load(path, allow_pickle=False) as z:
+            pixels, tables = z["images"], z["lut"]
+        # All four views and both methods use the same RGB normalization. Ignore unused LUT slots.
+        for i, j, channel in np.ndindex(tables.shape[:3]):
+            used = np.bincount(pixels[i, j, :, :, channel].ravel(), minlength=256) > 0
+            table = tables[i, j, channel]
+            seen = used & np.isfinite(lut[channel])
+            np.testing.assert_array_equal(lut[channel, seen], table[seen])
+            lut[channel, used] = table[used]
+    check(np.isfinite(lut).all(), "incomplete normalization evidence")
+    bank = load_bank(uni / "cache", "cpu")
+    result = {}
+    for method in ARMS:
+        result[method] = {}
+        for t in ANCHORS:
+            packet = example(bank, method, NTRAIN + t)
+            pixels = np.moveaxis(packet["images"], -1, 2)
+            normalized = np.take_along_axis(lut[None, None, :, None, :], pixels, axis=-1)
+            result[method][str(t)] = sha_array(normalized).tobytes().hex()
+    return result
 
 
 def controller(control, job, row):
@@ -55,13 +91,15 @@ def controller(control, job, row):
                 plan_sha256=fields["plan_sha256"], device=cert["training_hardware"])
 
 
-def probes(paths, job, row):
+def probes(paths, job, row, normalized):
     """A worker may be reused in several scenes. Count files separately from distinct probes."""
     by_scene, unique = {}, {}
     for path in paths:
         report = read(path)["preflight"]
         check((report["method"], report["train_seed"]) == JOBS[job] and
               report["weights_sha256"] == row["weights_sha256"], "worker filed under another job")
+        check({str(r["t"]): r["normalized_sha256"] for r in report["checks"]} == normalized,
+              "encoder inputs differ from s0 preprocessing")
         by_scene[path.parent.name] = sha(path)
         unique[digest(report)] = report
     check(list(by_scene.values()) == row["deployment"], "changed or misplaced worker receipt")
@@ -76,6 +114,7 @@ def probes(paths, job, row):
 
 def summarize(root, uni, previous, s0_audit, control=None, require_workers=False):
     old = original(s0_audit)
+    old["normalized_anchors"] = normalized_anchors(uni, s0_audit)
     grouped = {job: [p for scene in SEEDS if (p := root / "rollout" / UNI / job / str(scene) / "worker.json").is_file()]
                for job in JOBS}
     reports = [path for paths in grouped.values() for path in paths]
@@ -89,7 +128,7 @@ def summarize(root, uni, previous, s0_audit, control=None, require_workers=False
               ref["validation_sha256"] == row["s0_validation_sha256"] and
               all(ref[k] != row[k] for k in ("initialization_sha256", "order_sha256", "weights_sha256")),
               "s0 recipe drift or reused model")
-        row["worker"] = probes(grouped[job], job, row)
+        row["worker"] = probes(grouped[job], job, row, old["normalized_anchors"][row["method"]])
         if row["worker"]["status"] == "pending":
             pending.append(job)
         if control is not None:
