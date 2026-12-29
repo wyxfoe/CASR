@@ -1,4 +1,4 @@
-"""Turn the signed Adaptive packet into numeric appendices and booktabs tables.
+"""Turn the signed Adaptive packet into the Chinese results and recording index.
 
 Uses only the Python standard library and the portable packet. Full drafts
 require complete evidence. --preview is explicitly marked at all entry points.
@@ -529,10 +529,10 @@ def main():
     parser.add_argument("--preview",action="store_true")
     opt=parser.parse_args()
     p=Packet(opt.data,opt.preview)
-    files={"RESULTS.md":render_results(p),"paper.tex":render_paper(p),"english.md":render_english(p),
-           "video_index.md":render_video_index(p)}
+    # The live addendum limits this run to research results. Keep previous exports untouched.
+    files={"RESULTS.md":render_results(p), "video_index.md":render_video_index(p)}
     if p.draft:
-        files={name:("% DRAFT\n" if name.endswith(".tex") else "> **未封存的开发快照**\n\n")+body
+        files={name:"> **未封存的开发快照**\n\n"+body
                for name,body in files.items()}
     write(opt.out,files)
 

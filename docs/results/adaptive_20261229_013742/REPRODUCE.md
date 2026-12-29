@@ -13,14 +13,14 @@ D="$PWD/docs/results/$RID"
 python scripts/adaptive_packet_check.py --data "$D/data"
 TMP="$(mktemp -d)"
 python scripts/adaptive_publication.py --data "$D/data" --out "$TMP/tables"
-for f in RESULTS.md english.md paper.tex video_index.md; do
+for f in RESULTS.md video_index.md; do
     cmp "$TMP/tables/$f" "$D/$f"
 done
 ```
 
 主比较为 T2 官方完整成功率 Full − DPX。`--allow-partial` 只用于施工期间的独立检查。验收不传该参数。若某项指令报错，保留输入和错误记录，先核对摘要、样本数、键和环境。`data/packet.json` 给出每一份入包文件的 SHA-256 以及解压前后的字节数和摘要。`.gz` 结尾的文件可用 `gzip -dc` 读取。
 
-图表由 `scripts/adaptive_figures.py` 绘制。模型图、FR3、T2 的差值图与逐场网格可以直接从轻量表格生成，不需要模型。重新生成时 PDF 的写入日期可能不同。英文三线表可在导言中加载 `\usepackage{booktabs}` 后用 `\input{paper.tex}` 插入。
+图表由 `scripts/adaptive_figures.py` 绘制。模型图、FR3、T2 的差值图与逐场网格可以直接从轻量表格生成，不需要模型。重新生成时 PDF 的写入日期可能不同。本批仅生成中文研究结果、图表和录像索引。
 
 ```bash
 MPLBACKEND=Agg python scripts/adaptive_figures.py --audit "$D/data" --out "$TMP/figures"
