@@ -14,8 +14,9 @@ import adaptive_tac_rollout as native
 from adaptive_client import Client
 from adaptive_sensors import pack_history
 from adaptive_tac_archive import write_plans
-from adaptive_tac_scenes import TASK, registry
-from recog07_freeze_rollout_io import FRAME_BYTES, MAX_STEPS, publish, sync_dir
+from adaptive_tac_scenes import NATIVE_TASK, TASK, registry
+from recog07_freeze_report_archive import parse
+from recog07_freeze_rollout_io import FRAME_BYTES, MAX_STEPS, publish, sha_array, sync_dir
 from recog07_freeze_rollout_static import resolve
 from tacmind_rollout import checksum, read, require
 
@@ -35,6 +36,9 @@ class Planner:
             packet["rgb"] = packet["rgb"][-1:]
         if mode == "V_CUR":
             del packet["touch"]
+        # The native recorder hashes all observed channels. Distinguish that
+        # from the tensors actually given to the wire codec, before deduplication.
+        self.input_hashes = {k: sha_array(v) for k, v in packet.items()}
         return verify_response(self.client.plan(t, packet), self.key, t)
 
 
@@ -55,7 +59,9 @@ class Runner(native.Runner):
         target = super().select_action(observation)
         if len(self.requests) > count:
             request = self.requests[-1]
-            request.update(indices(request["t"], self.g["mode"]))
+            request.update(indices(request["t"], self.g["mode"]),
+                           wire_sha256=self.client.input_hashes,
+                           noise_key=[0, NATIVE_TASK, self.g["scene"], request["t"], "sample"])
         return target
 
 
@@ -126,7 +132,7 @@ def consume(run, directory, execute_job):
         sync_dir(directory)
         job, folder = {}, None
         try:
-            job = read(active)
+            job = parse(active.read_bytes())
             folder = output(run, job)
             token = (job["mode"], job["seed"], job["scene"])
             require(token not in seen, "already consumed logical key")
@@ -156,7 +162,7 @@ def source_hashes():
              "adaptive_sensors", "adaptive_plan", "eval_tacmind", "tacmind_rollout", "tacmind_observer",
              "openvitac_transfer", "recog07_freeze_common", "recog07_freeze_dispatch",
              "recog07_freeze_rollout_io", "recog07_freeze_rollout_observer",
-             "recog07_freeze_rollout_archive", "recog07_freeze_rollout_static")
+             "recog07_freeze_rollout_archive", "recog07_freeze_rollout_static", "recog07_freeze_report_archive")
     files = {k: checksum(code / (k+".py")) for k in names}
     for path in sorted(Path(__file__).resolve().parent.iterdir()):
         if path.suffix in (".py", ".sh"):

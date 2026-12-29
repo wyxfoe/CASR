@@ -11,16 +11,18 @@ import os
 from pathlib import Path
 import tempfile
 import time
+from zipfile import BadZipFile
 
 import cv2
 import numpy as np
 
 from adaptive_tac_archive import GATES, IDENTITY, official
-from adaptive_tac_scenes import compare_reset
+from adaptive_tac_scenes import OBJECTS, compare_reset
 from adaptive_tac_score import compress, render, stages
 from recog07_freeze_report_events import behavior
-from recog07_freeze_report_trace import arrays, noise_hash, sensors, trace_checks
-from recog07_freeze_rollout_io import encoded, hashes, publish, sync_dir
+from recog07_freeze_report_trace import arrays, noise_hash, preprocess, sensors, trace_checks
+from recog07_freeze_rollout_archive import JOINTS
+from recog07_freeze_rollout_io import encoded, hashes, publish, raw_arrays, sha_array, sync_dir
 from tacmind_rollout import checksum, read, require
 
 from .archive import trace
@@ -68,23 +70,59 @@ def result_fields(receipt, sha, row):
                 native_sha256=receipt["sha256"]["results.json"], source_sha256=checksum(Path(__file__)))
 
 
+def unsealed(folder):
+    """Read a native result left before seal(). Never manufacture a completion receipt."""
+    require(folder.resolve(strict=True) == folder, "linked scene directory")
+    paths = [folder / k for k in ("reset_entered.json", "reset.json", "results.json")]
+    require(all(p.is_file() and not p.is_symlink() for p in paths), "missing native evidence")
+    entered, reset, report = map(read, paths)
+    identity(reset)
+    identity(entered, reset)
+    require(entered["consumed"] is True and reset["scenes_sha256"] == SCENES_SHA256
+            and location(folder.parents[3], reset) == folder, "unmatched physical entry")
+    row = official(report, reset)
+    info = {k: reset[k] for k in (*IDENTITY, *PROVENANCE, "group")}
+    info.update({k: row[k] for k in ("steps", "reason", "success")})
+    known = [*paths, folder / "trajectory.npz", folder / "goals.json", folder / "trace.json"]
+    info.update(sha256={p.name: checksum(p) for p in known if p.is_file() and not p.is_symlink()},
+                gaps=["no sealed receipt, controller reconciliation required"])
+    return info, report, row, None
+
+
 def recover_score(folder):
     """A verified trajectory can establish a lift without RGB. Never impute a missing lift."""
-    receipt, report, row, sha = accepted(folder, recover=True)
+    if any(os.path.lexists(folder / name) for name in ("completed.json", "failed.json")):
+        receipt, report, row, sha = accepted(folder, recover=True)
+    else:
+        receipt, report, row, sha = unsealed(folder)
     result = result_fields(receipt, sha, row)
-    result.update(recovered=True, recording_gaps=receipt["gaps"], pixels_verified=False)
+    result.update(recovered=True, recording_gaps=receipt["gaps"], pixels_verified=False,
+                  evidence_level="sealed_native" if sha else "unsealed_native")
     try:
-        tr = read(checked(folder, receipt, "trace.json"))
+        tr = read(checked(folder, receipt, "trace.json" if (folder / "trace.json").exists() else "reset.json"))
         identity(tr, receipt)
-        require(tr["steps"] == row["steps"] and tr["goal"] == row["goal_status"]
-                and tr["score"] == report["success_contract"], "unmatched physical record")
-        goals = read(checked(folder, receipt, "goals.json"))
-        data = arrays(checked(folder, receipt, "trajectory.npz"), row["steps"])
-        trace_checks(data, tr, goals)
+        require(tr["score"] == report["success_contract"]
+                and tuple(tr["object_names"]) == OBJECTS[:3] and tuple(tr["joint_names"]) == JOINTS
+                and tuple(Path(k).name for k in tr["filters"]) == OBJECTS[:3]
+                and tr["quaternion"] == "wxyz" and tr["dt"] == .05 and tr["physics_dt"] == .01,
+                "unmatched native recording")
+        n = row["steps"]
+        data = arrays(checked(folder, receipt, "trajectory.npz"), n)
+        require(np.array_equal(data["sim_step"], tr["first_counter"]+np.arange(n+1))
+                and np.array_equal(data["time"], np.arange(n+1)*.05)
+                and all(np.array_equal(data[k][0], tr["initial"][k])
+                        for k in ("joints", "robot_base", "objects", "destination", "ee"))
+                and not data["success"][:-1].any() and bool(data["success"][-1]) is row["success"],
+                "unmatched physical record")
+        if "steps" in tr:
+            require(tr["steps"] == n and tr["goal"] == row["goal_status"], "unmatched terminal")
+            if (folder / "goals.json").exists():
+                trace_checks(data, tr, read(checked(folder, receipt, "goals.json")))
         metrics, events, objects = behavior(data, "vision" if receipt["mode"] == "V_CUR" else "NF")
         result["episode"].update(correct_lift=metrics["correct_lift"], target_lift_i=metrics["target_lift_i"])
-        result.update(events=events, objects=objects, reset=tr["reset"], initial=tr["initial"])
-    except (OSError, KeyError, ValueError, TypeError, AssertionError, IndexError) as exc:
+        result.update(events=events, objects=objects, reset=tr["reset"], initial=tr["initial"],
+                      trajectory_sha256=receipt["sha256"]["trajectory.npz"])
+    except (OSError, KeyError, ValueError, TypeError, AssertionError, IndexError, BadZipFile, EOFError) as exc:
         result["episode"].update(correct_lift=None, target_lift_i=None)
         result["lift_unknown"] = f"{type(exc).__name__}: {exc}"
     return result
@@ -104,8 +142,19 @@ def score(folder):
     require(geometry == receipt["geometry"], "changed reset evidence")
     verified = time.perf_counter()
     touch, pixels = sensors(folder, tr, requests)
-    decoded = time.perf_counter()
     mode = receipt["mode"]
+    if mode in CURRENT:
+        raw = raw_arrays(folder, row["steps"]+1)
+    for t, request in requests.items():
+        # sensors() already checked every archived frame and decoded packet.
+        expected = dict(request["input_sha256"])
+        if mode in CURRENT:
+            rgb, _ = preprocess({k: x[t] for k, x in raw.items()})
+            expected["rgb"] = sha_array(rgb)
+        if mode == "V_CUR":
+            del expected["touch"]
+        require(request["wire_sha256"] == expected, "wrong policy input fingerprints")
+    decoded = time.perf_counter()
     if mode in CURRENT:
         requests = {t: dict(r, rgb_indices=r["current_indices"]) for t, r in requests.items()}
     result = result_fields(receipt, sha, row)
@@ -128,7 +177,7 @@ def score(folder):
 
 
 def safe_destination(path, folder):
-    require(path.is_absolute() and path == path.resolve() and not path.is_relative_to(folder)
+    require(path.is_absolute() and path == path.resolve() and not path.is_relative_to(folder.parents[2])
             and not os.path.lexists(path), "occupied, linked or in-scene destination")
     path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -140,17 +189,19 @@ def media(folder, path):
     require(path == folder.parents[3] / "media" / folder.relative_to(folder.parents[2])
             and path == path.resolve(), "wrong media location")
     if path.exists():
-        receipt, _, row, sha = accepted(folder)
+        original = score(folder)
         score_path, movie = path / "score.json", path / "video.mp4"
         require(not score_path.is_symlink() and not movie.is_symlink(), "linked media")
         result = read(score_path)
-        identity(result["episode"], receipt)
+        for k in ("episode", "objects", "events", "initial", "reset", "geometry", "checks", "first",
+                  "official_valid", "receipt_sha256", "native_sha256"):
+            require(encoded(result[k]) == encoded(original[k]), "changed media score: " + k)
         info = result["video"]
-        require(result["receipt_sha256"] == sha and info["sha256"] == checksum(movie)
-                and result["native_sha256"] == receipt["sha256"]["results.json"]
-                and result["episode"]["success"] is row["success"]
-                and result["episode"]["steps"] == row["steps"], "changed media")
-        details = verify_video(movie, 1280, 720, row["steps"]+1)
+        panel, = info["panels"]
+        require(info["sha256"] == checksum(movie) and info["bytes"] == movie.stat().st_size
+                and all(panel[k] == original["episode"][k] for k in ("scene", "mode", "seed", "steps"))
+                and panel["receipt_sha256"] == original["receipt_sha256"], "changed media")
+        details = verify_video(movie, 1280, 720, original["episode"]["steps"]+1)
         require(all(info[k] == v for k, v in details.items()), "video metadata mismatch")
         return result
     safe_destination(path, folder)
@@ -170,7 +221,7 @@ def archive(folder, target):
     from adaptive_preserve import archive as preserve
 
     receipt, _, _, sha = accepted(folder)
-    require(target.resolve() == target and not target.is_relative_to(folder)
+    require(target.resolve() == target and not target.is_relative_to(folder.parents[2])
             and target.name.endswith(".tar.zst"), "unsafe archive destination")
     expected = dict(receipt["sha256"], **{"completed.json": sha})
     digest = preserve(folder, target, expected)

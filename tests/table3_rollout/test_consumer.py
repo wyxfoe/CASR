@@ -37,7 +37,7 @@ def grant(run, mode="NF_CUR", scene=9000):
 
 @pytest.mark.parametrize("changed", [dict(mode="NF"), dict(mode="V"), dict(mode="Full"), dict(seed=True),
                                     dict(scene=9005), dict(scene=9115), dict(train_seed=0), dict(scene_seed=9100),
-                                    dict(task="recog/07"), dict(plate="unused", parent_mode="V"),
+                                    dict(task="recog/07"), dict(parent_mode="V"),
                                     dict(ablation_id="NF_POST"), dict(out="/tmp/foreign"), dict(attempt=0)])
 def test_denied_key_never_enters(run, changed):
     with pytest.raises(ValueError):
@@ -153,6 +153,8 @@ def test_inputs_noise_and_prefix(run, mode):
     assert runner.requests[-1]["history_source_indices"] == (
         [36]*4 if mode in contract.CURRENT else list(range(5, 36, 2)))
     assert runner.requests[-1]["uses_touch"] == (mode != "V_CUR")
+    assert runner.requests[-1]["noise_key"] == [0, "recog/07", 9114, 36, "sample"]
+    assert ("touch" in runner.requests[-1]["wire_sha256"]) == (mode != "V_CUR")
     assert len(runner.pending) == 3
     with pytest.raises(ValueError):
         gate.enter(9114, runner)
@@ -308,3 +310,34 @@ def test_video_and_archive_cli_keep_all_raw_evidence(run, monkeypatch):
     score.main()
     assert checksum(media / "score.json") == before
     assert all(checksum(folder / p) == h for p, h in done["sha256"].items())
+    result["episode"]["correct_lift"] = 0
+    (media / "score.json").write_bytes(encoded(result))
+    with pytest.raises(ValueError, match="changed media score"):
+        score.main()
+
+
+def test_unsealed_verdict_without_retry_or_fabricated_receipt(run, monkeypatch):
+    folder, _ = captured(run, monkeypatch)
+    for name in ("completed.json", "trace.json", "goals.json"):
+        (folder / name).unlink()
+    with pytest.raises(ValueError, match="missing original receipt"):
+        score.score(folder)
+    partial = score.recover_score(folder)
+    assert partial["episode"]["success"] is False and partial["episode"]["correct_lift"] == 1
+    assert partial["evidence_level"] == "unsealed_native" and partial["receipt_sha256"] is None
+    assert not (folder / "completed.json").exists()
+    with pytest.raises(ValueError):
+        contract.output(run, grant(run))
+    original = read(folder / "results.json")
+    (folder / "results.json").write_bytes(encoded(dict(original, score_complete=False)))
+    with pytest.raises(ValueError):
+        score.recover_score(folder)
+
+
+def test_duplicate_grant_member_is_never_consumed(run):
+    directory = run / "queue_T01"
+    directory.mkdir()
+    (directory / "ready.json").write_text('{"seed":0,"seed":1}')
+    with pytest.raises(ValueError, match="duplicate JSON"):
+        consumer.consume(run, directory, pytest.fail)
+    assert not read(directory / "done.json")["ok"] and (directory / "active.json").exists()
