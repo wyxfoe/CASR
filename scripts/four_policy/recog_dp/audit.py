@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import io
 import json
 import math
 from pathlib import Path
@@ -24,7 +23,15 @@ IDS = "e3bf7468ffa2e924964d8053e2d4ac37302e44f0f4614220ea1fbb2d85d89006"
 TARGET = "101a16b53b91fb3b00b6ae2953f057ce3e82df2986a1d997cc699d223d27ca72"
 # Names and shapes from the pinned, randomly initialized native architecture.
 LAYOUT = "8842454ea8bddd4941ff621f4117a8aa75f11d96c441e29a1cf5badd1eea27c6"
-RAW_PROBE = "80b4e0dc8d40a0f58b025bcf0b7a16bce7051cbd6145f6ced8f62ed7f2c6434b"
+# Decoded RGB24 and state bytes from validation episode 1201007, frames 0 through 4.
+# The NPZ container header depends on the Python release. Pin the actual inputs.
+RAW_PROBE = {
+    "state": ((5, 9), "17bba08b94e3c7bd9d62cead92e034d1b7b101d5d7ecbeed899bb92c9fde39c6"),
+    "agentview": ((5, 448, 448, 3), "3e05d2f672bfef0a522e881675e5c4126e8963f485a654ef17474a37fcfceef8"),
+    "wristview": ((5, 448, 448, 3), "1ae8cd808fea24be32610269b6e89f6d63238e87a5d0ddac9d08d569ac37f1e2"),
+    "gsmini_left": ((5, 240, 320, 3), "6476ef08558b300505421672f1e3416283b83b70fd84640948b880646fe5ad41"),
+    "gsmini_right": ((5, 240, 320, 3), "6476ef08558b300505421672f1e3416283b83b70fd84640948b880646fe5ad41"),
+}
 IMAGES = tuple("observation.images." + k for k in ("front", "wrist", "left", "right"))
 STATE = "observation.state"
 INITIAL = ("manifest.json", "config.json", "order.npy", "preflight.json")
@@ -199,11 +206,11 @@ def evidence(row, seed):
 def probe(folder):
     reference = read(folder / "worker_check.json")
     with np.load(folder / "probe.npz", allow_pickle=False) as data:
-        # Recreate only the original five-frame validation packet in memory.
-        sensors = ("state", "agentview", "wristview", "gsmini_left", "gsmini_right")
-        buf = io.BytesIO()
-        np.savez(buf, **{k: data[k] for k in sensors})
-        require(hashlib.sha256(buf.getbuffer()).hexdigest() == RAW_PROBE, "different raw probe")
+        for key, (shape, expected_hash) in RAW_PROBE.items():
+            x = data[key]
+            dtype = np.float32 if key == "state" else np.uint8
+            require(x.shape == shape and x.dtype == dtype and array_sha(x) == expected_hash,
+                    "different raw probe " + key)
         expected, draw = data["expected"], data["noise"]
         require(data["episode"].item() == reference["episode"] == 1201007
                 and data["t"].tolist() == [r["t"] for r in reference["requests"]] == [0, 4]
