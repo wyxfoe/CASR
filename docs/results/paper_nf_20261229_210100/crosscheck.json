@@ -1,0 +1,23 @@
+{
+  "attention": {
+    "action_rows": 1920,
+    "largest_readout_error": 3.923014267215308e-06,
+    "requests": 6,
+    "sdpa": 360
+  },
+  "contrasts": 112,
+  "external": {
+    "old_native": 35,
+    "tactile_weights": 5
+  },
+  "figures": {
+    "lift_cells": 120,
+    "success_bars": 20
+  },
+  "paired_lift_groups": 8,
+  "timing": {
+    "archived_rows": 41,
+    "new_calls": 7434,
+    "new_rows": 2
+  }
+}

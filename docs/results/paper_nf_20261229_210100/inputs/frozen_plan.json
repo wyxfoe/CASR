@@ -1,0 +1,530 @@
+{
+  "allowed": [
+    {
+      "book": "T1_act_s1_9000",
+      "checkpoint_sha256": "a51df4799966a00128227e61dd1ab2b8f9ac2c407ed390383560858b4c5eef8d",
+      "group": "T1",
+      "mode": "act_tactile",
+      "scene": 9000,
+      "seed": 1,
+      "task": "recog07"
+    },
+    {
+      "book": "T1_act_s1_9001",
+      "checkpoint_sha256": "a51df4799966a00128227e61dd1ab2b8f9ac2c407ed390383560858b4c5eef8d",
+      "group": "T1",
+      "mode": "act_tactile",
+      "scene": 9001,
+      "seed": 1,
+      "task": "recog07"
+    },
+    {
+      "book": "T1_act_s1_9002",
+      "checkpoint_sha256": "a51df4799966a00128227e61dd1ab2b8f9ac2c407ed390383560858b4c5eef8d",
+      "group": "T1",
+      "mode": "act_tactile",
+      "scene": 9002,
+      "seed": 1,
+      "task": "recog07"
+    },
+    {
+      "book": "T1_act_s1_9003",
+      "checkpoint_sha256": "a51df4799966a00128227e61dd1ab2b8f9ac2c407ed390383560858b4c5eef8d",
+      "group": "T1",
+      "mode": "act_tactile",
+      "scene": 9003,
+      "seed": 1,
+      "task": "recog07"
+    },
+    {
+      "book": "T1_act_s1_9004",
+      "checkpoint_sha256": "a51df4799966a00128227e61dd1ab2b8f9ac2c407ed390383560858b4c5eef8d",
+      "group": "T1",
+      "mode": "act_tactile",
+      "scene": 9004,
+      "seed": 1,
+      "task": "recog07"
+    },
+    {
+      "book": "T1_act_s2_9000",
+      "checkpoint_sha256": "7766893ba58faeda933d4c2d4d9958d5df808ab804a89701c54f080c87cc3e44",
+      "group": "T1",
+      "mode": "act_tactile",
+      "scene": 9000,
+      "seed": 2,
+      "task": "recog07"
+    },
+    {
+      "book": "T1_act_s2_9001",
+      "checkpoint_sha256": "7766893ba58faeda933d4c2d4d9958d5df808ab804a89701c54f080c87cc3e44",
+      "group": "T1",
+      "mode": "act_tactile",
+      "scene": 9001,
+      "seed": 2,
+      "task": "recog07"
+    },
+    {
+      "book": "T1_act_s2_9002",
+      "checkpoint_sha256": "7766893ba58faeda933d4c2d4d9958d5df808ab804a89701c54f080c87cc3e44",
+      "group": "T1",
+      "mode": "act_tactile",
+      "scene": 9002,
+      "seed": 2,
+      "task": "recog07"
+    },
+    {
+      "book": "T1_act_s2_9003",
+      "checkpoint_sha256": "7766893ba58faeda933d4c2d4d9958d5df808ab804a89701c54f080c87cc3e44",
+      "group": "T1",
+      "mode": "act_tactile",
+      "scene": 9003,
+      "seed": 2,
+      "task": "recog07"
+    },
+    {
+      "book": "T1_act_s2_9004",
+      "checkpoint_sha256": "7766893ba58faeda933d4c2d4d9958d5df808ab804a89701c54f080c87cc3e44",
+      "group": "T1",
+      "mode": "act_tactile",
+      "scene": 9004,
+      "seed": 2,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s0_9100",
+      "checkpoint_sha256": "0c406c54469474e58e9b111bd5ca007e26578102bf8d62952c11d29bdbc5aff3",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9100,
+      "seed": 0,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s0_9101",
+      "checkpoint_sha256": "0c406c54469474e58e9b111bd5ca007e26578102bf8d62952c11d29bdbc5aff3",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9101,
+      "seed": 0,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s0_9102",
+      "checkpoint_sha256": "0c406c54469474e58e9b111bd5ca007e26578102bf8d62952c11d29bdbc5aff3",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9102,
+      "seed": 0,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s0_9103",
+      "checkpoint_sha256": "0c406c54469474e58e9b111bd5ca007e26578102bf8d62952c11d29bdbc5aff3",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9103,
+      "seed": 0,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s0_9104",
+      "checkpoint_sha256": "0c406c54469474e58e9b111bd5ca007e26578102bf8d62952c11d29bdbc5aff3",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9104,
+      "seed": 0,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s0_9105",
+      "checkpoint_sha256": "0c406c54469474e58e9b111bd5ca007e26578102bf8d62952c11d29bdbc5aff3",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9105,
+      "seed": 0,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s0_9106",
+      "checkpoint_sha256": "0c406c54469474e58e9b111bd5ca007e26578102bf8d62952c11d29bdbc5aff3",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9106,
+      "seed": 0,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s0_9107",
+      "checkpoint_sha256": "0c406c54469474e58e9b111bd5ca007e26578102bf8d62952c11d29bdbc5aff3",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9107,
+      "seed": 0,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s0_9108",
+      "checkpoint_sha256": "0c406c54469474e58e9b111bd5ca007e26578102bf8d62952c11d29bdbc5aff3",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9108,
+      "seed": 0,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s0_9109",
+      "checkpoint_sha256": "0c406c54469474e58e9b111bd5ca007e26578102bf8d62952c11d29bdbc5aff3",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9109,
+      "seed": 0,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s0_9110",
+      "checkpoint_sha256": "0c406c54469474e58e9b111bd5ca007e26578102bf8d62952c11d29bdbc5aff3",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9110,
+      "seed": 0,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s0_9111",
+      "checkpoint_sha256": "0c406c54469474e58e9b111bd5ca007e26578102bf8d62952c11d29bdbc5aff3",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9111,
+      "seed": 0,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s0_9112",
+      "checkpoint_sha256": "0c406c54469474e58e9b111bd5ca007e26578102bf8d62952c11d29bdbc5aff3",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9112,
+      "seed": 0,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s0_9113",
+      "checkpoint_sha256": "0c406c54469474e58e9b111bd5ca007e26578102bf8d62952c11d29bdbc5aff3",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9113,
+      "seed": 0,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s0_9114",
+      "checkpoint_sha256": "0c406c54469474e58e9b111bd5ca007e26578102bf8d62952c11d29bdbc5aff3",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9114,
+      "seed": 0,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s1_9100",
+      "checkpoint_sha256": "a51df4799966a00128227e61dd1ab2b8f9ac2c407ed390383560858b4c5eef8d",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9100,
+      "seed": 1,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s1_9101",
+      "checkpoint_sha256": "a51df4799966a00128227e61dd1ab2b8f9ac2c407ed390383560858b4c5eef8d",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9101,
+      "seed": 1,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s1_9102",
+      "checkpoint_sha256": "a51df4799966a00128227e61dd1ab2b8f9ac2c407ed390383560858b4c5eef8d",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9102,
+      "seed": 1,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s1_9103",
+      "checkpoint_sha256": "a51df4799966a00128227e61dd1ab2b8f9ac2c407ed390383560858b4c5eef8d",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9103,
+      "seed": 1,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s1_9104",
+      "checkpoint_sha256": "a51df4799966a00128227e61dd1ab2b8f9ac2c407ed390383560858b4c5eef8d",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9104,
+      "seed": 1,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s1_9105",
+      "checkpoint_sha256": "a51df4799966a00128227e61dd1ab2b8f9ac2c407ed390383560858b4c5eef8d",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9105,
+      "seed": 1,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s1_9106",
+      "checkpoint_sha256": "a51df4799966a00128227e61dd1ab2b8f9ac2c407ed390383560858b4c5eef8d",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9106,
+      "seed": 1,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s1_9107",
+      "checkpoint_sha256": "a51df4799966a00128227e61dd1ab2b8f9ac2c407ed390383560858b4c5eef8d",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9107,
+      "seed": 1,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s1_9108",
+      "checkpoint_sha256": "a51df4799966a00128227e61dd1ab2b8f9ac2c407ed390383560858b4c5eef8d",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9108,
+      "seed": 1,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s1_9109",
+      "checkpoint_sha256": "a51df4799966a00128227e61dd1ab2b8f9ac2c407ed390383560858b4c5eef8d",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9109,
+      "seed": 1,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s1_9110",
+      "checkpoint_sha256": "a51df4799966a00128227e61dd1ab2b8f9ac2c407ed390383560858b4c5eef8d",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9110,
+      "seed": 1,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s1_9111",
+      "checkpoint_sha256": "a51df4799966a00128227e61dd1ab2b8f9ac2c407ed390383560858b4c5eef8d",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9111,
+      "seed": 1,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s1_9112",
+      "checkpoint_sha256": "a51df4799966a00128227e61dd1ab2b8f9ac2c407ed390383560858b4c5eef8d",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9112,
+      "seed": 1,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s1_9113",
+      "checkpoint_sha256": "a51df4799966a00128227e61dd1ab2b8f9ac2c407ed390383560858b4c5eef8d",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9113,
+      "seed": 1,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s1_9114",
+      "checkpoint_sha256": "a51df4799966a00128227e61dd1ab2b8f9ac2c407ed390383560858b4c5eef8d",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9114,
+      "seed": 1,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s2_9100",
+      "checkpoint_sha256": "7766893ba58faeda933d4c2d4d9958d5df808ab804a89701c54f080c87cc3e44",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9100,
+      "seed": 2,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s2_9101",
+      "checkpoint_sha256": "7766893ba58faeda933d4c2d4d9958d5df808ab804a89701c54f080c87cc3e44",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9101,
+      "seed": 2,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s2_9102",
+      "checkpoint_sha256": "7766893ba58faeda933d4c2d4d9958d5df808ab804a89701c54f080c87cc3e44",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9102,
+      "seed": 2,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s2_9103",
+      "checkpoint_sha256": "7766893ba58faeda933d4c2d4d9958d5df808ab804a89701c54f080c87cc3e44",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9103,
+      "seed": 2,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s2_9104",
+      "checkpoint_sha256": "7766893ba58faeda933d4c2d4d9958d5df808ab804a89701c54f080c87cc3e44",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9104,
+      "seed": 2,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s2_9105",
+      "checkpoint_sha256": "7766893ba58faeda933d4c2d4d9958d5df808ab804a89701c54f080c87cc3e44",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9105,
+      "seed": 2,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s2_9106",
+      "checkpoint_sha256": "7766893ba58faeda933d4c2d4d9958d5df808ab804a89701c54f080c87cc3e44",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9106,
+      "seed": 2,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s2_9107",
+      "checkpoint_sha256": "7766893ba58faeda933d4c2d4d9958d5df808ab804a89701c54f080c87cc3e44",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9107,
+      "seed": 2,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s2_9108",
+      "checkpoint_sha256": "7766893ba58faeda933d4c2d4d9958d5df808ab804a89701c54f080c87cc3e44",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9108,
+      "seed": 2,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s2_9109",
+      "checkpoint_sha256": "7766893ba58faeda933d4c2d4d9958d5df808ab804a89701c54f080c87cc3e44",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9109,
+      "seed": 2,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s2_9110",
+      "checkpoint_sha256": "7766893ba58faeda933d4c2d4d9958d5df808ab804a89701c54f080c87cc3e44",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9110,
+      "seed": 2,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s2_9111",
+      "checkpoint_sha256": "7766893ba58faeda933d4c2d4d9958d5df808ab804a89701c54f080c87cc3e44",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9111,
+      "seed": 2,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s2_9112",
+      "checkpoint_sha256": "7766893ba58faeda933d4c2d4d9958d5df808ab804a89701c54f080c87cc3e44",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9112,
+      "seed": 2,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s2_9113",
+      "checkpoint_sha256": "7766893ba58faeda933d4c2d4d9958d5df808ab804a89701c54f080c87cc3e44",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9113,
+      "seed": 2,
+      "task": "recog07"
+    },
+    {
+      "book": "T2_act_s2_9114",
+      "checkpoint_sha256": "7766893ba58faeda933d4c2d4d9958d5df808ab804a89701c54f080c87cc3e44",
+      "group": "T2",
+      "mode": "act_tactile",
+      "scene": 9114,
+      "seed": 2,
+      "task": "recog07"
+    }
+  ],
+  "base": "ae61eb877813e4ac85a1f6383f8962d1ec564b39",
+  "contract": "TacMind Recog07 official default 20 Hz absolute A[t] prefix 4/16 max 552",
+  "exceptions": "No retry of an effective final result. Quarantine conflicts.",
+  "external_additional_limit": 55,
+  "inventory": {
+    "checkpoint_manifest.csv": "91ec2a4d5554055a5fe198abfb6e07f196ecc20283ad1cc7a379950d21e34a4a",
+    "external_inventory.csv": "9e8ec0ce9ade864b903aeefc50183dc1efbe470fb1b5f2d68704694217b7b0f8",
+    "internal_proof.csv": "29dfbd00aba1bc97be4e9bcdab6895ec7a6fdf8ecd3f64a54daab32447641e29"
+  },
+  "local_nf_timing": "pending_user_scope_no_duplicate",
+  "missing_weight": 80,
+  "new_internal": 0,
+  "new_training": 0,
+  "offline_nf": "user_completed_pending_import",
+  "offline_nf_repeat": false,
+  "preexisting": {
+    "devrecog07acta": "T1 ACT-Tactile s0",
+    "vt_baselines_20261228_173154": "U1 both VT s0"
+  },
+  "prior_external": 15,
+  "scenes_sha256": "dfdcd1d8b82cf52f8e37b889a7c99699844cddf0b7ffd0f871637fda44941bc3",
+  "snapshot": {
+    "at": "2026-12-29T12:34:20+00:00",
+    "counts": {
+      "grants": 660,
+      "media": 660,
+      "receipts": 660
+    },
+    "events": 3829,
+    "sha256": "ef3ecb23fffa08102d5f00232fd4546abe204911c58fe42c4eb860fd0a34aff9"
+  }
+}

@@ -1,0 +1,7 @@
+version,study,source,usable_as_nf
+dit02,"FR3 ordinary, including Query and Hybrid",casr_studies/data/fr3.json,0
+loops01,FR3 repeated reads,casr_studies/data/fr3_loop.json,0
+time01,FR3 full and averaged time slots,tacmind_pilot/fr3_time.json,0
+space01,FR3 Vision reference,vt_baselines_20261228_173154/fr3_trajectory.csv,0
+SIM-13a,multi-task tactile AE and VQ,casr_studies/data/policies.csv,0
+SIM-13b,crossed layouts and tactile representations,casr_studies/data/transfer.csv,0

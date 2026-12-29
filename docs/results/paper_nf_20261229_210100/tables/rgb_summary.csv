@@ -1,0 +1,5 @@
+queue,mode,seed,success_num,success_den,cohort,included_in_VT
+T1,ACT-RGB,0,2,5,RGB_only,0
+T1,DP-RGB,0,3,5,RGB_only,0
+U1,ACT-RGB,0,5,5,RGB_only,0
+U1,DP-RGB,0,4,5,RGB_only,0

@@ -1,0 +1,34 @@
+{
+  "base": "ae61eb877813e4ac85a1f6383f8962d1ec564b39",
+  "episodes": {
+    "missing_weight": 80,
+    "valid_success": 255,
+    "valid_timeout": 475
+  },
+  "input_index_sha256": "1514f33fe809e8a9c1ddb021e2fbaa485697845246ae60500c3f949899974c5f",
+  "internal_new": 0,
+  "no_new_training": true,
+  "plan_sha256": "165e2bea8ccd35e0f19d4cf57d4004ac758cd8c5a4abb8da7b9e5ae9713c8a38",
+  "resamples": 10000,
+  "rows": {
+    "act_current_coverage": 18,
+    "compact_results": 28,
+    "coverage": 120,
+    "efficiency": 43,
+    "external_media": 70,
+    "inventory": 104,
+    "job_ledger": 810,
+    "lift_without_success": 150,
+    "main_results": 108,
+    "paired_effects": 1312,
+    "per_episode": 730,
+    "recog_tracking": 88,
+    "rgb_summary": 4,
+    "scene_results": 250,
+    "single_seed_reference": 6,
+    "stage_metrics": 3420
+  },
+  "scene_seed": 20261229,
+  "status": "terminal",
+  "user_offline": "user_completed_pending_import"
+}

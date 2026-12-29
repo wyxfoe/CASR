@@ -1,0 +1,146 @@
+{
+  "checked_at_utc": "2026-12-29T14:46:31+00:00",
+  "diagnostics": {
+    "diagnosis_new_rollouts": 0,
+    "issued_control_episodes": 2,
+    "issued_natural_requests": 6,
+    "report_sha256": "6f657feb578066a935a384fb3fbd6492ee0d308eb4604caacb0445febe4b074f"
+  },
+  "external_preflight": {
+    "comparisons": 9,
+    "maximum_abs_gripper_difference": 0.0014505982398986816,
+    "maximum_abs_joint_difference_mrad": 0.6322264671325684,
+    "resets": 0
+  },
+  "immutable": {
+    "internal_rollouts": 0,
+    "new_standalone_timing": 0,
+    "real_robot": false,
+    "sensor_interventions": false,
+    "training": 0,
+    "user_offline_repeat": false,
+    "user_offline_status": "user_completed_pending_import"
+  },
+  "leases": {
+    "actlab01": {
+      "claim_logs": [
+        "a63015079b3d797763829880e7d9096cd8085d5c9d3985e2e40e7a94e7a8b556",
+        "f859f8871fc385550f3813437f0f87d2382f0b12e2f55ecdf173303950a88289"
+      ],
+      "complete_receipts": 55,
+      "device": "L20",
+      "end_utc": "2026-12-29T14:45:37+00:00",
+      "entered": 55,
+      "exit": 0,
+      "git": "5fa1baf4926211cf67ea96b85365cb7d1f7bd6ba",
+      "grants": 55,
+      "log_sha256": "bdc63c820ea542943b730fc27a2d2e942af6df4a1fc43e83d0f56f133d75a416",
+      "median_observed_device_util_percent": 22,
+      "ordered_claim_sha256": "379e60e0f00968808725c78fdeb64194ae898e887f5187f9fd1ec06c273b9d6f",
+      "package": "df4b6812aef5385b452e92c6aefa2c41d8bbe0074631846b7effb5385131b5f2",
+      "peak_observed_device_mib": 8272,
+      "plan_sha256": "165e2bea8ccd35e0f19d4cf57d4004ac758cd8c5a4abb8da7b9e5ae9713c8a38",
+      "samples": 373,
+      "start_utc": "2026-12-29T13:12:06+00:00",
+      "stop_completed": 55,
+      "utilization_scope": "device_level_at_15s_intervals",
+      "verdicts": 55
+    },
+    "actpre01": {
+      "device": "L20",
+      "end_utc": "2026-12-29T13:09:56+00:00",
+      "exit": 0,
+      "git": "8b5951a6a3e92c80176559ca50b75c3482316b3d",
+      "log_sha256": "e59fd851f9f034da238f64d18926bb2db16932dd49ff5d4c32044b9c0ca0938e",
+      "package": "444723c16cd147265d610441a29936f27a4127f3d50e41f17cad657d745c0b7f",
+      "samples": 2,
+      "start_utc": "2026-12-29T13:09:27+00:00",
+      "utilization_scope": "too_short_for_15s_observation"
+    },
+    "probe6": {
+      "device": "H200",
+      "end_utc": "2026-12-29T13:14:38+00:00",
+      "exit": 0,
+      "git": "fabd1dffb5eb65a87aef4e0348f92f01a8cfee93",
+      "log_sha256": "41584897e46213f289954ecde3f735d3cec65a77478f2fa37d9d3434722684e8",
+      "package": "07f5f304187abeb6c17ceeaba4ef8ef86d3a69bfef078a9298d17662bc91b119",
+      "samples": 1,
+      "start_utc": "2026-12-29T13:14:28+00:00",
+      "utilization_scope": "too_short_for_15s_observation"
+    }
+  },
+  "master_branch": "research/casr-nf-evidence-20261229_210100",
+  "n_models_by_state": {
+    "missing_weight": 7,
+    "verified": 95
+  },
+  "operations": [
+    "The first T1 s1 9000 receipt and media were inspected before issuing the remaining 54 unique keys.",
+    "The local transfer process exited after the first ten results. Its single lock was free before a single replacement collector resumed at the first missing media item. No simulator restart.",
+    "A partial CPU snapshot raced the next media arrival. The unsealed attempt was excluded. Only the intersection of completed sources was used for progress. Terminal mode requires every authorized key.",
+    "96 temporary archive mirrors were released after checking the archive SHA256 and the sealed visibility annotations. Original archives remain in place.",
+    "No independent repeat timing for Recog 07 NF while the scope of the user results remains unknown."
+  ],
+  "parent": "ae61eb877813e4ac85a1f6383f8962d1ec564b39",
+  "permission_ledger": {
+    "available": 730,
+    "by_status": {
+      "missing_weight": 80,
+      "valid_success": 255,
+      "valid_timeout": 475
+    },
+    "commissioning_rollouts": 0,
+    "internal_recomputed_from_archive": 660,
+    "issuer": "fabd1dffb5eb65a87aef4e0348f92f01a8cfee93",
+    "issuer_exit": null,
+    "issuer_status": "detached PID, no separate exit file. Checked all claims, all verdicts, final STOP marker, lease shutdown and released locks.",
+    "job_ledger_sha256": "6823b747c246342f611f1b592d541bc337692de60fb8ccbcaefeace72c8517ac",
+    "missing_weights": 80,
+    "new_by_queue": {
+      "T1": {
+        "valid_success": 1,
+        "valid_timeout": 9
+      },
+      "T2": {
+        "valid_success": 1,
+        "valid_timeout": 44
+      }
+    },
+    "new_official": 55,
+    "plan_sha256": "165e2bea8ccd35e0f19d4cf57d4004ac758cd8c5a4abb8da7b9e5ae9713c8a38",
+    "prior": 675,
+    "reissues": 0,
+    "vt_prior": 15
+  },
+  "release": {
+    "all_leases_exited": true,
+    "publisher_and_transfer_finished": true,
+    "remaining_on_leased_devices": 0
+  },
+  "run": "paper_nf_20261229_210100",
+  "snapshot": {
+    "at": "2026-12-29T12:34:20+00:00",
+    "counts": {
+      "grants": 660,
+      "media": 660,
+      "receipts": 660
+    },
+    "events": 3829,
+    "sha256": "ef3ecb23fffa08102d5f00232fd4546abe204911c58fe42c4eb860fd0a34aff9"
+  },
+  "source_manifest_sha256": "224b821d1a0e28dc8c633e5335a5006a32b3438cc6eb5190a2024f061029cb6b",
+  "verification": {
+    "independent_receipts": 730,
+    "independent_sha256": "3738c0f901189ff1a94facec6f65ff81418dc861258cd197a9d1d334cbfcc2af",
+    "native_actions": 29730,
+    "new_frames_at_20Hz": 29785,
+    "new_videos": 55,
+    "raw_internal_spot_checks": 18,
+    "terminal_counts_by_source": {
+      "new": 55,
+      "reuse": 675
+    },
+    "verified_new_policy_requests": 7434,
+    "video_integrity": "all pixels and input packets during extraction; all encoded frame counts, hashes and PTS"
+  }
+}

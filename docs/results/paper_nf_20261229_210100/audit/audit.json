@@ -1,0 +1,28 @@
+{
+  "admitted": 730,
+  "bootstrap_seed": 20261229,
+  "historical_external": 15,
+  "internal": 660,
+  "internal_sample": 18,
+  "ledger_sha256": "ef3ecb23fffa08102d5f00232fd4546abe204911c58fe42c4eb860fd0a34aff9",
+  "main_rows": 108,
+  "missing_weight": 80,
+  "models": 95,
+  "new_act": 55,
+  "pending": 0,
+  "plan_sha256": "165e2bea8ccd35e0f19d4cf57d4004ac758cd8c5a4abb8da7b9e5ae9713c8a38",
+  "resamples": 10000,
+  "scope": "strict",
+  "tables": {
+    "episodes": 730,
+    "files": {
+      "checkpoint_manifest.csv": "224b821d1a0e28dc8c633e5335a5006a32b3438cc6eb5190a2024f061029cb6b",
+      "main_results.csv": "049c4cfea17268f7085ebd030b2690777c44d362495056166d271530daf93024",
+      "per_episode.csv": "7d482c92eda1c7a325d14b3a37c7df036df279686f124c152d3ddabbb886f02e"
+    },
+    "groups": 108,
+    "weight_columns": [
+      "checkpoint_sha256"
+    ]
+  }
+}
