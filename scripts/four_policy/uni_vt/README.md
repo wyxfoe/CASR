@@ -76,5 +76,23 @@ full, prefix, touch = check_reply(request, reply, case, t, policy.weight)
     --stage preflight --out "$OUT/preflight.json"
 "$PY" -m four_policy.uni_vt.reconcile --root "$RUN" --cache "$CACHE" \
     --stage complete --jobs "${METHOD}_s${SEED}" --previous "$OUT/preflight.json" \
-    --report "$REPORT" --out "$OUT/${METHOD}_s${SEED}.json"
+    --s0 "$UNI" --report "$REPORT" --out "$OUT/${METHOD}_s${SEED}.json"
 ```
+
+`--phase check` 发布单键的零更新证据。训练初始化写入四个固定文件后即可运行 CPU 的 `--stage preflight`。有训练期间保存的摘要时，`--previous` 应直接使用该摘要。事后从终步副本重新生成的摘要只能证明当前文件内部一致。传入 `--s0` 时还会对照同方法 s0 的窗口编号、未来标签、训练标签、噪声键、起始槽与掩码，按归档预测复算原 `eval_val.json` 的八槽误差。整组核验不会对任何模型执行前向。
+
+## 四份终步归档的本地汇总
+
+`RUN` 为本地批次根，`UNI` 与上文相同，`OUT` 为私有输出父目录。以下命令使用 CPU 解释器。已有 `audit` 的输出及训练期间的预检摘要可直接传入。输出文件和新建的审计目录须未占用。
+
+```bash
+export PYTHONPATH="$SRC/scripts:$SRC" CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+"$PY" -m four_policy.uni_vt.summary --root "$RUN" --uni "$UNI" \
+    --s0-audit "$OUT/s0" --previous "$OUT/preflight.json" \
+    --control "$RUN/control" --require-workers --out "$OUT/summary.json"
+```
+
+- 汇总仅扫描四个训练键在 `rollout/grasp_classify/<method>_s<seed>/8800…8804/worker.json` 下的回执。核对封存的权重、训练配置、实际环境版本、归一化统计量、验证输入和执行前缀。可选参数 `--control` 额外核对冻结计划、验收摘要和训练日志。
+- 旧 45 条请求包含四路编码器实际接收的逐像素查找表。仅采纳真实出现的像素值，检查跨帧和视角的一致性，覆盖每个 RGB 通道的 256 个取值。用这三张表独立重建第 83 号示范 t=0、1、8 的编码器输入，并与新回执的字节摘要核对。
+- `--require-workers` 要求每个训练键至少有一份部署预检。省略时报告用 `pending_workers` 列出缺件。已发现的回执如有冲突，两种模式均拒绝通过。同一常驻 worker 的重复回执按场景逐份验证，按不同报告内容汇总。文件数不代表前向次数或有效闭环数。
+- `worker.devices` 记录回执中的实际推理设备。若主控使用远端推理桥，应按该字段归属模型预检，仿真机型号不能代替推理设备。CPU 汇总核对输出哈希及归档误差，逐元素容差判定来自实际 worker。
