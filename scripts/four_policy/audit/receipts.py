@@ -9,6 +9,9 @@ from .common import (ALL, HISTORY, NA, NEW, NF, PAPER, QUEUE, T, U, dp_noise, ex
 from .history import episodes, historical, layouts
 from .common import ADAPT
 
+EXTRAS = ("terminal_recomputed", "stage", "diagnostic", "goal", "target_lift_i", "initial_pose_sha256",
+          "frames", "requests", "requests_checked", "noise_requests", "noise_sha256", "sensor_evidence",
+          "decoded_frames", "native_video_sha256", "native_decoded_frames", "ready_sha256", "summary_sha256")
 PAPER_TO_ID = {v: k for k, v in PAPER.items()}
 MISSING = ("", NA, None)
 TIMEOUTS = {"step_limit", "policy time limit", "552-step evaluation limit"}
@@ -209,4 +212,6 @@ def public(row):
                  "correct_lift", "target_slot", "permutation", "choice", "archive_ok", "video",
                  "video_sha256", "video_decodable", "media_evidence", "limitation"):
         result[name] = row.get(name, NA)
+    if "terminal_recomputed" in row:
+        result.update({f: row.get(f, NA) for f in EXTRAS})
     return result

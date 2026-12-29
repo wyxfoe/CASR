@@ -140,6 +140,17 @@ def verify_trajectory(path, k, weight, evidence, receipt, identity, reference, r
         trace = load(path/"trace.json", evidence.get("trace.json"))
         goals = load(path/"goals.json", evidence["goals.json"])
         stage = native.recog_states(k, z, reset, trace, report, episode, goals, reference)
+        clipped = native.controller(z, trace, episode)
+        clipping = report_file.parent/f"seed{scene:05d}_clipped_actions.npz"
+        if len(clipped):
+            if not native.legacy(k):
+                checked(clipping, evidence[clipping.name])
+            saved = arrays(clipping)
+            require(np.array_equal(saved["steps"], clipped+1) and
+                    all(np.array_equal(saved[f], z[f][clipped]) for f in ("raw_targets", "applied_targets")),
+                    "Recog clipping report")
+        else:
+            require(not clipping.exists(), "unexpected clipping report")
         if not native.legacy(k):
             expect(receipt["geometry"], matches=True, target_slot=int(stage["target_slot"]),
                    permutation=stage["permutation"])

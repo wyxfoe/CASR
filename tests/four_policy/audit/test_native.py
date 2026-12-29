@@ -75,3 +75,19 @@ def test_wrong_pad_is_a_diagnostic_even_if_goal_reached_later():
     assert uni_stage(data, "orange", True)[0] == "success"
     data["item"][0, 0] = .9
     assert uni_stage(data, "orange", False) == ("no_valid_pad_pose", "ended_closer_to_other_pad")
+
+
+def test_controller_clipping_and_finger_units():
+    from four_policy.audit.native import controller
+    bounds = [[-1, 1]]*7
+    trace = dict(arm_limits=bounds,
+                 contract=dict(joint_action=dict(arm_position_limits=bounds, arm_scale=[.5]*7, arm_offset=[0]*7),
+                               gripper_action=dict(closed=[0, 0], open=[.04, .04])))
+    data = dict(raw_targets=np.array([[2.]*7+[-2.]]), applied_targets=np.array([[1.]*7+[-1.]]),
+                controller_command=np.array([[2.]*7+[-1.]]), arm_processed=np.ones((1, 7)),
+                finger_processed=np.zeros((1, 2)))
+    episode = dict(steps=1, action_clipping=dict(clipped_steps=1, arm_steps=1, gripper_steps=1))
+    assert controller(data, trace, episode).tolist() == [0]
+    data["finger_processed"][0, 0] = .04
+    with pytest.raises(ValueError, match="finger"):
+        controller(data, trace, episode)

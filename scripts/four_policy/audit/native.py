@@ -240,3 +240,30 @@ def pose(data, task):
         joints = data["joints"][0]
     state = np.concatenate([joints, data["ee"][0], items.ravel()]).astype("<f8")
     return array_sha(state), (joints[:7].astype(float), items.astype(float))
+
+
+def controller(data, trace, episode):
+    """Check the native affine bridge, clipping and physical finger setpoints for Recog."""
+    arm = trace["contract"]["joint_action"]
+    hand = trace["contract"]["gripper_action"]
+    limits = np.asarray(arm["arm_position_limits"], np.float32)
+    require(limits.shape == (7, 2) and (limits[:, 0] < limits[:, 1]).all()
+            and np.array_equal(limits, np.asarray(trace["arm_limits"], np.float32)), "inconsistent arm limits")
+    raw, applied = data["raw_targets"], data["applied_targets"]
+    bounds = np.vstack([limits, [-1., 1.]])
+    require(np.array_equal(applied, np.clip(raw, *bounds.T)), "wrong control saturation")
+    n = episode["steps"]
+    cmd = data["controller_command"]
+    require(cmd.shape == (n, 8) and np.array_equal(cmd[:, 7], applied[:, 7]), "controller clock or gripper")
+    decoded = cmd[:, :7]*arm["arm_scale"] + arm["arm_offset"]
+    for value in (decoded, data["arm_processed"]):
+        require(value.shape == (n, 7) and (np.abs(value-applied[:, :7]) <= .000003).all(),
+                "native arm command mismatch")
+    finger = np.asarray(hand["closed"])+(1.+applied[:, 7:])*.5*(np.asarray(hand["open"])-hand["closed"])
+    require(data["finger_processed"].shape == (n, 2)
+            and np.max(np.abs(finger-data["finger_processed"])) <= 1e-7, "native finger command mismatch")
+    changed = raw != applied
+    indices = np.flatnonzero(changed.any(axis=1))
+    expect(episode["action_clipping"], clipped_steps=len(indices), arm_steps=int(changed[:, :7].any(axis=1).sum()),
+           gripper_steps=int(changed[:, 7].sum()))
+    return indices
