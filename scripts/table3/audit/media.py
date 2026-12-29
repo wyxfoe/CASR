@@ -32,7 +32,7 @@ def probe(path, cache=None):
     return info
 
 
-def check_video(path, steps, expected=None, cache=None):
+def check_video(path, steps, expected=None, cache=None, *, trial=None):
     if not path.is_file():
         return {"video_status": "missing"}
     try:
@@ -46,4 +46,11 @@ def check_video(path, steps, expected=None, cache=None):
         ok &= all(expected.get(k) == info[v] for k, v in (
             ("sha256", "video_sha256"), ("decoded_frames", "frames"),
             ("width", "width"), ("height", "height")))
+        for key, value in (("bytes", path.stat().st_size), ("codec", info["codec"]), ("fps", 20),
+                           ("first_state", 0), ("last_state", steps), ("pts_checked", True)):
+            if key in expected:
+                ok &= expected[key] == value
+        if trial and "panels" in expected:
+            panel = {k: trial[k] for k in ("mode", "seed", "scene", "steps", "receipt_sha256")}
+            ok &= expected["panels"] == [panel]
     return dict(video_status="decoded" if ok else "mismatch", **info)

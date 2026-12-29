@@ -10,7 +10,7 @@ from .latex import check_width, render
 from .native import END, LIMIT, SUCCESS, TIMEOUT
 from .reference import check_old
 from .statistics import POSE, paired, totals
-from .training import check_training
+from .training import check_training, readout
 
 MODEL_FIELDS = (
     "task mode seed parent_mode steps batch params git inference_git weight_evidence checkpoint_sha256 "
@@ -23,7 +23,7 @@ TRIAL_FIELDS = (
     "checkpoint_sha256 revision rollout_config_sha256 benchmark_sha256 upstream_git receipt_sha256 "
     "results_sha256 score_sha256 scorer_sha256 trajectory_sha256 reset_sha256 layout_sha256 goals_sha256 "
     "frames_sha256 plans_sha256 requests_sha256 first_noise_sha256 first_cameras_sha256 first_rgb_sha256 "
-    "reset_xy_sha256 reset_linf_m"
+    "reset_xy_sha256 reset_linf_m renderer_git renderer_code_sha256 dispatch_order"
 ).split() + list(POSE)
 VIDEO_FIELDS = "video_status video_sha256 frames fps width height codec".split()
 ANCHORS = {"V": (48, 38), "NF": (33, 28)}
@@ -74,6 +74,9 @@ def validate(data):
         if row["receipt_sha256"] is not None:
             match(row, benchmark_sha256=BENCHMARK)
             require({"attempt", "rollout_config_sha256", "upstream_git"} <= row.keys(), "receipt provenance")
+        if "dispatch_order" in row:
+            require(mode not in OLD and type(row["dispatch_order"]) is int and row["dispatch_order"] >= 0
+                    and {"renderer_git", "renderer_code_sha256"} <= row.keys(), "dispatch provenance")
         require(type(scene) is int and type(row["steps"]) is int and 1 <= row["steps"] <= 552
                 and type(row["success"]) is int and row["reason"] in (SUCCESS, END, TIMEOUT, LIMIT)
                 and row["success"] == int(row["reason"] == SUCCESS), f"bad verdict {key}")
@@ -104,8 +107,8 @@ def validate(data):
         for field in ("requests", "attempt", "height", "width", "frames"):
             if field in row:
                 require(type(row[field]) is int and row[field] > 0, f"invalid {field}")
-    for field in ("receipt_sha256", "results_sha256"):
-        ids = [v[field] for v in episodes.values() if v.get(field)]
+    for field in ("receipt_sha256", "results_sha256", "dispatch_order"):
+        ids = [v[field] for v in episodes.values() if v.get(field) is not None]
         require(len(ids) == len(set(ids)), f"duplicate terminal {field}")
     for scene in {k[-1] for k in episodes}:
         present = [r for r in episodes.values() if r["scene"] == scene and r.get("first_noise_sha256")]
@@ -142,10 +145,14 @@ def build(data, out, *, latex=False):
         row = models.get((mode, seed))
         record = dict(task=TASK, mode=mode, seed=seed, parent_mode=parent(mode), source=source(mode),
                       status="reused" if mode in OLD else "completed" if row else "missing")
+        routes = readout(mode)
+        record.update({k: routes[k] for k in ("read_second", "tactile", "injection", "direct", "instant")})
         if row:
             record.update(row)
             if row["weight_evidence"] == "receipt":
                 issue(mode, seed, None, "weight", "receipt_only", "no_local_weight_claim")
+            if "deploy_receipt_sha256" not in row:
+                issue(mode, seed, None, "deployment", "receipt_not_local", "scores_retained")
         else:
             reason = gaps.get((mode, seed, None), {}).get("reason", "training_receipt_not_local")
             issue(mode, seed, None, "model", reason, "missing")
@@ -183,7 +190,8 @@ def build(data, out, *, latex=False):
         issue(contrast, seed, scene, "strict_pair", reason, "all_retained_strict_excluded")
 
     (out / "evidence.json").write_bytes(encoded(data))
-    write_csv(out / "models.csv", model_rows, ["source", "status", *MODEL_FIELDS])
+    write_csv(out / "models.csv", model_rows, ["source", "status", *MODEL_FIELDS,
+                                              "read_second", "tactile", "injection", "direct", "instant"])
     write_csv(out / "per_episode.csv", trial_rows, ["source", "status", *TRIAL_FIELDS])
     write_csv(out / "video_index.csv", videos,
               ["source", "task", "mode", "seed", "scene", "queue", "relative_path", *VIDEO_FIELDS])
@@ -195,7 +203,10 @@ def build(data, out, *, latex=False):
     decoded = sum(r["video_status"] == "decoded" for r in videos)
     audit = dict(planned_models=len(MODELS), planned_episodes=len(KEYS),
                  models=len(models), terminals=len(episodes), new_models=len(models)-6,
+                 deployment_receipts=sum("deploy_receipt_sha256" in m for m in models.values()),
                  new_terminals=len(episodes)-120, reused_models=6, reused_terminals=120,
+                 terminal_receipts=sum(bool(v.get("receipt_sha256")) for v in episodes.values()),
+                 trajectory_and_score=sum(v["lift_source"] == "trajectory+score" for v in episodes.values()),
                  correct_lift_coverage=sum(v["correct_lift"] is not None for v in episodes.values()),
                  decoded=decoded, decoded_frames=sum(r["frames"] for r in videos if r["video_status"] == "decoded"),
                  verified_plans=sum(v.get("requests", 0) for v in episodes.values()),

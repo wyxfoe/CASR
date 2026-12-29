@@ -23,7 +23,8 @@ def terminal(report, mode, seed, scene, checkpoint):
     match(report, suite="tac_recog", task_id=7, backend="gsmini", seeds=[scene], seed_start=scene,
           status="completed", episodes_completed=1, episodes_requested=1, score_complete=True,
           score_type="nominal", scene_reset="fresh_per_seed", train_seed=seed,
-          replan_every_steps=4, max_steps=552, model=mode, checkpoint_sha256=checkpoint)
+          replan_every_steps=4, max_steps=552, model=mode, checkpoint_sha256=checkpoint,
+          development_only=True, control_hz=20., replan_hz=5.)
     require(digest(encoded(report["success_contract"])) == CONTRACT, "wrong success contract")
     result, = report["episodes"]
     match(result, seed=scene, status="completed")
@@ -53,8 +54,21 @@ def score_lift(score, identity, row):
     return event
 
 
-def trace_evidence(folder, row, identity, result, hashes):
+def rollout_binding(receipt, model, root):
+    """Tie a new dispatch to the training endpoint, independently of the directory name."""
+    route = dict(run_id=root.name, parent_mode=model["parent_mode"], ablation_id=model["mode"],
+                 train_revision=model["git"], train_hash=model["config_hash"],
+                 split_sha256=model["split_sha256"], protocol_sha256=model["protocol_sha256"],
+                 cache_sha256=model["cache_sha256"], config_hash=receipt["dispatched"]["config_hash"])
+    match(receipt, **route)
+    match(receipt["dispatched"], **route)
+    return route
+
+
+def trace_evidence(folder, row, identity, result, receipt):
     """Recover physical event and strict-pair evidence even when media scoring is late."""
+    hashes = receipt["sha256"] if receipt else None
+
     def available(filename):
         file = folder / filename
         if not file.is_file():
@@ -69,10 +83,19 @@ def trace_evidence(folder, row, identity, result, hashes):
     if available("reset.json"):
         reset = read(folder / "reset.json")
         match(reset, **identity, scene_seed=row["scene"], train_seed=row["seed"])
+        if receipt:
+            shared = ("group", "dispatched", "code_sha256", "split_sha256", "scenes_sha256", "upstream")
+            if row["mode"] not in OLD:
+                shared += ("run_id", "renderer_revision", "parent_mode", "ablation_id", "train_hash",
+                           "train_revision", "cache_sha256", "config_hash", "protocol_sha256")
+            match(reset, **{k: receipt[k] for k in shared})
         row.update(geometry(reset))
     if available("frames.json"):
         frames = read(folder / "frames.json")
         require(len(frames) == row["steps"] + 1, "frame count")
+        for t, frame in enumerate(frames):
+            match(frame, t=t, time_s=t * .05, scene_seed=row["scene"],
+                  request_t=t // 4 * 4 if t < row["steps"] else None)
         first = frames[0]["sha256"]
         row["first_cameras_sha256"] = digest(encoded([hex_id(first[k]) for k in ("agentview", "wristview")]))
     if not available("trajectory.npz"):
@@ -84,6 +107,9 @@ def trace_evidence(folder, row, identity, result, hashes):
     seq[-1] = result["success"]
     require(z["success"].dtype == np.bool_ and np.array_equal(seq, z["success"]), "goal clock")
     require(np.array_equal(z["time"], np.arange(n + 1) * .05), "control clock")
+    if "frames_sha256" in row:
+        require(np.array_equal(z["sim_step"], [v["sim_step"] for v in frames])
+                and (np.diff(z["sim_step"]) == 1).all(), "frame clock")
     if available("goals.json"):
         goals = read(folder / "goals.json")
         require(len(goals) == n and goals[-1] == result["goal_status"]
@@ -118,9 +144,11 @@ def episode(root, model, scene, video_cache=None):
     row = dict(**identity, queue=group(scene), reason=result["reason"], steps=result["steps"],
                success=int(result["success"]), results_sha256=sha(native),
                receipt_sha256=sha(evidence) if receipt else None)
+    route = {}
     if receipt:
         match(receipt, **identity, consumed=True, official_valid=True, group=group(scene),
               scene_seed=scene, train_seed=seed, steps=result["steps"], reason=result["reason"],
+              requests=(row["steps"] + 3) // 4, frames=row["steps"] + 1, gate_order=["gf", "gq", "gh"],
               success=result["success"], split_sha256=model["split_sha256"])
         match(receipt["upstream"], benchmark_sha256=BENCHMARK)
         match(receipt["dispatched"], run_id=root.name)
@@ -128,7 +156,12 @@ def episode(root, model, scene, video_cache=None):
                    rollout_config_sha256=hex_id(receipt["dispatched"]["config_hash"]),
                    attempt=receipt["dispatched"]["attempt"])
         require(type(row["attempt"]) is int and row["attempt"] > 0, "invalid attempt")
-    lift = trace_evidence(folder, row, identity, result, hashes)
+        if mode not in OLD:
+            route = rollout_binding(receipt, model, root)
+            row.update(renderer_git=hex_id(receipt["renderer_revision"], 40),
+                       dispatch_order=receipt["dispatched"]["order"],
+                       renderer_code_sha256=digest(encoded(receipt["code_sha256"])))
+    lift = trace_evidence(folder, row, identity, result, receipt)
     has_trace = "trajectory_sha256" in row
     if receipt and "geometry" in receipt and "reset_linf_m" in row:
         recorded = receipt["geometry"]
@@ -143,6 +176,9 @@ def episode(root, model, scene, video_cache=None):
                 and candidate.get("objects")):
             score = candidate
     if score:
+        if route:
+            match(score["episode"], **route)
+            match(score, source_sha256=receipt["code_sha256"]["table3/rollout/score.py"])
         event = score_lift(score, identity, row)
         require(not has_trace or event == lift, "score and trajectory disagree about target lift")
         lift = event
@@ -152,7 +188,8 @@ def episode(root, model, scene, video_cache=None):
               "score" if score else "unknown")
     row.update(lift_source=source, target_lift_i=lift,
                correct_lift=int(lift is not None) if source != "unknown" else None)
-    row.update(check_video(media / "video.mp4", row["steps"], score and score.get("video"), video_cache))
+    row.update(check_video(media / "video.mp4", row["steps"], score and score.get("video"),
+                           video_cache, trial=row))
     return row
 
 
