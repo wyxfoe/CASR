@@ -48,6 +48,7 @@ def check_plans(folder, key, data, steps):
     for i, (r, t) in enumerate(zip(requests, ticks)):
         identity(r, key)
         require(r["t"] == t and r["time_s"] == t*.05 and r["executed"] == min(steps-t, PREFIX)
+                and r["noise_key"] == [0, NATIVE_TASK, key["scene"], t, "sample"]
                 and all(r[k] == v for k, v in indices(t, key["mode"]).items()),
                 "wrong request time, prefix or history")
         values = verify_response({k: v[i] for k, v in plans.items()}, key, t)
