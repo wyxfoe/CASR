@@ -219,3 +219,28 @@ def test_full_grid_is_pinned_even_if_new_file_digests_look_well_formed(synthetic
     rows[-1] = dict(rows[-1], manifest_sha256="e"*64)
     with pytest.raises(ValueError, match="pinned endpoint"):
         validate.validate(dict(synthetic, models=rows))
+
+
+def test_export_reserves_wins_ties_losses_for_direct_contrasts(tmp_path, synthetic):
+    audit, tables = release.build(synthetic)
+    publish(tmp_path, release.render(synthetic, audit, tables))
+    path = tmp_path / "paired_effects.csv"
+    exported = compare.read_csv(path)
+    index = {(r["mode"], r["seed"], r["scene"]): r for r in synthetic["episodes"]}
+    raw, keys, _ = release.effects(index)
+    assert tables["paired_keys"] == keys
+    counts = ("wins", "ties", "losses")
+    assert {r["kind"] for r in raw} == {"direct", "interaction"}
+    for internal, public, row in zip(raw, tables["paired_effects"], exported, strict=True):
+        if internal["kind"] == "direct":
+            assert public == internal
+            assert all(row[k] == ("" if internal[k] is None else str(internal[k])) for k in counts)
+        else:
+            assert sum(internal[k] for k in counts) == internal["pairs"]
+            assert public == dict(internal, wins=None, ties=None, losses=None)
+            assert all(row[k] == "" for k in counts)
+    # A numeric zero in a non-applicable field must still fail the strict comparison.
+    next(r for r in exported if r["kind"] == "interaction")["wins"] = "0"
+    path.write_bytes(release.csv_bytes(exported))
+    with pytest.raises(ValueError, match="mismatch in wins"):
+        compare.compare_tables(tmp_path, tables)
