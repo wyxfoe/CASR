@@ -1,0 +1,32 @@
+{
+  "arm_max_mrad": 0.920712947845459,
+  "checkpoints": 15,
+  "dispatch_sha256": "d539d5830ce216108a2b730d4c90e4b960da76514dc49cacabf9bed88ae92c4b",
+  "fit_count": 15,
+  "grip_max": 0.001844644546508789,
+  "local_files": 165,
+  "logged_steps": 495,
+  "mixed_arm_max_mrad": 1.1968016624450684,
+  "mixed_grip_max": 0.0019719600677490234,
+  "mixed_replays": 15,
+  "models_sha256": "59c882da34022479eeefd28440307bae0ed8127a22f45d1444e0b40b8a3a55f5",
+  "optimizer_steps": 120000,
+  "planned_scenes": 300,
+  "preflight_log_sha256": "bee0f5e9a65ad5ca1a1c6c148d6a9532d2e095c820a5912b23174ac7f5507a40",
+  "registry": {
+    "frozen_sha256": "a58cfd8c901765b1ffb84b430e66c5418b2c799f084e37c6af847bdfb19b43c5",
+    "protocol_sha256": "058d945a416a9bf5d0823e1f844cd930974203639cf1eb51bce006fb5620a2ca",
+    "short_sha256": "0196220ad68d81dcd8db22391ba11c5ec2b9305d7878f93d44ce779e5ca6fe06",
+    "training_revision": "e19a2725718b39e9a030b7d0feda1262eeee7b20"
+  },
+  "replays": 45,
+  "resume_receipts": 15,
+  "run_id": "st44_45_20261230_022604",
+  "source_archive_sha256": "21b22125179e25733454397ba86670f2903b7d2ab48e88d21d5d91c26ad0b01e",
+  "source_files": 565,
+  "source_manifest_sha256": "ad24c658f73f628c74b8d9dc796c0318f577f4eb6bf4436a6742afc178144f52",
+  "status": "verified_fits_only",
+  "synthetic_sha256": "ae32f8d043191584fa702c7abb0423e0902cad6e003a4c7815024848bc89bd6b",
+  "task": "recog07",
+  "windows": 15360000
+}
