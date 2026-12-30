@@ -91,6 +91,12 @@ def counts(models, trials, modes):
                 stages=dict(Counter(r["stage"] for r in rows)))
 
 
+def exported_effects(rows):
+    """Reserve wins, ties and losses for direct comparisons. Keep raw interaction signs in effects()."""
+    return [dict(row, wins=None, ties=None, losses=None) if row["kind"] == "interaction" else row
+            for row in rows]
+
+
 def build(data):
     models, trials, gaps = validate(data)
     fits = [dict(models[k], source=source(k[0])) for k in MODELS if k in models]
@@ -123,7 +129,8 @@ def build(data):
                  analysis_sha256=ANALYSIS, bootstrap=dict(seed=BOOT_SEED, draws=DRAWS, scenes=SCENE,
                  quantiles=[.025, .975], method="linear", indices_le_i64_sha256=bootstrap()[1]))
     tables = {"models": fits, "per_episode": rows, "per_seed": rates, "stage_metrics": stages,
-              "paired_effects": paired, "paired_keys": keys, "paired_lifts": lifts, "initial_states": comparisons,
+              "paired_effects": exported_effects(paired), "paired_keys": keys, "paired_lifts": lifts,
+              "initial_states": comparisons,
               "video_index": video, "archive_index": archive, "exceptions": missing}
     return audit, tables
 
