@@ -1,0 +1,7 @@
+task,mode,train_seed,scene_id,parent_mode,kind,visual_sampling,spatial_rule,status,evidence,checkpoint_sha256,receipt_sha256
+recog07,D_SHORT,0,,D,model,short,intact,missing,no_matching_native_receipt,,
+recog07,D_SHORT,1,,D,model,short,intact,missing,no_matching_native_receipt,,
+recog07,D_SHORT,2,,D,model,short,intact,missing,no_matching_native_receipt,,
+recog07,D_CUR,0,,D,model,current,intact,missing,no_matching_native_receipt,,
+recog07,D_CUR,1,,D,model,current,intact,missing,no_matching_native_receipt,,
+recog07,D_CUR,2,,D,model,current,intact,missing,no_matching_native_receipt,,

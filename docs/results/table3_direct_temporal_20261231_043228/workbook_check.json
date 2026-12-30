@@ -1,0 +1,73 @@
+{
+  "engine": "openpyxl 3.1.5",
+  "compared": {
+    "table3": {
+      "values_including_header": 28,
+      "data_rows": 3
+    },
+    "absolute_results": {
+      "values_including_header": 260,
+      "data_rows": 12
+    },
+    "table3_appendix": {
+      "values_including_header": 273,
+      "data_rows": 12
+    },
+    "per_seed": {
+      "values_including_header": 740,
+      "data_rows": 36
+    },
+    "stage_metrics": {
+      "values_including_header": 6877,
+      "data_rows": 528
+    },
+    "paired_effects": {
+      "values_including_header": 8540,
+      "data_rows": 304
+    },
+    "interaction_effects": {
+      "values_including_header": 1372,
+      "data_rows": 48
+    },
+    "seed_directions": {
+      "values_including_header": 712,
+      "data_rows": 88
+    },
+    "paired_lifts": {
+      "values_including_header": 9300,
+      "data_rows": 464
+    },
+    "paired_outcomes": {
+      "values_including_header": 22457,
+      "data_rows": 1320
+    },
+    "per_scene": {
+      "values_including_header": 15858,
+      "data_rows": 880
+    },
+    "bootstrap_summary": {
+      "values_including_header": 7455,
+      "data_rows": 496
+    },
+    "hardware_summary": {
+      "values_including_header": 117,
+      "data_rows": 12
+    },
+    "reset_comparison": {
+      "values_including_header": 598,
+      "data_rows": 22
+    },
+    "reset_pairs": {
+      "values_including_header": 35667,
+      "data_rows": 1320
+    },
+    "failure_stages": {
+      "values_including_header": 490,
+      "data_rows": 48
+    }
+  },
+  "worksheets": 16,
+  "cells": 110744,
+  "mismatch": 0,
+  "workbook_sha256": "8f093318834a54376be3aad88d0e0a708fa4c28e444a94e3cbea001db79a9ef8"
+}

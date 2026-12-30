@@ -1,0 +1,30 @@
+{
+  "per_episode": {
+    "keys": 720,
+    "values_per_key": 87,
+    "byte_exact": true
+  },
+  "renderers": {
+    "keys": 720,
+    "values_per_key": 6,
+    "byte_exact": true
+  },
+  "native_recheck": {
+    "keys": 720,
+    "values_per_key": 19,
+    "byte_exact": true
+  },
+  "reset_inputs": {
+    "keys": 720,
+    "values_per_key": 11,
+    "byte_exact": true
+  },
+  "reset_evidence": {
+    "keys": 720,
+    "values_per_key": 16,
+    "byte_exact": true
+  },
+  "shared_indices_equal": true,
+  "outputs_equal_excluding_ordered_input_hashes": true,
+  "artifacts_compared": 24
+}

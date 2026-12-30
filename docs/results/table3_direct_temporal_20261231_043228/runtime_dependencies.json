@@ -1,0 +1,108 @@
+{
+  "CPU": {
+    "dependencies": {
+      "numpy": "1.26.4",
+      "pillow": "12.3.0",
+      "scipy": "1.15.3",
+      "torch": "2.7.0+cu128",
+      "transformers": "4.57.6"
+    },
+    "extra_tests": "PyAV from a process-local import directory. FFmpeg software decode.",
+    "package_metadata_sha256": "f8a52c807d8c862413a4b3360014bea2f14fd134ac43948b33d70e7f8f59e207",
+    "python": "3.10.22"
+  },
+  "H200": {
+    "dependencies": {
+      "av": "15.1.0",
+      "numpy": "1.26.4",
+      "pillow": "12.3.0",
+      "scipy": "1.15.3",
+      "torch": "2.7.0+cu126",
+      "transformers": "4.57.6"
+    },
+    "package_metadata_sha256": "327fecd4cb0bb923401de2f5da11824c20a7d8d9e91013dec97d12c8c859e95a",
+    "python": "3.10.22"
+  },
+  "L20": {
+    "benchmark": {
+      "benchmark_sha256": "c73561bd1078e192697218385eac81e6319a4b05750f8aa3e4cb0c93ed344e62",
+      "source_files": 119,
+      "upstream": "c32136505ccd13ff919e7bb9623d27617e1466b2"
+    },
+    "dependencies": {
+      "av": "15.1.0",
+      "numpy": "1.26.4",
+      "pillow": "11.3.0",
+      "scipy": "1.17.1",
+      "torch": "2.10.0+cu128",
+      "transformers": "4.57.6"
+    },
+    "distribution_isaaclab": "0.54.4",
+    "driver": "580.178.04",
+    "kit": "5.1.0",
+    "kit_compatibility_sha256": null,
+    "mode": "D_CUR",
+    "package_metadata_sha256": "14c6e125b184b142848c8985008799a7543bbf6154fd72000eba1415145ac815",
+    "python": "3.11.15",
+    "pythonpath_first": {
+      "isaaclab": {
+        "extension_version": "0.54.4",
+        "first_search_match": "isaaclab/isaaclab/__init__.py",
+        "sha256": "9031fe4e7dc80d02d78a26f408e276fb457b7d28bc06ef459227adab6cb431fe"
+      },
+      "isaaclab_assets": {
+        "extension_version": "0.2.4",
+        "first_search_match": "isaaclab_assets/isaaclab_assets/__init__.py",
+        "sha256": "1e2fd788731a682a2fbb67430eec287c05a87bc62ad9bb04f7204ba2ce4568ef"
+      },
+      "isaaclab_tasks": {
+        "extension_version": "0.11.16",
+        "first_search_match": "isaaclab_tasks/isaaclab_tasks/__init__.py",
+        "sha256": "2b354ae9e064ee477f4894652f1fc6558c9ddb5103c8c664224b36047923d3f5"
+      }
+    }
+  },
+  "RTX5090": {
+    "benchmark": {
+      "benchmark_sha256": "c73561bd1078e192697218385eac81e6319a4b05750f8aa3e4cb0c93ed344e62",
+      "source_files": 119,
+      "upstream": "c32136505ccd13ff919e7bb9623d27617e1466b2"
+    },
+    "dependencies": {
+      "numpy": "1.26.0",
+      "pillow": "11.3.0",
+      "scipy": "1.15.3",
+      "torch": "2.7.0+cu128",
+      "transformers": "4.57.6"
+    },
+    "distribution_isaaclab": "0.54.3",
+    "driver": "595.112.07",
+    "kit": "5.1.0",
+    "kit_compatibility_sha256": "637f5fbb6db5b7e1adaa76961a754ace6ffc6a2ba7a242ca8b3f27d952cfdd6c",
+    "mode": "D_SHORT",
+    "package_metadata_sha256": "8adf955b141127fbf6071e19d378dedfde916e2f5402b9a415a140b4278bdf38",
+    "python": "3.11.15",
+    "pythonpath_first": {
+      "isaaclab": {
+        "extension_version": "0.54.4",
+        "first_search_match": "isaaclab/isaaclab/__init__.py",
+        "sha256": "9031fe4e7dc80d02d78a26f408e276fb457b7d28bc06ef459227adab6cb431fe"
+      },
+      "isaaclab_assets": {
+        "extension_version": "0.2.4",
+        "first_search_match": "isaaclab_assets/isaaclab_assets/__init__.py",
+        "sha256": "1e2fd788731a682a2fbb67430eec287c05a87bc62ad9bb04f7204ba2ce4568ef"
+      },
+      "isaaclab_tasks": {
+        "extension_version": "0.11.16",
+        "first_search_match": "isaaclab_tasks/isaaclab_tasks/__init__.py",
+        "sha256": "2b354ae9e064ee477f4894652f1fc6558c9ddb5103c8c664224b36047923d3f5"
+      }
+    }
+  },
+  "lab_check": {
+    "files": 871,
+    "notes": "Digests of sorted relative .py and .toml files in the three vendored source trees. Both renderer processes searched these roots first. Python package metadata alone also lists 0.54.3 on the 5090, whereas vendored isaaclab is 0.54.4 in both runs. This check does not imply matching physical initial states.",
+    "sha256_files": "4d12e0fbff3aaf49b2786d4544a5339317de3aa54f5db403f2ce1eb64e4a39ed"
+  }
+}

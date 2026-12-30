@@ -1,0 +1,25 @@
+{
+  "files": {
+    "inventory.csv": "e0f8067c90d4a952348ea65b0c116471e151204dec2eb768bed9a6c17b9bd451",
+    "parents.json": "607097bbf6a3ca9fee35da3170cc9387d18f3a439475076bff13caa5c930fe59",
+    "protocol.json": "142cf735a769d44aad5a58328a4017499ccba44cd85a8f9ea5c913fb0b74daff",
+    "rollout_plan.csv": "076f311e1b70ed0f803138483d25f89ac1ce16b9c1c14001bd187e8f9dfd84a6",
+    "scenes.json": "dfdcd1d8b82cf52f8e37b889a7c99699844cddf0b7ffd0f871637fda44941bc3",
+    "train_plan.csv": "59dae5c33f8578e5a2af78155c7dd45e7b402e98c021cfb7c6da2126498f816a"
+  },
+  "frozen_sha256": "51b0696c1a6046d1db6113ced6410110dcf9e34e25d33f3cfab2cd8af3538fdb",
+  "inventory": {
+    "bank_readback.json": "d26af516b782c8175ce237ea856389b005dcb3cf551362030809160b1ff36f67",
+    "expected_episodes.csv": "97eb5835214efe9f726896121b49867da4b84deab362942ef0e71b8df1568493",
+    "expected_models.csv": "e7796234968b4e58713ab7ce796003032c2bd8b4512a75dad82716cc61387507",
+    "inventory.csv": "e0f8067c90d4a952348ea65b0c116471e151204dec2eb768bed9a6c17b9bd451",
+    "missing_episodes.csv": "97eb5835214efe9f726896121b49867da4b84deab362942ef0e71b8df1568493",
+    "missing_models.csv": "e7796234968b4e58713ab7ce796003032c2bd8b4512a75dad82716cc61387507",
+    "rejected_assets.csv": "33f80d4242947107c035057594c64061b14f36e333e38b6e285a6da40755786f",
+    "reuse_plan.csv": "e0f8067c90d4a952348ea65b0c116471e151204dec2eb768bed9a6c17b9bd451",
+    "survey_receipts.csv": "a60cbaf4dbbf6648631aba605f318d5dfd895a89e43943a24a221f8e0032a59c",
+    "weight_readback.csv": "79a6b89d87bd5a918823c40404cddca16e31934077bf22adf9df728676f21ebd"
+  },
+  "source_revision": "3a14970806c73be4ce74226ddba1c02e19beb2c4",
+  "source_sha256": "c5ba06d47975ca803f176e2d9bd03e5b0e3a2b04741f38997cba30756b437a5a"
+}

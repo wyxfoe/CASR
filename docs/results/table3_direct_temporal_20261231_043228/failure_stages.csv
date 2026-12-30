@@ -1,0 +1,49 @@
+mode,policy,context,seed,n,success,no_correct_lift,no_geometry,no_release,not_stable
+V,Vision,Long,all,60,38,12,10,0,0
+V,Vision,Long,0,20,13,4,3,0,0
+V,Vision,Long,1,20,17,3,0,0,0
+V,Vision,Long,2,20,8,5,7,0,0
+V_SPAVG,Vision,Spatial Average,all,60,44,8,8,0,0
+V_SPAVG,Vision,Spatial Average,0,20,18,1,1,0,0
+V_SPAVG,Vision,Spatial Average,1,20,14,4,2,0,0
+V_SPAVG,Vision,Spatial Average,2,20,12,3,5,0,0
+V_SHORT,Vision,Short,all,60,38,10,11,0,1
+V_SHORT,Vision,Short,0,20,14,3,3,0,0
+V_SHORT,Vision,Short,1,20,15,2,3,0,0
+V_SHORT,Vision,Short,2,20,9,5,5,0,1
+V_CUR,Vision,Current,all,60,28,29,3,0,0
+V_CUR,Vision,Current,0,20,10,8,2,0,0
+V_CUR,Vision,Current,1,20,11,9,0,0,0
+V_CUR,Vision,Current,2,20,7,12,1,0,0
+D,Direct,Long,all,60,24,20,14,2,0
+D,Direct,Long,0,20,10,4,6,0,0
+D,Direct,Long,1,20,6,10,4,0,0
+D,Direct,Long,2,20,8,6,4,2,0
+D_SPAVG,Direct,Spatial Average,all,60,12,30,17,0,1
+D_SPAVG,Direct,Spatial Average,0,20,4,14,2,0,0
+D_SPAVG,Direct,Spatial Average,1,20,3,10,7,0,0
+D_SPAVG,Direct,Spatial Average,2,20,5,6,8,0,1
+D_SHORT,Direct,Short,all,60,25,16,18,0,1
+D_SHORT,Direct,Short,0,20,7,3,10,0,0
+D_SHORT,Direct,Short,1,20,11,7,2,0,0
+D_SHORT,Direct,Short,2,20,7,6,6,0,1
+D_CUR,Direct,Current,all,60,14,44,2,0,0
+D_CUR,Direct,Current,0,20,3,17,0,0,0
+D_CUR,Direct,Current,1,20,5,14,1,0,0
+D_CUR,Direct,Current,2,20,6,13,1,0,0
+NF,CASR,Long,all,60,28,27,5,0,0
+NF,CASR,Long,0,20,9,10,1,0,0
+NF,CASR,Long,1,20,11,8,1,0,0
+NF,CASR,Long,2,20,8,9,3,0,0
+NF_SPAVG,CASR,Spatial Average,all,60,33,21,5,0,1
+NF_SPAVG,CASR,Spatial Average,0,20,13,4,3,0,0
+NF_SPAVG,CASR,Spatial Average,1,20,10,8,1,0,1
+NF_SPAVG,CASR,Spatial Average,2,20,10,9,1,0,0
+NF_SHORT,CASR,Short,all,60,36,17,6,0,1
+NF_SHORT,CASR,Short,0,20,11,6,2,0,1
+NF_SHORT,CASR,Short,1,20,13,5,2,0,0
+NF_SHORT,CASR,Short,2,20,12,6,2,0,0
+NF_CUR,CASR,Current,all,60,20,37,3,0,0
+NF_CUR,CASR,Current,0,20,6,14,0,0,0
+NF_CUR,CASR,Current,1,20,9,9,2,0,0
+NF_CUR,CASR,Current,2,20,5,14,1,0,0

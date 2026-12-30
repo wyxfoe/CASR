@@ -1,0 +1,4 @@
+context,vision_delta_lift_pp,vision_delta_sr_pp,direct_delta_lift_pp,direct_delta_sr_pp,casr_delta_lift_pp,casr_delta_sr_pp
+Spatial Average,+6.7,+10.0,-16.7,-20.0,+10.0,+8.3
+Short History (0.80 s),+3.3,0.0,+6.7,+1.7,+16.7,+13.3
+Current Only,-28.3,-16.7,-40.0,-16.7,-16.7,-13.3

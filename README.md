@@ -1,5 +1,11 @@
 # CASR — Contact-conditioned Action-guided Spatiotemporal Retrieval
 
+## 2026-12-31 · Recog 07 视觉时间上下文
+
+[Table 3 研究结果](docs/results/table3_direct_temporal_20261231_043228/README.md) · [LaTeX](docs/results/table3_direct_temporal_20261231_043228/table3.tex) · [公开数据 CPU 复算](docs/results/table3_direct_temporal_20261231_043228/REPRODUCE.md)
+
+补齐直接触觉融合的 Short 与 Current，合并 36 个终点模型、720 场开发闭环。Short 下 CASR 完成 36/60，Direct 完成 25/60，Vision 完成 38/60。CASR 与 Direct 的 Short 相对 Long 成功率交互差为 +11.7 个百分点，95% 配对场景区间 [−13.3, +35.0]。
+
 ## 2026-12-29 · CASR Adaptive 开发结果
 
 [中文研究报告](docs/results/adaptive_20261229_013742/README.md) · [六页 PDF](docs/results/adaptive_20261229_013742/report_zh.pdf) · [实际前向](docs/results/adaptive_20261229_013742/FORWARD.md) · [逐任务结果](docs/results/adaptive_20261229_013742/RESULTS.md) · [复算方法](docs/results/adaptive_20261229_013742/REPRODUCE.md)

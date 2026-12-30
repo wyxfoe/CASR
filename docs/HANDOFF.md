@@ -1,5 +1,15 @@
 # CASR 研究交接
 
+## 2026-12-31 · Recog 07 的 Direct 时间上下文补齐
+
+[中文研究报告](results/table3_direct_temporal_20261231_043228/README.md) · [论文 Table 3](results/table3_direct_temporal_20261231_043228/table3.tex) · [720 场原始计数](results/table3_direct_temporal_20261231_043228/per_episode.csv) · [CPU 复算](results/table3_direct_temporal_20261231_043228/REPRODUCE.md) · [验收记录](results/table3_direct_temporal_20261231_043228/verification.json)
+
+本分支从 `1ab5b29` 继承 600 个历史开发回合，为 3 个种子的 D_SHORT 与 D_CUR 各补 60 场。共 36 个终点和 720 个唯一回合。新权重来自 6 次独立的 8,000 步匹配训练。新增 39 场成功、81 场有效超时。正式终局没有重跑。所有进程已退出，租约已释放。旧版命名为 Table 3 的实验只提供已有 Current 对照。
+
+- Direct 的正确提起次数由 Current 的 16/60 提高到 Long 的 40/60 与 Short 的 44/60。对应完整任务成功为 14、24、25。Short 下 CASR 比 Direct 多完成 11 场，成功率配对差为 +18.3 个百分点，95% 区间 [+3.3, +31.7]。成功率的三项时间交互区间均覆盖零，Vision 在四种配置中的成功数均最高。
+- Long 和 Current 在 L20，Short 和 Spatial Average 在 RTX 5090。两个渲染平台之间没有严格匹配物理初态的子集。同平台同场景的双视角首包也有像素差异。原 Long 的 180 个图像包只复用历史复读凭据，已重读原始终局、轨迹与本地视频。
+- **已收口。** 仅使用 `bash scripts/casr_direct_temporal/reproduce.sh docs/results/table3_direct_temporal_20261231_043228 新目录` 即可用 CPU 复算。归档中的启动清单记录实验前缺口，不能用于再次派发。等待负责人审阅。
+
 ## 2026-12-30 · Cap Retrieval 的空间和时间对照
 
 [4.4 与 4.5 中文结论](results/st44_45_20261230_022604/README.md) · [图 4](results/st44_45_20261230_022604/figures/fig4.pdf) · [图 5](results/st44_45_20261230_022604/figures/fig5.pdf) · [复算](results/st44_45_20261230_022604/REPRODUCE.md)

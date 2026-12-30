@@ -1,0 +1,13 @@
+mode,policy,context,renderer,n,distinct_seeds,distinct_scenes,mixed_within_mode,registered
+V,Vision,Long,L20,60,3,20,0,1
+V_SPAVG,Vision,Spatial Average,RTX5090,60,3,20,0,1
+V_SHORT,Vision,Short,RTX5090,60,3,20,0,1
+V_CUR,Vision,Current,L20,60,3,20,0,1
+D,Direct,Long,L20,60,3,20,0,1
+D_SPAVG,Direct,Spatial Average,RTX5090,60,3,20,0,1
+D_SHORT,Direct,Short,RTX5090,60,3,20,0,1
+D_CUR,Direct,Current,L20,60,3,20,0,1
+NF,CASR,Long,L20,60,3,20,0,1
+NF_SPAVG,CASR,Spatial Average,RTX5090,60,3,20,0,1
+NF_SHORT,CASR,Short,RTX5090,60,3,20,0,1
+NF_CUR,CASR,Current,L20,60,3,20,0,1

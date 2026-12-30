@@ -1,0 +1,12 @@
+scope,classification,count,unit,disposition,evidence
+D_SHORT and D_CUR,valid_task_timeout,81,episodes,All included as failures. No reruns.,per_episode.csv
+D_SHORT and D_CUR,infrastructure_interruption,0,episodes,No missing or repeated valid keys.,execution_manifest.csv
+D_SHORT and D_CUR,missing_media,0,episodes,All videos and both sensor stores verified.,sensor_verification.csv
+D_SHORT and D_CUR,missing_endpoint,0,weights,All six terminal checkpoints were read back.,training_checks.csv
+D_SHORT and D_CUR,round_trip_over_10_seconds,14,requests,Retained. Wall clock waiting did not skip actions or advance simulated time.,wall_time_delays.csv
+Historical Long,current_raw_archive_access_unavailable,180,sensor archives,"H20 accessible only via previous inventory and archived readback receipts. Terminal records, trajectories and MP4s were checked locally.",historical_storage.csv
+Historical non-Long,storage_readback_pause,2,reader pauses,Non-critical CPU integrity scan paused for I/O isolation then completed. All 420 files verified.,historical_storage.csv
+All policies,renderer_package_metadata_difference,2,renderer platforms,Identical preferred project Isaac Lab source files despite differing installed package metadata. Preserve platform tags.,runtime_dependencies.json
+Before rollout,test_environment_and_checker_corrections,1,issue log,"See test record for environment, import and independent valid-mask checks. No protocol change.",tests.md
+New contact timing,ambiguous_probe,2,probe events,No unique cap attribution. Retained original scoring.,unmatched_sensor_events.csv
+New contact timing,no_new_matched_pair,4,probe events,No new attributable tactile frame pair for this episode event. Archived images intact.,unmatched_sensor_events.csv

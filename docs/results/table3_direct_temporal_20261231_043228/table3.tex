@@ -1,0 +1,31 @@
+\begin{table*}[t]
+    \centering
+    \caption{Effect of spatial structure and temporal sampling of visual history on manipulation performance.}
+    \label{tab:spatiotemporal_ablation}
+    \renewcommand{\arraystretch}{1.18}
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+        \toprule
+        & \multicolumn{2}{c}{Vision}
+        & \multicolumn{2}{c}{Direct}
+        & \multicolumn{2}{c}{CASR} \\
+        \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+        Visual Context
+        & $\Delta$Lift & $\Delta$SR
+        & $\Delta$Lift & $\Delta$SR
+        & $\Delta$Lift & $\Delta$SR \\
+        \midrule
+        Spatial Average & $+6.7$ & $+10.0$ & $-16.7$ & $-20.0$ & $+10.0$ & $+8.3$ \\
+        Short History (0.80\,s) & $+3.3$ & $0.0$ & $+6.7$ & $+1.7$ & $+16.7$ & $+13.3$ \\
+        Current Only & $-28.3$ & $-16.7$ & $-40.0$ & $-16.7$ & $-16.7$ & $-13.3$ \\
+        \bottomrule
+    \end{tabular*}
+    \par\smallskip
+    \begin{minipage}{\textwidth}
+        \footnotesize
+        $\Delta$Lift and $\Delta$SR denote changes in correct lift rate and task success rate,
+        respectively, measured in percentage points relative to each policy with intact spatial
+        features and 1.55\,s of visual history.
+        Each configuration is evaluated over 60 trials across three training seeds and 20 scenes.
+    \end{minipage}
+\end{table*}

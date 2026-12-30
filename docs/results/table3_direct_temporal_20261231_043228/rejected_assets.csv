@@ -1,0 +1,18 @@
+host,asset,source_key,reason
+desktop,current_directory.hpp,b6a90fa84569290f84cf1d56bfe3a89ea707fbb356304b953e021593198b9f41,unrelated library header
+desktop,current_directory.hpp,0d555284115fa264e638f21942094a98afb4afcbd732a8f354ea5448a590d0a6,unrelated library header
+desktop,D_SHORT_s2_9001.json,ca80c30e990617a9d82d9dd3a2d69ad1bd40d1521972362c5c77925de086941f,"two-byte empty unit test fixture, no native terminal or weights"
+desktop,D_SHORT_s2_9001.json,cff01ba12084613bb719d67113167157466ea28f7ee5cf5263905d4818841762,"two-byte empty unit test fixture, no native terminal or weights"
+desktop,D_SHORT_s2_9001.json,c01bb666ad4e97c810eae82863e4a14ba5421f2c782fa53ab70a66a478d282f6,"two-byte empty unit test fixture, no native terminal or weights"
+desktop,D_SHORT_s2_9001.json,2baacc43eff54f3af5162fa8f456f883b1d8323a1d27880f8b9e7dd7e9468a9b,"two-byte empty unit test fixture, no native terminal or weights"
+desktop,D_SHORT_s2_9001.json,cdbadc93cbc38d2866403844b995ea3ba5f48055b0376eb8901e1071ed19d781,"two-byte empty unit test fixture, no native terminal or weights"
+archive,V,03da367ff6d049850a489d3b68dc440b03d29d1ae8185a89c9c2585eac0a6d9c,"historical baseline only, incompatible with Direct temporal supplement"
+archive,D,d3956459ffdecd45c7df2ed3872b6e559dfff6fffad7fa31d6c0441cb4b18b45,"historical baseline only, incompatible with Direct temporal supplement"
+archive,NF,c25ed5addb14cae8dec6851f1d630053e77762a7d57f928ae19a482796068909,"historical baseline only, incompatible with Direct temporal supplement"
+archive,V_SPAVG,1a24518aeb2c8020d8def2d38f2b1a4c8d06a1bdde24f78c3a102b9a88855d2d,"historical baseline only, incompatible with Direct temporal supplement"
+archive,D_SPAVG,0ae9c0806ab724bdc6c8f3f08af81b72b12a9e252e1693164ef55f270248eea4,"historical baseline only, incompatible with Direct temporal supplement"
+archive,NF_SPAVG,b5a3c6042f6d0817a9a0acf67bfba2e51f042460524348cf4f6d11c202491015,"historical baseline only, incompatible with Direct temporal supplement"
+archive,V_SHORT,73d7c8397fe1a75fbb43ee7917a0be38280f53bbdc2230c2f7c4dcb643f170d8,"historical baseline only, incompatible with Direct temporal supplement"
+archive,NF_SHORT,5d5f9b98715d378c8d00c88be0806da569200a6962b4ba20c37dc52736d3173a,"historical baseline only, incompatible with Direct temporal supplement"
+archive,V_CUR,e10d511596629d93e479be7d78fa98d1952b2a631254b25b75b85c2119e331b4,"historical baseline only, incompatible with Direct temporal supplement"
+archive,NF_CUR,4a02b8207c996fac591e17310d17916dbaa342869922117f9b30a7863c2eacd9,"historical baseline only, incompatible with Direct temporal supplement"

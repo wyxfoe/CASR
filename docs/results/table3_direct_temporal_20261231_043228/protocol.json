@@ -1,0 +1,222 @@
+{
+  "analysis": "all valid native terminals, paired by scene and seed; no outcome-dependent retries",
+  "appendix": {
+    "bank_readback.json": "d26af516b782c8175ce237ea856389b005dcb3cf551362030809160b1ff36f67",
+    "expected_episodes.csv": "97eb5835214efe9f726896121b49867da4b84deab362942ef0e71b8df1568493",
+    "expected_models.csv": "e7796234968b4e58713ab7ce796003032c2bd8b4512a75dad82716cc61387507",
+    "inventory.csv": "e0f8067c90d4a952348ea65b0c116471e151204dec2eb768bed9a6c17b9bd451",
+    "missing_episodes.csv": "97eb5835214efe9f726896121b49867da4b84deab362942ef0e71b8df1568493",
+    "missing_models.csv": "e7796234968b4e58713ab7ce796003032c2bd8b4512a75dad82716cc61387507",
+    "rejected_assets.csv": "33f80d4242947107c035057594c64061b14f36e333e38b6e285a6da40755786f",
+    "reuse_plan.csv": "e0f8067c90d4a952348ea65b0c116471e151204dec2eb768bed9a6c17b9bd451",
+    "survey_receipts.csv": "a60cbaf4dbbf6648631aba605f318d5dfd895a89e43943a24a221f8e0032a59c",
+    "weight_readback.csv": "79a6b89d87bd5a918823c40404cddca16e31934077bf22adf9df728676f21ebd"
+  },
+  "arms": {
+    "D_CUR": {
+      "ablation_id": "D_CUR",
+      "parent_mode": "D",
+      "spatial_rule": "intact",
+      "visual_sampling": "current"
+    },
+    "D_SHORT": {
+      "ablation_id": "D_SHORT",
+      "parent_mode": "D",
+      "spatial_rule": "intact",
+      "visual_sampling": "short"
+    }
+  },
+  "banks": {
+    "current": "9d56c76fe47561df98f6d7191a0d6ad7599e9efa4bbef39c75dc72d3fe34a5bc",
+    "short": "0196220ad68d81dcd8db22391ba11c5ec2b9305d7878f93d44ce779e5ca6fe06"
+  },
+  "base": {
+    "adaptive_evidence": "c9a37c55810116ac5284dec0be8b436d319578cc",
+    "current": "1be564b6d3731a90cca03d1879436ecc857aa7a0",
+    "spatial_short": "1ab5b29a2397063ed349577bdf742a09dd9d4676"
+  },
+  "cache_plan_sha256": "7b8fa282706c160591c01ddfcf81f31521fc69a27429fd0aa4c2a31ad261a6c8",
+  "cache_sha256": "9d56c76fe47561df98f6d7191a0d6ad7599e9efa4bbef39c75dc72d3fe34a5bc",
+  "current_pool": "float32 mean of paired current slots before projection, 32 tokens",
+  "delta": "variant minus long in percentage points",
+  "equipment": {
+    "D_CUR": "L20",
+    "D_SHORT": "RTX 5090",
+    "training": "H200",
+    "worker": "H200"
+  },
+  "history_mask": "min(t,31)>0, real tactile history 32",
+  "inventory_sha256": "e0f8067c90d4a952348ea65b0c116471e151204dec2eb768bed9a6c17b9bd451",
+  "native_task": "recog/07",
+  "official": {
+    "action_dim": 8,
+    "action_offset": 0,
+    "arm_max_rad": 0.005,
+    "calls": 20,
+    "control_hz": 20,
+    "draw": 0,
+    "gripper_max": 0.05,
+    "horizon": 16,
+    "max_steps": 552,
+    "midpoint_steps": 10,
+    "nominal": true,
+    "physics_hz": 100,
+    "prefix": [
+      0,
+      4
+    ],
+    "proprio": 9,
+    "scorer": "TaskSuccessMonitor"
+  },
+  "pairing": {
+    "clusters": "scene",
+    "n_bootstrap": 10000,
+    "quantiles": [
+      0.025,
+      0.975
+    ],
+    "seed": 20261229
+  },
+  "params": {
+    "architecture": "adaptive_v1",
+    "batch": 128,
+    "checkpoint": "last",
+    "clip": 1,
+    "cosine_floor": 0.05,
+    "horizon": 16,
+    "lr": 0.0002,
+    "midpoint_steps": 10,
+    "model_init": "named matching to Full template, CPU seed s, verify tensors by SHA256",
+    "optimizer": "fused AdamW",
+    "precision": "FP32 high, BF16 autocast during training",
+    "present_offsets": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "probes": [
+      0,
+      250,
+      1000,
+      4000,
+      8000
+    ],
+    "randomness": {
+      "rollout": "draw 0 keyed per scene at t",
+      "train": "CUDA seed s+1000/2000/3000 index/eps/tau",
+      "val": "draws 0..3 native window_seed"
+    },
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "steps": 8000,
+    "touch_offsets": [
+      -31,
+      -30,
+      -29,
+      -28,
+      -27,
+      -26,
+      -25,
+      -24,
+      -23,
+      -22,
+      -21,
+      -20,
+      -19,
+      -18,
+      -17,
+      -16,
+      -15,
+      -14,
+      -13,
+      -12,
+      -11,
+      -10,
+      -9,
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0
+    ],
+    "warmup": 250,
+    "weight_decay": 0.01
+  },
+  "parent_protocol_sha256": "6268ba40dd8d7c7f91b49be8d6d877818b3f1796096016a1ae72c47790d26a30",
+  "parent_sha256": "607097bbf6a3ca9fee35da3170cc9387d18f3a439475076bff13caa5c930fe59",
+  "past_offsets": {
+    "current": [],
+    "short": [
+      -16,
+      -15,
+      -14,
+      -13,
+      -12,
+      -11,
+      -10,
+      -9,
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1
+    ]
+  },
+  "registry_sha256": "dfdcd1d8b82cf52f8e37b889a7c99699844cddf0b7ffd0f871637fda44941bc3",
+  "run_id": "table3_direct_temporal_20261231_043228",
+  "scenes": [
+    9000,
+    9001,
+    9002,
+    9003,
+    9004,
+    9100,
+    9101,
+    9102,
+    9103,
+    9104,
+    9105,
+    9106,
+    9107,
+    9108,
+    9109,
+    9110,
+    9111,
+    9112,
+    9113,
+    9114
+  ],
+  "schedule": "fixed scene rotation and cyclic seed order within each variant",
+  "second_read": {
+    "current": "same present 64 preprojection tokens",
+    "short": "strict past 64 tokens"
+  },
+  "sensor_sha256": "dad17329237ab8a8615ce025ea059c2f5c1a08f38987552ffef942e3230fa26c",
+  "short_plan_sha256": "e7b7c3495440cde58d3ca8c972f21aa0f85c7d17fba68b65c62b18cd01d3ee59",
+  "short_replay_sha256": "737f8c8184f4b65fb1eebe7ebc6b767ce0758b545951dc9a4009ce550e6962a3",
+  "source_manifest": "c5ba06d47975ca803f176e2d9bd03e5b0e3a2b04741f38997cba30756b437a5a",
+  "split_sha256": "384229da40904e6cd08b8b94a522a74c64c9c613fd8f99d36467085d8b7483ae",
+  "task": "recog07",
+  "terminal_limit": 120,
+  "train": [
+    80,
+    20933
+  ],
+  "training_revision": "3a14970806c73be4ce74226ddba1c02e19beb2c4",
+  "updates_limit": 48000,
+  "val": [
+    10,
+    2318
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "boot_index_sha256": "dba8f2950a79850455c8c64da161e63f973aff46643daa44b0940657960be864",
+  "frozen_checks_passed": true,
+  "frozen_execution": {
+    "archive_sha256": "2f7e27dd52e6bab3333d3dce37c077b72d5a8052aac546fde641cf1dffa2bd75",
+    "commit": "3a14970806c73be4ce74226ddba1c02e19beb2c4"
+  },
+  "full_model_keys": 36,
+  "full_unique_episodes": 720,
+  "hardware_counts": {
+    "L20": 360,
+    "RTX5090": 360
+  },
+  "independent_review": {
+    "artifacts_compared": 24,
+    "exact_agreement_tables": 24,
+    "native_recheck": {
+      "byte_exact": true,
+      "keys": 720,
+      "values_per_key": 19
+    },
+    "outputs_equal_excluding_ordered_input_hashes": true,
+    "per_episode": {
+      "byte_exact": true,
+      "keys": 720,
+      "values_per_key": 87
+    },
+    "renderers": {
+      "byte_exact": true,
+      "keys": 720,
+      "values_per_key": 6
+    },
+    "reset_evidence": {
+      "byte_exact": true,
+      "keys": 720,
+      "values_per_key": 16
+    },
+    "reset_inputs": {
+      "byte_exact": true,
+      "keys": 720,
+      "values_per_key": 11
+    },
+    "shared_indices_equal": true
+  },
+  "independent_sensory_timing": {
+    "ambiguous": 2,
+    "archive_bytes": 32524297283,
+    "events": 236,
+    "events_jsonl_lines": 176220,
+    "frames": 54263,
+    "has_read": 119,
+    "matched": 230,
+    "no_new_matched_pair": 4,
+    "requests": 13551,
+    "retained_as_recorded": true,
+    "steps": 54143,
+    "video_bytes": 332666526
+  },
+  "isolated_workbook": true,
+  "latex_compilation": {
+    "table3": "71c7118a1041d82cba2c9f9f815d3f336775ecc528b721a179d566ca7bfeca2a",
+    "table3_absolute": "62311219c199e4eb88b4c1fd456a64fe4b4a2907667740044e7812883885c6ad",
+    "table3_appendix": "8d201f8d4b902aef08833e054b7d374ac3565f655a5183ecf67dc828a28f94b5"
+  },
+  "limitations": [
+    "Historical Long raw sensor vault uses archived readback receipts. Cameras are not pixel-identical across paired trials.",
+    "Correct-lift strata are post-outcome descriptions. Recent sampling changes both span and frequency."
+  ],
+  "long_roundtrips": {
+    "D_CUR": {
+      "count": 9,
+      "max_ms": 83162.78441250324
+    },
+    "D_SHORT": {
+      "count": 5,
+      "max_ms": 86570.39659493603
+    }
+  },
+  "new_adjacent_duplicate_frames": 0,
+  "new_archive_bytes_per_copy": 32524297283,
+  "new_archive_copies": 2,
+  "new_archives": 120,
+  "new_control_steps": 54143,
+  "new_episode_attempts": {
+    "1": 120
+  },
+  "new_inference_calls": 13551,
+  "new_models": 6,
+  "new_movie_frames": 54263,
+  "new_mp4s_independently_decoded": 120,
+  "new_renderer_counts": {
+    "L20": 60,
+    "RTX5090": 60
+  },
+  "new_score_disagreements": 0,
+  "new_sensor_frames": 217052,
+  "official_outcomes": {
+    "valid_success": 340,
+    "valid_timeout": 380
+  },
+  "old_episodes": 600,
+  "old_image_storage_proof": {
+    "H20": 180,
+    "H200": 420
+  },
+  "old_local_video_hashes": 600,
+  "old_models": 30,
+  "optimizer_steps_added": 48000,
+  "resource_release": {
+    "H200": {
+      "active_leases": 0,
+      "as_of": "2026-12-31T06:51:29+08:00",
+      "check_log_sha256": "96e35e0d05665e953e1c9ff7b0f5d7aefa24e8dc9643d1353c47eabf8545bac2",
+      "closed_exit_0": 21,
+      "live_campaign_GPU_processes": 0
+    },
+    "L20": {
+      "active_leases": 0,
+      "as_of": "2026-12-30T22:51:29+00:00",
+      "check_log_sha256": "3be04511d2bc144ffc3635c1a6189ddc373e7f8e289c218b5422ffddc53b33a2",
+      "closed_exit_0": 3,
+      "live_campaign_GPU_processes": 0
+    },
+    "desktop": {
+      "active_leases": 0,
+      "as_of": "2026-12-31T06:47:43+08:00",
+      "check_log_sha256": "3fbc1550c1808f5a5a5c4b712dc17c6465ea757e44ac0472da68b0f35cd93ca7",
+      "closed_exit_0": 1,
+      "live_campaign_GPU_processes": 0
+    }
+  },
+  "scope": "Recog 07, normal development episodes only",
+  "standalone_public_cpu": {
+    "command": "scripts/casr_direct_temporal/reproduce.sh",
+    "files_byte_identical": 24,
+    "independent_check_identical": true,
+    "input": "per_episode, models, renderers, reset_inputs",
+    "isolated_empty_directory": true
+  },
+  "statistical_protocol": {
+    "absolute_rows": 48,
+    "correct_lifts": 449,
+    "distinct_models": 36,
+    "draws": 10000,
+    "episodes": 720,
+    "index_sha256": "dba8f2950a79850455c8c64da161e63f973aff46643daa44b0940657960be864",
+    "latex_numeric_cells": 18,
+    "lift_strata_rows": 464,
+    "paired_and_interaction_rows": 352,
+    "resampling": "direct cluster index gather, independent fractional order statistics",
+    "seed": 20261229,
+    "stage_rows": 528,
+    "successes": 340
+  },
+  "storage": {
+    "historical_sensor_packs_receipt_only": 180,
+    "historical_sensor_packs_reread": 420,
+    "local_new_movies": 120,
+    "new_archive_sha256_both_copies_match": 120,
+    "weight_readback_count": 36
+  },
+  "supplement_episodes": 120,
+  "supplement_outcomes": {
+    "valid_success": 39,
+    "valid_timeout": 81
+  },
+  "terminal_lift_mismatches": 0,
+  "tests": {
+    "evidence": "tests.md",
+    "forward_pass": 7,
+    "full_pass": 1449,
+    "full_skipped": 11,
+    "specialized_pass": 37,
+    "subtests_passed": 15
+  }
+}

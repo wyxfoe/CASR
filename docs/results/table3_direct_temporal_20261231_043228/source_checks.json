@@ -1,0 +1,25 @@
+{
+  "frozen_release": "3a14970806c73be4ce74226ddba1c02e19beb2c4",
+  "runtime_source_manifest_sha256": "c5ba06d47975ca803f176e2d9bd03e5b0e3a2b04741f38997cba30756b437a5a",
+  "runtime_source_files_including_archive_digest": 633,
+  "runtime_source_verified": [
+    "training and inference node",
+    "Short renderer",
+    "Current renderer"
+  ],
+  "git_archive_sha256": "2f7e27dd52e6bab3333d3dce37c077b72d5a8052aac546fde641cf1dffa2bd75",
+  "run_protocol_sha256": "142cf735a769d44aad5a58328a4017499ccba44cd85a8f9ea5c913fb0b74daff",
+  "frozen_manifest_sha256": "0d6c1870140dc8bfca2e3cd16dd142380b018f180131872b26c78132abbfb6de",
+  "prior_models_sha256": "44912acda5b1f351c9c3c8c407ad9b858e4840196c17f3968d2b6687815ea379",
+  "prior_episodes_sha256": "89c7d37f1b01c8509d5370b916e33d4ff3548be5ee12ef2f49e54cc3ae5205ab",
+  "dispatch_revision": "921501c5ae2f623061151d95ec5911b9e78b2699",
+  "collector_and_statistics_revision": "def8dd208be2c8cd273b8afa8c8f6f620755b1f1",
+  "dispatch_sha256": "55d6ca62964ccbc0f46765464fc298ca0c8e9d40035d1d4fbaf3d7ee2b7fd48a",
+  "collector_sha256": "c312e858d62589455d62535af39f559c17ab2bdc1d0aac809e7b995d0f38c8ce",
+  "checkpoint_gate_wrapper": {
+    "used": "57e362775b4ad22f80eb6da27f12dd90364fe7b193bb6c2665037c98e1c084c5",
+    "git": "a5321982b92e02448306fa7f14ea9cee71d55a8f7caf5ddb7d39d52eedb87697",
+    "difference": "One extra trailing newline in the deployed wait wrapper. Commands identical."
+  },
+  "validation_model_registry_sha256": "2bedd116a466d3d2ead277b0ed5556425bed66029e5f29a2ae741eb4e26fd5ad"
+}

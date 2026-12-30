@@ -1,0 +1,15 @@
+{
+  "absolute_rows": 48,
+  "correct_lifts": 449,
+  "distinct_models": 36,
+  "draws": 10000,
+  "episodes": 720,
+  "index_sha256": "dba8f2950a79850455c8c64da161e63f973aff46643daa44b0940657960be864",
+  "latex_numeric_cells": 18,
+  "lift_strata_rows": 464,
+  "paired_and_interaction_rows": 352,
+  "resampling": "direct cluster index gather, independent fractional order statistics",
+  "seed": 20261229,
+  "stage_rows": 528,
+  "successes": 340
+}

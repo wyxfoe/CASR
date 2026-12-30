@@ -1,0 +1,93 @@
+{
+  "episodes": 720,
+  "numeric_mismatches": 0,
+  "per_episode_sha256": "b5fc68d0fda9e466d23de6f1fdffe84c66d72bed40a7c4eeaa9c56f3dac7c2a1",
+  "results": {
+    "D": {
+      "correct_lift": 40,
+      "episodes": 60,
+      "requests": 6174,
+      "steps": 24670,
+      "success": 24
+    },
+    "D_CUR": {
+      "correct_lift": 16,
+      "episodes": 60,
+      "requests": 7185,
+      "steps": 28721,
+      "success": 14
+    },
+    "D_SHORT": {
+      "correct_lift": 44,
+      "episodes": 60,
+      "requests": 6366,
+      "steps": 25422,
+      "success": 25
+    },
+    "D_SPAVG": {
+      "correct_lift": 30,
+      "episodes": 60,
+      "requests": 7414,
+      "steps": 29635,
+      "success": 12
+    },
+    "NF": {
+      "correct_lift": 33,
+      "episodes": 60,
+      "requests": 6203,
+      "steps": 24768,
+      "success": 28
+    },
+    "NF_CUR": {
+      "correct_lift": 23,
+      "episodes": 60,
+      "requests": 6586,
+      "steps": 26312,
+      "success": 20
+    },
+    "NF_SHORT": {
+      "correct_lift": 43,
+      "episodes": 60,
+      "requests": 5502,
+      "steps": 21950,
+      "success": 36
+    },
+    "NF_SPAVG": {
+      "correct_lift": 39,
+      "episodes": 60,
+      "requests": 5990,
+      "steps": 23908,
+      "success": 33
+    },
+    "V": {
+      "correct_lift": 48,
+      "episodes": 60,
+      "requests": 5393,
+      "steps": 21518,
+      "success": 38
+    },
+    "V_CUR": {
+      "correct_lift": 31,
+      "episodes": 60,
+      "requests": 6425,
+      "steps": 25653,
+      "success": 28
+    },
+    "V_SHORT": {
+      "correct_lift": 50,
+      "episodes": 60,
+      "requests": 5362,
+      "steps": 21389,
+      "success": 38
+    },
+    "V_SPAVG": {
+      "correct_lift": 52,
+      "episodes": 60,
+      "requests": 4781,
+      "steps": 19051,
+      "success": 44
+    }
+  },
+  "scope": "Native verdict, physical checks, reset hashes, all plan indices, gates and contact counts. No inference, video or pixel decoding.",
+  "success_contract_sha256": "540468c665a1f4f8b61afe7a247a16d5d925e80c66e915a2aed2c843740e2cb1"
+}

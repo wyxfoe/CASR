@@ -1,0 +1,529 @@
+mode,policy,context,seed,metric,basis,num,den,unknown,ineligible,pct,median,unit
+V,Vision,Long,all,selection_target,episode,49,56,0,4,87.5,N/A,percent
+V,Vision,Long,all,no_clear_selection,episode,4,60,0,0,6.666666666667,N/A,percent
+V,Vision,Long,all,correct_lift,episode,48,60,0,0,80.0,N/A,percent
+V,Vision,Long,all,success,episode,38,60,0,0,63.333333333333,N/A,percent
+V,Vision,Long,all,placement,episode,38,48,0,12,79.166666666667,N/A,percent
+V,Vision,Long,all,correct_lift_without_success,episode,10,60,0,0,16.666666666667,N/A,percent
+V,Vision,Long,all,continuous,episode,23,60,0,0,38.333333333333,N/A,percent
+V,Vision,Long,all,rejection,contact_event,86,96,0,66,89.583333333333,N/A,percent
+V,Vision,Long,all,reexploration,contact_event,56,86,0,76,65.116279069767,N/A,percent
+V,Vision,Long,all,repeated,contact_event,35,102,0,60,34.313725490196,N/A,percent
+V,Vision,Long,all,arm_mae_mrad,episode_median,N/A,60,0,0,N/A,6.031590175918822,mrad
+V,Vision,Long,0,selection_target,episode,17,18,0,2,94.444444444444,N/A,percent
+V,Vision,Long,0,no_clear_selection,episode,2,20,0,0,10.0,N/A,percent
+V,Vision,Long,0,correct_lift,episode,16,20,0,0,80.0,N/A,percent
+V,Vision,Long,0,success,episode,13,20,0,0,65.0,N/A,percent
+V,Vision,Long,0,placement,episode,13,16,0,4,81.25,N/A,percent
+V,Vision,Long,0,correct_lift_without_success,episode,3,20,0,0,15.0,N/A,percent
+V,Vision,Long,0,continuous,episode,8,20,0,0,40.0,N/A,percent
+V,Vision,Long,0,rejection,contact_event,35,37,0,23,94.594594594595,N/A,percent
+V,Vision,Long,0,reexploration,contact_event,21,35,0,25,60.0,N/A,percent
+V,Vision,Long,0,repeated,contact_event,16,40,0,20,40.0,N/A,percent
+V,Vision,Long,0,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,5.844707165768298,mrad
+V,Vision,Long,1,selection_target,episode,17,19,0,1,89.473684210526,N/A,percent
+V,Vision,Long,1,no_clear_selection,episode,1,20,0,0,5.0,N/A,percent
+V,Vision,Long,1,correct_lift,episode,17,20,0,0,85.0,N/A,percent
+V,Vision,Long,1,success,episode,17,20,0,0,85.0,N/A,percent
+V,Vision,Long,1,placement,episode,17,17,0,3,100.0,N/A,percent
+V,Vision,Long,1,correct_lift_without_success,episode,0,20,0,0,0.0,N/A,percent
+V,Vision,Long,1,continuous,episode,9,20,0,0,45.0,N/A,percent
+V,Vision,Long,1,rejection,contact_event,23,25,0,19,92.0,N/A,percent
+V,Vision,Long,1,reexploration,contact_event,17,23,0,21,73.913043478261,N/A,percent
+V,Vision,Long,1,repeated,contact_event,6,24,0,20,25.0,N/A,percent
+V,Vision,Long,1,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,6.549400303522172,mrad
+V,Vision,Long,2,selection_target,episode,15,19,0,1,78.947368421053,N/A,percent
+V,Vision,Long,2,no_clear_selection,episode,1,20,0,0,5.0,N/A,percent
+V,Vision,Long,2,correct_lift,episode,15,20,0,0,75.0,N/A,percent
+V,Vision,Long,2,success,episode,8,20,0,0,40.0,N/A,percent
+V,Vision,Long,2,placement,episode,8,15,0,5,53.333333333333,N/A,percent
+V,Vision,Long,2,correct_lift_without_success,episode,7,20,0,0,35.0,N/A,percent
+V,Vision,Long,2,continuous,episode,6,20,0,0,30.0,N/A,percent
+V,Vision,Long,2,rejection,contact_event,28,34,0,24,82.352941176471,N/A,percent
+V,Vision,Long,2,reexploration,contact_event,18,28,0,30,64.285714285714,N/A,percent
+V,Vision,Long,2,repeated,contact_event,13,38,0,20,34.210526315789,N/A,percent
+V,Vision,Long,2,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,5.461582448477552,mrad
+V_SPAVG,Vision,Spatial Average,all,selection_target,episode,51,56,0,4,91.071428571429,N/A,percent
+V_SPAVG,Vision,Spatial Average,all,no_clear_selection,episode,4,60,0,0,6.666666666667,N/A,percent
+V_SPAVG,Vision,Spatial Average,all,correct_lift,episode,52,60,0,0,86.666666666667,N/A,percent
+V_SPAVG,Vision,Spatial Average,all,success,episode,44,60,0,0,73.333333333333,N/A,percent
+V_SPAVG,Vision,Spatial Average,all,placement,episode,44,52,0,8,84.615384615385,N/A,percent
+V_SPAVG,Vision,Spatial Average,all,correct_lift_without_success,episode,8,60,0,0,13.333333333333,N/A,percent
+V_SPAVG,Vision,Spatial Average,all,continuous,episode,16,60,0,0,26.666666666667,N/A,percent
+V_SPAVG,Vision,Spatial Average,all,rejection,contact_event,71,76,0,62,93.421052631579,N/A,percent
+V_SPAVG,Vision,Spatial Average,all,reexploration,contact_event,43,71,0,67,60.56338028169,N/A,percent
+V_SPAVG,Vision,Spatial Average,all,repeated,contact_event,28,78,0,60,35.897435897436,N/A,percent
+V_SPAVG,Vision,Spatial Average,all,arm_mae_mrad,episode_median,N/A,60,0,0,N/A,6.363839074845671,mrad
+V_SPAVG,Vision,Spatial Average,0,selection_target,episode,18,20,0,0,90.0,N/A,percent
+V_SPAVG,Vision,Spatial Average,0,no_clear_selection,episode,0,20,0,0,0.0,N/A,percent
+V_SPAVG,Vision,Spatial Average,0,correct_lift,episode,19,20,0,0,95.0,N/A,percent
+V_SPAVG,Vision,Spatial Average,0,success,episode,18,20,0,0,90.0,N/A,percent
+V_SPAVG,Vision,Spatial Average,0,placement,episode,18,19,0,1,94.736842105263,N/A,percent
+V_SPAVG,Vision,Spatial Average,0,correct_lift_without_success,episode,1,20,0,0,5.0,N/A,percent
+V_SPAVG,Vision,Spatial Average,0,continuous,episode,3,20,0,0,15.0,N/A,percent
+V_SPAVG,Vision,Spatial Average,0,rejection,contact_event,17,19,0,23,89.473684210526,N/A,percent
+V_SPAVG,Vision,Spatial Average,0,reexploration,contact_event,12,17,0,25,70.588235294118,N/A,percent
+V_SPAVG,Vision,Spatial Average,0,repeated,contact_event,7,22,0,20,31.818181818182,N/A,percent
+V_SPAVG,Vision,Spatial Average,0,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,6.332838292928633,mrad
+V_SPAVG,Vision,Spatial Average,1,selection_target,episode,16,17,0,3,94.117647058824,N/A,percent
+V_SPAVG,Vision,Spatial Average,1,no_clear_selection,episode,3,20,0,0,15.0,N/A,percent
+V_SPAVG,Vision,Spatial Average,1,correct_lift,episode,16,20,0,0,80.0,N/A,percent
+V_SPAVG,Vision,Spatial Average,1,success,episode,14,20,0,0,70.0,N/A,percent
+V_SPAVG,Vision,Spatial Average,1,placement,episode,14,16,0,4,87.5,N/A,percent
+V_SPAVG,Vision,Spatial Average,1,correct_lift_without_success,episode,2,20,0,0,10.0,N/A,percent
+V_SPAVG,Vision,Spatial Average,1,continuous,episode,8,20,0,0,40.0,N/A,percent
+V_SPAVG,Vision,Spatial Average,1,rejection,contact_event,33,34,0,18,97.058823529412,N/A,percent
+V_SPAVG,Vision,Spatial Average,1,reexploration,contact_event,16,33,0,19,48.484848484848,N/A,percent
+V_SPAVG,Vision,Spatial Average,1,repeated,contact_event,15,32,0,20,46.875,N/A,percent
+V_SPAVG,Vision,Spatial Average,1,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,6.617097755350059,mrad
+V_SPAVG,Vision,Spatial Average,2,selection_target,episode,17,19,0,1,89.473684210526,N/A,percent
+V_SPAVG,Vision,Spatial Average,2,no_clear_selection,episode,1,20,0,0,5.0,N/A,percent
+V_SPAVG,Vision,Spatial Average,2,correct_lift,episode,17,20,0,0,85.0,N/A,percent
+V_SPAVG,Vision,Spatial Average,2,success,episode,12,20,0,0,60.0,N/A,percent
+V_SPAVG,Vision,Spatial Average,2,placement,episode,12,17,0,3,70.588235294118,N/A,percent
+V_SPAVG,Vision,Spatial Average,2,correct_lift_without_success,episode,5,20,0,0,25.0,N/A,percent
+V_SPAVG,Vision,Spatial Average,2,continuous,episode,5,20,0,0,25.0,N/A,percent
+V_SPAVG,Vision,Spatial Average,2,rejection,contact_event,21,23,0,21,91.304347826087,N/A,percent
+V_SPAVG,Vision,Spatial Average,2,reexploration,contact_event,15,21,0,23,71.428571428571,N/A,percent
+V_SPAVG,Vision,Spatial Average,2,repeated,contact_event,6,24,0,20,25.0,N/A,percent
+V_SPAVG,Vision,Spatial Average,2,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,6.203021074097917,mrad
+V_SHORT,Vision,Short,all,selection_target,episode,49,56,0,4,87.5,N/A,percent
+V_SHORT,Vision,Short,all,no_clear_selection,episode,4,60,0,0,6.666666666667,N/A,percent
+V_SHORT,Vision,Short,all,correct_lift,episode,50,60,0,0,83.333333333333,N/A,percent
+V_SHORT,Vision,Short,all,success,episode,38,60,0,0,63.333333333333,N/A,percent
+V_SHORT,Vision,Short,all,placement,episode,38,50,0,10,76.0,N/A,percent
+V_SHORT,Vision,Short,all,correct_lift_without_success,episode,12,60,0,0,20.0,N/A,percent
+V_SHORT,Vision,Short,all,continuous,episode,23,60,0,0,38.333333333333,N/A,percent
+V_SHORT,Vision,Short,all,rejection,contact_event,65,74,0,59,87.837837837838,N/A,percent
+V_SHORT,Vision,Short,all,reexploration,contact_event,51,65,0,68,78.461538461538,N/A,percent
+V_SHORT,Vision,Short,all,repeated,contact_event,16,74,0,59,21.621621621622,N/A,percent
+V_SHORT,Vision,Short,all,arm_mae_mrad,episode_median,N/A,60,0,0,N/A,6.215301390042571,mrad
+V_SHORT,Vision,Short,0,selection_target,episode,17,19,0,1,89.473684210526,N/A,percent
+V_SHORT,Vision,Short,0,no_clear_selection,episode,1,20,0,0,5.0,N/A,percent
+V_SHORT,Vision,Short,0,correct_lift,episode,17,20,0,0,85.0,N/A,percent
+V_SHORT,Vision,Short,0,success,episode,14,20,0,0,70.0,N/A,percent
+V_SHORT,Vision,Short,0,placement,episode,14,17,0,3,82.352941176471,N/A,percent
+V_SHORT,Vision,Short,0,correct_lift_without_success,episode,3,20,0,0,15.0,N/A,percent
+V_SHORT,Vision,Short,0,continuous,episode,4,20,0,0,20.0,N/A,percent
+V_SHORT,Vision,Short,0,rejection,contact_event,23,28,0,22,82.142857142857,N/A,percent
+V_SHORT,Vision,Short,0,reexploration,contact_event,18,23,0,27,78.260869565217,N/A,percent
+V_SHORT,Vision,Short,0,repeated,contact_event,9,30,0,20,30.0,N/A,percent
+V_SHORT,Vision,Short,0,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,5.766524346135447,mrad
+V_SHORT,Vision,Short,1,selection_target,episode,17,19,0,1,89.473684210526,N/A,percent
+V_SHORT,Vision,Short,1,no_clear_selection,episode,1,20,0,0,5.0,N/A,percent
+V_SHORT,Vision,Short,1,correct_lift,episode,18,20,0,0,90.0,N/A,percent
+V_SHORT,Vision,Short,1,success,episode,15,20,0,0,75.0,N/A,percent
+V_SHORT,Vision,Short,1,placement,episode,15,18,0,2,83.333333333333,N/A,percent
+V_SHORT,Vision,Short,1,correct_lift_without_success,episode,3,20,0,0,15.0,N/A,percent
+V_SHORT,Vision,Short,1,continuous,episode,11,20,0,0,55.0,N/A,percent
+V_SHORT,Vision,Short,1,rejection,contact_event,22,24,0,18,91.666666666667,N/A,percent
+V_SHORT,Vision,Short,1,reexploration,contact_event,19,22,0,20,86.363636363636,N/A,percent
+V_SHORT,Vision,Short,1,repeated,contact_event,3,23,0,19,13.04347826087,N/A,percent
+V_SHORT,Vision,Short,1,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,6.427772844690656,mrad
+V_SHORT,Vision,Short,2,selection_target,episode,15,18,0,2,83.333333333333,N/A,percent
+V_SHORT,Vision,Short,2,no_clear_selection,episode,2,20,0,0,10.0,N/A,percent
+V_SHORT,Vision,Short,2,correct_lift,episode,15,20,0,0,75.0,N/A,percent
+V_SHORT,Vision,Short,2,success,episode,9,20,0,0,45.0,N/A,percent
+V_SHORT,Vision,Short,2,placement,episode,9,15,0,5,60.0,N/A,percent
+V_SHORT,Vision,Short,2,correct_lift_without_success,episode,6,20,0,0,30.0,N/A,percent
+V_SHORT,Vision,Short,2,continuous,episode,8,20,0,0,40.0,N/A,percent
+V_SHORT,Vision,Short,2,rejection,contact_event,20,22,0,19,90.909090909091,N/A,percent
+V_SHORT,Vision,Short,2,reexploration,contact_event,14,20,0,21,70.0,N/A,percent
+V_SHORT,Vision,Short,2,repeated,contact_event,4,21,0,20,19.047619047619,N/A,percent
+V_SHORT,Vision,Short,2,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,5.636703668912876,mrad
+V_CUR,Vision,Current,all,selection_target,episode,31,36,0,24,86.111111111111,N/A,percent
+V_CUR,Vision,Current,all,no_clear_selection,episode,24,60,0,0,40.0,N/A,percent
+V_CUR,Vision,Current,all,correct_lift,episode,31,60,0,0,51.666666666667,N/A,percent
+V_CUR,Vision,Current,all,success,episode,28,60,0,0,46.666666666667,N/A,percent
+V_CUR,Vision,Current,all,placement,episode,28,31,0,29,90.322580645161,N/A,percent
+V_CUR,Vision,Current,all,correct_lift_without_success,episode,3,60,0,0,5.0,N/A,percent
+V_CUR,Vision,Current,all,continuous,episode,14,60,0,0,23.333333333333,N/A,percent
+V_CUR,Vision,Current,all,rejection,contact_event,58,67,0,37,86.567164179104,N/A,percent
+V_CUR,Vision,Current,all,reexploration,contact_event,25,58,0,46,43.103448275862,N/A,percent
+V_CUR,Vision,Current,all,repeated,contact_event,25,50,0,54,50.0,N/A,percent
+V_CUR,Vision,Current,all,arm_mae_mrad,episode_median,N/A,60,0,0,N/A,5.033088649896902,mrad
+V_CUR,Vision,Current,0,selection_target,episode,12,12,0,8,100.0,N/A,percent
+V_CUR,Vision,Current,0,no_clear_selection,episode,8,20,0,0,40.0,N/A,percent
+V_CUR,Vision,Current,0,correct_lift,episode,12,20,0,0,60.0,N/A,percent
+V_CUR,Vision,Current,0,success,episode,10,20,0,0,50.0,N/A,percent
+V_CUR,Vision,Current,0,placement,episode,10,12,0,8,83.333333333333,N/A,percent
+V_CUR,Vision,Current,0,correct_lift_without_success,episode,2,20,0,0,10.0,N/A,percent
+V_CUR,Vision,Current,0,continuous,episode,6,20,0,0,30.0,N/A,percent
+V_CUR,Vision,Current,0,rejection,contact_event,15,16,0,13,93.75,N/A,percent
+V_CUR,Vision,Current,0,reexploration,contact_event,10,15,0,14,66.666666666667,N/A,percent
+V_CUR,Vision,Current,0,repeated,contact_event,2,12,0,17,16.666666666667,N/A,percent
+V_CUR,Vision,Current,0,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,4.802034031857893,mrad
+V_CUR,Vision,Current,1,selection_target,episode,11,15,0,5,73.333333333333,N/A,percent
+V_CUR,Vision,Current,1,no_clear_selection,episode,5,20,0,0,25.0,N/A,percent
+V_CUR,Vision,Current,1,correct_lift,episode,11,20,0,0,55.0,N/A,percent
+V_CUR,Vision,Current,1,success,episode,11,20,0,0,55.0,N/A,percent
+V_CUR,Vision,Current,1,placement,episode,11,11,0,9,100.0,N/A,percent
+V_CUR,Vision,Current,1,correct_lift_without_success,episode,0,20,0,0,0.0,N/A,percent
+V_CUR,Vision,Current,1,continuous,episode,7,20,0,0,35.0,N/A,percent
+V_CUR,Vision,Current,1,rejection,contact_event,22,27,0,12,81.481481481481,N/A,percent
+V_CUR,Vision,Current,1,reexploration,contact_event,9,22,0,17,40.909090909091,N/A,percent
+V_CUR,Vision,Current,1,repeated,contact_event,10,19,0,20,52.631578947368,N/A,percent
+V_CUR,Vision,Current,1,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,5.472750448547767,mrad
+V_CUR,Vision,Current,2,selection_target,episode,8,9,0,11,88.888888888889,N/A,percent
+V_CUR,Vision,Current,2,no_clear_selection,episode,11,20,0,0,55.0,N/A,percent
+V_CUR,Vision,Current,2,correct_lift,episode,8,20,0,0,40.0,N/A,percent
+V_CUR,Vision,Current,2,success,episode,7,20,0,0,35.0,N/A,percent
+V_CUR,Vision,Current,2,placement,episode,7,8,0,12,87.5,N/A,percent
+V_CUR,Vision,Current,2,correct_lift_without_success,episode,1,20,0,0,5.0,N/A,percent
+V_CUR,Vision,Current,2,continuous,episode,1,20,0,0,5.0,N/A,percent
+V_CUR,Vision,Current,2,rejection,contact_event,21,24,0,12,87.5,N/A,percent
+V_CUR,Vision,Current,2,reexploration,contact_event,6,21,0,15,28.571428571429,N/A,percent
+V_CUR,Vision,Current,2,repeated,contact_event,13,19,0,17,68.421052631579,N/A,percent
+V_CUR,Vision,Current,2,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,4.947603110165502,mrad
+D,Direct,Long,all,selection_target,episode,39,54,0,6,72.222222222222,N/A,percent
+D,Direct,Long,all,no_clear_selection,episode,6,60,0,0,10.0,N/A,percent
+D,Direct,Long,all,correct_lift,episode,40,60,0,0,66.666666666667,N/A,percent
+D,Direct,Long,all,success,episode,24,60,0,0,40.0,N/A,percent
+D,Direct,Long,all,placement,episode,24,40,0,20,60.0,N/A,percent
+D,Direct,Long,all,correct_lift_without_success,episode,16,60,0,0,26.666666666667,N/A,percent
+D,Direct,Long,all,continuous,episode,18,60,0,0,30.0,N/A,percent
+D,Direct,Long,all,rejection,contact_event,80,100,2,63,80.0,N/A,percent
+D,Direct,Long,all,reexploration,contact_event,40,80,0,85,50.0,N/A,percent
+D,Direct,Long,all,repeated,contact_event,43,103,2,60,41.747572815534,N/A,percent
+D,Direct,Long,all,arm_mae_mrad,episode_median,N/A,60,0,0,N/A,5.579228992275512,mrad
+D,Direct,Long,0,selection_target,episode,15,19,0,1,78.947368421053,N/A,percent
+D,Direct,Long,0,no_clear_selection,episode,1,20,0,0,5.0,N/A,percent
+D,Direct,Long,0,correct_lift,episode,16,20,0,0,80.0,N/A,percent
+D,Direct,Long,0,success,episode,10,20,0,0,50.0,N/A,percent
+D,Direct,Long,0,placement,episode,10,16,0,4,62.5,N/A,percent
+D,Direct,Long,0,correct_lift_without_success,episode,6,20,0,0,30.0,N/A,percent
+D,Direct,Long,0,continuous,episode,8,20,0,0,40.0,N/A,percent
+D,Direct,Long,0,rejection,contact_event,25,32,0,22,78.125,N/A,percent
+D,Direct,Long,0,reexploration,contact_event,13,25,0,29,52.0,N/A,percent
+D,Direct,Long,0,repeated,contact_event,14,34,0,20,41.176470588235,N/A,percent
+D,Direct,Long,0,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,5.599858491341939,mrad
+D,Direct,Long,1,selection_target,episode,10,17,0,3,58.823529411765,N/A,percent
+D,Direct,Long,1,no_clear_selection,episode,3,20,0,0,15.0,N/A,percent
+D,Direct,Long,1,correct_lift,episode,10,20,0,0,50.0,N/A,percent
+D,Direct,Long,1,success,episode,6,20,0,0,30.0,N/A,percent
+D,Direct,Long,1,placement,episode,6,10,0,10,60.0,N/A,percent
+D,Direct,Long,1,correct_lift_without_success,episode,4,20,0,0,20.0,N/A,percent
+D,Direct,Long,1,continuous,episode,6,20,0,0,30.0,N/A,percent
+D,Direct,Long,1,rejection,contact_event,36,44,0,21,81.818181818182,N/A,percent
+D,Direct,Long,1,reexploration,contact_event,17,36,0,29,47.222222222222,N/A,percent
+D,Direct,Long,1,repeated,contact_event,23,45,0,20,51.111111111111,N/A,percent
+D,Direct,Long,1,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,5.829274498730299,mrad
+D,Direct,Long,2,selection_target,episode,14,18,0,2,77.777777777778,N/A,percent
+D,Direct,Long,2,no_clear_selection,episode,2,20,0,0,10.0,N/A,percent
+D,Direct,Long,2,correct_lift,episode,14,20,0,0,70.0,N/A,percent
+D,Direct,Long,2,success,episode,8,20,0,0,40.0,N/A,percent
+D,Direct,Long,2,placement,episode,8,14,0,6,57.142857142857,N/A,percent
+D,Direct,Long,2,correct_lift_without_success,episode,6,20,0,0,30.0,N/A,percent
+D,Direct,Long,2,continuous,episode,4,20,0,0,20.0,N/A,percent
+D,Direct,Long,2,rejection,contact_event,19,24,2,20,79.166666666667,N/A,percent
+D,Direct,Long,2,reexploration,contact_event,10,19,0,27,52.631578947368,N/A,percent
+D,Direct,Long,2,repeated,contact_event,6,24,2,20,25.0,N/A,percent
+D,Direct,Long,2,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,4.790175104528289,mrad
+D_SPAVG,Direct,Spatial Average,all,selection_target,episode,31,50,0,10,62.0,N/A,percent
+D_SPAVG,Direct,Spatial Average,all,no_clear_selection,episode,10,60,0,0,16.666666666667,N/A,percent
+D_SPAVG,Direct,Spatial Average,all,correct_lift,episode,30,60,0,0,50.0,N/A,percent
+D_SPAVG,Direct,Spatial Average,all,success,episode,12,60,0,0,20.0,N/A,percent
+D_SPAVG,Direct,Spatial Average,all,placement,episode,12,30,0,30,40.0,N/A,percent
+D_SPAVG,Direct,Spatial Average,all,correct_lift_without_success,episode,18,60,0,0,30.0,N/A,percent
+D_SPAVG,Direct,Spatial Average,all,continuous,episode,8,60,0,0,13.333333333333,N/A,percent
+D_SPAVG,Direct,Spatial Average,all,rejection,contact_event,83,113,0,67,73.451327433628,N/A,percent
+D_SPAVG,Direct,Spatial Average,all,reexploration,contact_event,48,83,0,97,57.831325301205,N/A,percent
+D_SPAVG,Direct,Spatial Average,all,repeated,contact_event,52,120,0,60,43.333333333333,N/A,percent
+D_SPAVG,Direct,Spatial Average,all,arm_mae_mrad,episode_median,N/A,60,0,0,N/A,5.082832357000754,mrad
+D_SPAVG,Direct,Spatial Average,0,selection_target,episode,6,14,0,6,42.857142857143,N/A,percent
+D_SPAVG,Direct,Spatial Average,0,no_clear_selection,episode,6,20,0,0,30.0,N/A,percent
+D_SPAVG,Direct,Spatial Average,0,correct_lift,episode,6,20,0,0,30.0,N/A,percent
+D_SPAVG,Direct,Spatial Average,0,success,episode,4,20,0,0,20.0,N/A,percent
+D_SPAVG,Direct,Spatial Average,0,placement,episode,4,6,0,14,66.666666666667,N/A,percent
+D_SPAVG,Direct,Spatial Average,0,correct_lift_without_success,episode,2,20,0,0,10.0,N/A,percent
+D_SPAVG,Direct,Spatial Average,0,continuous,episode,5,20,0,0,25.0,N/A,percent
+D_SPAVG,Direct,Spatial Average,0,rejection,contact_event,45,55,0,24,81.818181818182,N/A,percent
+D_SPAVG,Direct,Spatial Average,0,reexploration,contact_event,24,45,0,34,53.333333333333,N/A,percent
+D_SPAVG,Direct,Spatial Average,0,repeated,contact_event,28,59,0,20,47.457627118644,N/A,percent
+D_SPAVG,Direct,Spatial Average,0,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,5.279751305858495,mrad
+D_SPAVG,Direct,Spatial Average,1,selection_target,episode,10,16,0,4,62.5,N/A,percent
+D_SPAVG,Direct,Spatial Average,1,no_clear_selection,episode,4,20,0,0,20.0,N/A,percent
+D_SPAVG,Direct,Spatial Average,1,correct_lift,episode,10,20,0,0,50.0,N/A,percent
+D_SPAVG,Direct,Spatial Average,1,success,episode,3,20,0,0,15.0,N/A,percent
+D_SPAVG,Direct,Spatial Average,1,placement,episode,3,10,0,10,30.0,N/A,percent
+D_SPAVG,Direct,Spatial Average,1,correct_lift_without_success,episode,7,20,0,0,35.0,N/A,percent
+D_SPAVG,Direct,Spatial Average,1,continuous,episode,2,20,0,0,10.0,N/A,percent
+D_SPAVG,Direct,Spatial Average,1,rejection,contact_event,28,39,0,25,71.794871794872,N/A,percent
+D_SPAVG,Direct,Spatial Average,1,reexploration,contact_event,16,28,0,36,57.142857142857,N/A,percent
+D_SPAVG,Direct,Spatial Average,1,repeated,contact_event,18,44,0,20,40.909090909091,N/A,percent
+D_SPAVG,Direct,Spatial Average,1,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,4.947977824649621,mrad
+D_SPAVG,Direct,Spatial Average,2,selection_target,episode,15,20,0,0,75.0,N/A,percent
+D_SPAVG,Direct,Spatial Average,2,no_clear_selection,episode,0,20,0,0,0.0,N/A,percent
+D_SPAVG,Direct,Spatial Average,2,correct_lift,episode,14,20,0,0,70.0,N/A,percent
+D_SPAVG,Direct,Spatial Average,2,success,episode,5,20,0,0,25.0,N/A,percent
+D_SPAVG,Direct,Spatial Average,2,placement,episode,5,14,0,6,35.714285714286,N/A,percent
+D_SPAVG,Direct,Spatial Average,2,correct_lift_without_success,episode,9,20,0,0,45.0,N/A,percent
+D_SPAVG,Direct,Spatial Average,2,continuous,episode,1,20,0,0,5.0,N/A,percent
+D_SPAVG,Direct,Spatial Average,2,rejection,contact_event,10,19,0,18,52.631578947368,N/A,percent
+D_SPAVG,Direct,Spatial Average,2,reexploration,contact_event,8,10,0,27,80.0,N/A,percent
+D_SPAVG,Direct,Spatial Average,2,repeated,contact_event,6,17,0,20,35.294117647059,N/A,percent
+D_SPAVG,Direct,Spatial Average,2,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,4.794903700772208,mrad
+D_SHORT,Direct,Short,all,selection_target,episode,43,55,0,5,78.181818181818,N/A,percent
+D_SHORT,Direct,Short,all,no_clear_selection,episode,5,60,0,0,8.333333333333,N/A,percent
+D_SHORT,Direct,Short,all,correct_lift,episode,44,60,0,0,73.333333333333,N/A,percent
+D_SHORT,Direct,Short,all,success,episode,25,60,0,0,41.666666666667,N/A,percent
+D_SHORT,Direct,Short,all,placement,episode,25,44,0,16,56.818181818182,N/A,percent
+D_SHORT,Direct,Short,all,correct_lift_without_success,episode,19,60,0,0,31.666666666667,N/A,percent
+D_SHORT,Direct,Short,all,continuous,episode,11,60,0,0,18.333333333333,N/A,percent
+D_SHORT,Direct,Short,all,rejection,contact_event,66,81,0,63,81.481481481481,N/A,percent
+D_SHORT,Direct,Short,all,reexploration,contact_event,43,66,0,78,65.151515151515,N/A,percent
+D_SHORT,Direct,Short,all,repeated,contact_event,29,84,0,60,34.52380952381,N/A,percent
+D_SHORT,Direct,Short,all,arm_mae_mrad,episode_median,N/A,60,0,0,N/A,5.5146694280801505,mrad
+D_SHORT,Direct,Short,0,selection_target,episode,16,19,0,1,84.210526315789,N/A,percent
+D_SHORT,Direct,Short,0,no_clear_selection,episode,1,20,0,0,5.0,N/A,percent
+D_SHORT,Direct,Short,0,correct_lift,episode,17,20,0,0,85.0,N/A,percent
+D_SHORT,Direct,Short,0,success,episode,7,20,0,0,35.0,N/A,percent
+D_SHORT,Direct,Short,0,placement,episode,7,17,0,3,41.176470588235,N/A,percent
+D_SHORT,Direct,Short,0,correct_lift_without_success,episode,10,20,0,0,50.0,N/A,percent
+D_SHORT,Direct,Short,0,continuous,episode,2,20,0,0,10.0,N/A,percent
+D_SHORT,Direct,Short,0,rejection,contact_event,26,31,0,25,83.870967741935,N/A,percent
+D_SHORT,Direct,Short,0,reexploration,contact_event,19,26,0,30,73.076923076923,N/A,percent
+D_SHORT,Direct,Short,0,repeated,contact_event,14,36,0,20,38.888888888889,N/A,percent
+D_SHORT,Direct,Short,0,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,6.148058791067472,mrad
+D_SHORT,Direct,Short,1,selection_target,episode,13,18,0,2,72.222222222222,N/A,percent
+D_SHORT,Direct,Short,1,no_clear_selection,episode,2,20,0,0,10.0,N/A,percent
+D_SHORT,Direct,Short,1,correct_lift,episode,13,20,0,0,65.0,N/A,percent
+D_SHORT,Direct,Short,1,success,episode,11,20,0,0,55.0,N/A,percent
+D_SHORT,Direct,Short,1,placement,episode,11,13,0,7,84.615384615385,N/A,percent
+D_SHORT,Direct,Short,1,correct_lift_without_success,episode,2,20,0,0,10.0,N/A,percent
+D_SHORT,Direct,Short,1,continuous,episode,6,20,0,0,30.0,N/A,percent
+D_SHORT,Direct,Short,1,rejection,contact_event,27,34,0,21,79.411764705882,N/A,percent
+D_SHORT,Direct,Short,1,reexploration,contact_event,15,27,0,28,55.555555555556,N/A,percent
+D_SHORT,Direct,Short,1,repeated,contact_event,14,35,0,20,40.0,N/A,percent
+D_SHORT,Direct,Short,1,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,5.309290528554289,mrad
+D_SHORT,Direct,Short,2,selection_target,episode,14,18,0,2,77.777777777778,N/A,percent
+D_SHORT,Direct,Short,2,no_clear_selection,episode,2,20,0,0,10.0,N/A,percent
+D_SHORT,Direct,Short,2,correct_lift,episode,14,20,0,0,70.0,N/A,percent
+D_SHORT,Direct,Short,2,success,episode,7,20,0,0,35.0,N/A,percent
+D_SHORT,Direct,Short,2,placement,episode,7,14,0,6,50.0,N/A,percent
+D_SHORT,Direct,Short,2,correct_lift_without_success,episode,7,20,0,0,35.0,N/A,percent
+D_SHORT,Direct,Short,2,continuous,episode,3,20,0,0,15.0,N/A,percent
+D_SHORT,Direct,Short,2,rejection,contact_event,13,16,0,17,81.25,N/A,percent
+D_SHORT,Direct,Short,2,reexploration,contact_event,9,13,0,20,69.230769230769,N/A,percent
+D_SHORT,Direct,Short,2,repeated,contact_event,1,13,0,20,7.692307692308,N/A,percent
+D_SHORT,Direct,Short,2,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,4.213700855969055,mrad
+D_CUR,Direct,Current,all,selection_target,episode,16,33,1,26,48.484848484848,N/A,percent
+D_CUR,Direct,Current,all,no_clear_selection,episode,27,60,0,0,45.0,N/A,percent
+D_CUR,Direct,Current,all,correct_lift,episode,16,60,0,0,26.666666666667,N/A,percent
+D_CUR,Direct,Current,all,success,episode,14,60,0,0,23.333333333333,N/A,percent
+D_CUR,Direct,Current,all,placement,episode,14,16,0,44,87.5,N/A,percent
+D_CUR,Direct,Current,all,correct_lift_without_success,episode,2,60,0,0,3.333333333333,N/A,percent
+D_CUR,Direct,Current,all,continuous,episode,23,60,0,0,38.333333333333,N/A,percent
+D_CUR,Direct,Current,all,rejection,contact_event,23,55,1,36,41.818181818182,N/A,percent
+D_CUR,Direct,Current,all,reexploration,contact_event,14,23,0,69,60.869565217391,N/A,percent
+D_CUR,Direct,Current,all,repeated,contact_event,14,31,2,59,45.161290322581,N/A,percent
+D_CUR,Direct,Current,all,arm_mae_mrad,episode_median,N/A,60,0,0,N/A,2.3449523754659793,mrad
+D_CUR,Direct,Current,0,selection_target,episode,3,7,0,13,42.857142857143,N/A,percent
+D_CUR,Direct,Current,0,no_clear_selection,episode,13,20,0,0,65.0,N/A,percent
+D_CUR,Direct,Current,0,correct_lift,episode,3,20,0,0,15.0,N/A,percent
+D_CUR,Direct,Current,0,success,episode,3,20,0,0,15.0,N/A,percent
+D_CUR,Direct,Current,0,placement,episode,3,3,0,17,100.0,N/A,percent
+D_CUR,Direct,Current,0,correct_lift_without_success,episode,0,20,0,0,0.0,N/A,percent
+D_CUR,Direct,Current,0,continuous,episode,9,20,0,0,45.0,N/A,percent
+D_CUR,Direct,Current,0,rejection,contact_event,8,22,0,9,36.363636363636,N/A,percent
+D_CUR,Direct,Current,0,reexploration,contact_event,5,8,0,23,62.5,N/A,percent
+D_CUR,Direct,Current,0,repeated,contact_event,5,11,0,20,45.454545454545,N/A,percent
+D_CUR,Direct,Current,0,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,2.1122359913789346,mrad
+D_CUR,Direct,Current,1,selection_target,episode,6,11,1,8,54.545454545455,N/A,percent
+D_CUR,Direct,Current,1,no_clear_selection,episode,9,20,0,0,45.0,N/A,percent
+D_CUR,Direct,Current,1,correct_lift,episode,6,20,0,0,30.0,N/A,percent
+D_CUR,Direct,Current,1,success,episode,5,20,0,0,25.0,N/A,percent
+D_CUR,Direct,Current,1,placement,episode,5,6,0,14,83.333333333333,N/A,percent
+D_CUR,Direct,Current,1,correct_lift_without_success,episode,1,20,0,0,5.0,N/A,percent
+D_CUR,Direct,Current,1,continuous,episode,6,20,0,0,30.0,N/A,percent
+D_CUR,Direct,Current,1,rejection,contact_event,12,20,1,14,60.0,N/A,percent
+D_CUR,Direct,Current,1,reexploration,contact_event,7,12,0,23,58.333333333333,N/A,percent
+D_CUR,Direct,Current,1,repeated,contact_event,5,14,2,19,35.714285714286,N/A,percent
+D_CUR,Direct,Current,1,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,2.562131989526235,mrad
+D_CUR,Direct,Current,2,selection_target,episode,7,15,0,5,46.666666666667,N/A,percent
+D_CUR,Direct,Current,2,no_clear_selection,episode,5,20,0,0,25.0,N/A,percent
+D_CUR,Direct,Current,2,correct_lift,episode,7,20,0,0,35.0,N/A,percent
+D_CUR,Direct,Current,2,success,episode,6,20,0,0,30.0,N/A,percent
+D_CUR,Direct,Current,2,placement,episode,6,7,0,13,85.714285714286,N/A,percent
+D_CUR,Direct,Current,2,correct_lift_without_success,episode,1,20,0,0,5.0,N/A,percent
+D_CUR,Direct,Current,2,continuous,episode,8,20,0,0,40.0,N/A,percent
+D_CUR,Direct,Current,2,rejection,contact_event,3,13,0,13,23.076923076923,N/A,percent
+D_CUR,Direct,Current,2,reexploration,contact_event,2,3,0,23,66.666666666667,N/A,percent
+D_CUR,Direct,Current,2,repeated,contact_event,4,6,0,20,66.666666666667,N/A,percent
+D_CUR,Direct,Current,2,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,2.5386823923010686,mrad
+NF,CASR,Long,all,selection_target,episode,33,48,0,12,68.75,N/A,percent
+NF,CASR,Long,all,no_clear_selection,episode,12,60,0,0,20.0,N/A,percent
+NF,CASR,Long,all,correct_lift,episode,33,60,0,0,55.0,N/A,percent
+NF,CASR,Long,all,success,episode,28,60,0,0,46.666666666667,N/A,percent
+NF,CASR,Long,all,placement,episode,28,33,0,27,84.848484848485,N/A,percent
+NF,CASR,Long,all,correct_lift_without_success,episode,5,60,0,0,8.333333333333,N/A,percent
+NF,CASR,Long,all,continuous,episode,25,60,0,0,41.666666666667,N/A,percent
+NF,CASR,Long,all,rejection,contact_event,82,99,0,68,82.828282828283,N/A,percent
+NF,CASR,Long,all,reexploration,contact_event,47,82,0,85,57.317073170732,N/A,percent
+NF,CASR,Long,all,repeated,contact_event,46,108,0,59,42.592592592593,N/A,percent
+NF,CASR,Long,all,arm_mae_mrad,episode_median,N/A,60,0,0,N/A,5.302098161415618,mrad
+NF,CASR,Long,0,selection_target,episode,10,17,0,3,58.823529411765,N/A,percent
+NF,CASR,Long,0,no_clear_selection,episode,3,20,0,0,15.0,N/A,percent
+NF,CASR,Long,0,correct_lift,episode,10,20,0,0,50.0,N/A,percent
+NF,CASR,Long,0,success,episode,9,20,0,0,45.0,N/A,percent
+NF,CASR,Long,0,placement,episode,9,10,0,10,90.0,N/A,percent
+NF,CASR,Long,0,correct_lift_without_success,episode,1,20,0,0,5.0,N/A,percent
+NF,CASR,Long,0,continuous,episode,10,20,0,0,50.0,N/A,percent
+NF,CASR,Long,0,rejection,contact_event,30,37,0,25,81.081081081081,N/A,percent
+NF,CASR,Long,0,reexploration,contact_event,16,30,0,32,53.333333333333,N/A,percent
+NF,CASR,Long,0,repeated,contact_event,18,42,0,20,42.857142857143,N/A,percent
+NF,CASR,Long,0,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,5.248224087333796,mrad
+NF,CASR,Long,1,selection_target,episode,12,17,0,3,70.588235294118,N/A,percent
+NF,CASR,Long,1,no_clear_selection,episode,3,20,0,0,15.0,N/A,percent
+NF,CASR,Long,1,correct_lift,episode,12,20,0,0,60.0,N/A,percent
+NF,CASR,Long,1,success,episode,11,20,0,0,55.0,N/A,percent
+NF,CASR,Long,1,placement,episode,11,12,0,8,91.666666666667,N/A,percent
+NF,CASR,Long,1,correct_lift_without_success,episode,1,20,0,0,5.0,N/A,percent
+NF,CASR,Long,1,continuous,episode,7,20,0,0,35.0,N/A,percent
+NF,CASR,Long,1,rejection,contact_event,20,26,0,15,76.923076923077,N/A,percent
+NF,CASR,Long,1,reexploration,contact_event,14,20,0,21,70.0,N/A,percent
+NF,CASR,Long,1,repeated,contact_event,5,22,0,19,22.727272727273,N/A,percent
+NF,CASR,Long,1,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,5.734944445458266,mrad
+NF,CASR,Long,2,selection_target,episode,11,14,0,6,78.571428571429,N/A,percent
+NF,CASR,Long,2,no_clear_selection,episode,6,20,0,0,30.0,N/A,percent
+NF,CASR,Long,2,correct_lift,episode,11,20,0,0,55.0,N/A,percent
+NF,CASR,Long,2,success,episode,8,20,0,0,40.0,N/A,percent
+NF,CASR,Long,2,placement,episode,8,11,0,9,72.727272727273,N/A,percent
+NF,CASR,Long,2,correct_lift_without_success,episode,3,20,0,0,15.0,N/A,percent
+NF,CASR,Long,2,continuous,episode,8,20,0,0,40.0,N/A,percent
+NF,CASR,Long,2,rejection,contact_event,32,36,0,28,88.888888888889,N/A,percent
+NF,CASR,Long,2,reexploration,contact_event,17,32,0,32,53.125,N/A,percent
+NF,CASR,Long,2,repeated,contact_event,23,44,0,20,52.272727272727,N/A,percent
+NF,CASR,Long,2,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,5.150494316207329,mrad
+NF_SPAVG,CASR,Spatial Average,all,selection_target,episode,39,53,0,7,73.584905660377,N/A,percent
+NF_SPAVG,CASR,Spatial Average,all,no_clear_selection,episode,7,60,0,0,11.666666666667,N/A,percent
+NF_SPAVG,CASR,Spatial Average,all,correct_lift,episode,39,60,0,0,65.0,N/A,percent
+NF_SPAVG,CASR,Spatial Average,all,success,episode,33,60,0,0,55.0,N/A,percent
+NF_SPAVG,CASR,Spatial Average,all,placement,episode,33,39,0,21,84.615384615385,N/A,percent
+NF_SPAVG,CASR,Spatial Average,all,correct_lift_without_success,episode,6,60,0,0,10.0,N/A,percent
+NF_SPAVG,CASR,Spatial Average,all,continuous,episode,14,60,0,0,23.333333333333,N/A,percent
+NF_SPAVG,CASR,Spatial Average,all,rejection,contact_event,72,96,0,69,75.0,N/A,percent
+NF_SPAVG,CASR,Spatial Average,all,reexploration,contact_event,43,72,0,93,59.722222222222,N/A,percent
+NF_SPAVG,CASR,Spatial Average,all,repeated,contact_event,47,105,0,60,44.761904761905,N/A,percent
+NF_SPAVG,CASR,Spatial Average,all,arm_mae_mrad,episode_median,N/A,60,0,0,N/A,5.468046852592263,mrad
+NF_SPAVG,CASR,Spatial Average,0,selection_target,episode,16,18,0,2,88.888888888889,N/A,percent
+NF_SPAVG,CASR,Spatial Average,0,no_clear_selection,episode,2,20,0,0,10.0,N/A,percent
+NF_SPAVG,CASR,Spatial Average,0,correct_lift,episode,16,20,0,0,80.0,N/A,percent
+NF_SPAVG,CASR,Spatial Average,0,success,episode,13,20,0,0,65.0,N/A,percent
+NF_SPAVG,CASR,Spatial Average,0,placement,episode,13,16,0,4,81.25,N/A,percent
+NF_SPAVG,CASR,Spatial Average,0,correct_lift_without_success,episode,3,20,0,0,15.0,N/A,percent
+NF_SPAVG,CASR,Spatial Average,0,continuous,episode,4,20,0,0,20.0,N/A,percent
+NF_SPAVG,CASR,Spatial Average,0,rejection,contact_event,27,29,0,22,93.103448275862,N/A,percent
+NF_SPAVG,CASR,Spatial Average,0,reexploration,contact_event,19,27,0,24,70.37037037037,N/A,percent
+NF_SPAVG,CASR,Spatial Average,0,repeated,contact_event,10,31,0,20,32.258064516129,N/A,percent
+NF_SPAVG,CASR,Spatial Average,0,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,5.663399805822684,mrad
+NF_SPAVG,CASR,Spatial Average,1,selection_target,episode,12,18,0,2,66.666666666667,N/A,percent
+NF_SPAVG,CASR,Spatial Average,1,no_clear_selection,episode,2,20,0,0,10.0,N/A,percent
+NF_SPAVG,CASR,Spatial Average,1,correct_lift,episode,12,20,0,0,60.0,N/A,percent
+NF_SPAVG,CASR,Spatial Average,1,success,episode,10,20,0,0,50.0,N/A,percent
+NF_SPAVG,CASR,Spatial Average,1,placement,episode,10,12,0,8,83.333333333333,N/A,percent
+NF_SPAVG,CASR,Spatial Average,1,correct_lift_without_success,episode,2,20,0,0,10.0,N/A,percent
+NF_SPAVG,CASR,Spatial Average,1,continuous,episode,3,20,0,0,15.0,N/A,percent
+NF_SPAVG,CASR,Spatial Average,1,rejection,contact_event,25,35,0,22,71.428571428571,N/A,percent
+NF_SPAVG,CASR,Spatial Average,1,reexploration,contact_event,16,25,0,32,64.0,N/A,percent
+NF_SPAVG,CASR,Spatial Average,1,repeated,contact_event,17,37,0,20,45.945945945946,N/A,percent
+NF_SPAVG,CASR,Spatial Average,1,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,5.349235173064901,mrad
+NF_SPAVG,CASR,Spatial Average,2,selection_target,episode,11,17,0,3,64.705882352941,N/A,percent
+NF_SPAVG,CASR,Spatial Average,2,no_clear_selection,episode,3,20,0,0,15.0,N/A,percent
+NF_SPAVG,CASR,Spatial Average,2,correct_lift,episode,11,20,0,0,55.0,N/A,percent
+NF_SPAVG,CASR,Spatial Average,2,success,episode,10,20,0,0,50.0,N/A,percent
+NF_SPAVG,CASR,Spatial Average,2,placement,episode,10,11,0,9,90.909090909091,N/A,percent
+NF_SPAVG,CASR,Spatial Average,2,correct_lift_without_success,episode,1,20,0,0,5.0,N/A,percent
+NF_SPAVG,CASR,Spatial Average,2,continuous,episode,7,20,0,0,35.0,N/A,percent
+NF_SPAVG,CASR,Spatial Average,2,rejection,contact_event,20,32,0,25,62.5,N/A,percent
+NF_SPAVG,CASR,Spatial Average,2,reexploration,contact_event,8,20,0,37,40.0,N/A,percent
+NF_SPAVG,CASR,Spatial Average,2,repeated,contact_event,20,37,0,20,54.054054054054,N/A,percent
+NF_SPAVG,CASR,Spatial Average,2,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,5.355922404405401,mrad
+NF_SHORT,CASR,Short,all,selection_target,episode,43,55,0,5,78.181818181818,N/A,percent
+NF_SHORT,CASR,Short,all,no_clear_selection,episode,5,60,0,0,8.333333333333,N/A,percent
+NF_SHORT,CASR,Short,all,correct_lift,episode,43,60,0,0,71.666666666667,N/A,percent
+NF_SHORT,CASR,Short,all,success,episode,36,60,0,0,60.0,N/A,percent
+NF_SHORT,CASR,Short,all,placement,episode,36,43,0,17,83.720930232558,N/A,percent
+NF_SHORT,CASR,Short,all,correct_lift_without_success,episode,7,60,0,0,11.666666666667,N/A,percent
+NF_SHORT,CASR,Short,all,continuous,episode,29,60,0,0,48.333333333333,N/A,percent
+NF_SHORT,CASR,Short,all,rejection,contact_event,58,71,0,50,81.69014084507,N/A,percent
+NF_SHORT,CASR,Short,all,reexploration,contact_event,42,58,0,63,72.413793103448,N/A,percent
+NF_SHORT,CASR,Short,all,repeated,contact_event,16,61,0,60,26.229508196721,N/A,percent
+NF_SHORT,CASR,Short,all,arm_mae_mrad,episode_median,N/A,60,0,0,N/A,5.867277003583626,mrad
+NF_SHORT,CASR,Short,0,selection_target,episode,14,18,0,2,77.777777777778,N/A,percent
+NF_SHORT,CASR,Short,0,no_clear_selection,episode,2,20,0,0,10.0,N/A,percent
+NF_SHORT,CASR,Short,0,correct_lift,episode,14,20,0,0,70.0,N/A,percent
+NF_SHORT,CASR,Short,0,success,episode,11,20,0,0,55.0,N/A,percent
+NF_SHORT,CASR,Short,0,placement,episode,11,14,0,6,78.571428571429,N/A,percent
+NF_SHORT,CASR,Short,0,correct_lift_without_success,episode,3,20,0,0,15.0,N/A,percent
+NF_SHORT,CASR,Short,0,continuous,episode,9,20,0,0,45.0,N/A,percent
+NF_SHORT,CASR,Short,0,rejection,contact_event,12,16,0,14,75.0,N/A,percent
+NF_SHORT,CASR,Short,0,reexploration,contact_event,10,12,0,18,83.333333333333,N/A,percent
+NF_SHORT,CASR,Short,0,repeated,contact_event,0,10,0,20,0.0,N/A,percent
+NF_SHORT,CASR,Short,0,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,5.623587443197721,mrad
+NF_SHORT,CASR,Short,1,selection_target,episode,15,19,0,1,78.947368421053,N/A,percent
+NF_SHORT,CASR,Short,1,no_clear_selection,episode,1,20,0,0,5.0,N/A,percent
+NF_SHORT,CASR,Short,1,correct_lift,episode,15,20,0,0,75.0,N/A,percent
+NF_SHORT,CASR,Short,1,success,episode,13,20,0,0,65.0,N/A,percent
+NF_SHORT,CASR,Short,1,placement,episode,13,15,0,5,86.666666666667,N/A,percent
+NF_SHORT,CASR,Short,1,correct_lift_without_success,episode,2,20,0,0,10.0,N/A,percent
+NF_SHORT,CASR,Short,1,continuous,episode,9,20,0,0,45.0,N/A,percent
+NF_SHORT,CASR,Short,1,rejection,contact_event,28,33,0,16,84.848484848485,N/A,percent
+NF_SHORT,CASR,Short,1,reexploration,contact_event,20,28,0,21,71.428571428571,N/A,percent
+NF_SHORT,CASR,Short,1,repeated,contact_event,8,29,0,20,27.586206896552,N/A,percent
+NF_SHORT,CASR,Short,1,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,5.849617620985159,mrad
+NF_SHORT,CASR,Short,2,selection_target,episode,14,18,0,2,77.777777777778,N/A,percent
+NF_SHORT,CASR,Short,2,no_clear_selection,episode,2,20,0,0,10.0,N/A,percent
+NF_SHORT,CASR,Short,2,correct_lift,episode,14,20,0,0,70.0,N/A,percent
+NF_SHORT,CASR,Short,2,success,episode,12,20,0,0,60.0,N/A,percent
+NF_SHORT,CASR,Short,2,placement,episode,12,14,0,6,85.714285714286,N/A,percent
+NF_SHORT,CASR,Short,2,correct_lift_without_success,episode,2,20,0,0,10.0,N/A,percent
+NF_SHORT,CASR,Short,2,continuous,episode,11,20,0,0,55.0,N/A,percent
+NF_SHORT,CASR,Short,2,rejection,contact_event,18,22,0,20,81.818181818182,N/A,percent
+NF_SHORT,CASR,Short,2,reexploration,contact_event,12,18,0,24,66.666666666667,N/A,percent
+NF_SHORT,CASR,Short,2,repeated,contact_event,8,22,0,20,36.363636363636,N/A,percent
+NF_SHORT,CASR,Short,2,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,6.233002741549039,mrad
+NF_CUR,CASR,Current,all,selection_target,episode,23,37,0,23,62.162162162162,N/A,percent
+NF_CUR,CASR,Current,all,no_clear_selection,episode,23,60,0,0,38.333333333333,N/A,percent
+NF_CUR,CASR,Current,all,correct_lift,episode,23,60,0,0,38.333333333333,N/A,percent
+NF_CUR,CASR,Current,all,success,episode,20,60,0,0,33.333333333333,N/A,percent
+NF_CUR,CASR,Current,all,placement,episode,20,23,0,37,86.95652173913,N/A,percent
+NF_CUR,CASR,Current,all,correct_lift_without_success,episode,3,60,0,0,5.0,N/A,percent
+NF_CUR,CASR,Current,all,continuous,episode,32,60,0,0,53.333333333333,N/A,percent
+NF_CUR,CASR,Current,all,rejection,contact_event,31,59,0,29,52.542372881356,N/A,percent
+NF_CUR,CASR,Current,all,reexploration,contact_event,15,31,0,57,48.387096774194,N/A,percent
+NF_CUR,CASR,Current,all,repeated,contact_event,13,28,0,60,46.428571428571,N/A,percent
+NF_CUR,CASR,Current,all,arm_mae_mrad,episode_median,N/A,60,0,0,N/A,2.5074906402278243,mrad
+NF_CUR,CASR,Current,0,selection_target,episode,6,9,0,11,66.666666666667,N/A,percent
+NF_CUR,CASR,Current,0,no_clear_selection,episode,11,20,0,0,55.0,N/A,percent
+NF_CUR,CASR,Current,0,correct_lift,episode,6,20,0,0,30.0,N/A,percent
+NF_CUR,CASR,Current,0,success,episode,6,20,0,0,30.0,N/A,percent
+NF_CUR,CASR,Current,0,placement,episode,6,6,0,14,100.0,N/A,percent
+NF_CUR,CASR,Current,0,correct_lift_without_success,episode,0,20,0,0,0.0,N/A,percent
+NF_CUR,CASR,Current,0,continuous,episode,13,20,0,0,65.0,N/A,percent
+NF_CUR,CASR,Current,0,rejection,contact_event,12,22,0,7,54.545454545455,N/A,percent
+NF_CUR,CASR,Current,0,reexploration,contact_event,4,12,0,17,33.333333333333,N/A,percent
+NF_CUR,CASR,Current,0,repeated,contact_event,5,9,0,20,55.555555555556,N/A,percent
+NF_CUR,CASR,Current,0,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,2.1084841780057255,mrad
+NF_CUR,CASR,Current,1,selection_target,episode,11,17,0,3,64.705882352941,N/A,percent
+NF_CUR,CASR,Current,1,no_clear_selection,episode,3,20,0,0,15.0,N/A,percent
+NF_CUR,CASR,Current,1,correct_lift,episode,11,20,0,0,55.0,N/A,percent
+NF_CUR,CASR,Current,1,success,episode,9,20,0,0,45.0,N/A,percent
+NF_CUR,CASR,Current,1,placement,episode,9,11,0,9,81.818181818182,N/A,percent
+NF_CUR,CASR,Current,1,correct_lift_without_success,episode,2,20,0,0,10.0,N/A,percent
+NF_CUR,CASR,Current,1,continuous,episode,7,20,0,0,35.0,N/A,percent
+NF_CUR,CASR,Current,1,rejection,contact_event,12,21,0,11,57.142857142857,N/A,percent
+NF_CUR,CASR,Current,1,reexploration,contact_event,6,12,0,20,50.0,N/A,percent
+NF_CUR,CASR,Current,1,repeated,contact_event,6,12,0,20,50.0,N/A,percent
+NF_CUR,CASR,Current,1,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,3.7236596100976334,mrad
+NF_CUR,CASR,Current,2,selection_target,episode,6,11,0,9,54.545454545455,N/A,percent
+NF_CUR,CASR,Current,2,no_clear_selection,episode,9,20,0,0,45.0,N/A,percent
+NF_CUR,CASR,Current,2,correct_lift,episode,6,20,0,0,30.0,N/A,percent
+NF_CUR,CASR,Current,2,success,episode,5,20,0,0,25.0,N/A,percent
+NF_CUR,CASR,Current,2,placement,episode,5,6,0,14,83.333333333333,N/A,percent
+NF_CUR,CASR,Current,2,correct_lift_without_success,episode,1,20,0,0,5.0,N/A,percent
+NF_CUR,CASR,Current,2,continuous,episode,12,20,0,0,60.0,N/A,percent
+NF_CUR,CASR,Current,2,rejection,contact_event,7,16,0,11,43.75,N/A,percent
+NF_CUR,CASR,Current,2,reexploration,contact_event,5,7,0,20,71.428571428571,N/A,percent
+NF_CUR,CASR,Current,2,repeated,contact_event,2,7,0,20,28.571428571429,N/A,percent
+NF_CUR,CASR,Current,2,arm_mae_mrad,episode_median,N/A,20,0,0,N/A,2.3406707113211627,mrad

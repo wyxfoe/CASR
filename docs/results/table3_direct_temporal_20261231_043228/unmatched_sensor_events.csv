@@ -1,0 +1,7 @@
+key,event,cap,image_status,tick,event_read_request_t,episode_first_read_request_t,success,reason
+D_CUR_s1_9003,1,cap_smooth,ambiguous_probe,243,,,0,policy time limit
+D_CUR_s1_9003,2,cap_horizontal,ambiguous_probe,1749,,,0,policy time limit
+D_SHORT_s0_9003,4,cap_horizontal,no_new_matched_pair,2672,,48,0,policy time limit
+D_SHORT_s0_9111,3,cap_smooth,no_new_matched_pair,1734,,52,0,policy time limit
+D_SHORT_s1_9107,2,cap_smooth,no_new_matched_pair,2361,,52,0,policy time limit
+D_SHORT_s2_9109,2,cap_crosshatch,no_new_matched_pair,2040,,52,0,policy time limit

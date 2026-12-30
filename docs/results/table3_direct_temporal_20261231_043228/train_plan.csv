@@ -1,0 +1,7 @@
+run_id,task,mode,train_seed,scene_id,config_hash,queue,steps,batch,attempt
+table3_direct_temporal_20261231_043228,recog07,D_SHORT,0,,0e212d339f8e3ca424de4b74d2070ac2de346fd17d2f351ce29cf08986bf37b3,T1+T2,8000,128,1
+table3_direct_temporal_20261231_043228,recog07,D_CUR,0,,b2f67c891b7004dd08513bf1a3abcf2d15787c9e9804f47eef79f35607ced216,T1+T2,8000,128,1
+table3_direct_temporal_20261231_043228,recog07,D_SHORT,1,,74ad9b630816eaa17a3b3ecb0c7a2bf33c7fd972a340c0e697933916ea2672c7,T1+T2,8000,128,1
+table3_direct_temporal_20261231_043228,recog07,D_CUR,1,,b22e98afa3250b318542aa5bb71a9af59db23d3e9235c0c15bc6f23bfde8acd7,T1+T2,8000,128,1
+table3_direct_temporal_20261231_043228,recog07,D_SHORT,2,,bd1a53a859f89feb9e76d55dd272f01a07cec1731eabe7fe1e046f0051c199ca,T1+T2,8000,128,1
+table3_direct_temporal_20261231_043228,recog07,D_CUR,2,,ecb455c4bc903fb172deed3dc19e59ad3fec05b55ee32324eee461c18df6649b,T1+T2,8000,128,1
