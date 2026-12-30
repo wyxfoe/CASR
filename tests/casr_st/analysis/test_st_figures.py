@@ -29,6 +29,8 @@ def test_spatial_grid_is_editable_and_vector(tmp_path):
         fig.forest(d, contrasts, spatial=True)
         assert_onsheet(doc)
         fig.save(doc, tmp_path, "test", "test")
+    svg_bytes = (tmp_path / "test.svg").read_bytes()
+    assert b" \n" not in svg_bytes and b"\t\n" not in svg_bytes
     svg = ET.parse(tmp_path / "test.svg").getroot()
     assert not svg.findall(".//{*}image")
     assert svg.findall(".//{*}text")

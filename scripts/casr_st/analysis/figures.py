@@ -308,7 +308,10 @@ def latency(ax, records):
 def save(fig, out, stem, caption):
     for ext, extra in (("pdf", {"metadata": {"CreationDate": None, "ModDate": None}}),
                        ("svg", {"metadata": {"Date": None}}), ("png", {"dpi": 300})):
-        fig.savefig(out / (stem + "." + ext), **extra)
+        path = out / (stem + "." + ext)
+        fig.savefig(path, **extra)
+        if ext == "svg":
+            path.write_bytes(b"\n".join(line.rstrip(b" \t") for line in path.read_bytes().split(b"\n")))
     plt.close(fig)
     (out / (stem + "_caption.txt")).write_text(caption + "\n", encoding="utf-8")
 
