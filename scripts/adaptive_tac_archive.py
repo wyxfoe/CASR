@@ -29,12 +29,12 @@ def identity(reply, job):
 
 
 def indices(t, mode):
-    from scripts.casr_st.spec import PARENT, SAMPLING
+    from scripts.casr_st.spec import PARENT, SAMPLING, current_only
     if mode in PARENT:
         from adaptive_sensors import window_indices
         rgb, touch, length = window_indices(t, visual_sampling=SAMPLING[mode])
         return dict(rgb_indices=rgb.tolist(), touch_indices=touch.tolist(), length=int(length),
-                    current_indices=[t]*4, history_source_indices=rgb[:-1].tolist(),
+                    current_indices=[t]*4, history_source_indices=[t]*4 if current_only(mode) else rgb[:-1].tolist(),
                     uses_touch=PARENT[mode] != "V")
     rgb = [max(0, t-age) for age in range(31, 0, -2)] + [t]
     # The wire packet is shared. NH encodes only its last row, V reads no pads.

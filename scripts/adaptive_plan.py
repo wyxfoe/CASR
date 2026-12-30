@@ -156,7 +156,10 @@ def freeze(run):
 
 def authorize(run, task, mode, seed, scene=None):
     c = Path(run)/"control"
-    if c.parent.name.startswith("st44_45_"):
+    if c.parent.name.startswith("table3_direct_temporal_") or mode in ("D_SHORT","D_CUR"):
+        from scripts.casr_direct_temporal.protocol import check
+        check(c, task, mode, seed, scene)
+    elif c.parent.name.startswith("st44_45_"):
         from scripts.casr_st.protocol import check
         check(c, task, mode, seed, scene)
     stamp = read(c/"frozen.json")

@@ -10,7 +10,7 @@ from functools import lru_cache
 import math
 
 import numpy as np
-from scripts.casr_st.spec import PARENT, SAMPLING, parent
+from scripts.casr_st.spec import PARENT, SAMPLING, current_only, parent
 
 
 PAST_OFFSETS = tuple(range(-31, 0, 2))
@@ -37,7 +37,8 @@ def pack_history(history, *, visual_sampling="long"):
     state = states[-1]
     _require(state.shape in ((8,), (9,)) and state.dtype == np.float32
              and np.isfinite(state).all(), "expected finite float32 S3 state")
-    _require(all(x.shape == (2, 256, 256, 3) and x.dtype == np.uint8 for x in images)
+    used_images = images[-1:] if visual_sampling == "current" else images
+    _require(all(x.shape == (2, 256, 256, 3) and x.dtype == np.uint8 for x in used_images)
              and all(x.shape == (2, 28, 16) and x.dtype == np.uint8 for x in pads),
              "unexpected camera or pad layout")
     vi, ti, length = window_indices(len(history) - 1, visual_sampling=visual_sampling)
@@ -131,7 +132,7 @@ def encode(vm, net, rest, scale, rgb, touch, length, *, mode=None):
     _require(((length >= 0) & (length <= 31)).all(), "history length outside 0..31")
     current = visual_tokens(vm, rgb[:, -1:].expand(-1, 4, -1, -1, -1, -1))
     out = dict(current=current, length=length)
-    if mode != "NH":
+    if not current_only(mode):
         valid = (length > 0).nonzero(as_tuple=True)[0]
         if len(valid) == b:
             past = visual_tokens(vm, rgb[:, :-1])

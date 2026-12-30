@@ -53,8 +53,8 @@ def routes(mode,obs):
     return sorted(present)
 
 
-def check_modes(task, device, bank=None, *, casr_st=False):
-    from scripts.casr_st.spec import PARENT, parent
+def check_modes(task, device, bank=None, *, casr_st=False, seed=0):
+    from scripts.casr_st.spec import PARENT, current_only, parent
     if casr_st:
         require(task==TM, "Sections 4.4 and 4.5 is restricted to Recog 07")
     torch.set_float32_matmul_precision("high")
@@ -72,7 +72,7 @@ def check_modes(task, device, bank=None, *, casr_st=False):
     reference={}
     output={}
     for mode in ((PARENT if casr_st is True else casr_st) if casr_st else TASKS[task]):
-        model=make_policy(mode,task,0,device)
+        model=make_policy(mode,task,seed,device)
         check_backbone(model)
         shared=tensor_hashes(model.state_dict())
         for key,h in shared.items():
@@ -111,6 +111,16 @@ def check_modes(task, device, bank=None, *, casr_st=False):
             if parent(mode) in ("D","DPX"):
                 require(torch.autograd.grad(obs["q"].sum(),f["touch"],allow_unused=True,retain_graph=True)[0] is None,
                         "current-call query leak")
+            if mode in ("D_SHORT", "D_CUR"):
+                require(read.direct and not read.correction and not read.static
+                        and not hasattr(read,"attn_q") and not hasattr(read,"gate_q")
+                        and torch.equal(obs["valid"], f["length"] > 0),
+                        "invalid Direct pathway or mask")
+                require(torch.autograd.grad(obs["q"].sum(),f["instant"],allow_unused=True,
+                                            retain_graph=True)[0] is None, "instantaneous query leak")
+                require(torch.autograd.grad(obs["gh"].sum(),f["instant"],allow_unused=True,
+                                            retain_graph=True)[0] is None, "instant reached history gate")
+                obs["r"].retain_grad()
             if parent(mode)!="V":
                 require(torch.autograd.grad(obs["gh"].sum(),f["touch"],allow_unused=True,retain_graph=True)[0] is None,
                         "touch reached history gate")
@@ -119,7 +129,13 @@ def check_modes(task, device, bank=None, *, casr_st=False):
             m=active(model)
             require(not m["no_signal"] if stage==2 else all("mlp.0." in k for k in m["no_signal"]),
                     f"{mode} inactive {m['no_signal']}")
-            if mode!="NH":
+            if mode in ("D_SHORT", "D_CUR"):
+                valid=obs["valid"]
+                require((obs["r"].grad[~valid]==0).all() and obs["r"].grad[valid].abs().sum()>0,
+                        "invalid or inactive second read")
+                require(all(f[k].grad is not None and f[k].grad.float().abs().sum()>0
+                            for k in ("touch","instant")), "inactive Direct sensor")
+            if not current_only(mode):
                 invalid=~obs["valid"]
                 require((f["past"].grad[invalid]==0).all(),"invalid history gradient")
             metrics[f"stage{stage}"]=m

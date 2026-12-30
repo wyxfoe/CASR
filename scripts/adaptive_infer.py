@@ -20,7 +20,7 @@ import adaptive_client as wire
 from adaptive_plan import TM, UNI, TASKS, authorize, encoded, emit, read, require, sha
 from adaptive_policy import make_policy, check_backbone, physical, keyed_noise, tensor_hashes
 import adaptive_sensors as sensors
-from scripts.casr_st.spec import PARENT, parent, SAMPLING, config, cache_root
+from scripts.casr_st.spec import DIRECT_TEMPORAL, PARENT, parent, SAMPLING, config, cache_root
 from adaptive_timing import replay
 
 
@@ -29,6 +29,9 @@ class Worker:
         from tacloop.video_memory import VideoMemory
         from tacmind_features import jepa_sha
         self.run=Path(run)
+        if DIRECT_TEMPORAL or self.run.name.startswith("table3_direct_temporal_"):
+            from scripts.casr_direct_temporal.engine import active
+            require(active(self.run) and task == TM and cache is None, "unexpected supplement worker")
         self.task=task
         self.device=torch.device(device)
         torch.set_float32_matmul_precision("high")
@@ -76,7 +79,10 @@ class Worker:
                     and tensor_hashes(payload["norm"])==done["stats_sha256"], "checkpoint contract")
             root=Path(__file__).resolve().parents[1]
             if mode in PARENT:
-                from scripts.casr_st.gates import check_payload
+                if DIRECT_TEMPORAL:
+                    from scripts.casr_direct_temporal.gates import check_payload
+                else:
+                    from scripts.casr_st.gates import check_payload
                 check_payload(self.run, mode, seed, plan, done, payload)
             for path,h in payload["source_sha256"].items():
                 if path in ("scripts/train_policy.py","scripts/adaptive_policy.py","scripts/adaptive_sensors.py",
@@ -94,6 +100,10 @@ class Worker:
     def plan(self,scene,t,packed):
         start=time.perf_counter()
         def cast(k):
+            if DIRECT_TEMPORAL and self.mode == "D_CUR" and k == "rgb":
+                # A single camera pair, even for direct in-process callers.
+                now = torch.as_tensor(packed[k][-1:], device=self.device)
+                return now.expand(17, -1, -1, -1, -1)[None]
             return torch.as_tensor(packed[k],device=self.device)[None]
         require(int(packed["length"])==min(t,31) and packed["state"].shape==((9,) if self.task==TM else (8,))
                 and packed["state"].dtype==np.float32 and np.isfinite(packed["state"]).all(), "observation")
@@ -113,6 +123,9 @@ class Worker:
             target[:,7]*=.04
         require(gates.shape==(20,16,3) and target.shape==(16,8) and
                 np.isfinite(gates).all() and np.isfinite(target).all(),"nonfinite model reply")
+        if DIRECT_TEMPORAL:
+            require((gates[:, :, 1] == -1).all() and gates[:, :, ::2].min() >= 0
+                    and gates[:, :, ::2].max() <= 1, "unexpected Direct gate trace")
         return dict(target=target,gates=gates,noise=noise.numpy(),latency_ms=1000*(time.perf_counter()-start))
 
 
@@ -128,7 +141,12 @@ def validate(worker,mode,seed):
     rows=[]
     with np.load(p,allow_pickle=False) as z:
         ids,ref=z["ids"],z["pred"][0]
-    for episode,t,packet in replay(worker.folder/"replay.npz",task):
+    if DIRECT_TEMPORAL:
+        from scripts.casr_direct_temporal.engine.replay import inputs
+        tapes = inputs(worker.folder/"replay.npz", task, mode)
+    else:
+        tapes = replay(worker.folder/"replay.npz",task)
+    for episode,t,packet in tapes:
         i,=np.flatnonzero((ids==[episode,t]).all(1))
         result=worker.plan(episode,t,packet)
         pred=result["target"].copy()
@@ -160,8 +178,12 @@ def validate(worker,mode,seed):
                          latency_ms=result["latency_ms"]))
     extra={}
     if mode in PARENT:
-        from scripts.casr_st.replay import mixed
-        extra["mixed"]=mixed(worker,mode,ids,ref)
+        if DIRECT_TEMPORAL:
+            from scripts.casr_direct_temporal.engine.replay import mixed
+            extra["mixed"] = mixed(worker, mode, ids, ref, tapes)
+        else:
+            from scripts.casr_st.replay import mixed
+            extra["mixed"]=mixed(worker,mode,ids,ref)
         extra.update(**config(mode),protocol_sha256=sha(run/"control/protocol.json"))
     return dict(task=task,mode=mode,seed=seed,checkpoint_sha256=weight,device=torch.cuda.get_device_name(),**extra,
                 train_revision=done["git"],revision=os.environ["CASR_GIT_REVISION"],
@@ -182,7 +204,10 @@ def handshake(worker,request):
             and release["bank_sha256"]==worker.bank_sha and release["device"]==torch.cuda.get_device_name(),
             "unvalidated deployment")
     if mode in PARENT:
-        from scripts.casr_st.gates import check_release
+        if DIRECT_TEMPORAL:
+            from scripts.casr_direct_temporal.gates import check_release
+        else:
+            from scripts.casr_st.gates import check_release
         check_release(worker.run,mode,seed,release)
         require(release["revision"] == os.environ["CASR_GIT_REVISION"], "different worker revision")
     return dict(task=task,mode=mode,seed=seed,scene=scene,checkpoint_sha256=weight,
@@ -248,6 +273,17 @@ def main():
     p.add_argument("--seed",type=int,default=0)
     p.add_argument("--check",nargs="+")
     args=p.parse_args()
+    if DIRECT_TEMPORAL:
+        from scripts.casr_direct_temporal.engine import execution
+        execution(args.run, args.task)
+        require(torch.cuda.device_count() == 1, "requires one leased device")
+        if args.check:
+            require(len(set(args.check)) == len(args.check) and set(args.check) <= set(PARENT)
+                    and args.seed in range(3), "outside deployment grid")
+            for m in args.check:
+                authorize(args.run, args.task, m, args.seed)
+                require(not check_file(args.run, args.task, m, args.seed).exists(),
+                        "already validated deployment")
     w=Worker(args.run,args.task)
     if args.check:
         for mode in args.check:
@@ -255,6 +291,9 @@ def main():
             emit(Path(os.environ["CASR_LEASE"])/(mode+".json"),encoded(receipt))
             print("PREFLIGHT",json.dumps(receipt),flush=True)
             require(receipt["valid"],"deployment gate failed")
+            if DIRECT_TEMPORAL:
+                from scripts.casr_direct_temporal.gates import check_release
+                check_release(args.run, mode, args.seed, receipt)
             emit(check_file(args.run,args.task,mode,args.seed),encoded(receipt))
     if args.socket:
         service(w,args.socket)

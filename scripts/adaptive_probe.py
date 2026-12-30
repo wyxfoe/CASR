@@ -247,7 +247,7 @@ def _updates(model, initial):
 def _features(features, mode, b, device):
     # Preserve the native cache dtypes up to the policy's own conversion.
     required = {"current", "length"}
-    if mode != "NH":
+    if mode not in ("NH", "D_CUR"):
         required.add("past")
     if mode != "V":
         required.add("touch")
@@ -295,7 +295,9 @@ def probe(model, features, cond, x1, noise, tau, *, velocity_fn=None, ids=None,
         if ids.shape != (b, 2) or ids.is_floating_point():
             raise ValueError("expected integer [B,2] episode and decision t")
     with _diagnostic_mode(model, read, device):
-        data = _features(features, read.mode, b, device)
+        # D_CUR shares the D readout but its input contract excludes saved history.
+        mode = "D_CUR" if getattr(model, "mode", None) == "D_CUR" else read.mode
+        data = _features(features, mode, b, device)
         cond, x1, noise = (v.detach().to(device).clone() for v in (cond, x1, noise))
         tau = torch.as_tensor(tau, dtype=torch.float32, device=device).detach().clone()
         if tau.ndim == 0:

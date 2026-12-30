@@ -5,9 +5,15 @@ The simulator needs NumPy only. Torch is local to the feature operation.
 
 import numpy as np
 
+from scripts.casr_st.spec import DIRECT_TEMPORAL
+
 __all__ = ("window_indices", "spatial_average")
 
 _PAST = {"long": tuple(range(-31, 0, 2)), "short": tuple(range(-16, 0))}
+if DIRECT_TEMPORAL:
+    # Keep the native packet width. Only the last pair is sent over the
+    # wire and only this pair is encoded (a four-frame repeated clip).
+    _PAST["current"] = (0,) * 16
 _TOUCH = tuple(range(-31, 1))
 
 
@@ -19,7 +25,7 @@ def window_indices(t, start=0, *, visual_sampling):
     are placeholders and length is zero, so the history encoder skips the row.
     """
     if not isinstance(visual_sampling, str) or visual_sampling not in _PAST:
-        raise ValueError("visual_sampling must be 'long' or 'short'")
+        raise ValueError(f"visual_sampling must be one of {tuple(_PAST)}")
     t, start = np.asarray(t), np.asarray(start)
     if (t.ndim > 1 or start.shape not in ((), t.shape)
             or t.dtype.kind not in "iu" or start.dtype.kind not in "iu"):

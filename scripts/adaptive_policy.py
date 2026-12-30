@@ -12,7 +12,7 @@ import torch
 from torch import nn
 
 import openvitac_fm as fm
-from scripts.casr_st.spec import PARENT, SPATIAL, config, parent
+from scripts.casr_st.spec import PARENT, SPATIAL, config, current_only, parent
 
 TM = "recog07"
 UNI = "univtac_grasp_classify"
@@ -90,7 +90,7 @@ def make_policy(mode, task, seed, device):
 
 def fields(mode):
     names = ["current", "length"]
-    if mode != "NH":
+    if not current_only(mode):
         names.append("past")
     mode = parent(mode)
     if mode != "V":
@@ -104,13 +104,13 @@ def velocity(model, features, observer=None):
     """Build memory once per plan. Every call retains the native RoPE and one addition."""
     from train_casr_crossed import bind
     mode = model.mode
-    if (mode == "NH") and "past" in features:
+    if current_only(mode) and "past" in features:
         raise ValueError(f"{mode} accepts only the current-frame clip")
     if mode in PARENT and (set(features) != set(fields(mode)) or model["casr"].mode != PARENT[mode]
                            or model.input_spec != config(mode) or model["memory"].spatial_rule != SPATIAL[mode]):
         raise ValueError("wrong ablation or input channels")
     present = features["current"]
-    now, past = model["memory"](present, present if (mode == "NH") else features["past"])
+    now, past = model["memory"](present, present if current_only(mode) else features["past"])
     mode = parent(mode)
     valid = features["length"].gt(0)
     if valid.shape != (len(present),):

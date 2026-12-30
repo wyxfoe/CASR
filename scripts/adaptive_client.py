@@ -15,7 +15,7 @@ import struct
 import time
 
 import numpy as np
-from scripts.casr_st.spec import PARENT, config, parent
+from scripts.casr_st.spec import PARENT, config, current_only, parent
 
 
 def fingerprint(a):
@@ -58,7 +58,7 @@ def read(sock):
 
 
 def encode_packet(packed, mode, previous):
-    rgb=packed["rgb"][-1:] if mode=="NH" else packed["rgb"]
+    rgb=packed["rgb"][-1:] if current_only(mode) else packed["rgb"]
     frames=[fingerprint(x) for x in rgb]
     fresh={h:v for h,v in zip(frames,rgb) if h not in previous}
     data=dict(rgb=np.stack(list(fresh.values())) if fresh else rgb[:0],
@@ -87,10 +87,10 @@ def decode_packet(meta,data,mode,previous):
             raise ValueError("invalid camera pair")
         by[h]=frame.copy()
     keys=meta["frames"]
-    if len(keys)!=(1 if mode=="NH" else 17):
+    if len(keys)!=(1 if current_only(mode) else 17):
         raise ValueError("invalid number of input images")
     rgb=np.stack([by[h] for h in keys])
-    data["rgb"]=np.repeat(rgb,17,axis=0) if mode=="NH" else rgb
+    data["rgb"]=np.repeat(rgb,17,axis=0) if current_only(mode) else rgb
     return data,{k:by[k] for k in keys}
 
 
