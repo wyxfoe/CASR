@@ -1,5 +1,13 @@
 # CASR 研究交接
 
+## 2026-12-30 · Table 3 消融
+
+[六行主表及结论](results/table3_20261230_020507/README.md) · [英文 LaTeX](results/table3_20261230_020507/table3.tex) · [复算](results/table3_20261230_020507/REPRODUCE.md) · [逐场结果](results/table3_20261230_020507/per_episode.csv)。分支 `research/casr-table3-20261230_020507`，共同基准 `c9a37c55`。所有场景均为开发集。
+
+- 复用 6 份权重和 120 场。新训 12 份终点权重，新增 240 个唯一官方终局。总计 18 个模型、360 场，所有失败均保留。Table 3 不包含其他任务或空间、采样对照。
+- 完整成功次数为 Vision-Current 28、Vision 38、CASR-Current 20、Shared Query 24、Post-Retrieval Fusion 34、CASR 28。每组 60 场。当前证据支持 Vision 受益于历史。CASR 的历史增量没有超过 Vision，逐位置读取与检索前调制的完整成功率优势均未证实。
+- 私有批次 `runs/table3_20261230_020507`。后续只能按封存哈希只读引用 Current 行。已签收终局不重新签发，原有 Adaptive 台账不改写。主控未启动其他评估。
+
 ## 2026-12-29 · NF 的开发集证据已收口
 
 [中文简报](results/paper_nf_20261229_210100/README.md) · [数据表](results/paper_nf_20261229_210100/RESULTS.md) · [时间轴](results/paper_nf_20261229_210100/TIMELINE.md) · [复算](results/paper_nf_20261229_210100/REPRODUCE.md)。分支 `research/casr-nf-evidence-20261229_210100`，父提交 `ae61eb8`。旧 Adaptive 终局未改动，不恢复任何旧队列。

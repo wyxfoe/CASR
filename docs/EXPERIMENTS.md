@@ -1,5 +1,11 @@
 # 实验台账
 
+## 2026-12-30 · Table 3 | Recog 07 视觉历史和查询粒度
+
+- **假设与对照**。按[冻结计划](results/table3_20261230_020507/plan/frozen.json)匹配三种子、20 个布局，比较历史与 Current、逐位置读取与共享读取、检索前与检索后融合。所有策略使用相同官方计分。原 V、NF 直接复用，各 60 场。其余四组共 96,000 次优化更新、240 场，含全部 134 次超时。
+- **实测**。以完整成功率计，V 的历史增量 +16.7 个百分点，NF +13.3，两者的 NF 减 V 交互差 −3.3。NF 减 Shared +6.7，减 Post −10.0。后面三项区间均跨零。Post 正确提起 49/60，高于 NF 的 33/60。详见[配对统计](results/table3_20261230_020507/paired_effects.csv)和[报告](results/table3_20261230_020507/README.md)。
+- **局限与收口**。重采样单位为布局。不能把提起后的完成率直接归因为放置能力，亦不能外推到未见任务。原生回执、视频与[双副本](results/table3_20261230_020507/archive_readback.csv)全部归档。归档程序中断时仅恢复未签收段，没有重启仿真或增发任何回合。仅保留离线复算入口。
+
 ## 2026-12-29 · NF｜封存回合复算与外部 VT 缺项补评
 
 [核验目录](results/paper_nf_20261229_210100/README.md) · [逐场记录](results/paper_nf_20261229_210100/tables/per_episode.csv) · [配对明细](results/paper_nf_20261229_210100/tables/paired_effects.csv) · [验收记录](results/paper_nf_20261229_210100/TESTS.md)

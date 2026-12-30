@@ -1,0 +1,19 @@
+task,mode,variant,seed,planned,terminals,missing,correct_lift_num,correct_lift_den,correct_lift_unknown,correct_lift_pct,success_num,success_den,success_unknown,success_pct
+recog07,V_CUR,Vision-Current,0,20,20,0,12,20,0,60.0,10,20,0,50.0
+recog07,V_CUR,Vision-Current,1,20,20,0,11,20,0,55.0,11,20,0,55.0
+recog07,V_CUR,Vision-Current,2,20,20,0,8,20,0,40.0,7,20,0,35.0
+recog07,V,Vision,0,20,20,0,16,20,0,80.0,13,20,0,65.0
+recog07,V,Vision,1,20,20,0,17,20,0,85.0,17,20,0,85.0
+recog07,V,Vision,2,20,20,0,15,20,0,75.0,8,20,0,40.0
+recog07,NF_CUR,CASR-Current,0,20,20,0,6,20,0,30.0,6,20,0,30.0
+recog07,NF_CUR,CASR-Current,1,20,20,0,11,20,0,55.0,9,20,0,45.0
+recog07,NF_CUR,CASR-Current,2,20,20,0,6,20,0,30.0,5,20,0,25.0
+recog07,NF_SHARED,CASR w/ Shared Query,0,20,20,0,11,20,0,55.0,8,20,0,40.0
+recog07,NF_SHARED,CASR w/ Shared Query,1,20,20,0,10,20,0,50.0,8,20,0,40.0
+recog07,NF_SHARED,CASR w/ Shared Query,2,20,20,0,11,20,0,55.0,8,20,0,40.0
+recog07,NF_POST,CASR w/ Post-Retrieval Fusion,0,20,20,0,15,20,0,75.0,8,20,0,40.0
+recog07,NF_POST,CASR w/ Post-Retrieval Fusion,1,20,20,0,18,20,0,90.0,12,20,0,60.0
+recog07,NF_POST,CASR w/ Post-Retrieval Fusion,2,20,20,0,16,20,0,80.0,14,20,0,70.0
+recog07,NF,CASR (Ours),0,20,20,0,10,20,0,50.0,9,20,0,45.0
+recog07,NF,CASR (Ours),1,20,20,0,12,20,0,60.0,11,20,0,55.0
+recog07,NF,CASR (Ours),2,20,20,0,11,20,0,55.0,8,20,0,40.0

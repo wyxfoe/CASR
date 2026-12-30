@@ -1,0 +1,7 @@
+task,mode,variant,planned,terminals,missing,correct_lift_num,correct_lift_den,correct_lift_unknown,correct_lift_pct,success_num,success_den,success_unknown,success_pct
+recog07,V_CUR,Vision-Current,60,60,0,31,60,0,51.7,28,60,0,46.7
+recog07,V,Vision,60,60,0,48,60,0,80.0,38,60,0,63.3
+recog07,NF_CUR,CASR-Current,60,60,0,23,60,0,38.3,20,60,0,33.3
+recog07,NF_SHARED,CASR w/ Shared Query,60,60,0,32,60,0,53.3,24,60,0,40.0
+recog07,NF_POST,CASR w/ Post-Retrieval Fusion,60,60,0,49,60,0,81.7,34,60,0,56.7
+recog07,NF,CASR (Ours),60,60,0,33,60,0,55.0,28,60,0,46.7

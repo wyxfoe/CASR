@@ -1,0 +1,28 @@
+{
+  "correct_lift_coverage": 360,
+  "decoded": 360,
+  "decoded_frames": 147194,
+  "deployment_receipts": 18,
+  "historical_sources": {
+    "adaptive_20261229_013742/checks/snapshot.json": "63762af565f8e7c3496900bc349adbed9b69a38a69dc6c250cfb24ec87ca35b8",
+    "adaptive_20261229_013742/data/archive_index.csv": "dd9b65deabccf392eca123ec48bf543c5d61d8bd20e9e949a00e39f7395fe9d3",
+    "adaptive_20261229_013742/data/episodes.csv": "b90805860059371ccf3bd69c1d7eef11f916752de4072265eb3a4cbdb21207da",
+    "adaptive_20261229_013742/data/models.csv": "7f039c399f444524b03cd895627e2f1f7662dfe8c851c8d6cef35c06fc47bbea",
+    "adaptive_20261229_013742/data/scene_geometry.csv": "52364595030eac373a3b19607fdd94defb23ca545f1e5fda2d38ebf7bcc02e37",
+    "paper_nf_20261229_210100/tables/checkpoint_manifest.csv": "224b821d1a0e28dc8c633e5335a5006a32b3438cc6eb5190a2024f061029cb6b",
+    "paper_nf_20261229_210100/tables/per_episode.csv": "7d482c92eda1c7a325d14b3a37c7df036df279686f124c152d3ddabbb886f02e"
+  },
+  "indices_sha256": "0584efab83399ba8e2a1ea1bb31007ddf8cba9a1f43c4b96a553adca16be2031",
+  "models": 18,
+  "new_models": 12,
+  "new_terminals": 240,
+  "planned_episodes": 360,
+  "planned_models": 18,
+  "reused_models": 6,
+  "reused_terminals": 120,
+  "strict_pair_exceptions": 0,
+  "terminal_receipts": 360,
+  "terminals": 360,
+  "trajectory_and_score": 360,
+  "verified_plans": 36770
+}
