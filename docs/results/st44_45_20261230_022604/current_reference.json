@@ -1,0 +1,16 @@
+{
+  "episodes": 120,
+  "models": 6,
+  "models_sha256": "5cf5a151691f08ceea01505aec496633253cbb3ba36f92597bc3ea94263fd4d0",
+  "modes": [
+    "V_CUR",
+    "NF_CUR"
+  ],
+  "per_episode_sha256": "29e89c5ebbc9a4d7ade752543b6329b15877a4edce00065b49c3206c0e7df97f",
+  "public_manifest_sha256": "533d144f5c5ef3653860a926ce63f0afa41358b93680c74d26ce8f6df75c1c29",
+  "release_manifest_sha256": "2a176d35fdfdeaf452dbbcc871926527e6f10a89c6587c88d1d72bdce2d141af",
+  "run_id": "table3_20261230_020507",
+  "sealed": true,
+  "source_path": "docs/results/table3_20261230_020507",
+  "source_revision": "1be564b6d3731a90cca03d1879436ecc857aa7a0"
+}

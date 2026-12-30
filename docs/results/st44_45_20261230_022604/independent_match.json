@@ -1,0 +1,80 @@
+{
+    "compared": {
+        "models": {
+            "cells": 960,
+            "rows": 30
+        },
+        "paired_effects": {
+            "cells": 6272,
+            "rows": 224
+        },
+        "paired_lifts": {
+            "cells": 6720,
+            "rows": 240
+        },
+        "per_episode": {
+            "cells": 52200,
+            "rows": 600
+        },
+        "per_seed": {
+            "cells": 800,
+            "rows": 40
+        },
+        "stage_metrics": {
+            "cells": 17480,
+            "rows": 920
+        }
+    },
+    "complete": true,
+    "current_status": "verified",
+    "evidence_sha256": "1b647026fc2c9de965336a4cf40ab9955d783d983a5b4043d36eb7dc61d41178",
+    "exceptions": {},
+    "historical": {
+        "archive_bytes": 43262739281,
+        "archive_index": 180,
+        "correct_lifts": 121,
+        "decoded_frames": 71136,
+        "decoded_videos": 180,
+        "failures": 90,
+        "local_archives": 0,
+        "local_rgb_streams": 4,
+        "local_weights": 0,
+        "models": 9,
+        "requests": 17770,
+        "stages": {
+            "no_correct_lift": 59,
+            "no_geometry": 29,
+            "no_release": 2,
+            "success": 90
+        },
+        "steps": 72000,
+        "successes": 90,
+        "terminals": 180,
+        "verified_scores": 180
+    },
+    "identical_files": 14,
+    "new": {
+        "archive_bytes": 70282708069,
+        "archive_index": 300,
+        "correct_lifts": 214,
+        "decoded_frames": 116233,
+        "decoded_videos": 300,
+        "failures": 137,
+        "local_archives": 5,
+        "local_rgb_streams": 20,
+        "local_weights": 15,
+        "models": 15,
+        "requests": 29049,
+        "stages": {
+            "no_correct_lift": 86,
+            "no_geometry": 47,
+            "not_stable": 4,
+            "success": 163
+        },
+        "steps": 120000,
+        "successes": 163,
+        "terminals": 300,
+        "verified_scores": 300
+    },
+    "sums_sha256": "a27ab4f8bc1934c44b17207ca83d18ad7ec284f098bc6cdfe5db852c68bc77a8"
+}

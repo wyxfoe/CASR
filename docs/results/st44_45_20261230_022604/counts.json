@@ -1,0 +1,8 @@
+{
+  "baseline": 180,
+  "complete": true,
+  "episodes": 600,
+  "models": 30,
+  "st44_45": 300,
+  "table3": 120
+}

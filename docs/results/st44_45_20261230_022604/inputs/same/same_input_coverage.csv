@@ -1,0 +1,3 @@
+sampling,frames,age_s,fixed_n,measured,missing_raw,num,den,pct,unknown,absent,full_fixed_pct
+long,16,1.55,109,109,0,68,109,62.38532110091743,0,41,62.38532110091743
+short,16,0.8,109,109,0,23,109,21.10091743119266,5,81,21.10091743119266

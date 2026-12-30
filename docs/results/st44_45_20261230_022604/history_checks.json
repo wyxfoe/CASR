@@ -1,0 +1,17 @@
+{
+  "episodes": 60,
+  "plan_sha256": "b868138741295f3e1f07952d6ebe36442bfea8a90d5dc0e47e258016a157416a",
+  "replay": 876,
+  "requests": 6203,
+  "scenes": 20,
+  "selection": 1260,
+  "turns": {
+    "episodes": 37,
+    "max_s": 4.85,
+    "median_s": 3.6,
+    "min_s": 3.4,
+    "requests": 77,
+    "retained": 0,
+    "scenes": 17
+  }
+}

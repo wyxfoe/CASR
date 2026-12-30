@@ -1,0 +1,9 @@
+{
+  "contacts": 1423,
+  "current_sha256": "29e89c5ebbc9a4d7ade752543b6329b15877a4edce00065b49c3206c0e7df97f",
+  "episodes": 600,
+  "models": 30,
+  "noise": "recog/07 draw 0, CPU verified per request",
+  "plan_sha256": "b868138741295f3e1f07952d6ebe36442bfea8a90d5dc0e47e258016a157416a",
+  "requests": 59830
+}

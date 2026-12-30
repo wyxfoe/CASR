@@ -1,0 +1,68 @@
+{
+  "analysis": {
+    "__init__.py": "4e28832d303735b4524882c6878d5096ce125076f30a304cbd81776cf539847e",
+    "__main__.py": "4919eb70098ac27da755fbfb61460e94d64d3453783ca4605c07eaf4cdac8cb8",
+    "attention.py": "486a8ec2276a3fb543fea6d824547253f0248b2e62c4ee15f6b3672067f8ffb4",
+    "core.py": "84e63a2d67ba3ad0a187012484b83ef262c5e8eb6c4f2bab59f36ac6b10c7999",
+    "current.py": "e370ed78289bc406f3edb10924e2813bd269c199e5d2ea928a535e486e088c89",
+    "events.py": "3b6fcda73635b2ab7d00acb200bf477ceda5afc5c7eca4a832015d8228a40142",
+    "figures.py": "2e4f766f20f07ef47848918d09181afe4b2490d2f4d6906573265e34b7e308e6",
+    "history.py": "24d1db36090c722ff4fca959b2fecb17085b13909fc2f4a9bd57bf69e2936a8d",
+    "native.py": "6b37949c0855733b0146e8081c8b69f24dfd60a3e72f6dbb2959016b16b833b7",
+    "paired.py": "8c03d5d6aab4853e983924eb1792d61f8eca020860b8473fac3f3851237dd415",
+    "pixels.py": "34a80d5180da5f921cf41eccf37a7b7a7192d3f814ac5e7dfcfd16f6b7c0c61d",
+    "tables.py": "7a5e29a76b24ba0c9f197b2bb4eac8263c939b42f14ec9dbc3eabc8eee54e25b",
+    "timing.py": "4d7cb31d4742a38bb42e5f386d34cccc01bf84805fefcf45c94b3203e68af588"
+  },
+  "attention": {
+    "D": {
+      "pending": 0,
+      "requested": 281,
+      "verified": 281
+    },
+    "NF": {
+      "pending": 0,
+      "requested": 278,
+      "verified": 278
+    },
+    "V": {
+      "pending": 0,
+      "requested": 317,
+      "verified": 317
+    }
+  },
+  "baseline": "c9a37c55810116ac5284dec0be8b436d319578cc",
+  "counts": {
+    "baseline": 180,
+    "complete": true,
+    "episodes": 600,
+    "models": 30,
+    "st44_45": 300,
+    "table3": 120
+  },
+  "environment": {
+    "matplotlib": "3.10.9",
+    "numpy": "1.26.4",
+    "python": "3.10.22"
+  },
+  "inputs": {
+    "attention": "b4bc4ab2a289e3c778a7426faf37843f3d80e1f53f58132e6bd993cf1376fc2c",
+    "native": "01e2ed6a6be98ae82f5a069072bcf2992c147a8b4a375af5d96cfe414cbb223e",
+    "same": "28fe691824dfdf41d4a53713186a86ecf171931bc9cca8e8322598ef93a19827",
+    "timing": "083c964cf3d96b1de34d4d084f3f9794949af2c55d04bf6ee0e499df11bed2fb"
+  },
+  "local_timing_pending": [],
+  "plan_sha256": "b868138741295f3e1f07952d6ebe36442bfea8a90d5dc0e47e258016a157416a",
+  "same_input": {
+    "episodes": 12,
+    "paired_frames": 757,
+    "requests": 109
+  },
+  "scene_bootstrap": {
+    "draws": 10000,
+    "seed": 20261229
+  },
+  "status": "complete",
+  "table3": "verified",
+  "timing_cohorts": 1
+}

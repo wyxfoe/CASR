@@ -1,0 +1,495 @@
+{
+  "all_noise_draws": 876,
+  "distributions": {
+    "clock_sha256": "6be9efc58f82a5a36f1147a25f5c82b2f390edfd87a77091a87baf8620159153",
+    "groups": 2163200,
+    "issued_actions": 3380,
+    "masked": 30,
+    "masked_keys": {
+      "T_243/t120": 11,
+      "T_482/t120": 19
+    },
+    "maxima": {
+      "conditional": 0.0,
+      "conditional_joint": 5.551115123125783e-17,
+      "conditional_sum": 4.440892098500626e-16,
+      "marginal": 0.0,
+      "mass_sum": 8.881784197001252e-16,
+      "row_sum": 8.881784197001252e-16,
+      "tau_error": 2.384185793236071e-08
+    },
+    "new_issued_actions": 3356,
+    "old_published_error": 0,
+    "valid": 2163170,
+    "values": 57461760
+  },
+  "environment": {
+    "device": "cpu",
+    "numpy": "1.26.4",
+    "python": "3.10.22",
+    "scipy": "1.15.3",
+    "threads": 1,
+    "torch": "2.7.0+cu128"
+  },
+  "full_replays_compared": 870,
+  "input_inventory": {
+    "files": 7374,
+    "groups": {
+      "B anchors": {
+        "bytes": 3318554,
+        "n_files": 15,
+        "sha256": "aa86ee99bf616ba839c130b0c88a79324e285cfb6154a0dcd5fa6151c609cd3e"
+      },
+      "B/natural/packets": {
+        "bytes": 27746088,
+        "n_files": 13,
+        "sha256": "b66b49d52eabfab3d366e04ec8f9494ea57512e2b23553c318c54f35506c372e"
+      },
+      "B/natural/reuse": {
+        "bytes": 5316346,
+        "n_files": 18,
+        "sha256": "1a2cd0c3e4ad61c91a4ff4674b31f22dc777ba8b31d9eb40ad60b0cacf2aee59"
+      },
+      "D/schedule01": {
+        "bytes": 373455,
+        "n_files": 5,
+        "sha256": "e0f01f1f5d6440101bc9cfc02b60fb5c4607216e2ba8a2127b9ec9338e9bb6ba"
+      },
+      "M/attention_inputs": {
+        "bytes": 2223634,
+        "n_files": 5,
+        "sha256": "be1b863167b98ee5c058ce3f8b2503eb1bd6bb42767ef13dab7da4dd44671a2b"
+      },
+      "M/captured": {
+        "bytes": 2174271164,
+        "n_files": 3480,
+        "sha256": "73add9e93b2df7b21470eac51afc8da78cf5700ba2fd33d6f95bcfad353e3ed9"
+      },
+      "M/nat_transfer": {
+        "bytes": 3429485525,
+        "n_files": 1228,
+        "sha256": "03b8374e83ea830922c352b6162525b5f2c7f4fdd821ecc97cca86772eb71006"
+      },
+      "M/verified": {
+        "bytes": 721161801,
+        "n_files": 2610,
+        "sha256": "a38b22be846eb70a82c1db75294558286bd453e6e7770e026b6b85605be2665d"
+      }
+    },
+    "sha256": "deae9af5d2474784ad5a1d695e9dc67f6259187eb7fbdabe14e33356e5faa6fe",
+    "total_bytes": 6363896567
+  },
+  "limits": [
+    "Checkpoint and archive identities are anchored to frozen receipts. Original weight files and source archives were not read.",
+    "K and V are compact single-copy arrays. The 20 original copies are unavailable.",
+    "The six reused requests were checked against sealed prior outputs and public rows. No new QKV reconstruction from historical projections."
+  ],
+  "lineage": {
+    "axis_rows": 27908,
+    "by_mode": {
+      "D": {
+        "actions": 1098,
+        "axes": 8966,
+        "eligible_by_stage": {
+          "choice": 54,
+          "lift": 40,
+          "placement": 24,
+          "pre_read": 60,
+          "read": 60,
+          "turn": 33,
+          "withdrawal": 36
+        },
+        "episodes": 60,
+        "episodes_with_requests": 60,
+        "events": {
+          "eligible": 307,
+          "no_event": 113
+        },
+        "new": 281,
+        "prefix": {
+          "1": 4,
+          "2": 4,
+          "3": 6,
+          "4": 267
+        },
+        "requests": 281,
+        "reused": 0
+      },
+      "NF": {
+        "actions": 1068,
+        "axes": 8852,
+        "eligible_by_stage": {
+          "choice": 48,
+          "lift": 33,
+          "placement": 28,
+          "pre_read": 59,
+          "read": 59,
+          "turn": 37,
+          "withdrawal": 38
+        },
+        "episodes": 60,
+        "episodes_with_requests": 59,
+        "events": {
+          "eligible": 302,
+          "no_event": 118
+        },
+        "new": 272,
+        "prefix": {
+          "1": 6,
+          "2": 11,
+          "3": 4,
+          "4": 257
+        },
+        "requests": 278,
+        "reused": 6
+      },
+      "V": {
+        "actions": 1214,
+        "axes": 10090,
+        "eligible_by_stage": {
+          "choice": 56,
+          "lift": 48,
+          "placement": 38,
+          "pre_read": 60,
+          "read": 60,
+          "turn": 42,
+          "withdrawal": 42
+        },
+        "episodes": 60,
+        "episodes_with_requests": 60,
+        "events": {
+          "eligible": 346,
+          "no_event": 74
+        },
+        "new": 317,
+        "prefix": {
+          "1": 9,
+          "2": 9,
+          "3": 9,
+          "4": 290
+        },
+        "requests": 317,
+        "reused": 0
+      }
+    },
+    "capture": "NVIDIA H200, torch 2.7.0+cu126, high (manifest fields)",
+    "capture_sha256": "355f73b829e6a357745e7e06cd52e4d9e684f49f15b9b097077bcd8632697829",
+    "eligible": {
+      "1": 797,
+      "2": 79
+    },
+    "files": {
+      "attention_audit.csv.gz": "240b89d564ce1767d5d25a8ba27ecaa8ac5f187ea946243524989b41382ec7f9",
+      "attention_axes.csv.gz": "e84ee842f0e6092534099238aa9c449aebfa5c522f92283b5422b75267f69c25",
+      "attention_requests.csv.gz": "bcd90516891b7e794839313cf0453eb7ea5bf7a06e0535f041700fa63274ed26"
+    },
+    "full_seals": 1926,
+    "merged_order": [
+      "NF",
+      "V",
+      "D"
+    ],
+    "native_revision": "5dd196eb02bfe2a350563ba02daa27f597ebdcae",
+    "new_input_copies_independent": 7,
+    "no_event_keys": [
+      "T_537"
+    ],
+    "number_of_seeds": 3,
+    "old_events": 7,
+    "output_manifest_sha256": "0f1fafadc5a983684a4a9c774f36cc23a8aa893f743cadac30f3db8dba6cce20",
+    "reordered_rows": 876,
+    "scene_count": 20,
+    "schedule_sha256": "a055fc97db0b9ed81b9a31c8d935a883f3a103a14b29aca4a6fea7b1b3fb5912",
+    "source_order": [
+      "D",
+      "NF",
+      "V"
+    ],
+    "summarize_sha256": "b4b6ca8a7a7a57ec438ea94c06d6c20bffad92519f82da5853a14631e40db499",
+    "trace_sha256": "773eb144be48ee94376bab657d33a5cea38ed25b9bf3f4b80561c0ac85ba1efe",
+    "unique_models": 9,
+    "unique_requests": 876,
+    "verifier_sha256": "1391ce8d396cae282eb2ab91f55f0bd050e106975571aba6332ae1a10620343e",
+    "worker_package_sha256": "d6f254104c84c627b86c030aa0ef6170233af0b7e0b51f07500778a44f2aeb89"
+  },
+  "observations": [
+    "CSV mode order changed; join on (key,t).",
+    "30 low-mass conditional grids correctly masked."
+  ],
+  "qkv": {
+    "branches": 2293,
+    "calls": 45860,
+    "head_queries": 1416640,
+    "maxima": {
+      "fraction": {
+        "branch": "touch",
+        "request": "T_033/t160",
+        "value": 0.1094452057706531
+      },
+      "qk": {
+        "branch": "touch",
+        "request": "T_243/t516",
+        "value": 7.93809462606987e-15
+      },
+      "recorded_call_difference": {
+        "branch": "touch",
+        "request": "T_033/t160",
+        "value": 1.709743457922741e-14
+      },
+      "wv": {
+        "branch": "touch",
+        "request": "T_033/t160",
+        "value": 7.608106066592235e-06
+      }
+    },
+    "native_components": 90664960,
+    "single_kv": 2293,
+    "weights": 57031680
+  },
+  "qkv_by_branch": {
+    "current": {
+      "branches": 870,
+      "calls": 17400,
+      "head_queries": 536960,
+      "maxima": {
+        "fraction": {
+          "branch": "current",
+          "request": "T_181/t048",
+          "value": 0.027538482978124286
+        },
+        "qk": {
+          "branch": "current",
+          "request": "T_397/t152",
+          "value": 3.6637359812630166e-15
+        },
+        "recorded_call_difference": {
+          "branch": "current",
+          "request": "T_278/t048",
+          "value": 4.551914400963142e-15
+        },
+        "wv": {
+          "branch": "current",
+          "request": "T_107/t076",
+          "value": 1.6646656539887061e-06
+        }
+      },
+      "native_components": 34365440,
+      "single_kv": 870,
+      "weights": 17182720
+    },
+    "history": {
+      "branches": 870,
+      "calls": 17400,
+      "head_queries": 536960,
+      "maxima": {
+        "fraction": {
+          "branch": "history",
+          "request": "T_470/t064",
+          "value": 0.046565097563808014
+        },
+        "qk": {
+          "branch": "history",
+          "request": "T_149/t232",
+          "value": 1.8318679906315083e-15
+        },
+        "recorded_call_difference": {
+          "branch": "history",
+          "request": "T_336/t048",
+          "value": 8.881784197001252e-15
+        },
+        "wv": {
+          "branch": "history",
+          "request": "T_501/t064",
+          "value": 4.436630045567824e-06
+        }
+      },
+      "native_components": 34365440,
+      "single_kv": 870,
+      "weights": 34365440
+    },
+    "touch": {
+      "branches": 553,
+      "calls": 11060,
+      "head_queries": 342720,
+      "maxima": {
+        "fraction": {
+          "branch": "touch",
+          "request": "T_033/t160",
+          "value": 0.1094452057706531
+        },
+        "qk": {
+          "branch": "touch",
+          "request": "T_243/t516",
+          "value": 7.93809462606987e-15
+        },
+        "recorded_call_difference": {
+          "branch": "touch",
+          "request": "T_033/t160",
+          "value": 1.709743457922741e-14
+        },
+        "wv": {
+          "branch": "touch",
+          "request": "T_033/t160",
+          "value": 7.608106066592235e-06
+        }
+      },
+      "native_components": 21934080,
+      "single_kv": 553,
+      "weights": 5483520
+    }
+  },
+  "qkv_by_mode": {
+    "D": {
+      "branches": 843,
+      "calls": 16860,
+      "head_queries": 527040,
+      "maxima": {
+        "fraction": {
+          "branch": "history",
+          "request": "T_470/t064",
+          "value": 0.046565097563808014
+        },
+        "qk": {
+          "branch": "touch",
+          "request": "T_192/t148",
+          "value": 2.3314683517128287e-15
+        },
+        "recorded_call_difference": {
+          "branch": "history",
+          "request": "T_209/t052",
+          "value": 5.329070518200751e-15
+        },
+        "wv": {
+          "branch": "history",
+          "request": "T_334/t052",
+          "value": 3.886219885007591e-06
+        }
+      },
+      "native_components": 33730560,
+      "single_kv": 843,
+      "weights": 19676160
+    },
+    "NF": {
+      "branches": 816,
+      "calls": 16320,
+      "head_queries": 501120,
+      "maxima": {
+        "fraction": {
+          "branch": "touch",
+          "request": "T_033/t160",
+          "value": 0.1094452057706531
+        },
+        "qk": {
+          "branch": "touch",
+          "request": "T_243/t516",
+          "value": 7.93809462606987e-15
+        },
+        "recorded_call_difference": {
+          "branch": "touch",
+          "request": "T_033/t160",
+          "value": 1.709743457922741e-14
+        },
+        "wv": {
+          "branch": "touch",
+          "request": "T_033/t160",
+          "value": 7.608106066592235e-06
+        }
+      },
+      "native_components": 32071680,
+      "single_kv": 816,
+      "weights": 18708480
+    },
+    "V": {
+      "branches": 634,
+      "calls": 12680,
+      "head_queries": 388480,
+      "maxima": {
+        "fraction": {
+          "branch": "history",
+          "request": "T_046/t048",
+          "value": 0.045406862528341065
+        },
+        "qk": {
+          "branch": "current",
+          "request": "T_397/t152",
+          "value": 3.6637359812630166e-15
+        },
+        "recorded_call_difference": {
+          "branch": "history",
+          "request": "T_336/t048",
+          "value": 8.881784197001252e-15
+        },
+        "wv": {
+          "branch": "history",
+          "request": "T_152/t120",
+          "value": 4.2544083749262995e-06
+        }
+      },
+      "native_components": 24862720,
+      "single_kv": 634,
+      "weights": 18647040
+    }
+  },
+  "response_components": {
+    "gates": 835200,
+    "noise": 111360,
+    "target": 111360
+  },
+  "scope": "All 870 new QKV traces and all 876 retained distributions, no inference",
+  "status": "PASS",
+  "tables": {
+    "compare_numeric": {
+      "action_gate": 5546,
+      "action_mass": 13520,
+      "action_tv": 857,
+      "action_tv_by_head": 857,
+      "axis_sum": 27908,
+      "call_gate": 28700,
+      "call_mass": 70080,
+      "call_tv": 876,
+      "head_mass": 28032,
+      "head_tv": 876,
+      "old_summary": 60,
+      "request_conditional": 56064,
+      "request_conditional_sum": 3504,
+      "request_gate": 1435,
+      "request_mass": 3504,
+      "request_sum": 876,
+      "touch_action_tv": 549,
+      "touch_tv_by_head": 549
+    },
+    "expected_empty": {
+      "action_gate": 4594,
+      "action_tv": 19,
+      "action_tv_by_head": 19,
+      "call_gate": 23860,
+      "head_gate": 21024,
+      "request_gate": 1193,
+      "touch_action_tv": 327,
+      "touch_tv_by_head": 327
+    },
+    "max_errors": {
+      "action_gate": 0.0,
+      "action_mass": 5.551115123125783e-16,
+      "action_tv": 1.1102230246251565e-16,
+      "action_tv_by_head": 8.049116928532385e-16,
+      "axis_sum": 8.881784197001252e-16,
+      "call_gate": 0.0,
+      "call_mass": 4.440892098500626e-16,
+      "call_tv": 2.7755575615628914e-17,
+      "head_mass": 7.771561172376096e-16,
+      "head_tv": 1.1102230246251565e-15,
+      "old_summary": 3.3306690738754696e-16,
+      "request_conditional": 7.216449660063518e-16,
+      "request_conditional_sum": 2.220446049250313e-16,
+      "request_gate": 0.0,
+      "request_mass": 9.992007221626409e-16,
+      "request_sum": 8.881784197001252e-16,
+      "touch_action_tv": 4.163336342344337e-17,
+      "touch_tv_by_head": 1.8735013540549517e-16
+    },
+    "min_request_mass": 0.0001409700368890296,
+    "request_masked": []
+  },
+  "unexpected_discrepancies": 0
+}

@@ -1,5 +1,13 @@
 # CASR 研究交接
 
+## 2026-12-30 · Cap Retrieval 的空间和时间对照
+
+[4.4 与 4.5 中文结论](results/st44_45_20261230_022604/README.md) · [图 4](results/st44_45_20261230_022604/figures/fig4.pdf) · [图 5](results/st44_45_20261230_022604/figures/fig5.pdf) · [复算](results/st44_45_20261230_022604/REPRODUCE.md)
+
+仅新增 V_SPAVG、D_SPAVG、NF_SPAVG、V_SHORT、NF_SHORT。15 个模型、300 场均有终局。另只读引用 V、D、NF 的 180 场和已封存 Table 3 的 120 场 Current。CASR 为 NF。历史局部信息保留时 Direct 的成功率高 20.0 个百分点，CASR 低 8.3 个百分点。CASR 长窗比短窗少成功 8 场。注意原策略与新变体使用不同渲染设备，详见[复位复核](results/st44_45_20261230_022604/reset/reset_summary.csv)。不可据此断言 CASR 更依赖局部信息或延长历史能提高成功率。
+
+五组签发完毕。复核从空目录离线重建，不恢复训练或闭环。私有视频按[逐场索引](results/st44_45_20261230_022604/independent/video_index.csv)在各自批次的 `runs/` 下查阅。共享基线和 Table 3 均保留原版本。
+
 ## 2026-12-29 · NF 的开发集证据已收口
 
 [中文简报](results/paper_nf_20261229_210100/README.md) · [数据表](results/paper_nf_20261229_210100/RESULTS.md) · [时间轴](results/paper_nf_20261229_210100/TIMELINE.md) · [复算](results/paper_nf_20261229_210100/REPRODUCE.md)。分支 `research/casr-nf-evidence-20261229_210100`，父提交 `ae61eb8`。旧 Adaptive 终局未改动，不恢复任何旧队列。

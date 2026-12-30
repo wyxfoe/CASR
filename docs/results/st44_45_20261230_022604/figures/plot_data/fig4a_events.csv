@@ -1,0 +1,9 @@
+mode,seed,scene,event,t,position,terminal,steps
+NF,1,9104,read,52,history_only,valid_timeout,552
+NF,1,9104,choice,64,unknown,valid_timeout,552
+NF,1,9106,read,52,history_only,valid_success,244
+NF,1,9106,withdrawal,72,neither,valid_success,244
+NF,1,9106,turn,120,current,valid_success,244
+NF,1,9106,choice,152,current,valid_success,244
+NF,1,9106,lift,152,current,valid_success,244
+NF,1,9106,placement,240,unannotated,valid_success,244

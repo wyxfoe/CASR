@@ -66,6 +66,50 @@ python -B -m "$audit" --evidence "$work/independent/evidence.json" --compare "$w
 
 已采集的正常请求由 [索引适配器](../../../scripts/casr_st/controller/read_index.py) 对照 `D/schedule01`、`M/verified`、`M/attention_inputs` 建立 `M/index.csv`。NF、V、D 新读出数依次为 272、317、281，另有 6 个既有 NF 请求。870 份传输包的两份原件位于 H20 和 H200 的 `old/packets`，按相对路径排序的哈希清单摘要为 `10544907197ff9034134e898044bd6e233a28a543d6c30e225cf512b37a8f92f`。输入覆盖复核从原始连续画面读取同一组请求，未从 Long 外推缺失偶数帧。完整 CLI 见[分析入口](../../../scripts/casr_st/analysis/README.md)与[独立核验](../../../scripts/casr_st/inventory/acceptance/README.md)。
 
+## Table 3 对账与独占计时
+
+[Current 来源](current_reference.json)为 Table 3 的提交 `1be564b6d3731a90cca03d1879436ecc857aa7a0`。为复核两个独立发布包的交集，将 `TABLE3` 指向该提交的 `docs/results/table3_20261230_020507` 目录。下列命令在空目录生成结果并与[固化摘要](table3_crosscheck.json)逐字节比较。只剔除两个发布包定义不同的来源、状态标签，保留所有共同的实验字段。
+
+```bash
+ST=docs/results/st44_45_20261230_022604
+tmp=$(mktemp -d)
+(cd "$TABLE3" && sha256sum --quiet -c RELEASE.sha256)
+python - "$TABLE3" "$ST" "$tmp/joint.json" <<'PY'
+from pathlib import Path
+import sys, csv, hashlib, json
+def index(root,kind):
+ out={}
+ with (root/(kind+'.csv')).open(newline='') as f:
+  for row in csv.DictReader(f):
+   if row['mode'] not in ('V','NF','V_CUR','NF_CUR'):continue
+   key=(row['mode'],row['seed'])+((row['scene'],) if kind=='per_episode' else ())
+   assert key not in out
+   out[key]=row
+ return out
+
+checks={}
+for kind,size in (('models',12),('per_episode',240)):
+ left,right=[index(Path(v),kind) for v in sys.argv[1:3]]
+ assert len(left)==len(right)==size and left.keys()==right.keys()
+ one=next(iter(left))
+ cols=sorted(set(left[one]).intersection(right[one]) - {'status','source'})
+ assert 'checkpoint_sha256' in cols and 'receipt_sha256' in cols
+ if kind=='per_episode': assert {'correct_lift','success','trajectory_sha256','scene','target_lift_i'}<=set(cols)
+ bad=[(k,f) for k in sorted(left) for f in cols if left[k][f]!=right[k][f]]
+ assert not bad,(kind,len(bad),bad[:5])
+ both=[[left[k][f] for f in cols] for k in sorted(left)]
+ digest=hashlib.sha256(json.dumps([cols,both],ensure_ascii=True,separators=(',',':')).encode()).hexdigest()
+ checks[kind]=dict(columns=cols,matched_keys=len(both),sha256=digest)
+ print(kind,len(both),'keys,',len(cols),'fields each',digest)
+if len(sys.argv)>3:
+ with Path(sys.argv[3]).open('x') as f:
+  json.dump(checks,f,sort_keys=True,indent=2);f.write('\n')
+PY
+cmp "$tmp/joint.json" "$ST/table3_crosscheck.json"
+```
+
+V 与 D 采用已核验的同设备独占计时。另四个模式的原始时钟位于本批次 `timing/recog07/<mode>_s0/timing.json`。独占时段与哈希由 `python -B -m scripts.casr_st.controller.clock_index "$run" all.csv --current` 一次性登记。该命令要求目标不存在，公开复算只读已封存的分项与每次测量，不重复计时。核查边界与复用条件见[计时解析器](../../../scripts/casr_st/analysis/timing.py)。
+
 ## 核验双副本原始帧
 
 [归档复读表](archive_readback.csv) 逐场列出两个存储位置共用的相对路径、字节数、成员数量、帧数、终局哈希和整包 SHA-256。表中时间是本批次两份归档都复读通过的时间。先验证发布清单，再在每个有权限的存储端各做一次下面的检查。`RUN_ROOT` 设为该存储上本批次私有目录，`INDEX` 指向已核验表格的绝对路径。检查不解包也不写入实验文件。完整成员校验已由接收端在迁移原图前执行。
